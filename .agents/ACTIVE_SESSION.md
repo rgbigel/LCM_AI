@@ -35,7 +35,7 @@ Date: 2026-11-17 15:29:34
 ### Host: Antigravity (Gemini)
 - **Status**: Closed (2026-11-14 22:37:21)
 - **Conversation ID**: `777d3833-90fc-46ed-abe9-3ede0d9320a1`
-- **Last Activity**: 2026-11-20 22:17:57
+- **Last Activity**: 2026-11-20 22:51:21
 - **Current Task**: None. Its last task (CRP-331 Batch 1-3) was completed and pushed with COH-331 on 2026-11-17 by Claude.
 - **Next Step**: Steps to take (operator instruction 2026-11-20, ticket CRP-339, written by Claude on operator instruction): CHECK whether Antigravity offers hook points (session start, after file write) usable for host-neutral LCM hooks; report which exist and how they are configured, in the CRP-339 bundle. Nothing else (no other next step without operator permission; common Next Step per CRP-385).
 - **Open Operator Decisions**: None.
@@ -46,7 +46,7 @@ Date: 2026-11-17 15:29:34
 - **Session ID**: `e1a5a5a0-fcda-44d7-8465-af1cc64e25b6`
 - **Last Activity**: 2026-11-20 22:22:14
 - **Current Task**: Session 2026-11-20 (afternoon/evening) closed. BUG-377 pushed; BUG-348 completed (items 1 -> CRP-358, 4 by BUG-364, 6 Test-MountedBaselineCurrency; baseline safety in LCM_Inventory Implementation.md 3.4). CRP-358 AR accepted for: tools step (tools.db only tool store, no blobs, child tables, JSON stores deleted, tools.sql only at push, restore at pull), strategies step (strategies.json retired, hydrate restores strategies.sql, hooks template), restructuring backups (lcm_db_backup.py, purge at COMPLETE), accepted blob-free ledger design with ER diagrams, consolidated storage rules (_blobs/ text root, CRP-ID row key). CRP-363 atom tables built; CRP-382 declared running task (T3 tool displays done); CRP-390 registered (UX uniformity, prio 4; BUG-380 B2-B8 moved from CRP-381). LCM Use Case Overview first draft (LCM_Supervision/docs; Gate 1 = CDR, Gate 2 = AR). Poster LCM-Cheops-Pyramid.pdf in LCM_Inventory/scratch/poster.
-- **Next Step**: Work order D-44 (operator 2026-11-20): CRP-386 guided live review (decided A: chat + recording tool) -> CRP-371 step 1 (git-root rule + checker) -> CRP-358 proposals step (accepted design, data/analysis/CRP-358/DataDesign-Proposals-NoBlob-Draft.md) -> CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set -> CRP-372 -> CRP-373.
+- **Next Step**: Work order D-44 (operator 2026-11-20): CRP-386 completed 2026-11-20 22:55 (commits 30c1583 / bb7bfc6 / f59a6b9, not pushed) -> next CRP-371 step 1 (git-root rule + checker) -> CRP-358 proposals step (accepted design, data/analysis/CRP-358/DataDesign-Proposals-NoBlob-Draft.md) -> CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set -> CRP-372 -> CRP-373.
 - **Open Operator Decisions**: Q3 wording of the verified ground rule (a)-(d); CRP-390 Gate 0 contract at its CDR; live tests open: ShowToolIntents, ShowTools, ShowCM Maintenance button.
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:

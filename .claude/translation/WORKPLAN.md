@@ -6,7 +6,7 @@ Path: LCM_AI/.claude/translation/WORKPLAN.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.6.4  
 Status: Draft  
-Date: 2026-11-20 22:22:14
+Date: 2026-11-20 22:29:28
 
 ---
 
@@ -63,6 +63,7 @@ Check the quality of the LCM_* repositories against the rule set they contain NO
 | D-22 | (2026-11-14) Change-detection contract: the operator only tells Claude THAT Antigravity has finished (and with what); Claude determines WHAT changed via git from its last recorded baseline (log/diff, plus working-tree status/diff), then reads the changed files (disk is the truth). Not visible via git: git-ignored data (`proposals.db`, `tools.db`), untracked/outside-repo files - reported as "not verifiable via git". Corollary (operator): Antigravity changes `proposals.db` and `tools.db` only after CRP acceptance, at the latest at Gate 2. Claude may dump the databases to `.sql` at any time for comparison (into its scratchpad, never over the tracked dumps). Scope (operator, case A): the corollary covers structural/content changes a CRP brings to the databases; routine lifecycle bookkeeping through the governed tools continues at any time. |
 | D-23 | (2026-11-14) At every convergence Claude writes `translation/CANONICAL_HASHES.md` (SHA-256 per canonical rule file), so uncommitted batches stay distinguishable (git alone cannot separate them). |
 | D-29 | (2026-11-15) Amends D-17: the host that writes a CRP bundle also registers it in the ledger through the governed function (`New-LCM_Proposal` in `ProposalManager.psm1`; the title slug must equal the bundle folder name so the existing `Specification.md` is kept) and announces it in its `ACTIVE_SESSION.md` block. First case: CRP-332 by Claude. If it goes wrong, rewind and let Antigravity register (operator). |
+| D-44 | (2026-11-20 22:29) Work order (operator: "386, A, 371 asap"): 1 CRP-386 guided live review; 2 CRP-371 step 1 (git-root rule + checker, so new code complies); 3 CRP-358 proposals step; 4 CRP-371 step 2 (repair sweep, about 240 files); 5 CRP-382 data service; 6 CRP-363 ShowAtoms; 7 CRP-390 + CRP-381 display cohort; 8 rule change set (CRP-374, CDR/AR rename, CRP-339); 9 CRP-372; 10 CRP-373; alongside: CRP-385, CRP-387. |
 | D-41 | (2026-11-20) Storage rules (CRP-358): SQLite tables are the only stores; no document/JSON blobs (child tables); text in `.md` / small `.json` files linked both ways (item texts `docs/Proposals/_blobs/<nnn>_<CRP-ID>/<column_name>.md`, other tables `docs/DataDesign-<Domain>/blobs/`; row key CRP-ID + secondary keys + `column_name`); `.sql` only as publish projection (push) and rebuilt at pull; restructuring backups automatic in git-ignored `scratch/db-backups/`, purged by COMPLETE. |
 | D-42 | (2026-11-20) Gate names: Gate 1 = CDR (Critical Design Review), Gate 2 = AR (Acceptance Review); rules renamed when the Use Case Overview concept is finished (LCM_Supervision/docs/LCM-Use-Case-Overview.md). |
 | D-43 | (2026-11-20) Working style: no trivial questions or questions answerable from own data; decide and name in one line; presentation style canonical in the Use Case Overview section 4; wording "columns", never "fields". |

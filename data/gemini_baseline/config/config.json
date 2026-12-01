@@ -13,7 +13,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/firebase",
         "marketplace": "antigravity-plugins-official",
-        "version": "1.0.3"
+        "version": "1.0.3-agy.d2375b50"
       }
     },
     "google-antigravity-sdk": {

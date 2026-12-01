@@ -13,9 +13,9 @@ Date: 2026-11-17 15:29:34
 ## 1. Workspace State
 
 - **Last Updated**: 2026-11-20 22:59:26
-- **Status**: Quiescent (GoodNight completed at 2026-11-20 22:59:26)
+- **Status**: Active (resumed at 2026-12-01 16:10:36; last GoodNight 2026-11-20 22:59:26)
 - **GoodNight Timestamp**: 2026-11-20 22:59:26
-- **Resumption Timestamp**: 2026-11-20 16:55:31
+- **Resumption Timestamp**: 2026-12-01 16:10:36
 - **LCM Version**: 10.7.4 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (git, read 2026-11-17 15:29):
@@ -42,9 +42,9 @@ Date: 2026-11-17 15:29:34
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-11-20 22:58:43)
-- **Session ID**: `e1a5a5a0-fcda-44d7-8465-af1cc64e25b6`
-- **Last Activity**: 2026-11-20 22:58:43
+- **Status**: Active
+- **Session ID**: `1753b9f5-5e81-4e8d-8648-dd743be124bc`
+- **Last Activity**: 2026-12-01 16:11:18
 - **Current Task**: Session 2026-11-20 (late) closed. After the 22:24 GoodNight push: CRP-386 completed (guided live review, option A: lcm_live_review.py, live_review tables, AR gate in COMPLETE; commits 30c1583 / bb7bfc6 / f59a6b9); CRP-358 live review run 1 passed (ShowTools fixed: tools display renders from tools.db, refresh 9 s -> 1.6 s); CRP-371 step 1 accepted (Test-LcmGitRootPaths.py, readiness warning; commits LCM_AI e15f0a8, LCM_Inventory e537870). Not pushed.
 - **Next Step**: PUBLISH (5 local commits since the 22:24 push); then work order D-44: CRP-358 proposals step (accepted design, data/analysis/CRP-358/DataDesign-Proposals-NoBlob-Draft.md; first CRP with a Live Test script run through lcm_live_review.py) -> CRP-371 step 2 (T2 sweep, 318 files) -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CRP-371 T1, CDR/AR rename, CRP-339) -> CRP-372 -> CRP-373.
 - **Open Operator Decisions**: Q3 wording of the verified ground rule (a)-(d); CRP-390 Gate 0 contract at its CDR; live test open: ShowCM Maintenance button (ShowCM display itself checked 2026-11-20, functions not tested).

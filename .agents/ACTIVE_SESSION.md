@@ -12,9 +12,9 @@ Date: 2026-11-17 15:29:34
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-11-20 22:59:26
-- **Status**: Active (resumed at 2026-12-01 16:10:36; last GoodNight 2026-11-20 22:59:26)
-- **GoodNight Timestamp**: 2026-11-20 22:59:26
+- **Last Updated**: 2026-12-01 19:21:59
+- **Status**: Quiescent (GoodNight completed at 2026-12-01 19:21:59)
+- **GoodNight Timestamp**: 2026-12-01 19:21:59
 - **Resumption Timestamp**: 2026-12-01 16:10:36
 - **LCM Version**: 10.7.4 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,25 +42,25 @@ Date: 2026-11-17 15:29:34
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
+- **Status**: Closed (2026-12-01 19:21:20)
 - **Session ID**: `1753b9f5-5e81-4e8d-8648-dd743be124bc`
-- **Last Activity**: 2026-12-01 16:11:18
-- **Current Task**: Session 2026-11-20 (late) closed. After the 22:24 GoodNight push: CRP-386 completed (guided live review, option A: lcm_live_review.py, live_review tables, AR gate in COMPLETE; commits 30c1583 / bb7bfc6 / f59a6b9); CRP-358 live review run 1 passed (ShowTools fixed: tools display renders from tools.db, refresh 9 s -> 1.6 s); CRP-371 step 1 accepted (Test-LcmGitRootPaths.py, readiness warning; commits LCM_AI e15f0a8, LCM_Inventory e537870). Not pushed.
-- **Next Step**: PUBLISH (5 local commits since the 22:24 push); then work order D-44: CRP-358 proposals step (accepted design, data/analysis/CRP-358/DataDesign-Proposals-NoBlob-Draft.md; first CRP with a Live Test script run through lcm_live_review.py) -> CRP-371 step 2 (T2 sweep, 318 files) -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CRP-371 T1, CDR/AR rename, CRP-339) -> CRP-372 -> CRP-373.
-- **Open Operator Decisions**: Q3 wording of the verified ground rule (a)-(d); CRP-390 Gate 0 contract at its CDR; live test open: ShowCM Maintenance button (ShowCM display itself checked 2026-11-20, functions not tested).
+- **Last Activity**: 2026-12-01 19:21:20
+- **Current Task**: Session 2026-12-01 closed. PUBLISH of the 2026-11-20 commits; Nov-8 conflict C settled (CRP-283 dropped, subject in CRP-253 open question 13); Q3 `verified` ground rule accepted (B, in CRP-374, applied as practice); remark 6 (BUG-299) removed; CRP-358 proposals step migration steps 1-5b done: blob-free ledger in proposals.db (lcm_proposal_store.py, item texts in docs/Proposals/_blobs/, exempt from review), generic store tool lcm_db_store.py (dump at push, restore at pull, backups, link check; lcm_db_backup.py and strategies.sql retired), all readers/writers switched, Go daemon 10.2.10 deployed (GET /proposals.json from the export; rollback scratch/do-before-crp358.exe), proposals.json deleted (copy scratch/CRP-358/). Q1 C adminmode.json git-ignored and documented (Implementation.md 3.5); Q2 A no Status line in Plan/Walkthrough (108 documents).
+- **Next Step**: CRP-358 closing part: BUG-348 item 1 daemon routes (/set_priority, /query_all_short_names, /print, /abort), live test script in lcm_live_review.py (ground rule c), then verified and operator AR live review; then D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374 incl. verified rule, _blobs exemption, PS pitfalls; CDR/AR rename; CRP-339) -> CRP-372 -> CRP-373.
+- **Open Operator Decisions**: CRP-390 Gate 0 contract at its CDR; live test open: ShowCM Maintenance button; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
-  - Use Case Overview (LCM_Supervision/docs, draft 2026-11-20): when finished, rename Gate 1 -> CDR, Gate 2 -> AR in rules, adapters, ledger texts and displays (open item section 5).
+  - CRP-358 is in_progress with uncommitted changes in LCM_Inventory (no Gate 2 yet); the workspace GoodNight commits them as save-all.
+  - Use Case Overview (LCM_Supervision/docs, draft 2026-11-20): when finished, rename Gate 1 -> CDR, Gate 2 -> AR in rules, adapters, ledger texts and displays.
   - Efficiency (operator 2026-11-20): agreed instructions run straight through; no repeated tests; no new tickets unless unavoidable; no trivial questions; open items must go down.
-  - Stale test: tests/ControlHubSafety.Tests.ps1 expects a template line BUG-380 removed (recorded in CRP-382); ProposalLifecycle can fail in joint Pester runs (ordering, BUG-375 / CRP-373).
-  - Git hooks post-checkout / post-merge call bare `python` (RULE-PY-010), kept as found.
-  - Baselines: F: = -10-10.mrimgx, G: = -11-11.mrimgx (operator BC session on G:).
-  - DO rollback copies in `LCM_Inventory/scratch/` (incl. `do-before-bug380-b13.exe`); CRP-358 backups in `LCM_Inventory/scratch/CRP-358/`.
-  - Push banner still reads the stale HKLM MRPushTimeStamp (GoodMorning uses cm_activity.log since BUG-389).
+  - Known test failures, not caused by CRP-358: FailureModeAnalysis 2 (expects tool version 10.0.1), ControlHubSafety 1 (CRP-382).
+  - Git hooks post-checkout / post-merge / pre-push call bare `python` (RULE-PY-010), kept as found.
+  - DO rollback copies in `LCM_Inventory/scratch/` (latest `do-before-crp358.exe`); CRP-358 backups in `LCM_Inventory/scratch/CRP-358/` and `scratch/db-backups/` (purged by COMPLETE).
+  - Push banner still reads the stale HKLM MRPushTimeStamp (registry write denied at push).
   - -Pane flag unevaluated by the daemon (kept on operator decision 2026-11-19).
   - 76 PowerShell tools still write CRLF in the working tree (Git stores LF).
   - Root commit d49cb27 carries the CRP-355 rollup under the CRP-346 message; BUG-360 visual review pending.
-  - Operator remark 6 (BUG-299) in ACTIVE_CONTEXT awaits confirmation.
+  - Fix-Documentation.ps1 -h fails on its mandatory -CrpScope (help unusable), found 2026-12-01.
   - Never write to LCM INBOX (D-15).
 ---
 

@@ -4,9 +4,9 @@ Module: .claude/translation/CANONICAL_HASHES.md
 Purpose: SHA-256 (first 16 hex) of every canonical rule file at the last Claude convergence; lets the next convergence detect changed files even when the canonical rules are not committed.  
 Path: LCM_AI/.claude/translation/CANONICAL_HASHES.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.6.4  
+Version: 10.6.5  
 Status: Draft  
-Date: 2026-12-09 17:58:12
+Date: 2026-12-09 22:47:25
 
 ---
 
@@ -31,7 +31,7 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 | CMDRules.md | C3855C7AFC732DDE |
 | DecisionCascadeGovernancePolicy.md | D844258138122F0C |
 | DisplayStandardsPolicy.md | 4E9A49502F952C9D |
-| DocumentationStandardsPolicy.md | 1853775E6D7A3B7D |
+| DocumentationStandardsPolicy.md | 45ADB8033095BEDA |
 | ElevationPolicy.md | C521B59D6958D5E9 |
 | GoalFirstDesignPolicy.md | 409783165CD08732 |
 | GoRules.md | 184B83D0221D14C5 |

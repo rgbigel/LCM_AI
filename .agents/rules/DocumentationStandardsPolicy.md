@@ -9,9 +9,9 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.3.0  
+Version: 10.3.1  
 Status: Authoritative Policy  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-09 22:47:25
 
 ---
 
@@ -95,7 +95,9 @@ Whenever a new major LCM version $M$ (e.g. advancing from `9.x.x` to `10.0.0`) i
 3. **Transformation Formula**: If a module or spec has version $X.Y.Z$ and the new LCM major version is $M$, the new version becomes:
    $$\text{NewVersion} = M.0.0$$
    *(Example: A module or spec at version `10.2.5` when major version 11 is established becomes `11.0.0`).*
-4. **Baseline Synchronization**: All explicit global baseline references in configuration files (`.vscode/settings.json`, `.github/agents/Config.json`), agent profiles, and DOX headers `MUST` reference the current active LCM baseline. Common governance resides authoritatively in `.agents/rules/` and subsystem-specific configurations in repository `docs/`.
+4. **Baseline Synchronization**: All explicit global baseline references in configuration files (`.vscode/settings.json`, `.github/agents/Config.json`), agent profiles, and DOX headers `MUST` reference the current active LCM baseline; for governed repositories outside
+   the LCM core the reference takes the form defined by `RULE-DOC-013` (the baseline is referenced, never adopted as
+   the repository version). Common governance resides authoritatively in `.agents/rules/` and subsystem-specific configurations in repository `docs/`.
 
 ---
 
@@ -186,3 +188,19 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
    - Exhaustive catalog of performance B-Tree indexes and their targeted query patterns.
    - Formal definition of database views (`CREATE VIEW ...`) used by UI explorers and status dashboards.
    - Comprehensive table of operational tools, scripts, and test suites used to inspect, query, mutate, migrate, and synchronize the database.
+
+---
+
+### RULE-DOC-013: Repository Version and LCM Baseline Reference
+1. **Own version line**: Every governed repository outside the LCM core (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`,
+   `LCM_Supervision`, `LCM_Tools`) carries its own `MAJOR.MINOR.PATCH` version for all its components (scripts,
+   modules, tests, trampolines, configuration samples, `AGENTS.md`, documents). A new repository starts at `1.0.0`. The
+   LCM version `MUST NOT` be used as the version of such a repository or of its components.
+2. **Baseline reference in the main docs only**: The main documentation hierarchy (`README.md`, `docs/Architecture.md`,
+   `docs/Requirements.md`, `docs/Implementation.md`) references the LCM baseline in its DOX header version field:
+   `Version: 1.0.0 (LCM Baseline: 10.8.4)`. All other components carry the plain repository version (`Version: 1.0.0`).
+3. **Increments**: The repository version is incremented for the repository's own changes (RULE-REV-007); a new LCM
+   baseline changes only the `(LCM Baseline: ...)` reference. The major-version arithmetic of RULE-DOC-005 applies to the
+   components of the LCM core.
+4. **Examples**: `HaSSD06_Inventory/docs/Architecture.md` (`Version: 12.0.0 (LCM Baseline: 10.8.4)`);
+   `Rename_ByContent` (all components `1.0.0`, main docs `1.0.0 (LCM Baseline: 10.8.4)`, CRP-396).

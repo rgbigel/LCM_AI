@@ -1,0 +1,11 @@
+#!/bin/sh
+# LCM shared hook (BUG-395): alarm, SQL ledger export where present, LCM standard preflight everywhere.
+. "$(dirname "$0")/lcm-hook-lib.sh"
+lcm_alarm pre-push
+lcm_sql_dump || exit 1
+echo ">>> [LCM Pre-Push Hook] Running preflight validation..."
+if ! lcm_preflight; then
+    echo ">>> [LCM Pre-Push Hook] Push ABORTED due to preflight validation errors."
+    exit 1
+fi
+exit 0

@@ -1,0 +1,5 @@
+#!/bin/sh
+# LCM shared hook (BUG-395): Guardrail scan and review commit gate where the LCM_Inventory tools are reachable.
+. "$(dirname "$0")/lcm-hook-lib.sh"
+lcm_commit_gate || exit 1
+exit 0

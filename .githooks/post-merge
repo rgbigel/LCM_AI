@@ -1,0 +1,6 @@
+#!/bin/sh
+# LCM shared hook (BUG-395): alarm, then SQLite hydration where present.
+. "$(dirname "$0")/lcm-hook-lib.sh"
+lcm_alarm post-merge
+lcm_hydrate
+exit 0

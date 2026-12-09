@@ -12,9 +12,9 @@ Date: 2026-11-17 15:29:34
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-09 23:06:31
-- **Status**: Active (resumed at 2026-12-09 15:36:40; last GoodNight 2026-12-01 19:23:19)
-- **GoodNight Timestamp**: 2026-12-01 19:23:19
+- **Last Updated**: 2026-12-09 23:21:54
+- **Status**: Quiescent (GoodNight completed at 2026-12-09 23:21:54)
+- **GoodNight Timestamp**: 2026-12-09 23:21:54
 - **Resumption Timestamp**: 2026-12-09 15:36:40
 - **LCM Version**: 10.7.4 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,27 +42,26 @@ Date: 2026-11-17 15:29:34
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active (this chat closed 2026-12-09 23:12:10, host close only; another Claude chat of 2026-12-09 is still open and runs the workspace GoodNight when it is done)
-- **Session ID**: `9b237708-f323-4021-b140-eba1d5828fe9`
-- **Last Activity**: 2026-12-09 23:12:10
-- **Current Task**: Chat 2026-12-09 (closed): CRP-396 new repository Rename_ByContent (Python, HanseaticBank profile only, live config reduced to it; 37 statements renamed, 2 byte-identical duplicates removed; GitHub public rgbigel/Rename_ByContent at 24a0421, version 1.0.0 per RULE-DOC-013); BUG-399 (Complete-Review -StagedOnly, staged-only accepts administrative data, completed items commit remaining repos incl. origin, junction guard for new repos); CRP-400 (RULE-DOC-013 repository version and LCM baseline reference; permanent drift check LCM_Inventory/tools/lcm_rule_drift.py, run only for LCM_AI commits touching rule files); all three pushed (PUBLISH 23:06, 6 repos). Earlier state (2026-12-01): Session 2026-12-01 closed. PUBLISH of the 2026-11-20 commits; Nov-8 conflict C settled (CRP-283 dropped, subject in CRP-253 open question 13); Q3 `verified` ground rule accepted (B, in CRP-374, applied as practice); remark 6 (BUG-299) removed; CRP-358 proposals step migration steps 1-5b done: blob-free ledger in proposals.db (lcm_proposal_store.py, item texts in docs/Proposals/_blobs/, exempt from review), generic store tool lcm_db_store.py (dump at push, restore at pull, backups, link check; lcm_db_backup.py and strategies.sql retired), all readers/writers switched, Go daemon 10.2.10 deployed (GET /proposals.json from the export; rollback scratch/do-before-crp358.exe), proposals.json deleted (copy scratch/CRP-358/). Q1 C adminmode.json git-ignored and documented (Implementation.md 3.5); Q2 A no Status line in Plan/Walkthrough (108 documents).
-- **Next Step**: From chat 2026-12-09: (1) design "local disk first, git advisory" (accepted learned advice 2026-12-09; questions the staging-based BUG-399 routes); (2) CRP-339 one rule set (junction, drift check then retired); (3) CRP-358 closing part. Earlier next step (2026-12-01; BUG-393 is done): BUG-393 first (operator 2026-12-01: open items must be passed on; DOIT: judge the work list in its Specification, carry each item, completion gate, verified rule item e); then CRP-358 closing part: BUG-348 item 1 daemon routes (/set_priority, /query_all_short_names, /print, /abort), live test script in lcm_live_review.py (ground rule c), then verified and operator AR live review; then D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374 incl. verified rule, _blobs exemption, PS pitfalls; CDR/AR rename; CRP-339) -> CRP-372 -> CRP-373.
-- **Open Operator Decisions**: none from chat 2026-12-09. Earlier: CRP-390 Gate 0 contract at its CDR; live test open: ShowCM Maintenance button; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
+- **Status**: Closed (2026-12-09 23:21:10)
+- **Session ID**: `9b237708-f323-4021-b140-eba1d5828fe9` (this chat); a second Claude chat of 2026-12-09 (peer `git-repositories-ad`) worked in parallel in the same worktree (CRP-396, BUG-399, CRP-400)
+- **Last Activity**: 2026-12-09 23:21:10
+- **Current Task**: Session 2026-12-09 closed. This chat: incident of 2026-12-08 cleared (17 canonical rules deleted through the RollingCalendar .agents junction by the Antigravity NewStructure merge; restored, Check 0 OK); CRP-394 (BackgroundModifier June branch merged into main, IMMEDIATELY/FORCE, reopened at priority 1); BUG-395 (junction guard in 23 repos, single branch main with archive tags, alarm hooks, one physical hook set LCM_AI/.githooks via junctions, administrative data always committed incl. RULE-EFF-002 amendment, COMPLETE commits its own bookkeeping); BUG-393 (open items passed on: 24 items carried into 10 live owners, completion gate lcm_open_items.py in verified and COMPLETE); CRP-358 completed (Go daemon 10.2.11 legacy routes /set_priority /query_all_short_names /print /abort, purge per item, non-blocking SQL pre-push, statistics marked unreliable before 2026-12-09 21:42:45, BCR items to CRP-397); CRP-397 (BCR baseline drive allocation, priority 2) and CRP-398 (governance vocabulary and templates out of ProposalManager.psm1, Gate 0 drafted) registered. Parallel chat: CRP-396 new repository Rename_ByContent (public 1.0.0), BUG-399 (Complete-Review -StagedOnly, staged-only accepts administrative data), CRP-400 (RULE-DOC-013, lcm_rule_drift.py); pushed 23:06.
+- **Next Step**: CRP-398 Gate 1 (Q2-Q4 below); then the parallel chat's next step (1) design "local disk first, git advisory" (accepted learned advice 2026-12-09) and (2) CRP-339 one rule set; then the D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374 incl. verified rule, _blobs exemption, PS pitfalls, -EFF- naming; CDR/AR rename; CRP-339) -> CRP-372 -> CRP-373.
+- **Open Operator Decisions**: Q1 CRP-358 Live Test steps 4-9 (routes, push dry run, Maintenance button): run now (A) or later (B). CRP-398 Gate 1: Q2 App catalog in CRP-398 (A) or separate CRP (B); Q3 templates in LCM_Inventory docs/DataDesign-Proposals/blobs/templates (A) or LCM_AI (B); Q4 BUG-364 matrix decision first (A) or load today's matrix first (B). Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
-  - (2026-12-09) The ImagePath error of Invoke-MacriumBcrReview.ps1 (item below) recurred at the CRP-396 BCR 2026-12-09 21:16 (exit 1 after the window refresh); still to be registered.
+  - (2026-12-09) Two Claude chats worked in one worktree at the same time (RULE-LCM-030: no concurrent host work). Effects: CRP-358 parts rode in BUG-399 `b83f554` and LCM_AI `d93937e`; CRP-358 `8958d17` / `0e57d0b` carry generated and note files of the parallel chat (recorded in the CRP-358 Walkthrough).
+  - (2026-12-09) The ImagePath error of Invoke-MacriumBcrReview.ps1 (item below) recurred at the CRP-396 BCR 2026-12-09 21:16 (exit 1 after the window refresh); still to be registered (CRP-397 is the BCR baseline item).
   - (2026-12-09) Deferred deep tests (Testing OFF during BUG-399 / CRP-400) did not show in the PUBLISH output; whether they ran is unconfirmed.
   - (2026-12-09) lcm_rule_drift.py is not yet in tools.db (next Update-ToolCatalog.ps1 scan).
-  - (2026-12-09) Pending work of other items stays uncommitted: CRP-358 (LCM_Inventory Go daemon, do.exe, tools; LCM_AI .githooks/lcm-hook-lib.sh), CRP-397, CRP-398 bundles.
-  - CRP-358 is in_progress with uncommitted changes in LCM_Inventory (no Gate 2 yet); the workspace GoodNight commits them as save-all.
+  - (2026-12-09) Baseline on F: is `D827E2C81E236BE3-@B_D4P3+4-WDB850-AD-04-04.mrimgx` (2026-12-09 20:36); the backup's -Mount step replaced an operator-chosen baseline late (CRP-397 work list).
+  - (2026-12-09) Junction guard residual gap: a whole-tree restore from an old commit still writes through a junction (carried into CRP-253).
   - Use Case Overview (LCM_Supervision/docs, draft 2026-11-20): when finished, rename Gate 1 -> CDR, Gate 2 -> AR in rules, adapters, ledger texts and displays.
   - Efficiency (operator 2026-11-20): agreed instructions run straight through; no repeated tests; no new tickets unless unavoidable; no trivial questions; open items must go down.
   - Known test failures, not caused by CRP-358: FailureModeAnalysis 2 (expects tool version 10.0.1), ControlHubSafety 1 (CRP-382).
-  - Git hooks post-checkout / post-merge / pre-push call bare `python` (RULE-PY-010), kept as found.
-  - DO rollback copies in `LCM_Inventory/scratch/` (latest `do-before-crp358.exe`); CRP-358 backups in `LCM_Inventory/scratch/CRP-358/` and `scratch/db-backups/` (purged by COMPLETE).
   - Push banner still reads the stale HKLM MRPushTimeStamp (registry write denied at push).
   - -Pane flag unevaluated by the daemon (kept on operator decision 2026-11-19).
-  - 76 PowerShell tools still write CRLF in the working tree (Git stores LF).
+  - 76 PowerShell tools still write CRLF in the working tree (Git stores LF); carried into CRP-387.
   - Root commit d49cb27 carries the CRP-355 rollup under the CRP-346 message; BUG-360 visual review pending.
   - Fix-Documentation.ps1 -h fails on its mandatory -CrpScope (help unusable), found 2026-12-01.
   - 2026-12-01 19:29 preview BCR CRP-358 (in_progress, -LifecycleManaged, operator instruction; no lifecycle change) open on F: = 0BFC8B1DF80AFC5F-@B_D4P3+4-WDB850-AD-14-14.mrimgx (backup 2026-12-01 10:50). Invoke-MacriumBcrReview.ps1 ended with exit 1 after the launch: 'The property ImagePath cannot be found on this object' (after the [BASELINE] report; registry bookkeeping still ran) - to be registered (BUG or CRP-358 open item) next session.

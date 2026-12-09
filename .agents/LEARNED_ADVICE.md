@@ -21,6 +21,7 @@ How it works:
 - **2026-11-09** (Caller Admin Dependency Disclosure & Anti-Staleness): Whenever a caller tool invokes or relies upon an admin-mode tool, it `MUST` declare that dependency in its `-h` / `-Help` usage reference and header block. Conversely, when no longer needed, the caller `MUST` purge that dependency immediately to avoid stale elevation assumptions (`RULE-ELEV-007`, `RULE-PS-010.3`).
 
 ### Working agreement
+- Completion with foreign pending work in the same worktree: Invoke-ProposalAction.ps1 complete has no -StagedOnly and commits every changed path; stage the item's own paths and call tools/Complete-Review.ps1 <ID> -StagedOnly directly (BUG-399). Never hide the output of a governed lifecycle action (no Out-Null): a completion that ran unintended must be visible at once. (CRP-358 completion 2026-12-09 carried files of a parallel session.) (2026-12-09, Claude)
 - Local disk first, git is advisory (operator 2026-12-09): the last ~20 BUGs/CRPs were spent fighting git, which cannot know our rules (no blame). Priority is always what is on the local disk; git follows the disk, never the reverse. Staging is not a state of the local disk: tools must not make correctness depend on the git index (staged manifests, staged-only routes); git records what the disk holds. To be designed on another day. (2026-12-09, Claude)
 - New governed repository checklist (until an onboarding tool exists): root .gitignore entry /<Repo>/; .agents junction to LCM_AI/.agents; LCM_Inventory/tools/lcm_junction_guard.py --install-hooks (.githooks junction, core.hooksPath) and --apply (junction guard; otherwise every pre-push raises the junction guard alarm); Invoke-LCM_Audit.ps1 for inventory.json; repository version = active LCM version (PUBLISH refuses non-converged governed repos); first push needs an upstream branch. (BUG-399, 2026-12-09) (2026-12-09, Claude)
 - Recursive file walks over a repository (Python Path.rglob, os.walk, Get-ChildItem -Recurse) follow the .agents and .githooks junctions into LCM_AI; a bulk rewrite then edits the canonical rules and the shared hooks. Exclude junction folders explicitly (or skip reparse points) before any scripted multi-file edit. (CRP-396, 2026-12-09: 24 LCM_AI files hit, restored from git) (2026-12-09, Claude)
@@ -84,6 +85,7 @@ How it works:
 - A reset to 10.0.0 is a major release and WILL set all constituent versions (every LCM component) to 10.0.0 at once. During a major release run the normal versioning rules (parity, version lead by LCM_AI, no hand edits) stay in place; they are not suspended by the reset. (2026-10-13, operator)
 
 ## Candidates (pending review)
+
 
 
 

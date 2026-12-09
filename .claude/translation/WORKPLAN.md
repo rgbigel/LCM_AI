@@ -6,7 +6,7 @@ Path: LCM_AI/.claude/translation/WORKPLAN.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.6.4  
 Status: Draft  
-Date: 2026-12-01 19:21:20
+Date: 2026-12-09 17:58:12
 
 ---
 
@@ -27,7 +27,7 @@ Check the quality of the LCM_* repositories against the rule set they contain NO
 | 3 | Analyze `docs/` (DOX first level), then code (mostly LCM_Inventory); sort out inconsistencies. | Pending |
 
 - Findings flow into operator-owned CRPs (first: CRP-326, now pushed).
-- Claude drafts no CRPs on its own and does not modify `.agents/rules`.
+- Claude drafts no CRPs on its own and does not modify `.agents/rules` on its own; a goal set by the operator (CRP/BUG) that includes a rule change is an instruction, not "on its own" (operator 2026-12-09).
 
 ## 3. Deliverables
 

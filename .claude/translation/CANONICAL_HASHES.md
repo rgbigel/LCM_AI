@@ -6,12 +6,13 @@ Path: LCM_AI/.claude/translation/CANONICAL_HASHES.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.6.4  
 Status: Draft  
-Date: 2026-11-20 16:19:09
+Date: 2026-12-09 17:58:12
 
 ---
 
 Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content identical to LCM_AI e258f1c (WIP commit 2026-11-15).
 
+- 2026-12-09 17:58:12: MethodEfficiencyPolicy.md (10.2.3, RULE-EFF-002 administrative data committed with every commit) re-hashed (BUG-395, operator 2026-12-09); adapter line updated in the same change set.
 - 2026-11-20 16:19:09: RepositoryContextPolicy.md (10.3.2, RULE-CTX-005 item 7 no review gate, item 9 reflection and contradictions) re-hashed (BUG-383, operator 2026-11-20); adapter line updated in the same change set.
 - 2026-11-19 16:52:29: 18 canonical files re-hashed: DOX header Markdown line breaks added (formatting only, operator Gate 2 review 2026-11-19); adapters fixed the same way, no re-mapping
 - 2026-11-19 12:01:29: PythonRules.md (10.2.1, RULE-PY-010 interpreter registry) re-hashed (CRP-366, operator option B 2026-11-19); adapter line added in the same change set.
@@ -38,7 +39,7 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 | JsonRules.md | C6FE3EFA24E66B1B |
 | LanguagePolicy.md | E930C637A087794E |
 | macro-definitions.md | CBE836EC8B87743A |
-| MethodEfficiencyPolicy.md | B074287AF6294EF2 |
+| MethodEfficiencyPolicy.md | E512C93A971F342E |
 | PowerShellRules.md | 96CE02C6E941DBE1 |
 | PowerShellStandardsPolicy.md | 3378E44422E3B192 |
 | ProposalReviewFlowPolicy.md | 99100811587BDD9A |

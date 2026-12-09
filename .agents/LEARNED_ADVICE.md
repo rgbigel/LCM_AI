@@ -21,6 +21,7 @@ How it works:
 - **2026-11-09** (Caller Admin Dependency Disclosure & Anti-Staleness): Whenever a caller tool invokes or relies upon an admin-mode tool, it `MUST` declare that dependency in its `-h` / `-Help` usage reference and header block. Conversely, when no longer needed, the caller `MUST` purge that dependency immediately to avoid stale elevation assumptions (`RULE-ELEV-007`, `RULE-PS-010.3`).
 
 ### Working agreement
+- New governed repository checklist (until an onboarding tool exists): root .gitignore entry /<Repo>/; .agents junction to LCM_AI/.agents; LCM_Inventory/tools/lcm_junction_guard.py --install-hooks (.githooks junction, core.hooksPath) and --apply (junction guard; otherwise every pre-push raises the junction guard alarm); Invoke-LCM_Audit.ps1 for inventory.json; repository version = active LCM version (PUBLISH refuses non-converged governed repos); first push needs an upstream branch. (BUG-399, 2026-12-09) (2026-12-09, Claude)
 - Recursive file walks over a repository (Python Path.rglob, os.walk, Get-ChildItem -Recurse) follow the .agents and .githooks junctions into LCM_AI; a bulk rewrite then edits the canonical rules and the shared hooks. Exclude junction folders explicitly (or skip reparse points) before any scripted multi-file edit. (CRP-396, 2026-12-09: 24 LCM_AI files hit, restored from git) (2026-12-09, Claude)
 - New CRP/BUG registration: call New-LCM_Proposal (LCM_Inventory/modules/ProposalManager.psm1; Import-Module, then New-LCM_Proposal -Title -OriginRepo LCM_Inventory -Author -Priority -Details; -CrId 'BUG-' makes a BUG). It assigns the id, scaffolds the bundle and the _blobs folder. Invoke-ProposalAction.ps1 has no create action and the tool catalog has no registration intent, so do not search them; go straight to New-LCM_Proposal. (2026-12-09, Claude)
 - Operator 2026-11-20: general acceptance to close ALL open items ASAP. The AI arranges the sequence itself, carries out every already-decided part automatically and interrupts the flow only at a decision point that really makes sense (a choice only the operator can make). Decisions that are not visible or understandable to the operator are explained when they come up, not listed in bulk. (2026-11-20, Claude)
@@ -82,6 +83,7 @@ How it works:
 - A reset to 10.0.0 is a major release and WILL set all constituent versions (every LCM component) to 10.0.0 at once. During a major release run the normal versioning rules (parity, version lead by LCM_AI, no hand edits) stay in place; they are not suspended by the reset. (2026-10-13, operator)
 
 ## Candidates (pending review)
+
 
 
 

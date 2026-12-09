@@ -12,10 +12,10 @@ Date: 2026-11-17 15:29:34
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-01 19:23:19
-- **Status**: Quiescent (GoodNight completed at 2026-12-01 19:23:19)
+- **Last Updated**: 2026-12-09 16:49:20
+- **Status**: Active (resumed at 2026-12-09 15:36:40; last GoodNight 2026-12-01 19:23:19)
 - **GoodNight Timestamp**: 2026-12-01 19:23:19
-- **Resumption Timestamp**: 2026-12-01 16:10:36
+- **Resumption Timestamp**: 2026-12-09 15:36:40
 - **LCM Version**: 10.7.4 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (git, read 2026-11-17 15:29):
@@ -42,11 +42,11 @@ Date: 2026-11-17 15:29:34
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-01 19:21:20)
-- **Session ID**: `1753b9f5-5e81-4e8d-8648-dd743be124bc`
-- **Last Activity**: 2026-12-01 19:21:20
+- **Status**: Active
+- **Session ID**: `9b237708-f323-4021-b140-eba1d5828fe9`
+- **Last Activity**: 2026-12-09 15:37:42
 - **Current Task**: Session 2026-12-01 closed. PUBLISH of the 2026-11-20 commits; Nov-8 conflict C settled (CRP-283 dropped, subject in CRP-253 open question 13); Q3 `verified` ground rule accepted (B, in CRP-374, applied as practice); remark 6 (BUG-299) removed; CRP-358 proposals step migration steps 1-5b done: blob-free ledger in proposals.db (lcm_proposal_store.py, item texts in docs/Proposals/_blobs/, exempt from review), generic store tool lcm_db_store.py (dump at push, restore at pull, backups, link check; lcm_db_backup.py and strategies.sql retired), all readers/writers switched, Go daemon 10.2.10 deployed (GET /proposals.json from the export; rollback scratch/do-before-crp358.exe), proposals.json deleted (copy scratch/CRP-358/). Q1 C adminmode.json git-ignored and documented (Implementation.md 3.5); Q2 A no Status line in Plan/Walkthrough (108 documents).
-- **Next Step**: CRP-358 closing part: BUG-348 item 1 daemon routes (/set_priority, /query_all_short_names, /print, /abort), live test script in lcm_live_review.py (ground rule c), then verified and operator AR live review; then D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374 incl. verified rule, _blobs exemption, PS pitfalls; CDR/AR rename; CRP-339) -> CRP-372 -> CRP-373.
+- **Next Step**: BUG-393 first (operator 2026-12-01: open items must be passed on; DOIT: judge the work list in its Specification, carry each item, completion gate, verified rule item e); then CRP-358 closing part: BUG-348 item 1 daemon routes (/set_priority, /query_all_short_names, /print, /abort), live test script in lcm_live_review.py (ground rule c), then verified and operator AR live review; then D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374 incl. verified rule, _blobs exemption, PS pitfalls; CDR/AR rename; CRP-339) -> CRP-372 -> CRP-373.
 - **Open Operator Decisions**: CRP-390 Gate 0 contract at its CDR; live test open: ShowCM Maintenance button; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
@@ -61,6 +61,7 @@ Date: 2026-11-17 15:29:34
   - 76 PowerShell tools still write CRLF in the working tree (Git stores LF).
   - Root commit d49cb27 carries the CRP-355 rollup under the CRP-346 message; BUG-360 visual review pending.
   - Fix-Documentation.ps1 -h fails on its mandatory -CrpScope (help unusable), found 2026-12-01.
+  - 2026-12-01 19:29 preview BCR CRP-358 (in_progress, -LifecycleManaged, operator instruction; no lifecycle change) open on F: = 0BFC8B1DF80AFC5F-@B_D4P3+4-WDB850-AD-14-14.mrimgx (backup 2026-12-01 10:50). Invoke-MacriumBcrReview.ps1 ended with exit 1 after the launch: 'The property ImagePath cannot be found on this object' (after the [BASELINE] report; registry bookkeeping still ran) - to be registered (BUG or CRP-358 open item) next session.
   - Never write to LCM INBOX (D-15).
 ---
 

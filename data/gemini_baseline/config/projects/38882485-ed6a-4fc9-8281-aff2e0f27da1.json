@@ -7,5 +7,8 @@
   },
   "settings":  {
     "artifactReviewMode":  "ARTIFACT_REVIEW_MODE_TURBO"
+  },
+  "sidecar":  {
+    "sidecarId":  "android-cli-plugin/device-hub"
   }
 }

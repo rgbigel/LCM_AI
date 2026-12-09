@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-01 19:23:37 | Host: D5P0-SSD980-Z | Version: 10.0.0*
+> *Exported on: 2026-12-09 23:07:11 | Host: D5P0-SSD980-Z | Version: 10.0.0*
 
 ---
 
@@ -1103,9 +1103,9 @@ Module: MethodEfficiencyPolicy
 Purpose: Defines auto-acceptance, zero-test-trigger invariants, and method efficiency rules for generated inventory telemetry, logs, DOIT mode execution velocity, and tool discovery.  
 Path: .agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.2.2  
+Version: 10.2.3  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-17 15:05:31
+Date: 2026-12-09 17:58:12
 
 ---
 
@@ -1134,7 +1134,7 @@ Changes strictly modifying tool-generated evidence, audit databases, dashboard s
 * `.copilot/Logs/*.log` and `.agents/logs/*.log`
 
 ### RULE-EFF-002 (Zero-Test Cascade Invariant)
-Modifications to the mechanical artifacts listed in `RULE-EFF-001` **MUST NEVER** trigger automated test runs, readiness test cascades, or validation cycles. Bookkeeping (these artifacts and ledger consistency checks such as bundle presence) **MUST NEVER** abort a commit, push or lifecycle step: inconsistencies are reported as warnings and corrected mechanically (operator 2026-11-17, BUG-349: "you can't change the bible using the bible"). These files are outputs/evidence of prior verification, not executable source code.
+Modifications to the mechanical artifacts listed in `RULE-EFF-001` **MUST NEVER** trigger automated test runs, readiness test cascades, or validation cycles. Bookkeeping (these artifacts and ledger consistency checks such as bundle presence) **MUST NEVER** abort a commit, push or lifecycle step: inconsistencies are reported as warnings and corrected mechanically (operator 2026-11-17, BUG-349: "you can't change the bible using the bible"). Administrative data (these artifacts, the SQL ledger projections and the proposal blobs `docs/Proposals/_blobs/`) **MUST** be committed together with every commit of its repository; no gate or hook may block such a commit (operator 2026-12-09, BUG-395). These files are outputs/evidence of prior verification, not executable source code.
 
 ### RULE-EFF-003 (Machine-Only Mutation Authority)
 Human operators and AI assistants `MUST NOT` hand-edit `inventory.json`, `INVENTORY_DASHBOARD.md`, or baseline snapshots. They must be modified solely by designated CM tools (`Invoke-LCM_Audit.ps1`, `Create-LCM_Baseline.ps1`).
@@ -1733,9 +1733,9 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.3.0  
+Version: 10.3.1  
 Status: Authoritative Policy  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-09 22:47:25
 
 ---
 
@@ -1819,7 +1819,9 @@ Whenever a new major LCM version $M$ (e.g. advancing from `9.x.x` to `10.0.0`) i
 3. **Transformation Formula**: If a module or spec has version $X.Y.Z$ and the new LCM major version is $M$, the new version becomes:
    $$\text{NewVersion} = M.0.0$$
    *(Example: A module or spec at version `10.2.5` when major version 11 is established becomes `11.0.0`).*
-4. **Baseline Synchronization**: All explicit global baseline references in configuration files (`.vscode/settings.json`, `.github/agents/Config.json`), agent profiles, and DOX headers `MUST` reference the current active LCM baseline. Common governance resides authoritatively in `.agents/rules/` and subsystem-specific configurations in repository `docs/`.
+4. **Baseline Synchronization**: All explicit global baseline references in configuration files (`.vscode/settings.json`, `.github/agents/Config.json`), agent profiles, and DOX headers `MUST` reference the current active LCM baseline; for governed repositories outside
+   the LCM core the reference takes the form defined by `RULE-DOC-013` (the baseline is referenced, never adopted as
+   the repository version). Common governance resides authoritatively in `.agents/rules/` and subsystem-specific configurations in repository `docs/`.
 
 ---
 
@@ -1910,6 +1912,22 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
    - Exhaustive catalog of performance B-Tree indexes and their targeted query patterns.
    - Formal definition of database views (`CREATE VIEW ...`) used by UI explorers and status dashboards.
    - Comprehensive table of operational tools, scripts, and test suites used to inspect, query, mutate, migrate, and synchronize the database.
+
+---
+
+### RULE-DOC-013: Repository Version and LCM Baseline Reference
+1. **Own version line**: Every governed repository outside the LCM core (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`,
+   `LCM_Supervision`, `LCM_Tools`) carries its own `MAJOR.MINOR.PATCH` version for all its components (scripts,
+   modules, tests, trampolines, configuration samples, `AGENTS.md`, documents). A new repository starts at `1.0.0`. The
+   LCM version `MUST NOT` be used as the version of such a repository or of its components.
+2. **Baseline reference in the main docs only**: The main documentation hierarchy (`README.md`, `docs/Architecture.md`,
+   `docs/Requirements.md`, `docs/Implementation.md`) references the LCM baseline in its DOX header version field:
+   `Version: 1.0.0 (LCM Baseline: 10.8.4)`. All other components carry the plain repository version (`Version: 1.0.0`).
+3. **Increments**: The repository version is incremented for the repository's own changes (RULE-REV-007); a new LCM
+   baseline changes only the `(LCM Baseline: ...)` reference. The major-version arithmetic of RULE-DOC-005 applies to the
+   components of the LCM core.
+4. **Examples**: `HaSSD06_Inventory/docs/Architecture.md` (`Version: 12.0.0 (LCM Baseline: 10.8.4)`);
+   `Rename_ByContent` (all components `1.0.0`, main docs `1.0.0 (LCM Baseline: 10.8.4)`, CRP-396).
 
 ---
 
@@ -2441,8 +2459,8 @@ All 21 canonical governance policies are organized into three functional tiers u
 |:---|:---|:---|:---|:---|
 | **[InvariantRules.md](file:///.agents/rules/InvariantRules.md)** | `INVARIANT-RULES` | **Core Formatting & Output** | Workspace-wide | Question Response Invariant, Boundary Ambiguity & Alternatives Invariant, determinism, reproducibility, ASCII default, 2-space indentation, LF newlines (CRLF only for cmd/bat/reg/VBA), UTF-8 without BOM, zero-assumption testing, mandatory pre-handoff syntax/AST validation, Comment & Documentation Preservation Invariant, Universal Header Modification Timestamp Invariant, Single-Commit Version Increment Invariant, and Language Deference Hierarchy (generic formatting yields to language rules). |
 | **[LanguagePolicy.md](file:///.agents/rules/LanguagePolicy.md)** | `LANGUAGE-POLICY`, `RULE-LANG-001` - `005` | **Localization & Naming** | Global Workspace | English-always invariant for code, comments, documentation, filenames, and commit messages. |
-| **[DocumentationStandardsPolicy.md](file:///.agents/rules/DocumentationStandardsPolicy.md)** | `RULE-DOC-001` - `012` | **Documentation Standards** | All `*.md`, `docs/`, `install/` | Tripartite specifications (`Architecture.md`, `Requirements.md`, `Implementation.md`), universal `install/Installation.md` runbook, DOX metadata headers, `M.Y.Z` major parity, $M-2$ retention horizon, App-Centric Modular Architecture (`App: #`) with Constituent Manifests & Contract Governance, Comment & Documentation Preservation Invariant (`RULE-DOC-009`), Mandatory Modification Timestamp Update Invariant (`RULE-DOC-010`), Implementation Choices, Rationale & Caveats Synchronization Invariant (`RULE-DOC-011`), and Data Design Specification Standard (`RULE-DOC-012`). |
-| **[MethodEfficiencyPolicy.md](file:///.agents/rules/MethodEfficiencyPolicy.md)** | `RULE-EFF-001` - `009`, `RULE-ENV-003` | **Method Efficiency** | CM Telemetry & Evidence | Auto-acceptance of mechanical evidence (incl. SQL ledger projections), zero-test cascade on telemetry, bookkeeping never aborts a commit or push (`RULE-EFF-002`), short-circuit on quality gate failures, DOIT autonomous execution velocity, search dispatch routing (`Search-Everything.ps1`/`rg.exe`), tool catalog discovery, zero speculative relative pathing, and Anti-Code-Reading & Direct Goal Execution Invariant (`RULE-EFF-009`). |
+| **[DocumentationStandardsPolicy.md](file:///.agents/rules/DocumentationStandardsPolicy.md)** | `RULE-DOC-001` - `013` | **Documentation Standards** | All `*.md`, `docs/`, `install/` | Tripartite specifications (`Architecture.md`, `Requirements.md`, `Implementation.md`), universal `install/Installation.md` runbook, DOX metadata headers, `M.Y.Z` major parity, $M-2$ retention horizon, App-Centric Modular Architecture (`App: #`) with Constituent Manifests & Contract Governance, Comment & Documentation Preservation Invariant (`RULE-DOC-009`), Mandatory Modification Timestamp Update Invariant (`RULE-DOC-010`), Implementation Choices, Rationale & Caveats Synchronization Invariant (`RULE-DOC-011`), Data Design Specification Standard (`RULE-DOC-012`), and Repository Version and LCM Baseline Reference (`RULE-DOC-013`: own repository version, e.g. `1.0.0`; main docs reference `(LCM Baseline: x.y.z)`). |
+| **[MethodEfficiencyPolicy.md](file:///.agents/rules/MethodEfficiencyPolicy.md)** | `RULE-EFF-001` - `009`, `RULE-ENV-003` | **Method Efficiency** | CM Telemetry & Evidence | Auto-acceptance of mechanical evidence (incl. SQL ledger projections), zero-test cascade on telemetry, bookkeeping never aborts a commit or push and is committed with every commit (`RULE-EFF-002`), short-circuit on quality gate failures, DOIT autonomous execution velocity, search dispatch routing (`Search-Everything.ps1`/`rg.exe`), tool catalog discovery, zero speculative relative pathing, and Anti-Code-Reading & Direct Goal Execution Invariant (`RULE-EFF-009`). |
 
 ### 1.3 Language-Specific Standards & Presentation (`lang/` — Path-Scoped)
 

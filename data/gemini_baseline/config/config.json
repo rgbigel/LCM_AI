@@ -33,6 +33,11 @@
     "android-cli-plugin/device-hub": {
       "projectId": "38882485-ed6a-4fc9-8281-aff2e0f27da1",
       "schemaVersion": 1
+    },
+    "swarm/swarm_board": {
+      "projectId": "94fdba45-d1a7-4cb1-ac5d-8a26e2cad43b",
+      "resolvedPermissions": {},
+      "schemaVersion": 1
     }
   },
   "userSettings": {

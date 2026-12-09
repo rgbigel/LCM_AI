@@ -42,21 +42,21 @@ lcm_hydrate() {
     fi
 }
 
-# Presence gate: the proposal ledger is exported to its .sql projection before a push.
+# Presence gate: the proposal ledger is exported to its .sql projection before a push; warnings only (RULE-EFF-002,
+# CRP-358 closing part: before, an uncommitted projection aborted the push).
 lcm_sql_dump() {
     if [ ! -f "$lcm_top/tools/sync_proposals_db.py" ]; then
         return 0
     fi
     if ! "$LCM_PY" -I "$lcm_top/tools/sync_proposals_db.py" --action dump --silent < /dev/null; then
-        echo "[ERROR] Pre-push: failed to export proposals.db to its SQL projection." >&2
-        return 1
+        echo "[WARNING] Pre-push: failed to export proposals.db to its SQL projection (RULE-EFF-002: not blocking)." >&2
+        return 0
     fi
     diff=$(git diff --name-only data/proposals/proposals.sql 2>/dev/null)
     if [ -n "$diff" ]; then
         echo "[WARNING] Pre-push: the SQL ledger projection has uncommitted changes after the export:" >&2
         echo "$diff" | sed 's/^/            - /' >&2
-        echo "          Commit the projection before pushing so GitHub is synchronized." >&2
-        return 1
+        echo "          Commit the projection (Invoke-LCM_Push.ps1 step 2a does it); RULE-EFF-002: bookkeeping never aborts a push." >&2
     fi
     return 0
 }

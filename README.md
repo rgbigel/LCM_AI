@@ -25,6 +25,21 @@ Before running any LCM tools, quality gates, or AI agent pair-programming workfl
 5. **Antigravity IDE / VS Code**: Multi-root parent workspace container (`D:\VSCode-Workspaces\Solution.code-workspace`).
 6. **Beyond Compare 5**: Visual differential inspection application (`D:\Tools\Beyond Compare 5\BCompare.exe`) integrated via `Invoke-BeyondCompareReview.ps1` and `Submit-ReviewResult.ps1` (`RR.ps1`) for interactive visual review and formal acceptance recording.
 
+### 1.1 VS Code Insiders on the SYSTEM PATH (`code` shim)
+
+VS Code **Insiders** is the only VS Code on `PATH`; stable VS Code is intentionally not reachable via `code`. This prevents tools and AI agents from opening a second, stable VS Code window with different settings, models, and permissions (incident 2026-12-10: an agent ran `code "<file>"`, which resolved to stable VS Code).
+
+* **SYSTEM PATH** (HKLM) contains:
+  * `C:\Users\rgbig\AppData\Local\Programs\Microsoft VS Code Insiders\bin`
+  * `C:\Users\rgbig\AppData\Local\Programs\Microsoft VS Code Insiders\bin\copilot-shim`
+* **USER PATH** (HKCU) contains no VS Code entries and no duplicates of SYSTEM PATH entries. VS Code installers/updates may re-add entries there; remove them again.
+* **`code` shim** in the Insiders `bin` folder forwards to `code-insiders`:
+  * `code.cmd` (PowerShell / cmd): `"%~dp0code-insiders.cmd" %*`
+  * `code` (Git Bash): `exec "$(dirname "$0")/code-insiders" "$@"`
+* An Insiders update may delete the shim files. Then `code` fails with "not found" (it does not fall back to stable); recreate both files as shown above.
+* **Claude Code guard**: `~/.claude/settings.json` has `permissions.ask` rules matching `Code.exe`, `code.cmd`, `Microsoft.VisualStudioCode\bin`, and `Microsoft VS Code\bin` (PowerShell and Bash), so any explicit launch of stable VS Code prompts, while `code` / `code-insiders` run without a prompt.
+* PATH changes only take effect after a full restart of VS Code Insiders (all windows) and any terminals.
+
 ---
 
 ## 2. Core Documentation Standards

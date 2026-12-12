@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-12 18:48:58 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8.4 | Exporter: 10.2.2*
+> *Exported on: 2026-12-12 20:26:57 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8.4 | Exporter: 10.2.2*
 
 ---
 
@@ -1019,10 +1019,10 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 Module: ReviewCommitGovernancePolicy  
 Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session directory junction reviews.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
-Authors: Rolf, LCM_AI Governance  
-Version: 10.3.2  
+Authors: Rolf, LCM_AI Governance, Claude  
+Version: 10.3.3  
 Status: Authoritative Policy  
-Date: 2026-11-18 16:02:15
+Date: 2026-12-12 20:17:03
 
 ---
 
@@ -1125,12 +1125,12 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
 
 ---
 
-### RULE-REV-012: Review Tool Window Non-Interference, Title Neutrality & Baseline Currency Invariant
+### RULE-REV-012: Review Tool Window Non-Interference, Title Neutrality, Baseline Currency & Operator Pin Invariant
 1. **Window Non-Interference**: Beyond Compare review launchers (`Invoke-MacriumDailyBcrBaseline.ps1`, `BCR.cmd`) `MUST NOT` enforce arbitrary single-window constraints (e.g. `Count -ne 1`), kill existing operator instances, or terminate processes with `MainWindowHandle: 0` while they are initializing. Operators own their desktop windows and sessions.
 2. **Title Neutrality**: The launcher appends the review scope (`[CRP-xxx]`) only to the window it started or reuses, identified by its record (process ID, start time, window handle, mounted drive), never by a title search; it `MUST NOT` poll window titles in intrusive loops or kill instances whose titles deviate from automation expectations (CRP-346).
-3. **Baseline Currency Invariant**: Baseline preparation tools `MUST NEVER` silently reuse an older mounted image when a newer completed backup exists for the current day on `B:\Backups\`. Before reusing any mounted partition, the tool `MUST` verify whether today has a newer completed `.mrimgx`. If a newer image exists, the tool `MUST` unmount the stale partition and mount today's fresh image. If an older image is intentionally reused, the tool `MUST` explicitly notify the operator of the image date, file name, and mounted drive letter before review dispatch.
+3. **Baseline Currency & Operator Pin Invariant** (revised by CRP-397, operator 2026-12-12): Baseline preparation tools `MUST NEVER` silently use an older image. Without an operator pin they use the newest completed `.mrimgx` on `B:\Backups\` (determined from the disk) and `MUST` notify the operator of the image date, file name and drive when it is not from the current day. The operator pins a baseline explicitly (`bcr -Drive <X:>` or `bcr -Image <file|yyyy-MM-dd>`); the pin `MUST` hold across every BCR, GoodMorning and mount step until `bcr -Unpin` or until its baseline is no longer mounted (system restart, operator dismount); an explicit pin is not silent reuse. Several baselines may be mounted side by side on the candidate drives (F: .. I:); tools `MUST NOT` dismount or remount a baseline (only the operator dismounts, RULE-REV-013); a newer image is mounted on a free drive, and when no candidate drive is free the tool stops and lists the mounted baselines. A baseline is identified solely by its content, the last entry of `LCM_Inventory/logs/cm_activity.log` inside the image, read from the mounted drive (mounts and unmounts outside LCM are recognised by it); a pinned baseline that is no longer mounted is mounted again when its image is known, else the pin is cleared with a notice; what LCM knows is kept in `LCM_Inventory/bcr_baselines.json`, current situation only; the only drive check is that its volume label equals that of `D:`.
 4. **Prohibition of Baseline Re-Creation / Re-Launch & Sandbox Preservation**:
-   - Automation and AI agents `MUST NEVER` re-launch a Beyond Compare review session while their recorded review window is open; they refresh its `_LCM` tab instead (Full Refresh), also after a newer image was remounted on the same drive. A baseline is remounted only when the underlying image has physically changed. A window is the same review when its compare roots are `<drive>:\Git_Repositories` and `D:\Git_Repositories`; the folder focused below the roots is irrelevant (CRP-346).
+   - Automation and AI agents `MUST NEVER` re-launch a Beyond Compare review session while their recorded review window is open; they refresh its `_LCM` tab instead (Full Refresh), also after another baseline drive was selected. Tools never remount a baseline (CRP-397; before: remount only when the underlying image had physically changed). A window is the same review when its compare roots are `<drive>:\Git_Repositories` and `D:\Git_Repositories`; the folder focused below the roots is irrelevant (CRP-346).
    - The comparison dynamically refreshes on filesystem change or manual operator reload, independent of individual CRP identifiers (window title differences are negligible).
    - **Operator Review Markers**: The operator utilizes file modifications and markers on the Left-Hand Side (LHS baseline) to track review progress; introducing a new baseline or remounting wipes out these markers.
    - **Sandbox State Preservation**: In sandbox environments (where a simulated drive mirrors `D:` with junction adjustments), re-allocating or remounting the baseline causes catastrophic loss of the sandbox state.
@@ -2267,10 +2267,10 @@ The architectural pattern established in `LCM_Inventory/assets/CM_CONTROL_HUB_IM
 Module: DocumentationStandardsPolicy  
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
-Authors: Rolf, LCM_AI Governance  
-Version: 10.3.1  
+Authors: Rolf, LCM_AI Governance, Claude  
+Version: 10.3.2  
 Status: Authoritative Policy  
-Date: 2026-12-09 22:47:25
+Date: 2026-12-12 19:34:08
 
 ---
 
@@ -2430,6 +2430,7 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
 2. **Operational Caveats & Boundaries (`.NOTES`)**: Scripts and modules executing system operations, elevation, hardware interlocks, or inter-process communication `MUST` document known runtime caveats, platform constraints, timeout behaviors, and failure modes in a dedicated `.NOTES` (PowerShell) or `Caveats:` section.
 3. **Stale Comment & Description Scrubbing**: Modifying parameter signatures, defaults, validation attributes, or internal logic `MUST` be accompanied by a synchronized update to all related Comment-Based Help summaries, `.PARAMETER` documentation, and inline remarks. Leaving obsolete parameters, outdated ranges (e.g. claiming a hardcoded drive range when dynamic lists are used), or stale operational descriptions in comments is strictly prohibited.
 4. **Tripartite Architecture Synchronization**: All architectural choices and normative rules defined in `Specification.md` `MUST` be absorbed into the governing repository's tripartite specifications (`docs/Architecture.md`, `docs/Requirements.md`, `docs/Implementation.md`) prior to CRP closure (`COMPLETE`).
+5. **Main Documentation Follows Every Commit** (BUG-403, operator 2026-12-12): Every commit that changes functional code (scripts, modules, assets) `MUST` carry the matching change of that repository's main documentation (Architecture, Requirements, Implementation, README, Installation, DataDesign), so the main documentation always describes what the code does; the proposal bundle is history, not documentation. Runtime artifacts (e.g. `DoT/` launchers) and administration data (inventory, ledger, logs, receipts, catalog exports) are not documentation subjects. The level of detail is that of the documents' sections, not an exhaustive per-line description. `COMPLETE` refuses a repository whose functional code changed without a main-document change unless a bundle document of the completed items states `Documentation impact: none (<reason>)` (`LCM_Inventory/tools/lcm_doc_check.py gate`; `-Force` continues with a warning). The documentation check (`lcm_doc_check.py audit`) `MUST` locate every discrepancy between main documentation and functional code (undocumented or changed after its description), also those not fixed yet.
 
 ---
 
@@ -2560,10 +2561,10 @@ While Subsystems inherit standard LCM **documentation and quality gate rules**, 
 Module: macro-definitions  
 Purpose: Defines operator and agent command macros, bare-word syntax standards, execution routing, and parameter mappings across the workspace.  
 Path: .agents/rules/macro-definitions.md  
-Authors: Rolf, LCM_AI Governance  
-Version: 10.3.2  
+Authors: Rolf, LCM_AI Governance, Claude  
+Version: 10.3.3  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-18 16:02:15  
+Date: 2026-12-12 19:07:36  
 
 ---
 
@@ -2700,7 +2701,7 @@ MACRO: log
 
 MACRO: BCR
 - description: launch Beyond Compare 5 visual review for an exact CRP/BUG, repository, or declared cohort
-- syntax: bcr [CRP-ID|BUG-ID|repo|cohort] [commit] | BCR [CRP-ID|BUG-ID|repo|cohort] [commit]
+- syntax: bcr [CRP-ID|BUG-ID|nnn|repo|cohort] [commit] [-Drive <X:> | -Image <file|yyyy-MM-dd>] [-Unpin] [-ListBaselines] | BCR (same forms)
 - aliases: bcr, BCR, @bcr
 - rules:
   - exact CRP/BUG, repository, and declared cohort forms are valid. Declared cohorts use `COH-<prime CRP/BUG number>` and contain their prime member.
@@ -2711,6 +2712,8 @@ MACRO: BCR
   - the dispatcher executes `BCR.cmd` (`Invoke-MacriumBcrReview.ps1`) against the resolved baseline and preserves the configured coarse or tight review granularity.
   - an optional baseline commit is accepted only when it matches the resolved review scope.
   - generated artifacts, scratch, data, logs, and routine test output require no review, but `BCR` may peek at them unfiltered and report non-blocking advice.
+  - BCR runs at any time, with or without an item; a bare number (`bcr 402`) is accepted like `BUG-402` / `CRP-402`; items outside `verified` / `in_review` are not refused, lifecycle bookkeeping applies only where a Gate 2 disposition is recorded (CRP-397).
+  - baseline choice (RULE-REV-012 (3), CRP-397): `-Drive <X:>` or `-Image <file|yyyy-MM-dd>` pins a baseline until `-Unpin` (or until it is no longer mounted); without a pin the newest completed image is used and mounted on a free drive when needed; `-ListBaselines` shows the mounted baselines and the pin; BCR never dismounts.
 
 MACRO: cohort
 - description: create and manage the one declared review cohort
@@ -2980,7 +2983,7 @@ All 21 canonical governance policies are organized into three functional tiers u
 | **[RuleAuthority.md](file:///.agents/rules/RuleAuthority.md)** | `RULE-AUTH-001` - `004` | **Governance Hierarchy** | Core Governance | Single physical source of truth (`LCM_AI\.agents\rules\`), multi-host adapter standard (Antigravity, Claude, Gemini, VS Code, Cursor), matrix synchronization, and Tri-Tier Rule Architecture (`RULE-AUTH-004`). |
 | **[GoalFirstDesignPolicy.md](file:///.agents/rules/GoalFirstDesignPolicy.md)** | `RULE-GOAL-001` - `005` | **Goal-First Design** | Workspace-wide | Gate 0 target-state contracts, default no-havoc Non-Goal for ordinary evident work, explicit contracts for structural scope, traceability, and safeguard preservation. |
 | **[ProposalReviewFlowPolicy.md](file:///.agents/rules/ProposalReviewFlowPolicy.md)** | `RULE-LCM-001` - `034` | **Proposal & Review Flow** | Workspace & Child Repos | Proposal-first intent, authoritative Specification acceptance at Gate 1, supplementary plans/walkthroughs, batch commands (`do`, `delete`, `defer`), Beyond Compare 5 review gate, dual-commit sync, Dual-State lifecycle, CM plan archive, Unconditional Plan Review Gate & Anti-Auto-Proceed Invariant (`RULE-LCM-014`), intake gates (`BUG:`, `CRP:`), directional `PROCEED ALL`, 2-attempt loop breaker, credit exhaustion guards, Active App Context (`Workon: A#`), multi-App problem gating, automated tripartite synthesis on `COMPLETE`, Proposal Bundle Directory Architecture (`RULE-LCM-020`), Tool & Macro Synchronization Invariant (`RULE-LCM-021`), Atomic Edit Consolidation & Editor Review Safety Invariant (`RULE-LCM-022`), Minimal Tests Single-Cycle Execution Switch & State Reflection Invariant (`RULE-LCM-023`), Mandatory Pre-Handoff Verification & Zero-Assumption Testing Invariant (`RULE-LCM-024`), Temporary Specification Absorption & Semantic-Delta Restart (`RULE-LCM-025`), Explicit Control-Hub Target & Cohort Action Invariant (`RULE-LCM-026`), Strict Proposal Scope Boundary & Anti-Scope-Creep Invariant (`RULE-LCM-027`), Question Response & Anti-Overreaction Invariant (`RULE-LCM-028`), Boundary Ambiguity & Alternatives Invariant (`RULE-LCM-029`), Session Quiescence & GoodNight / GoodMorning Protocol Invariant (`RULE-LCM-030`), Context Absorption, Reverse-Ticket Invariant & Guaranteed Learned-Advice Retirement (`RULE-LCM-031`), Fix Completeness, Defect-Driven Rule Reconciliation & Operator Disclosure Invariant (`RULE-LCM-032`), Diagnostic Triage Protocol (`RULE-LCM-033`), and LCM Inventory Centralization for Governed Proposals Invariant (`RULE-LCM-034`). |
-| **[ReviewCommitGovernancePolicy.md](file:///.agents/rules/ReviewCommitGovernancePolicy.md)** | `RULE-REV-001` - `014` | **Commit Gating & Review** | Governed Repos & Root | Mandatory review-gated commits (`ACCEPTED`), Gate 2 visual review with 2 authorized bypass exceptions (explicit operator `IMMEDIATELY`/`FORCE` instruction, or critical loop-preventing bug with max 2 attempts), standard SemVer arithmetic (`+1.0.0` Major, `+0.1.0` Minor, `+0.0.1` Patch on commit completion per `RULE-REV-007`; version alignment corrections never need a CRP or BUG, `RULE-REV-007` item 4), reproducible local composite BCompare baselines using time-aligned junction-authority rules snapshots, policy-discovery disclosure, readiness quality gate pass, audit receipts in `LCM_Inventory/data/reviews/`, Zero-Assumption Pre-Review Gate Verification Invariant (`RULE-REV-010`), ADMINMODE rule change authorization (`RULE-REV-011`), Review Tool Window Non-Interference, Title Neutrality, Baseline Currency & Baseline Re-Creation Prohibition Invariant (`RULE-REV-012`), Baseline Modification Detection & Interactive Dismount Choice Guardrail (`RULE-REV-013`), and Prohibition of Ad-Hoc / Git-Based BCompare Invocations & Exclusivity of BCR Invariant (`RULE-REV-014`). |
+| **[ReviewCommitGovernancePolicy.md](file:///.agents/rules/ReviewCommitGovernancePolicy.md)** | `RULE-REV-001` - `014` | **Commit Gating & Review** | Governed Repos & Root | Mandatory review-gated commits (`ACCEPTED`), Gate 2 visual review with 2 authorized bypass exceptions (explicit operator `IMMEDIATELY`/`FORCE` instruction, or critical loop-preventing bug with max 2 attempts), standard SemVer arithmetic (`+1.0.0` Major, `+0.1.0` Minor, `+0.0.1` Patch on commit completion per `RULE-REV-007`; version alignment corrections never need a CRP or BUG, `RULE-REV-007` item 4), reproducible local composite BCompare baselines using time-aligned junction-authority rules snapshots, policy-discovery disclosure, readiness quality gate pass, audit receipts in `LCM_Inventory/data/reviews/`, Zero-Assumption Pre-Review Gate Verification Invariant (`RULE-REV-010`), ADMINMODE rule change authorization (`RULE-REV-011`), Review Tool Window Non-Interference, Title Neutrality, Baseline Currency, Operator Pin & Baseline Re-Creation Prohibition Invariant (`RULE-REV-012`, CRP-397), Baseline Modification Detection & Interactive Dismount Choice Guardrail (`RULE-REV-013`), and Prohibition of Ad-Hoc / Git-Based BCompare Invocations & Exclusivity of BCR Invariant (`RULE-REV-014`). |
 | **[AnalysisGovernancePolicy.md](file:///.agents/rules/AnalysisGovernancePolicy.md)** | `RULE-ANA-001` - `006` | **Analysis Governance** | Workspace & Gemini Sessions | Intent wake words (`ANALYZE` / `IMPLEMENT`), read-only tool lock, provenance tagging (`[VERIFIED]`, `[GAP]`), search radius fence ($\le 2$), Circuit Breaker protocol (`[ANALYSIS RESUMED]`), and runtime state transparency. |
 | **[DecisionCascadeGovernancePolicy.md](file:///.agents/rules/DecisionCascadeGovernancePolicy.md)** | `RULE-DEC-001` - `005` | **Decision Cascade & Docs** | Workspace-wide & Child Repos | System-1/System-2 Decision Cascade architecture, Sub-85% Low-Confidence Operator Triage Invariant (`RULE-DEC-002`), Standalone Gate 2A Documentation Checkpoint (`RULE-DEC-003`), automated Gate 2A bypass conditions for low-significance changes and minimal-tests cycles (`RULE-DEC-004`), and Pre-Push Clean State & Relief Switch Reset Invariant (`RULE-DEC-005`). |
 | **[RepositoryContextPolicy.md](file:///.agents/rules/RepositoryContextPolicy.md)** | `RULE-CTX-001` - `006` | **Context Scoping** | Child Repositories | Strict repository boundary separation, deterministic relative path resolution, global configuration reading (`LCM_Inventory/config.json`), and the GoodMorning session start, run by the operator or on operator instruction by an AI host (`RULE-CTX-006`, CRP-350). |
@@ -2994,7 +2997,7 @@ All 21 canonical governance policies are organized into three functional tiers u
 |:---|:---|:---|:---|:---|
 | **[InvariantRules.md](file:///.agents/rules/InvariantRules.md)** | `INVARIANT-RULES` | **Core Formatting & Output** | Workspace-wide | Question Response Invariant, Boundary Ambiguity & Alternatives Invariant, determinism, reproducibility, ASCII default, 2-space indentation, LF newlines (CRLF only for cmd/bat/reg/VBA), UTF-8 without BOM, zero-assumption testing, mandatory pre-handoff syntax/AST validation, Comment & Documentation Preservation Invariant, Universal Header Modification Timestamp Invariant, Single-Commit Version Increment Invariant, and Language Deference Hierarchy (generic formatting yields to language rules). |
 | **[LanguagePolicy.md](file:///.agents/rules/LanguagePolicy.md)** | `LANGUAGE-POLICY`, `RULE-LANG-001` - `005` | **Localization & Naming** | Global Workspace | English-always invariant for code, comments, documentation, filenames, and commit messages. |
-| **[DocumentationStandardsPolicy.md](file:///.agents/rules/DocumentationStandardsPolicy.md)** | `RULE-DOC-001` - `013` | **Documentation Standards** | All `*.md`, `docs/`, `install/` | Tripartite specifications (`Architecture.md`, `Requirements.md`, `Implementation.md`), universal `install/Installation.md` runbook, DOX metadata headers, `M.Y.Z` major parity, $M-2$ retention horizon, App-Centric Modular Architecture (`App: #`) with Constituent Manifests & Contract Governance, Comment & Documentation Preservation Invariant (`RULE-DOC-009`), Mandatory Modification Timestamp Update Invariant (`RULE-DOC-010`), Implementation Choices, Rationale & Caveats Synchronization Invariant (`RULE-DOC-011`), Data Design Specification Standard (`RULE-DOC-012`), and Repository Version and LCM Baseline Reference (`RULE-DOC-013`: own repository version, e.g. `1.0.0`; main docs reference `(LCM Baseline: x.y.z)`). |
+| **[DocumentationStandardsPolicy.md](file:///.agents/rules/DocumentationStandardsPolicy.md)** | `RULE-DOC-001` - `013` | **Documentation Standards** | All `*.md`, `docs/`, `install/` | Tripartite specifications (`Architecture.md`, `Requirements.md`, `Implementation.md`), universal `install/Installation.md` runbook, DOX metadata headers, `M.Y.Z` major parity, $M-2$ retention horizon, App-Centric Modular Architecture (`App: #`) with Constituent Manifests & Contract Governance, Comment & Documentation Preservation Invariant (`RULE-DOC-009`), Mandatory Modification Timestamp Update Invariant (`RULE-DOC-010`), Implementation Choices, Rationale & Caveats Synchronization Invariant, main documentation follows every commit with a COMPLETE gate (`RULE-DOC-011`, BUG-403), Data Design Specification Standard (`RULE-DOC-012`), and Repository Version and LCM Baseline Reference (`RULE-DOC-013`: own repository version, e.g. `1.0.0`; main docs reference `(LCM Baseline: x.y.z)`). |
 | **[MethodEfficiencyPolicy.md](file:///.agents/rules/MethodEfficiencyPolicy.md)** | `RULE-EFF-001` - `009`, `RULE-ENV-003` | **Method Efficiency** | CM Telemetry & Evidence | Auto-acceptance of mechanical evidence (incl. SQL ledger projections), zero-test cascade on telemetry, bookkeeping never aborts a commit or push and is committed with every commit (`RULE-EFF-002`), short-circuit on quality gate failures, DOIT autonomous execution velocity, search dispatch routing (`Search-Everything.ps1`/`rg.exe`), tool catalog discovery, zero speculative relative pathing, and Anti-Code-Reading & Direct Goal Execution Invariant (`RULE-EFF-009`). |
 
 ### 1.3 Language-Specific Standards & Presentation (`lang/` — Path-Scoped)

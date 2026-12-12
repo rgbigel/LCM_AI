@@ -12,9 +12,9 @@ Date: 2026-11-17 15:29:34
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-10 13:55:46
-- **Status**: Active (resumed at 2026-12-12 18:34:40; last GoodNight 2026-12-10 13:55:46)
-- **GoodNight Timestamp**: 2026-12-10 13:55:46
+- **Last Updated**: 2026-12-12 20:26:47
+- **Status**: Quiescent (GoodNight completed at 2026-12-12 20:26:47)
+- **GoodNight Timestamp**: 2026-12-12 20:26:47
 - **Resumption Timestamp**: 2026-12-12 18:34:40
 - **LCM Version**: 10.7.4 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,18 +42,20 @@ Date: 2026-11-17 15:29:34
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-12 (GoodMorning 2026-12-12 18:35:14); previous: chat of 2026-12-10
-- **Last Activity**: 2026-12-12 18:35:14
-- **Current Task**: Session 2026-12-10 closed. CRP-358 live test run 5 passed (steps 4-9; step 8 covered by the real push of 2026-12-09 23:23:53; Walkthrough rendered); remarks L1 (Tool Explorer subsystem drop-down inert) and L2 (Maintenance shows no execution output) added to CRP-390. CRP-398 Gate 1 questions answered (App catalog in CRP-398; templates in LCM_Inventory docs/DataDesign-Proposals/blobs/templates; order question void: BUG-364 matrix decided 2026-11-19); T1 rewritten: the rules in place are the truth, lifecycle tables generated from the ProposalReviewFlowPolicy table, transition window never blocks the carrying CRP, COMPLETE refuses the commit on a mismatch, Maintenance gets the same check as a read-only report. CRP-339 stale matrix item marked DONE. CRP-397 work list: BCR runs at any time with or without an item, bare number accepted, lifecycle-state refusal removed.
-- **Next Step**: Operator reviews CRP-398 Specification in BC (`bcr 398`, or `bcr CRP-398` while the ID check still refuses bare numbers), then `do CRP-398` / `Proceed` / changes. Afterwards: design "local disk first, git advisory"; CRP-339 one rule set; D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CDR/AR rename, CRP-339) -> CRP-372 -> CRP-373.
-- **Open Operator Decisions**: CRP-398 Gate 1 acceptance (do / Proceed / changes). Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
+- **Status**: Closed (2026-12-12 20:26:13)
+- **Session ID**: chat of 2026-12-12 (GoodMorning 18:35:14, closed 2026-12-12 20:26:13); previous: chat of 2026-12-10
+- **Last Activity**: 2026-12-12 20:26:13
+- **Current Task**: Session 2026-12-12 closed. CRP-339 Rule_Analysis (Gemini review) verified and corrected into the real bundle (01-03). BUG-401 (Google Drive mirror equals workspace; rule export of all 21 files; rev. 1 best-effort deletion, rev. 2 ReadOnly) and BUG-402 (today's Macrium image from disk; mount child output kept out of the BCR result) completed and pushed / completed. BUG-403 (main documentation follows every commit): `tools/lcm_doc_check.py` audit + COMPLETE gate, RULE-DOC-011 (5), documentation of all five governed repositories brought in line with the code (audit 0 discrepancies), completed. CRP-397 (BCR baseline choice): redesigned to the operator's decisions - identity = last cm_activity.log entry inside the image, pin until -Unpin (lost pin remounts a known image), side-by-side mounts, tools never dismount, catalog `LCM_Inventory/bcr_baselines.json` (current situation only); docs, RULE-REV-012 (3), BCR macro; verified, its changes committed as WIP with BUG-401/403.
+- **Next Step**: CRP-397 Gate 2 (`bcr 397`) with operator live tests: `bcr -Image <yesterday>` mounts a second baseline and pins it; `Start-MacriumDailyBackup -Mount` while pinned keeps the pin; `bcr -ListBaselines` after a mount outside LCM shows it with its state; restart then `bcr` remounts the pinned image. Then CRP-398 Gate 1 review (`bcr 398`); D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CDR/AR rename, CRP-339) -> CRP-372 -> CRP-373.
+- **Open Operator Decisions**: CRP-397 Gate 2 acceptance. CRP-398 Gate 1 acceptance (do / Proceed / changes). Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-12) ProposalCompletion test "commits only the remaining repositories of a completed item" (CRP-346 R1) fails, identically with the committed Complete-Review.ps1 (pre-existing; no requirement checked yet).
+  - (2026-12-12) `LCM_Tools/tools/Test-PowerShellHklmState.ps1` carries the header of `Set-MachineWideExecutionPolicy.ps1` (documented as found in LCM_Tools Implementation, not fixed).
+  - (2026-12-12) Every COMPLETE now runs the documentation gate (BUG-403): code without a main-documentation change is refused unless the bundle states "Documentation impact: none (<reason>)".
   - (2026-12-09) Two Claude chats worked in one worktree at the same time (RULE-LCM-030: no concurrent host work). Effects: CRP-358 parts rode in BUG-399 `b83f554` and LCM_AI `d93937e`; CRP-358 `8958d17` / `0e57d0b` carry generated and note files of the parallel chat (recorded in the CRP-358 Walkthrough).
-  - (2026-12-09) The ImagePath error of Invoke-MacriumBcrReview.ps1 (item below) recurred at the CRP-396 BCR 2026-12-09 21:16 (exit 1 after the window refresh); still to be registered (CRP-397 is the BCR baseline item).
   - (2026-12-09) Deferred deep tests (Testing OFF during BUG-399 / CRP-400) did not show in the PUBLISH output; whether they ran is unconfirmed.
-  - (2026-12-09) lcm_rule_drift.py is not yet in tools.db (next Update-ToolCatalog.ps1 scan).
+  - (2026-12-09) lcm_rule_drift.py is not yet in tools.db (next Update-ToolCatalog.ps1 scan); same for tools/lcm_doc_check.py (2026-12-12).
   - (2026-12-10) VS Code Insiders still shows the update flag after the restart with update (operator 13:30); operator updates before the next session. Claude opens files with code-insiders, never code.
   - (2026-12-09) Junction guard residual gap: a whole-tree restore from an old commit still writes through a junction (carried into CRP-253).
   - Use Case Overview (LCM_Supervision/docs, draft 2026-11-20): when finished, rename Gate 1 -> CDR, Gate 2 -> AR in rules, adapters, ledger texts and displays.
@@ -64,7 +66,6 @@ Date: 2026-11-17 15:29:34
   - 76 PowerShell tools still write CRLF in the working tree (Git stores LF); carried into CRP-387.
   - Root commit d49cb27 carries the CRP-355 rollup under the CRP-346 message; BUG-360 visual review pending.
   - Fix-Documentation.ps1 -h fails on its mandatory -CrpScope (help unusable), found 2026-12-01.
-  - 2026-12-01 19:29 preview BCR CRP-358 (in_progress, -LifecycleManaged, operator instruction; no lifecycle change) open on F: = 0BFC8B1DF80AFC5F-@B_D4P3+4-WDB850-AD-14-14.mrimgx (backup 2026-12-01 10:50). Invoke-MacriumBcrReview.ps1 ended with exit 1 after the launch: 'The property ImagePath cannot be found on this object' (after the [BASELINE] report; registry bookkeeping still ran) - to be registered (BUG or CRP-358 open item) next session.
   - Never write to LCM INBOX (D-15).
 ---
 

@@ -8,10 +8,10 @@ globs: "*"
 Module: ReviewCommitGovernancePolicy  
 Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session directory junction reviews.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
-Authors: Rolf, LCM_AI Governance  
-Version: 10.3.2  
+Authors: Rolf, LCM_AI Governance, Claude  
+Version: 10.3.3  
 Status: Authoritative Policy  
-Date: 2026-11-18 16:02:15
+Date: 2026-12-12 20:17:03
 
 ---
 
@@ -114,12 +114,12 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
 
 ---
 
-### RULE-REV-012: Review Tool Window Non-Interference, Title Neutrality & Baseline Currency Invariant
+### RULE-REV-012: Review Tool Window Non-Interference, Title Neutrality, Baseline Currency & Operator Pin Invariant
 1. **Window Non-Interference**: Beyond Compare review launchers (`Invoke-MacriumDailyBcrBaseline.ps1`, `BCR.cmd`) `MUST NOT` enforce arbitrary single-window constraints (e.g. `Count -ne 1`), kill existing operator instances, or terminate processes with `MainWindowHandle: 0` while they are initializing. Operators own their desktop windows and sessions.
 2. **Title Neutrality**: The launcher appends the review scope (`[CRP-xxx]`) only to the window it started or reuses, identified by its record (process ID, start time, window handle, mounted drive), never by a title search; it `MUST NOT` poll window titles in intrusive loops or kill instances whose titles deviate from automation expectations (CRP-346).
-3. **Baseline Currency Invariant**: Baseline preparation tools `MUST NEVER` silently reuse an older mounted image when a newer completed backup exists for the current day on `B:\Backups\`. Before reusing any mounted partition, the tool `MUST` verify whether today has a newer completed `.mrimgx`. If a newer image exists, the tool `MUST` unmount the stale partition and mount today's fresh image. If an older image is intentionally reused, the tool `MUST` explicitly notify the operator of the image date, file name, and mounted drive letter before review dispatch.
+3. **Baseline Currency & Operator Pin Invariant** (revised by CRP-397, operator 2026-12-12): Baseline preparation tools `MUST NEVER` silently use an older image. Without an operator pin they use the newest completed `.mrimgx` on `B:\Backups\` (determined from the disk) and `MUST` notify the operator of the image date, file name and drive when it is not from the current day. The operator pins a baseline explicitly (`bcr -Drive <X:>` or `bcr -Image <file|yyyy-MM-dd>`); the pin `MUST` hold across every BCR, GoodMorning and mount step until `bcr -Unpin` or until its baseline is no longer mounted (system restart, operator dismount); an explicit pin is not silent reuse. Several baselines may be mounted side by side on the candidate drives (F: .. I:); tools `MUST NOT` dismount or remount a baseline (only the operator dismounts, RULE-REV-013); a newer image is mounted on a free drive, and when no candidate drive is free the tool stops and lists the mounted baselines. A baseline is identified solely by its content, the last entry of `LCM_Inventory/logs/cm_activity.log` inside the image, read from the mounted drive (mounts and unmounts outside LCM are recognised by it); a pinned baseline that is no longer mounted is mounted again when its image is known, else the pin is cleared with a notice; what LCM knows is kept in `LCM_Inventory/bcr_baselines.json`, current situation only; the only drive check is that its volume label equals that of `D:`.
 4. **Prohibition of Baseline Re-Creation / Re-Launch & Sandbox Preservation**:
-   - Automation and AI agents `MUST NEVER` re-launch a Beyond Compare review session while their recorded review window is open; they refresh its `_LCM` tab instead (Full Refresh), also after a newer image was remounted on the same drive. A baseline is remounted only when the underlying image has physically changed. A window is the same review when its compare roots are `<drive>:\Git_Repositories` and `D:\Git_Repositories`; the folder focused below the roots is irrelevant (CRP-346).
+   - Automation and AI agents `MUST NEVER` re-launch a Beyond Compare review session while their recorded review window is open; they refresh its `_LCM` tab instead (Full Refresh), also after another baseline drive was selected. Tools never remount a baseline (CRP-397; before: remount only when the underlying image had physically changed). A window is the same review when its compare roots are `<drive>:\Git_Repositories` and `D:\Git_Repositories`; the folder focused below the roots is irrelevant (CRP-346).
    - The comparison dynamically refreshes on filesystem change or manual operator reload, independent of individual CRP identifiers (window title differences are negligible).
    - **Operator Review Markers**: The operator utilizes file modifications and markers on the Left-Hand Side (LHS baseline) to track review progress; introducing a new baseline or remounting wipes out these markers.
    - **Sandbox State Preservation**: In sandbox environments (where a simulated drive mirrors `D:` with junction adjustments), re-allocating or remounting the baseline causes catastrophic loss of the sandbox state.

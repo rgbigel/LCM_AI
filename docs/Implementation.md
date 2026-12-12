@@ -4,7 +4,7 @@ ModulePath: docs/Implementation.md
 Authors: Rolf, LCM_AI Engine  
 Version: 10.8.4
 Status: Authoritative Implementation  
-Date: 2026-11-20 15:59:45
+Date: 2026-12-12 20:21:32  
 
 ---
 
@@ -327,3 +327,9 @@ payloads, writes a dry-run manifest or an applied receipt under the
 repository-scoped temporary log root, and dispatches BCompare per changed
 repository. `LCM_Inventory/Cmd/FixDocumentation.cmd` exposes the bare-word command.
 <!-- /FixDocumentation -->
+
+## Tools (BUG-403, 2026-12-12)
+
+| Component | What it does |
+|:---|:---|
+| `.githooks/lcm-preflight.ps1` | Standard pre-push preflight of every governed repository (one physical hook set in `LCM_AI/.githooks`, reached through junctions, BUG-395): PowerShell parse and Pester v5 syntax check over the tracked files of the repository being pushed; a failure blocks the push. |

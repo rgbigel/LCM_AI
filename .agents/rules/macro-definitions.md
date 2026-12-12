@@ -8,10 +8,10 @@ globs: "*"
 Module: macro-definitions  
 Purpose: Defines operator and agent command macros, bare-word syntax standards, execution routing, and parameter mappings across the workspace.  
 Path: .agents/rules/macro-definitions.md  
-Authors: Rolf, LCM_AI Governance  
-Version: 10.3.2  
+Authors: Rolf, LCM_AI Governance, Claude  
+Version: 10.3.3  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-18 16:02:15  
+Date: 2026-12-12 19:07:36  
 
 ---
 
@@ -148,7 +148,7 @@ MACRO: log
 
 MACRO: BCR
 - description: launch Beyond Compare 5 visual review for an exact CRP/BUG, repository, or declared cohort
-- syntax: bcr [CRP-ID|BUG-ID|repo|cohort] [commit] | BCR [CRP-ID|BUG-ID|repo|cohort] [commit]
+- syntax: bcr [CRP-ID|BUG-ID|nnn|repo|cohort] [commit] [-Drive <X:> | -Image <file|yyyy-MM-dd>] [-Unpin] [-ListBaselines] | BCR (same forms)
 - aliases: bcr, BCR, @bcr
 - rules:
   - exact CRP/BUG, repository, and declared cohort forms are valid. Declared cohorts use `COH-<prime CRP/BUG number>` and contain their prime member.
@@ -159,6 +159,8 @@ MACRO: BCR
   - the dispatcher executes `BCR.cmd` (`Invoke-MacriumBcrReview.ps1`) against the resolved baseline and preserves the configured coarse or tight review granularity.
   - an optional baseline commit is accepted only when it matches the resolved review scope.
   - generated artifacts, scratch, data, logs, and routine test output require no review, but `BCR` may peek at them unfiltered and report non-blocking advice.
+  - BCR runs at any time, with or without an item; a bare number (`bcr 402`) is accepted like `BUG-402` / `CRP-402`; items outside `verified` / `in_review` are not refused, lifecycle bookkeeping applies only where a Gate 2 disposition is recorded (CRP-397).
+  - baseline choice (RULE-REV-012 (3), CRP-397): `-Drive <X:>` or `-Image <file|yyyy-MM-dd>` pins a baseline until `-Unpin` (or until it is no longer mounted); without a pin the newest completed image is used and mounted on a free drive when needed; `-ListBaselines` shows the mounted baselines and the pin; BCR never dismounts.
 
 MACRO: cohort
 - description: create and manage the one declared review cohort

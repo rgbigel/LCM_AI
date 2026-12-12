@@ -3,11 +3,11 @@
 Module: .claude/rules/process/ReviewCommitGovernancePolicy.md  
 Purpose: Claude adapter projection of ReviewCommitGovernancePolicy (review-gated commits, dispositions, overrides, audit, versioning, junction review, BCR exclusivity).  
 Path: LCM_AI/.claude/rules/process/ReviewCommitGovernancePolicy.md  
-Source: .agents/rules/ReviewCommitGovernancePolicy.md v10.3.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-346 (uncommitted)  
+Source: .agents/rules/ReviewCommitGovernancePolicy.md v10.3.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-346 + CRP-397 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.6.5  
+Version: 10.6.6  
 Status: Draft  
-Date: 2026-11-18 16:02:15
+Date: 2026-12-12 20:17:03
 
 ---
 
@@ -22,6 +22,6 @@ Date: 2026-11-18 16:02:15
 - **RULE-REV-009** If a finding changes the durable review contract: tell the operator before claiming completion (separate code change from pending governance change); update this policy in the same change set; sync `AGENTS.md` and the cross-reference (RULE-AUTH-002).
 - **RULE-REV-010** No Gate 2 review or commit gating without prior mechanical parsing (per INVARIANT-RULES syntax gate, incl. Go) and unit tests recorded in `Walkthrough.md`.
 - **RULE-REV-011** Rule changes require `ADMINMODE = true` (member of SID `S-1-5-32-544`, independent of elevation); hidden state; `Make-Admin -Mode On|Off` for eligible users only; non-admin attempts audited; review submission enforces ADMINMODE for staged rule paths and logs user, SID, CRP, paths.
-- **RULE-REV-012** Review launchers MUST NOT kill or force-single operator BC windows or poll titles intrusively; MUST NOT silently reuse an older mounted baseline when a newer completed `.mrimgx` exists today on `B:\Backups\` (remount, or notify date/file/drive); remount only when the image changed, and never relaunch while the recorded review window (process, start time, handle, drive) is open: refresh its `_LCM` tab (Full Refresh) instead, also after a remount on the same drive; tag only the own window; same review = same compare roots, focused folder irrelevant (CRP-346).
+- **RULE-REV-012** Review launchers MUST NOT kill or force-single operator BC windows or poll titles intrusively; MUST NOT silently use an older image: without a pin the newest completed `.mrimgx` (from disk), with a notice when it is not from today (date/file/drive); an operator pin (`bcr -Drive <X:>` / `-Image <file|date>`) holds the baseline identity across BCR, GoodMorning and mount steps until `-Unpin`; a pinned baseline no longer mounted is remounted when its image is known, else the pin is cleared with a notice; several baselines side by side on F: .. I:, tools never dismount or remount (only the operator, RULE-REV-013), a new image goes to a free drive, none free = stop with the list; baseline identity = last `cm_activity.log` entry inside the image, read from the drive (mounts outside LCM recognised), known facts in `LCM_Inventory/bcr_baselines.json` (current situation only), only drive check = volume label of D: (CRP-397); never relaunch while the recorded review window (process, start time, handle, drive) is open: refresh its `_LCM` tab (Full Refresh) instead; tag only the own window; same review = same compare roots, focused folder irrelevant (CRP-346).
 - **RULE-REV-013** Before dismounting a baseline drive (F:..I:) check mounted repos for modifications/markers; if found, interactive `[Y]/[N]` choice, non-interactive fail closed unless `-Force`/`-DiscardChanges`.
 - **RULE-REV-014** Ad-hoc `BCompare.exe`, custom diff scripts, Git-based or single-repo comparisons are PROHIBITED; the only valid comparison is `BCR` (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1` / `Invoke-MacriumDailyBcrBaseline.ps1`) at workspace root with the `_LCM` profile; if today's backup is not mounted, run BCR to mount or halt. [Claude] Claude never composes a BCompare command line.

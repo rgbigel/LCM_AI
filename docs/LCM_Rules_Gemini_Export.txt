@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-10 13:55:05 | Host: D5P0-SSD980-Z | Version: 10.0.0*
+> *Exported on: 2026-12-12 18:37:14 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8.4 | Exporter: 10.2.2*
 
 ---
 
@@ -8,29 +8,34 @@
 
 ### 1. Core Governance, Invariants & Security
 - [1. RuleAuthority.md](#ruleauthoritymd)
-- [2. InvariantRules.md](#invariantrulesmd)
-- [3. ElevationPolicy.md](#elevationpolicymd)
-- [4. LanguagePolicy.md](#languagepolicymd)
-- [5. RepositoryContextPolicy.md](#repositorycontextpolicymd)
+- [2. GoalFirstDesignPolicy.md](#goalfirstdesignpolicymd)
+- [3. InvariantRules.md](#invariantrulesmd)
+- [4. ElevationPolicy.md](#elevationpolicymd)
+- [5. LanguagePolicy.md](#languagepolicymd)
+- [6. RepositoryContextPolicy.md](#repositorycontextpolicymd)
 
 ### 2. Proposal, Review & Commit Lifecycle
-- [6. ProposalReviewFlowPolicy.md](#proposalreviewflowpolicymd)
-- [7. ReviewCommitGovernancePolicy.md](#reviewcommitgovernancepolicymd)
-- [8. MethodEfficiencyPolicy.md](#methodefficiencypolicymd)
+- [7. ProposalReviewFlowPolicy.md](#proposalreviewflowpolicymd)
+- [8. ReviewCommitGovernancePolicy.md](#reviewcommitgovernancepolicymd)
+- [9. MethodEfficiencyPolicy.md](#methodefficiencypolicymd)
+- [10. AnalysisGovernancePolicy.md](#analysisgovernancepolicymd)
+- [11. DecisionCascadeGovernancePolicy.md](#decisioncascadegovernancepolicymd)
 
 ### 3. Language & Coding Standards
-- [9. PowerShellStandardsPolicy.md](#powershellstandardspolicymd)
-- [10. PowerShellRules.md](#powershellrulesmd)
-- [11. PythonRules.md](#pythonrulesmd)
-- [12. CMDRules.md](#cmdrulesmd)
-- [13. JsonRules.md](#jsonrulesmd)
+- [12. PowerShellStandardsPolicy.md](#powershellstandardspolicymd)
+- [13. PowerShellRules.md](#powershellrulesmd)
+- [14. PythonRules.md](#pythonrulesmd)
+- [15. CMDRules.md](#cmdrulesmd)
+- [16. JsonRules.md](#jsonrulesmd)
+- [17. GoRules.md](#gorulesmd)
+- [18. DisplayStandardsPolicy.md](#displaystandardspolicymd)
 
 ### 4. Documentation & Subsystem Architecture
-- [14. DocumentationStandardsPolicy.md](#documentationstandardspolicymd)
-- [15. SubsystemGovernancePolicy.md](#subsystemgovernancepolicymd)
-- [16. macro-definitions.md](#macro-definitionsmd)
-- [17. Workspace AGENTS.md Directive](#workspace-agentsmd-directive)
-- [18. Workspace GEMINI.md Directive](#workspace-geminimd-directive)
+- [19. DocumentationStandardsPolicy.md](#documentationstandardspolicymd)
+- [20. SubsystemGovernancePolicy.md](#subsystemgovernancepolicymd)
+- [21. macro-definitions.md](#macro-definitionsmd)
+- [22. Workspace AGENTS.md Directive](#workspace-agentsmd-directive)
+- [23. Workspace GEMINI.md Directive](#workspace-geminimd-directive)
 
 ---
 
@@ -99,8 +104,65 @@ To ensure optimal context-window efficiency, clear precedence boundaries, and cr
 
 ---
 
+<a id="goalfirstdesignpolicymd"></a>
+## Rule #2: GoalFirstDesignPolicy.md
+> **Category**: 1. Core Governance, Invariants & Security | **Canonical Source**: `.agents/rules/GoalFirstDesignPolicy.md`
+
+# File: GoalFirstDesignPolicy.md
+
+Module: GoalFirstDesignPolicy  
+Purpose: Defines Goal-First execution, Gate 0 target-state contracts, discrepancy-led design refinement, and traceability from implementation work to an accepted target state.  
+Path: .agents/rules/GoalFirstDesignPolicy.md  
+Authors: Rolf, LCM_AI Governance  
+Version: 10.2.1  
+Status: Authoritative Policy  
+Date: 2026-11-14 21:40:00
+
+---
+
+## 1. Purpose
+
+LCM work begins with the intended completed state, not with a local symptom or an assumed patch. A reported error, friction point, or requested feature is evidence to investigate; it is not by itself a complete implementation assignment.
+
+## 2. Invariant Rules
+
+### RULE-GOAL-001 (Target-State-First Invariant)
+Before proposing structural changes, designing an architecture, or implementing work, the responsible proposal, BUG, or analysis MUST define the intended target state. A local symptom MUST be traced to that target state before a corrective action is selected.
+
+### RULE-GOAL-002 (Gate 0 Contract)
+The Gate 0 Contract MUST state:
+1. **Target State:** what must be observably true when the work is complete;
+2. **Invariants and Exit Criteria:** the testable evidence that proves the target state;
+3. **Explicit Non-Goals:** deliberately excluded work that prevents lateral scope expansion.
+
+For an ordinary, evidently scoped BUG or CRP, the title, stated defect, or stated request may supply the target state and the following binding core invariant applies without separate prose: **Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity.** Explicit Non-Goals deliberately exclude work that prevents lateral scope expansion.
+
+An explicit, written Gate 0 Contract is triggered by operational context:
+- **`BUG` Disposition**: Diagnoses and resolves a reported defect; target state is inherent in correcting the defect, so no Gate 0 pause occurs.
+- **`DOIT` Mode**: Target state is authorized by operator directive (`do`); execution advances continuously to Gate 2.
+- **`CRP` in Standard Flow**: Requires an explicit written Gate 0 Contract only for structural, cross-cutting, materially ambiguous, or scope-expanding work where the target state is not evident from the request. If missing, execution MUST pause at the planning boundary until accepted. This is a planning requirement, not a waiver of any later review gate.
+
+### RULE-GOAL-003 (Discrepancy-Led Design Refinement)
+Documentation gaps, rule tensions, lifecycle inconsistencies, and failed assumptions MUST be recorded as discrepancies with their known cause, owner, and next candidate design cycle. They MUST NOT cause speculative local patching or an unexplained terminal block.
+
+### RULE-GOAL-004 (Traceable Execution)
+Every design step, source change, verification, and review disposition MUST identify the Gate 0 target-state clause it serves. Work that cannot be traced to a target-state clause MUST be removed from the active scope or explicitly added through a revised Gate 0 Contract.
+
+### RULE-GOAL-005 (Safeguard Preservation)
+Goal-First execution does not bypass proposal-first intake, lifecycle state controls, verification, Gate 2 BCR, commit review, or publication safeguards. Goal-First refines why and what work is performed; existing governance controls determine when it may advance.
+
+## 3. Required Design Cycle
+
+1. Establish or revise the Gate 0 Contract.
+2. Identify the material discrepancy between current and target state.
+3. Produce the smallest traceable candidate design.
+4. Implement and verify only the accepted candidate.
+5. Record whether the exit criteria are met or begin the next design cycle.
+
+---
+
 <a id="invariantrulesmd"></a>
-## Rule #2: InvariantRules.md
+## Rule #3: InvariantRules.md
 > **Category**: 1. Core Governance, Invariants & Security | **Canonical Source**: `.agents/rules/InvariantRules.md`
 
 # File: InvariantRules.md
@@ -169,7 +231,7 @@ Date: 2026-11-19 11:44:09
 ---
 
 <a id="elevationpolicymd"></a>
-## Rule #3: ElevationPolicy.md
+## Rule #4: ElevationPolicy.md
 > **Category**: 1. Core Governance, Invariants & Security | **Canonical Source**: `.agents/rules/ElevationPolicy.md`
 
 # File: ElevationPolicy.md
@@ -262,7 +324,7 @@ Whenever a tool, orchestrator, or workflow script (caller) invokes, relies upon,
 ---
 
 <a id="languagepolicymd"></a>
-## Rule #4: LanguagePolicy.md
+## Rule #5: LanguagePolicy.md
 > **Category**: 1. Core Governance, Invariants & Security | **Canonical Source**: `.agents/rules/LanguagePolicy.md`
 
 # File: LanguagePolicy.md
@@ -289,7 +351,7 @@ Date: 2026-11-14 21:40:00
 ---
 
 <a id="repositorycontextpolicymd"></a>
-## Rule #5: RepositoryContextPolicy.md
+## Rule #6: RepositoryContextPolicy.md
 > **Category**: 1. Core Governance, Invariants & Security | **Canonical Source**: `.agents/rules/RepositoryContextPolicy.md`
 
 # File: RepositoryContextPolicy.md
@@ -353,7 +415,7 @@ The agent `MUST` remain aware of the global LCM triad at all times:
 ---
 
 <a id="proposalreviewflowpolicymd"></a>
-## Rule #6: ProposalReviewFlowPolicy.md
+## Rule #7: ProposalReviewFlowPolicy.md
 > **Category**: 2. Proposal, Review & Commit Lifecycle | **Canonical Source**: `.agents/rules/ProposalReviewFlowPolicy.md`
 
 # File: ProposalReviewFlowPolicy.md
@@ -949,7 +1011,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 ---
 
 <a id="reviewcommitgovernancepolicymd"></a>
-## Rule #7: ReviewCommitGovernancePolicy.md
+## Rule #8: ReviewCommitGovernancePolicy.md
 > **Category**: 2. Proposal, Review & Commit Lifecycle | **Canonical Source**: `.agents/rules/ReviewCommitGovernancePolicy.md`
 
 # File: ReviewCommitGovernancePolicy.md
@@ -1094,7 +1156,7 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
 ---
 
 <a id="methodefficiencypolicymd"></a>
-## Rule #8: MethodEfficiencyPolicy.md
+## Rule #9: MethodEfficiencyPolicy.md
 > **Category**: 2. Proposal, Review & Commit Lifecycle | **Canonical Source**: `.agents/rules/MethodEfficiencyPolicy.md`
 
 # File: MethodEfficiencyPolicy.md
@@ -1211,8 +1273,245 @@ Reserved for future use. See RULE-EFF-004 for current agent execution policy.
 
 ---
 
+<a id="analysisgovernancepolicymd"></a>
+## Rule #10: AnalysisGovernancePolicy.md
+> **Category**: 2. Proposal, Review & Commit Lifecycle | **Canonical Source**: `.agents/rules/AnalysisGovernancePolicy.md`
+
+# File: AnalysisGovernancePolicy.md
+
+Module: AnalysisGovernancePolicy  
+Purpose: Defines modal separation between Read-Only Analysis and Governed Implementation, intent wake words, provenance tagging, search fencing, circuit breaker protocol, and Control Hub runtime state transparency.  
+Path: .agents/rules/AnalysisGovernancePolicy.md  
+Authors: Rolf, LCM_AI Engine  
+Version: 10.2.1  
+Status: Authoritative Invariant Rule  
+Date: 2026-11-14 22:25:00
+
+---
+
+## 1. Purpose & Motivation
+
+In the Lifecycle Model (LCM), unconstrained speculative code modifications and premature implementations lead to architectural regressions and drift.
+
+To establish predictable, disciplined pair-programming collaboration, this policy institutes strict modal separation between **READ-ONLY ANALYSIS** and **GOVERNED IMPLEMENTATION**. This guarantees that complex investigations produce verified, model-first analytical foundations before any source code, configuration, or governance files are modified.
+
+Goal-First design is the required analytical starting point. Analysts establish the Gate 0 Contract defined by `RULE-GOAL-002`, then use discrepancies as inputs to a traceable design cycle rather than treating a symptom as an implementation assignment.
+
+---
+
+## 2. Invariant Rules
+
+### RULE-ANA-000 (Step 0 Rule-Baseline Equivalence Gate)
+1. **Mandatory First Step**: Before beginning Level 1 or any later LCM analysis level, the analyst `MUST` compare the active rule source with the authoritative `LCM_AI/.agents/rules/` source.
+2. **Linkage & Adapter Verification**:
+   - For native environments linked via NTFS directory junctions (e.g. `.agents/rules/`), verify junction resolution and content integrity.
+   - For translated multi-host adapters (e.g. `.claude/rules/` per `RULE-AUTH-004`), verify baseline commit equality, tier mapping, and adapter drift check (`Test-LCMRuleHealth.ps1`) rather than raw byte-hash equivalence.
+3. **Result Marker**: Record the result at the start of the analysis artifact as exactly one of:
+   - `Check 0: OK` — linkage, baseline commit, and rules integrity verified.
+   - `Check 0: not found` — the active or authoritative rule directory cannot be read.
+   - `Check 0: mismatch` — baseline commit, rule set, or adapter integrity differs.
+4. **Failure Gate**: `Check 0: not found` or `Check 0: mismatch` `MUST` halt downstream code-versus-documentation comparisons. The report `MUST` identify the divergent paths and defer all later results until the operator resolves the rule baseline.
+5. **Artifact Requirement**: Retained analysis artifacts and their visualizations `MUST` include the active path, authoritative path, linkage result, compared rule count, mismatch count, and `Check 0` marker.
+
+### RULE-ANA-001 (Intent Wake Word Gating & Read-Only Analysis Lock)
+1. **`ANALYZE` Wake Word**: When an operator prompt or session begins with the intent wake word **`ANALYZE`**, the AI assistant and runtime environment are immediately locked into **`READ_ONLY_ANALYSIS`** mode.
+2. **Strict Tool Restriction**: While in `READ_ONLY_ANALYSIS` mode, file modification tools (`write_to_file`, `replace_file_content`, `multi_replace_file_content`), destructive shell commands, and Git mutation commands (`git commit`, `git push`, `git merge`, `git checkout`) are **STRICTLY PROHIBITED**.
+3. **Model-First Mandate**: The AI must first formulate a structured mental or formal model defining:
+   - Entities involved in the problem domain
+   - State variables and lifecycles
+   - Allowed actions and state transitions
+   - Constraints, assumptions, and boundary conditions
+4. **No Premature Solutions**: The agent `MUST NOT` produce concrete code diffs or commit proposals during this phase.
+5. **Operational Scope (Review Gates & Suggested State)**: Operating in `READ_ONLY_ANALYSIS` mode is explicitly expected during the initial `suggested` proposal state and whenever execution is paused at lifecycle review gates (Gate 1 Planning Gate per `RULE-LCM-014` and Gate 2 Visual Review Gate per `RULE-REV-001`). During these checkpoints, analysis and structured reasoning precede code mutation.
+
+---
+
+### RULE-ANA-002 (Provenance Tagging & 4-Part Output Contract)
+During active `READ_ONLY_ANALYSIS`, all generated responses must adhere to the 4-part analytical output contract:
+
+1. **Structured Model Formulation**: High-level definition of domain entities, state variables, invariants, and boundaries.
+2. **Evidence & Findings with Provenance Tags**: Every empirical statement must include explicit verifiable provenance:
+   - `[VERIFIED: <filepath#line>]`: Empirically confirmed by reading the current working copy or AST.
+   - `[INFERRED]`: Deductions logically derived from verified facts but not directly asserted in text.
+   - `[GAP: <missing_data>]`: Unconfirmed points, missing specifications, or unverified assumptions.
+3. **State Delta & Settled Facts**: Explicit recording of newly settled facts (`LCM_SettledFacts`) and retired hypotheses.
+4. **Interactive Decision Gate**: Each analytical turn `MUST` conclude with exactly 2 to 3 actionable, structured choices (`Option A`, `Option B`, `Option C`) and pause execution for explicit human operator steering.
+
+---
+
+### RULE-ANA-003 (Search Radius Fencing Standard)
+1. **Fenced Discovery Radius**: When performing searches in `READ_ONLY_ANALYSIS` mode, search depth `MUST NOT` exceed `2` filesystem levels from the designated target component root (`LCM_SearchRadius = 2`).
+2. **Match Capping**: File searches and grep queries must cap results to prevent unconstrained token floods (maximum 3 primary matches per query).
+3. **Target Component Anchoring**: Searches must strictly originate from the specific repository or subsystem component directory under investigation, never traversing speculative relative paths across unrelated sibling repositories.
+
+---
+
+### RULE-ANA-004 (Implementation Transition & Phase Exclusion)
+1. **`IMPLEMENT` Transition Word**: The session transitions from `READ_ONLY_ANALYSIS` to **`GOVERNED_IMPLEMENTATION`** solely upon receipt of the explicit operator transition word **`IMPLEMENT`** (or approval commands such as `do <ID>`).
+2. **Path Binding**: Governed implementation `MUST` strictly follow and execute the consensus path, architecture decisions, and options settled during the prior `ANALYZE` phase.
+3. **Phase Exclusion Invariant**: During active `READ_ONLY_ANALYSIS`, the formulation, staging, or execution of Implementation CRPs or code modification directives is **STRICTLY FORBIDDEN**.
+4. **Goal-First Binding**: The implementation transition MUST bind to an accepted Gate 0 Contract and each candidate action MUST identify the target-state clause it serves.
+
+---
+
+### RULE-ANA-005 (Circuit Breaker Protocol & Resumption Gate)
+1. **Automatic Trip Conditions**: If during `GOVERNED_IMPLEMENTATION`, the agent or runtime discovers:
+   - An assumed API parameter, function, or symbol does not exist;
+   - An environment path, configuration, or dependency is inaccessible;
+   - The implementation requires invalidating an earlier verified consensus or constraint;
+   Execution `MUST HALT IMMEDIATELY`. Guessing, speculative patching, or unverified workarounds are strictly forbidden.
+2. **Immediate Mode Drop**: The session automatically transitions from `GOVERNED_IMPLEMENTATION` to **`CIRCUIT_BREAKER_HALT`** and drops back into `READ_ONLY_ANALYSIS`.
+3. **Mandatory Output Header**: The assistant must output the standard circuit breaker notification:
+
+```markdown
+### [ANALYSIS RESUMED] - Implementation Block Encountered
+Status: Implementation Halted | Reason: Ambiguity / Constraint Mismatch
+
+1. Encountered Block
+* [GAP / CONFLICT]: <Exact technical mismatch or undefined parameter>.
+* Source Context: <File or component where divergence occurred>.
+
+2. Impact on Previous Consensus
+* Invalidation: <Why the previously chosen path cannot proceed as drafted>.
+
+3. Recommended Next Steps (Decision Gate)
+* Option A: <Alternative implementation branch addressing the gap>.
+* Option B: <Re-open analysis of prerequisite components>.
+* Option C: <Abort change and restore prior baseline>.
+```
+4. **Control Hub Flag**: The circuit breaker status is registered in the LCM Control Hub telemetry and halts execution runners until operator resolution.
+5. **Design Refinement**: The resumed analysis MUST identify the failed assumption as a discrepancy and propose the next Gate 0-traceable design cycle. A circuit breaker is not permission for a reactive local patch.
+
+---
+
+### RULE-ANA-006 (Runtime State Telemetry & Control Hub Register Invariant)
+The analysis engine and session runners must synchronize active governance variables to `LCM_Inventory/data/session_state/active_session.json` (mirrored in `.agents/ACTIVE_SESSION.md`) and expose them to the LCM Control Hub:
+
+| State Register | Type | Permitted Values | Enforcement & Display Rule |
+|:---|:---|:---|:---|
+| `LCM_OperatingMode` | String | `READ_ONLY_ANALYSIS`, `GOVERNED_IMPLEMENTATION`, `CIRCUIT_BREAKER_HALT` | Displayed in Control Hub topbar/status rail. If `READ_ONLY_ANALYSIS`, execution dispatchers reject write operations. |
+| `LCM_ActiveGate` | String | `STEP_001` .. `STEP_nnn` | Identifies current node in the interactive decision DAG. |
+| `LCM_SearchRadius` | Integer | Integer $\le 2$ (Default `2`) | Fences ripgrep / search tool exploration depth. |
+| `LCM_SettledFacts` | Array[String] | Array of IDs (e.g. `["F-001", "F-002"]`) | Prevents redundant rediscovery of settled facts. |
+| `LCM_OpenHypotheses`| Array[String] | Array of IDs (e.g. `["HYP-001", "HYP-002"]`) | Tracks open hypotheses currently under investigation. |
+| `LCM_CircuitBreaker`| Boolean | `true`, `false` | True when tripped; displays resumption block alert. |
+
+---
+
+### RULE-ANA-007 (Analysis Evidence Artifact Retention Invariant)
+1. **Persistent Analysis Artifacts**: Tool-generated inventories, correlation reports, evidence tables, and intermediate datasets that are required for a subsequent refinement step or analysis level `MUST` be stored in the active session workspace under `files/`, not in an ephemeral temporary directory.
+2. **Retention Window**: An analysis artifact `MUST NOT` be deleted merely because one analysis level has concluded. Retain it until the operator explicitly requests disposal or the dependent refinement and follow-on analysis levels have completed.
+3. **Regeneration Provenance**: If an artifact is lost and regenerated from current inputs, the regenerated artifact `MUST` record its generation timestamp, source scope, and deterministic generation method. It `MUST NOT` be represented as the original artifact.
+4. **Refinement Accessibility**: When an analysis report is intended for operator review or a later refinement, provide a compact visualization derived from the retained machine-readable artifact. The visualization may summarize branch-level evidence but `MUST` preserve the source location and ordered check outcomes for every reported named functional element.
+
+### RULE-ANA-008 (Level 1 Branch Refinement & Definition Separation)
+1. **Definition and Evidence Separation**: A consistency analysis `MUST` store approved, operator-editable intent in a definition artifact and machine-generated findings in immutable run artifacts. Evidence artifacts `MUST NOT` be manually edited to redefine an analysis.
+2. **Identifier Convention**: A definition uses `CON-nnn-Lnn`; its ordered steps use `CON-nnn-Lnn-Smmm`; each retained generated run uses `CON-nnn-Lnn-Rnnn`. A refinement `MUST` produce a new run and preserve its prior run.
+3. **Public Parameter Gates**: Level 1 conditions that test parameters of public commands or exported module functions are documentation-traceable. The runner `MUST` record referenced public parameters and apply the ordered check hierarchy from `RULE-ANA-000`.
+4. **Purpose and Design Comments**: Strong nearby comments that state a purpose, rationale, invariant, rule, safety boundary, gate, contract, compatibility constraint, design decision, or policy are semantic evidence. Deterministic literal matching `MUST NOT` claim semantic equivalence; unresolved semantic evidence is marked for semantic review.
+5. **Internal Control Flow**: Conditions that only operate on local implementation state, iteration, cleanup, serialization, diagnostics, or other non-public mechanics are retained as navigational evidence but excluded from top-level documentation-completeness discrepancies.
+6. **Parse-Limitation Transparency**: When AST construction reports unresolved cross-file type references but returns an AST, the runner `MAY` continue with that AST only after recording the source and limitation in the generated evidence/log. Any syntax or structural parser failure `MUST` halt the run.
+7. **Alternative Branch Coverage**: For an `IfStatementAst`, the runner `MUST` retain a distinct branch record for its initial `if` condition and every `elseif` condition. Each condition record `MUST` include a stable branch kind and zero-based branch index. An `else` clause `MUST` be retained as an explicit fallback record with no predicate; it `MUST NOT` be classified as a public parameter documentation failure solely because an earlier conditional branch references a public parameter. Each branch record `MUST` retain the source extent of its enclosed body so Level 1 can analyze branch-contained functional elements with the same classification rules.
+8. **Parameter-Presence Safety Nets**: A condition that tests only whether a public parameter is present, absent, null, empty, or whitespace is a safety-net mechanic, not a documentation-relevance gate. It is retained as navigational evidence and its enclosed body remains analyzable. A condition that combines parameter presence with any other state, value, authorization, or environmental predicate remains documentation-traceable.
+9. **Deferred Control Constructs**: `try` / `catch` / `finally`, `trap`, and `switch` are separate control constructs. They require an explicit later definition revision and `MUST NOT` be inferred from the alternative-branch model.
+
+### RULE-ANA-009 (Analysis Run Provenance & Retention)
+1. **Immutable Run Location**: Generated evidence runs `MUST` be stored under `LCM_Inventory/data/analysis/history/`; only approved, operator-editable definitions reside under `LCM_Inventory/data/analysis/definitions/`.
+2. **Immutable Provenance Minimum**: Every run `MUST` record its analysis and run identifiers, generation timestamp, definition path, definition version and SHA-256, baseline-evidence path and SHA-256, runner version, source scope, Step 0 rule-baseline result, matching method, parse limitations, summary counts, and per-element evidence.
+3. **No Overwrite Rule**: A runner `MUST` calculate the next available `Rnnn` identifier by default and reject any attempt to overwrite an existing evidence artifact.
+4. **Regenerable Presentation Artifacts**: HTML views, Markdown projections, and session-local copies are temporary visualizations. They `MAY` be deleted after the corresponding canonical JSON evidence has been retained and verified.
+5. **Major-Release Cleanup**: At major release $M$, remove superseded, unreferenced analysis evidence older than the $M-2$ retention horizon. Preserve an evidence run when it is referenced by an active, completed, published, or permanent-evolution CRP/ledger record. Retain the active definition and its versioned history irrespective of this cleanup.
+
+---
+
+<a id="decisioncascadegovernancepolicymd"></a>
+## Rule #11: DecisionCascadeGovernancePolicy.md
+> **Category**: 2. Proposal, Review & Commit Lifecycle | **Canonical Source**: `.agents/rules/DecisionCascadeGovernancePolicy.md`
+
+# File: DecisionCascadeGovernancePolicy.md
+
+Module: DecisionCascadeGovernancePolicy  
+Purpose: Authoritative governance policy for System-1/System-2 Decision Cascade, Sub-85% Low-Confidence Triage, Standalone Gate 2A Documentation Checkpoint, and Pre-Push Clean State switch reset.  
+Path: .agents/rules/DecisionCascadeGovernancePolicy.md  
+Authors: Rolf, LCM_AI Engine  
+Version: 10.2.1  
+Status: Authoritative Invariant Rule  
+Date: 2026-11-14 21:40:00
+
+---
+
+## 1. Quick-Reference Invariants Table
+
+| Rule ID | Name | Domain | Core Invariant |
+|:---|:---|:---|:---|
+| `RULE-DEC-001` | **Decision Cascade Architecture** | System-1 / System-2 Execution | Zero-latency Stage 0 pre-gate, bounded Stage 1 decider client ($\le 1500\text{ms}$), and zero-regression Stage 2 fallback. |
+| `RULE-DEC-002` | **Sub-85% Low-Confidence Triage Invariant** | Operator Observability | Model confidence $< 85\%$ must never be silently discarded; surfaces explicit `noul` reasoning and operator triage choices. |
+| `RULE-DEC-003` | **Gate 2A Standalone Documentation Checkpoint** | Pre-Commit Stabilization | Independent documentation completeness & consistency audit prior to final visual code review (Gate 2B / Beyond Compare 5). |
+| `RULE-DEC-004` | **Gate 2A Automated Bypass Conditions** | Friction-Free Velocity | Automatic bypass for low-significance / mechanical changes and rapid-iteration minimal-testing cycles (`-MinimalTests`). |
+| `RULE-DEC-005` | **Pre-Push Clean State & Relief Switch Reset** | Remote Synchronization | Remote `PUSH` deactivates all development relief switches (`minimal-tests`, `coarse` review, `doit` flow mode); blocks unverified `[minimal-tests]` proposals. |
+
+---
+
+## 2. Rule Specifications
+
+### RULE-DEC-001: Multi-Stage System-1 Decision Cascade Architecture
+1. Any automated proposal or code evaluation tool shall coordinate through the single orchestrator entry point (`Invoke-LcmDecisionGate.ps1`).
+2. **Stage 0 (Deterministic Pre-Gate)**: Executes pure, zero-latency PowerShell validation (YAML frontmatter, scope boundaries, NTFS junction integrity, elevation governance). Hard violations immediately halt execution with exit code 1 without invoking remote services.
+3. **Stage 1 (System-1 Decider Client)**: Encapsulates `/v1/systemone` HTTP protocol (`noul`, `choice`, `score`). Enforces a strict timeout of $\le 1500\text{ms}$. If unconfigured, offline, or timed out, execution transparently delegates to Stage 2.
+4. **Stage 2 (System-2 Fallback Adapter)**: Executes baseline LCM deterministic quality gates (`Test-RepoReadiness.ps1` / `Test-GeneralReadiness.ps1`), guaranteeing zero functional regression.
+
+### RULE-DEC-002: Sub-85% Low-Confidence Operator Triage Invariant
+1. When the System-1 decider produces a confidence score below the threshold ($< 0.85$), the orchestrator shall NOT silently mask or discard the model's reasoning.
+2. The orchestrator must surface an explicit diagnostic banner displaying:
+   - Proposal ID and target repository.
+   - LEV recommendation (`Approve`, `Reject`, `Defer`).
+   - Confidence percentage.
+   - `noul` plain-English justification chain.
+3. In interactive mode, the operator shall be offered the explicit choices:
+   - **[1] Accept LEV Decision**: Concur with model skepticism and halt for refinement.
+   - **[2] Operator Override**: Certify the change as intentional and force approval.
+   - **[3] Fallback to System-2**: Escalate to deterministic AST and quality gate evaluation.
+
+### RULE-DEC-003: Standalone Gate 2A Documentation Checkpoint
+1. Before entering the final visual Beyond Compare review (Gate 2B) and committing code locally, the proposal shall pass a dedicated **Gate 2A: Documentation Completeness & Consistency Check**.
+2. Gate 2A verifies:
+   - **Tripartite Proposal Alignment** (`RULE-DOC-001`): `Specification.md`, `Implementation_Plan.md`, and `Walkthrough.md` exist and match the actual implementation.
+   - **Empirical Evidence Invariant**: `Walkthrough.md` contains verified console test output and pass counts (no placeholder or synthetic claims).
+   - **Caveats & Rationale Synchronization** (`RULE-DOC-011`): Architectural compromises or known limitations are documented.
+   - **Header Timestamp Parity** (`RULE-DOC-010`): All modified source files and markdown documents carry current `YYYY-MM-DD HH:mm:ss` timestamps.
+3. **Semantic-Delta Restart Trigger (`RULE-LCM-025`)**: If Gate 2A reveals unaddressed rough edges, ambiguity, or architectural drift, the operator or agent shall pause code completion, clean up the specification, and execute a semantic-delta restart rather than committing half-baked work.
+
+### RULE-DEC-004: Gate 2A Automated Bypass Conditions
+To eliminate friction and prevent reviewing irrelevant details, Gate 2A shall be automatically bypassed under two explicit conditions:
+1. **Low-Significance / Mechanical Changes**:
+   - Changes with zero contract, interface, or behavioral impact (e.g., internal variable renames, comment adjustments, formatting, or 2-attempt mechanical bug fixes per `RULE-REV-002`).
+   - Gate 2A auto-passes with: `[GATE 2A: BYPASSED] Low-significance mechanical change; no contract impact.`
+2. **Minimal-Testing Cycles (`RULE-LCM-023`)**:
+   - When `-MinimalTests` is active, or the proposal carries `"state": "completed"` with `"test_scope": "minimal"`.
+   - Gate 2A auto-passes with: `[GATE 2A: DEFERRED] Minimal testing active; documentation polishing deferred until final verification.`
+
+### RULE-DEC-005: Pre-Push Clean State & Relief Switch Reset Invariant
+1. **Zero-Bypass on Remote Push**: At the time of `PUSH` (`Invoke-LCM_Push.ps1`), *there are no irrelevant documentation aspects*. Gate 2A is strictly enforced with zero bypasses allowed.
+2. **Interactive Pre-Publish Triage**: If Relief Mode is active or any proposal carries minimal-test debt (`"state": "completed"` with `"test_scope": "minimal"`, or `quality_checks_deferred: true`) at publish time, `Invoke-LCM_Push.ps1` shall not silently bypass or abruptly fail. It must present the four-choice pre-publish triage:
+   - `[1] Force Requalification`: Executes the transparent Stepwise Requalification Pipeline to bring all code and proposals into full qualification before push.
+   - `[2] Circumvent / Force Push`: Temporarily bypasses preflight gating with an explicit audit receipt (`-BypassReliefGate` / `-ForceRelief`).
+   - `[3] Continue (May Fail)`: Proceeds without altering state; fails downstream if unresolvable blockers remain.
+   - `[4] Cancel`: Immediately aborts the publish pipeline, leaving git working trees and relief switches untouched.
+3. **Stepwise Requalification & Dynamic Remediation Invariant**:
+   - Requalification shall not be executed as an opaque, silent black box. It must execute as a transparent Directed Acyclic Graph (DAG) with discrete, numbered steps and real-time operator progress feedback (`[1/5] Reset Switches`, `[2/5] AST & Syntax Gate`, `[3/5] Quality Gates`, `[4/5] Proposal State Upgrade`, `[5/5] Push Hand-off`).
+   - If any step encounters a failure, syntax drift, or quality gate violation, the pipeline shall **dynamically inject an interactive remediation step (`Step X.a`)** offering targeted resolution choices (`[Auto-Remediate]`, `[Inspect]`, `[Retry]`, `[Skip/Defer]`, `[Abort]`) rather than terminating with an unhandled fatal exception.
+4. **Automated Relief Switch Reset**: Successfully executing a remote push shall automatically reset all temporary development relief switches across the workspace:
+   - `review_granularity` $\rightarrow$ `tight` (clearing `coarse`).
+   - `flow_mode` $\rightarrow$ `standard` (clearing `doit`).
+   - `always_proceed` $\rightarrow$ `$false`.
+   - `testing_mode` $\rightarrow$ `active`.
+   - `minimal_tests` $\rightarrow$ `$false`.
+5. This guarantees that post-push, the workspace immediately reverts to a pristine, fully guarded, zero-assumption baseline.
+
+---
+
 <a id="powershellstandardspolicymd"></a>
-## Rule #9: PowerShellStandardsPolicy.md
+## Rule #12: PowerShellStandardsPolicy.md
 > **Category**: 3. Language & Coding Standards | **Canonical Source**: `.agents/rules/PowerShellStandardsPolicy.md`
 
 # File: PowerShellStandardsPolicy.md
@@ -1577,7 +1876,7 @@ In PowerShell equality comparisons (`-eq`, `-ne`), `$null` `MUST ALWAYS` be posi
 ---
 
 <a id="powershellrulesmd"></a>
-## Rule #10: PowerShellRules.md
+## Rule #13: PowerShellRules.md
 > **Category**: 3. Language & Coding Standards | **Canonical Source**: `.agents/rules/PowerShellRules.md`
 
 # File: PowerShellRules.md
@@ -1625,7 +1924,7 @@ POWERSHELL-METADATA
 ---
 
 <a id="pythonrulesmd"></a>
-## Rule #11: PythonRules.md
+## Rule #14: PythonRules.md
 > **Category**: 3. Language & Coding Standards | **Canonical Source**: `.agents/rules/PythonRules.md`
 
 # File: PythonRules.md
@@ -1667,7 +1966,7 @@ Date: 2026-11-19 12:01:29
 ---
 
 <a id="cmdrulesmd"></a>
-## Rule #12: CMDRules.md
+## Rule #15: CMDRules.md
 > **Category**: 3. Language & Coding Standards | **Canonical Source**: `.agents/rules/CMDRules.md`
 
 # File: CMDRules.md
@@ -1695,7 +1994,7 @@ Date: 2026-11-14 21:40:00
 ---
 
 <a id="jsonrulesmd"></a>
-## Rule #13: JsonRules.md
+## Rule #16: JsonRules.md
 > **Category**: 3. Language & Coding Standards | **Canonical Source**: `.agents/rules/JsonRules.md`
 
 # File: JsonRules.md
@@ -1723,8 +2022,244 @@ Date: 2026-11-19 11:44:09
 
 ---
 
+<a id="gorulesmd"></a>
+## Rule #17: GoRules.md
+> **Category**: 3. Language & Coding Standards | **Canonical Source**: `.agents/rules/GoRules.md`
+
+# File: GoRules.md
+
+Module: GoRules  
+Purpose: Automated AI agent governance directive and strict coding constraints for Go source code generation and refactoring.  
+Path: .agents/rules/GoRules.md  
+Authors: Rolf, LCM_AI  
+Version: 10.3.0  
+Status: Authoritative Invariant Rule  
+Date: 2026-11-14 22:00:00
+
+---
+
+# Directive for AI Agents: Go Code Generation Standards
+
+You are operating as an automated coding engine within this workspace. When generating, updating, or refactoring Go source files, you MUST strictly adhere to the following rules without exception.
+
+## 1. Mandatory File Header Block
+Every `.go` file generated must start with this exact comment structure prior to the `package` statement. Compute the filename, date (YYYY-MM-DD), and description accurately:
+
+/*
+================================================================================
+FILE NAME      : <filename>.go
+PACKAGE        : <packagename>
+DESCRIPTION    : <precise description of file responsibility>
+AUTHOR         : <author name>
+DATE CREATED   : <YYYY-MM-DD>
+LAST MODIFIED  : <YYYY-MM-DD>
+VERSION        : <MAJOR.MINOR.PATCH>
+GO VERSION     : 1.22+
+ENCODING       : UTF-8 (No BOM)
+================================================================================
+CHANGE LOG:
+<YYYY-MM-DD> - <VERSION>: Initial implementation.
+================================================================================
+*/
+
+## 2. Automated Generation Constraints
+
+### 2.1 Error Handling & Control Flow
+- NEVER ignore returned errors. Discarding errors via `_ = fn()` is strictly forbidden for I/O, OS, processes, and network operations.
+- ALWAYS wrap errors using `%w` when bubbling errors up boundaries:
+  `return fmt.Errorf("<context>: %w", err)`
+- NEVER access fields or defer cleanup methods on returned objects before validating that `err == nil`.
+- NEVER generate `panic()` in application logic or libraries. Restrict panics solely to package-level initialization (`regexp.MustCompile`).
+
+### 2.2 Resource Discipline
+- NEVER generate `defer` statements inside loop iterations. Extract the loop body into an explicit helper function or handle close calls imperatively.
+- Defer calls requiring dynamic or exit-time arguments MUST be enclosed in anonymous closures:
+  `defer func() { ... }()`
+
+### 2.3 Memory, Slices & Types
+- NEVER take the address of the loop value variable (`&item`) in a `range` loop. Always index the slice directly: `&items[i]`.
+- When generating structs that serialize to JSON arrays, initialize empty slices with `make([]T, 0)` so they serialize to `[]` instead of `null`.
+- Structs containing `sync.Mutex` or `sync.RWMutex` MUST always use pointer receivers (`func (s *Service) ...`). Never pass mutexes by value.
+
+### 2.4 Windows OS & Platform Rules
+- NEVER concatenate filesystem paths with string operators (`+` or `fmt.Sprintf`). Always use `filepath.Join(...)`.
+- NEVER pass unsanitized single-string command lines to shells. Always pass discrete argument slices using `exec.CommandContext(ctx, name, arg1, arg2, ...)`.
+- All generated files must be UTF-8 without Byte Order Marks (BOM).
+
+### 2.5 Indentation & Formatting
+- All Go source code MUST use hard tabs for indentation in accordance with standard Go formatting enforced by `gofmt`.
+- In accordance with the Language Deference Hierarchy (`InvariantRules.md`), this Go language standard takes strict precedence over the workspace-wide 2-space default indentation.
+
+---
+
+<a id="displaystandardspolicymd"></a>
+## Rule #18: DisplayStandardsPolicy.md
+> **Category**: 3. Language & Coding Standards | **Canonical Source**: `.agents/rules/DisplayStandardsPolicy.md`
+
+# File: DisplayStandardsPolicy.md
+
+Module: DisplayStandardsPolicy  
+Purpose: Governs presentation standards, CSS design system tokens, application topbars, control toolbars, status rails, Lucide iconography, WPF/WinForms desktop GUIs, print-to-PDF paged media, theme persistence, and interactive desktop dispatching across all LCM-generated UI presentations and dashboards.  
+Path: .agents/rules/DisplayStandardsPolicy.md  
+Authors: Rolf, LCM_AI Governance  
+Version: 10.2.0  
+Status: Authoritative Policy  
+Date: 2026-11-14 21:40:00
+
+---
+
+## 1. Scope & Motivation
+
+Multiple LCM tools, subsystem viewers, inventory explorers, and diagnostic scripts generate interactive user interfaces across web dashboards (e.g. `Show-LcmControl.ps1`, `Show-ToolsExplorer.ps1`, `Show-Rules.ps1`, `Show-Subsystems.ps1`, `Show-HaInventoryApp.ps1`), native Windows desktop applications (WPF modals, Windows Forms System Tray), headless print matrices, and terminal console atoms.
+
+To ensure a cohesive, professional, accessible, high-performance, and visually unified user experience across all repositories and tools, all LCM presentation layers `MUST` adhere to these authoritative Display Standards.
+
+The architectural pattern established in `LCM_Inventory/assets/CM_CONTROL_HUB_IMPLEMENTATION_0.html` serves as the authoritative reference standard for all modern LCM web applications.
+
+---
+
+## 2. Authoritative Rules
+
+### RULE-DSP-001: Canonical Design System Tokens & Typography
+1. **Typography Standard**:
+   - **Technical Content**: Code blocks, file paths, IDs (`CRP-###`, `BUG-###`), hashes, parameters, and numerical metrics `MUST` use `IBM Plex Mono` (weights 400, 500, 600), Consolas, monospace.
+   - **General Interface**: UI labels, headers, buttons, navigation, and body prose `MUST` use `IBM Plex Sans` (weights 400, 500, 600, 700), "Segoe UI", sans-serif.
+2. **Canonical Antigravity-IDE-like Light Mode Color Palette (Default)**:
+   All web presentations `MUST` import or embed the canonical design system variables derived from the `CM_CONTROL_HUB_IMPLEMENTATION_0.html` prototype. This color model represents the **Antigravity-IDE-like Light Mode**, which is the **authoritative default for all LCM tools and displays in the future** (crisp light canvas, clean card surfaces, and soft semantic fills contrasted with an authoritative deep-slate topbar and gold accent):
+   - **Canvas & Surface Tokens**: `--canvas: #edf1ef`, `--surface: #ffffff`, `--surface-soft: #f6f8f7`, Topbar Deep Slate: `#132b33`, Gold Accent Line: `#d8a840`.
+   - **Text & Line Tokens**: Primary Text (`--ink: #172127`), Muted Secondary (`--muted: #5d6b72`), Subtle Line (`--line: #ccd5d1`), Strong Border (`--line-strong: #aab8b2`).
+   - **Semantic Status Tokens**:
+     - Active / Progress: `--blue: #176b87` (Soft: `--blue-soft: #e0f0f4`)
+     - Complete / Healthy: `--green: #2d764d` (Soft: `--green-soft: #e4f2e8`)
+     - Review / Attention: `--amber: #9a6510` (Soft: `--amber-soft: #fff2d7`)
+     - Blocked / Error: `--red: #a53d36` (Soft: `--red-soft: #fce8e5`)
+     - Held / Specialized: `--violet: #6b4c8d` (Soft: `--violet-soft: #eee8f5`)
+3. **Zero Hardcoded Colors**: Direct hardcoded styling colors (e.g. `color: #111`, `background: white`) `SHALL NOT` be used in tables, containers, or components; all elements `MUST` reference canonical CSS variables.
+
+### RULE-DSP-002: Antigravity-IDE Light Mode Default & Dynamic Theme Persistence
+1. **Light Mode Authoritative Default**:
+   - The default, primary presentation of all future LCM dashboards, table viewers, and status displays `MUST` be the **Antigravity-IDE-like Light Mode**.
+   - In the absence of an explicit user override stored in `localStorage`, displays `SHALL` initialize in Light Mode.
+2. **Dynamic Light/Dark Theme Support**:
+   - All interactive viewers `MUST` support dynamic Light (default) and Dark theme modes.
+   - The active theme `MUST` synchronize with `localStorage.getItem('lcm_theme')` so that theme preferences persist seamlessly across all tools, tabs, and sessions.
+3. **Instantaneous Theme Switching**:
+   - Theme switching `SHALL` be instantaneous and toggled via standard UI buttons (`☀️ Theme` / `🌙 Theme`) in the application topbar without requiring a page reload.
+
+### RULE-DSP-003: Application Topbar, Control Row Toolbar & Status Rail Pipeline Architecture
+1. **Application Topbar (`.topbar`)**:
+   - Deep slate container (`#132b33`) with gold indicator bottom border (`3px solid #d8a840`).
+   - Integrated context selector / app switcher (e.g. `Foundation`, `App: 1`).
+   - Prominent dynamic tool version pill/badge reflecting the live, authoritative version (`RULE-DSP-016`).
+   - Centered global search bar with embedded magnifying glass icon.
+   - Live synchronization indicator (`.sync-dot` pulsing green).
+   - Top action cluster: Theme toggle, Refresh, Help, and Back navigation.
+2. **Compact Control Row Toolbar (`.control-row`)**:
+   - A single horizontal toolbar dividing controls into clean segmented `.control-group` dividers for Preset, Mode (`Work queue`), Intern filter check, Status dropdown, Scope dropdown, and Sort selector.
+   - Right-aligned Reset button with distinctive red accent (`.reset-button`).
+3. **Status Rail Pipeline Bar (`.status-rail`)**:
+   - Multi-stage horizontal pipeline visualization showing live proposal counts across states:
+     `suggested` $\rightarrow$ `in_progress` $\rightarrow$ `verified` $\rightarrow$ `in_review` $\rightarrow$ `completed` $\rightarrow$ `pushed` (plus filter toggles for `held`, `withdrawn`, `rejected`, `superseded`).
+   - Dynamic active underline and soft accent fill indicating current cohort filter.
+
+### RULE-DSP-004: Table Layout, Two-Row Filtering & Row Selection Highlights
+1. Data tables `MUST` implement a sticky header layout (`position: sticky; top: 0; z-index: 10;`) so table headers remain visible during vertical scrolling.
+2. Row selection checkboxes `MUST` highlight selected rows with a soft accent background and a 3px active left indicator border (`box-shadow: inset 3px 0 0 var(--blue)`).
+3. Two-row header layouts are authorized for high-density tabular explorers, where Row 1 provides column titles and click-to-sort controls, and Row 2 provides column-aligned filter inputs.
+
+### RULE-DSP-005: Vector Iconography Standard (Lucide SVG Integration)
+1. Interactive web dashboards `MUST` leverage **Lucide vector SVG icons** (`<i data-lucide="...">` and `lucide.createIcons()`), replacing legacy raw Unicode emoji characters.
+2. Dashboards `MUST` include local vendor bundling or graceful fallback to ensure crisp rendering when offline or in air-gapped environments.
+3. Action icons (Inspect, Copy, Run, Help, More) `MUST` have a minimum touch/click target of 32px and distinct hover animations.
+
+### RULE-DSP-006: Column-Qualified Negation Search Engine & Live Match Counters
+1. Primary filter inputs `MUST` support tokenized search including column-qualified expressions (`Column:value`, `Column:!value`, `!Column:value`) and general negation tokens (`!exclude`).
+2. All standard table dashboards `MUST` leverage `LcmTableEngine.filterTable()` / `LcmTableEngine.bindSearch()` or implement equivalent column-qualified negation matching.
+3. Every filtered view `MUST` display a live, dynamic counter showing match progress (e.g., `Showing 6 of 24 results`).
+
+### RULE-DSP-007: Headless Print-to-PDF & CSS Paged Media Standard
+1. Tools and reports emitting printable HTML reports, audit documents, or calendars (`RollingCalendar`, table exports) `MUST` adhere to CSS Paged Media standards:
+   - Explicit `@page` rules declaring margins (`margin: 5mm` or `10mm`) and orientation.
+   - Repeating table headers across page splits (`thead { display: table-header-group; }`).
+   - Row break avoidance (`tr, .grid-row { break-inside: avoid; }`).
+2. Headless PDF generation `MUST` be orchestrated via standard headless Edge (`msedge --headless --disable-gpu --run-all-compositor-stages-before-draw --print-to-pdf`) to ensure predictable vector pagination.
+
+### RULE-DSP-008: Interactive Desktop Dispatch Routing
+1. **Definition of Interactive Session (Session 1)**:
+   - On Windows operating systems, the logged-on user's physical display and GUI shell run inside the primary **interactive console session (designated as Session ID 1)**.
+   - Non-interactive services, background task runners, and IDE agent sub-processes often run isolated in headless or background contexts (e.g., Session 0 isolation or detached agent worker runspaces), where spawned GUI processes cannot access the physical desktop or display windows to the operator.
+2. **Mandatory Dispatch Invariant**:
+   - Any CLI script, background agent, or automation utility that builds or triggers an HTML viewer, browser dashboard, diff tool (Beyond Compare), text editor, or native desktop GUI `MUST` route execution through the DO gateway (`LCM_Inventory\DoT\do.exe "<command>"` / `do.cmd`) communicating with the background Session 1 Desktop Daemon on port 9876 (per `RULE-PS-011` and `RULE-ELEV-006`). Legacy `Invoke-InteractiveDesktop.ps1` is permanently retired.
+   - This ensures the process is dispatched into the active user's interactive desktop (Session 1) on the physical monitor.
+3. **Prohibition of Direct Background Spawning**:
+   - Direct `Start-Process` invocations targeting GUI applications from background runner tasks or Session 0 contexts without DO gateway routing are strictly prohibited, as they spawn headless, invisible "ghost" windows that block review workflows.
+4. **Forward-Compatibility: Default Browser vs. IDE Canvas Hosting**:
+   - The presentation layer is currently dispatched to the default external browser window on Session 1 via the DO gateway because current IDE Canvas/Webview integrations exhibit instability and bugs.
+   - However, presentation code and architecture `MUST NOT` preclude transitioning to an integrated **IDE Canvas** once that capability is stabilized.
+   - HTML/CSS/JS presentation artifacts `MUST` remain container-agnostic so they can run either in a standalone browser window or embedded seamlessly within an IDE webview/canvas without code modifications.
+5. **Stale Window Termination & Test Execution Window Hygiene**:
+   - Automated test runs, test suites, and interactive launchers `MUST NOT` leave multiple abandoned windows (browser displays, PowerShell shells, or diff viewers) accumulated across test cycles.
+   - **Pre-Test / Pre-Launch Window Cleanup**: Before entering automated testing or spawning a new session, testing harnesses and dispatchers `MUST` proactively locate and terminate any prior/stale instances of the same display or test shells to eliminate visual clutter and operator confusion.
+   - **Operator Beyond Compare Window Protection**: In accordance with `RULE-REV-012`, pre-test and pre-launch window cleanup `MUST NOT` terminate or kill operator-owned Beyond Compare windows (`_LCM` profile, BCR sessions, or instances opened for manual comparison). Automation may clean up its own disposable browser displays or test consoles, but operator-owned review sessions are strictly exempt from termination.
+   - **Inspection Gating**: Automated test runs `MUST` operate headless or close disposable test windows upon completion. A new display window `SHALL ONLY` be launched if explicit operator visual inspection is intended.
+
+
+### RULE-DSP-009: Standard Desktop Dialog Specification (WPF & Modal UX Parity)
+1. Desktop dialogs built using WPF (`PresentationFramework`) or WinForms `MUST` mirror the visual hierarchy, typography (`Segoe UI Variable` / `Inter`), and border radius tokens of `StandardTableDisplay.css`.
+2. Password and secret entry dialogs `MUST` provide an interactive visibility peek toggle (`Show/Hide`) and clear previews of planned mutation actions.
+3. Modal dialogs `MUST` support `Escape` key dismissal and center on the active cursor's monitor.
+
+### RULE-DSP-010: System Tray Application Lifecycle & Single-Instance Mutex
+1. Windows system tray applications (`NextBootTray`) built with `System.Windows.Forms.NotifyIcon` `MUST`:
+   - Implement single-instance mutex gating to prevent duplicate tray icons.
+   - Ensure clean shell notification area deregistration (`$notifyIcon.Dispose()`) upon process exit.
+   - Execute on dedicated STA threads without blocking caller PowerShell runspaces.
+
+### RULE-DSP-011: Execution Ledger Horizontal Timeline & Bulk Cohort Action Panel
+1. Dashboards managing multi-step workflows `MUST` present a horizontal **Execution Ledger Timeline** (`.timeline` / `.step`) displaying lifecycle phases:
+   $$\text{suggested} \rightarrow \text{in\_progress} \rightarrow \text{verified} \rightarrow \text{in\_review} \rightarrow \text{completed} \rightarrow \text{pushed}$$
+2. Multi-item selection workflows `MUST` provide a **Selection & Bulk Work Cohort Panel** (`.selection-panel`) that validates actions across the entire cohort before offering dispatch triggers.
+
+### RULE-DSP-012: Terminal Console Formatting, ANSI Palette & Progress Atoms
+1. Console automation tools `MUST` employ structured ASCII/ANSI layouts with standardized status tags: `[INFO]`, `[WARN]`, `[ERROR]`, `[ACTION]`, and `[SUMMARY]`.
+2. Long-running tasks `MUST` utilize `LCM_Shared/LcmProgressAtom.psm1` for percentage bars, spinner glyphs, and non-clobbering status updates.
+
+### RULE-DSP-013: Universal Keyboard Shortcuts
+1. Interactive web dashboards `MUST` support standard keyboard navigation:
+   - `F5`: Instant data refresh without page reload.
+   - `Escape`: Close active drawers, modals, and search inputs.
+   - `/` or `Ctrl+F`: Instantly focus the primary search input.
+
+### RULE-DSP-014: High-DPI Scaling & Per-Monitor V2 Resilience
+1. Native Windows GUI utilities (WPF and WinForms) `MUST` declare Per-Monitor DPI V2 awareness to ensure crisp rendering on 4K and multi-monitor scaling setups.
+2. Web UI layouts `MUST` enforce `min-width` safety (minimum 1440px desktop baseline) and prevent text clipping on scaled displays.
+
+### RULE-DSP-015: Static Presentation Template vs. Dynamic Data Payload Separation
+1. Web applications `MUST` strictly separate static presentation templates (`.html`, `.css`, `.js`) from dynamic operational data (`.json`).
+2. HTML viewer files `MUST NOT` embed large static data blobs; data `MUST` be fetched or injected via deterministic REST endpoints or decoupled JSON payload files.
+
+### RULE-DSP-016: Dynamic Tool Version & Runtime Provenance Display Invariant
+1. **Dual Significance Version Parity (Constructing Script + Presentation Template)**:
+   - Every compiled display, web dashboard, sidecar, or viewer constructed from a presentation template `MUST` prominently display the **dual significance provenance**:
+     1. The version of the **constructing script** (author of the ledger artifact at compile time, e.g. `LCM-Show: 10.0.0`).
+     2. The version of the **presentation template** asset (e.g. `Template: 10.0.0`).
+   - Standard format across badges, titles, and provenance headers: `(LCM-Show: vX.Y.Z Template: vA.B.C)`.
+   - Displayed versions `SHALL NOT` omit either axis; both the compiling engine and the presentation template must be identifiable to guarantee full transparency across iterations.
+2. **Standardized Version Formatting & Double-'v' Artifact Prohibition**:
+   - All version representations in UI headers, titles, topbar pills, badges, and subtitles `MUST` follow normalized semantic formatting `v<Major>.<Minor>.<Patch>`.
+   - Duplicate prefix artifacts (such as `10.0.0` or `vvX.Y.Z`) are strictly prohibited across all displays.
+   - Template placeholder tokens (e.g. `{{HUB_VERSION}}`, `{{TOOL_VERSION}}`, `{{SHOW_VERSION}}`, `{{TEMPLATE_VERSION}}`) `MUST` be standardized: constructing tools `MUST` inject normalized strings, and HTML/presentation templates `SHALL NOT` prepend a redundant literal `v` before a version token.
+   - Launchers and compilers `MUST` defensively sanitize template replacements (e.g. normalizing any `v{{...}}` or replacing `vv` occurrences) to guarantee zero artifact defects reach the operator display.
+3. **Prohibition of Stale Static Version Information**:
+   - Presentation templates `SHALL NOT` embed hardcoded, static version numbers, dates, or metadata that can drift out of date when the constructing tool is modified or updated.
+   - Any version pill, topbar badge, header label, or footer text that indicates tool version `MUST` be dynamically populated via the active runtime data contract (`.json`) or injected by the launcher script.
+4. **Traceability & Environment Context**:
+   - Where applicable, displays `SHOULD` complement the dynamic tool version with the constructing tool name, active repository commit SHA, or runtime mode (e.g., `Tool: Show-LcmControl 10.0.0 | Template: 10.0.0 | Baseline: 43a2b1c`) to ensure unambiguous provenance and traceability during operator inspection and review audits.
+
+---
+
 <a id="documentationstandardspolicymd"></a>
-## Rule #14: DocumentationStandardsPolicy.md
+## Rule #19: DocumentationStandardsPolicy.md
 > **Category**: 4. Documentation & Subsystem Architecture | **Canonical Source**: `.agents/rules/DocumentationStandardsPolicy.md`
 
 # File: DocumentationStandardsPolicy.md
@@ -1932,7 +2467,7 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
 ---
 
 <a id="subsystemgovernancepolicymd"></a>
-## Rule #15: SubsystemGovernancePolicy.md
+## Rule #20: SubsystemGovernancePolicy.md
 > **Category**: 4. Documentation & Subsystem Architecture | **Canonical Source**: `.agents/rules/SubsystemGovernancePolicy.md`
 
 # File: SubsystemGovernancePolicy.md
@@ -2017,7 +2552,7 @@ While Subsystems inherit standard LCM **documentation and quality gate rules**, 
 ---
 
 <a id="macro-definitionsmd"></a>
-## Rule #16: macro-definitions.md
+## Rule #21: macro-definitions.md
 > **Category**: 4. Documentation & Subsystem Architecture | **Canonical Source**: `.agents/rules/macro-definitions.md`
 
 # File: macro-definitions.md
@@ -2422,7 +2957,7 @@ MACRO: ar
 ---
 
 <a id="workspace-agentsmd-directive"></a>
-## Rule #17: Root AGENTS.md Directive
+## Rule #22: Root AGENTS.md Directive
 > **Canonical Source**: `AGENTS.md` (Root Workspace Controller)
 
 # Lifecycle Model (LCM) Multi-Repository Governance
@@ -2491,7 +3026,7 @@ All 21 canonical governance policies are organized into three functional tiers u
 ---
 
 <a id="workspace-geminimd-directive"></a>
-## Rule #18: Root GEMINI.md Directive
+## Rule #23: Root GEMINI.md Directive
 > **Canonical Source**: `GEMINI.md` (Gemini Directive)
 
 <!-- Governed by root LCM standard: D:\Git_Repositories\AGENTS.md -->

@@ -13,9 +13,9 @@ Date: 2026-11-17 15:29:34
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-10 13:55:46
-- **Status**: Quiescent (GoodNight completed at 2026-12-10 13:55:46)
+- **Status**: Active (resumed at 2026-12-12 18:34:40; last GoodNight 2026-12-10 13:55:46)
 - **GoodNight Timestamp**: 2026-12-10 13:55:46
-- **Resumption Timestamp**: 2026-12-10 10:07:31
+- **Resumption Timestamp**: 2026-12-12 18:34:40
 - **LCM Version**: 10.7.4 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (git, read 2026-11-17 15:29):
@@ -42,9 +42,9 @@ Date: 2026-11-17 15:29:34
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-10 13:54:31)
-- **Session ID**: chat of 2026-12-10 (GoodMorning 10:07:31, closed 13:54:31); previous `9b237708-f323-4021-b140-eba1d5828fe9`
-- **Last Activity**: 2026-12-10 13:54:31
+- **Status**: Active
+- **Session ID**: chat of 2026-12-12 (GoodMorning 2026-12-12 18:35:14); previous: chat of 2026-12-10
+- **Last Activity**: 2026-12-12 18:35:14
 - **Current Task**: Session 2026-12-10 closed. CRP-358 live test run 5 passed (steps 4-9; step 8 covered by the real push of 2026-12-09 23:23:53; Walkthrough rendered); remarks L1 (Tool Explorer subsystem drop-down inert) and L2 (Maintenance shows no execution output) added to CRP-390. CRP-398 Gate 1 questions answered (App catalog in CRP-398; templates in LCM_Inventory docs/DataDesign-Proposals/blobs/templates; order question void: BUG-364 matrix decided 2026-11-19); T1 rewritten: the rules in place are the truth, lifecycle tables generated from the ProposalReviewFlowPolicy table, transition window never blocks the carrying CRP, COMPLETE refuses the commit on a mismatch, Maintenance gets the same check as a read-only report. CRP-339 stale matrix item marked DONE. CRP-397 work list: BCR runs at any time with or without an item, bare number accepted, lifecycle-state refusal removed.
 - **Next Step**: Operator reviews CRP-398 Specification in BC (`bcr 398`, or `bcr CRP-398` while the ID check still refuses bare numbers), then `do CRP-398` / `Proceed` / changes. Afterwards: design "local disk first, git advisory"; CRP-339 one rule set; D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CDR/AR rename, CRP-339) -> CRP-372 -> CRP-373.
 - **Open Operator Decisions**: CRP-398 Gate 1 acceptance (do / Proceed / changes). Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).

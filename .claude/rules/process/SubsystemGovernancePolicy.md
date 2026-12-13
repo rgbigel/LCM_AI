@@ -3,9 +3,9 @@
 Module: .claude/rules/process/SubsystemGovernancePolicy.md  
 Purpose: Claude adapter projection of SubsystemGovernancePolicy (subsystem classification, subsystem inventories, hardware interlocks, JIT authentication, log segregation, update gate, registry non-mutation, LCM_Inventory exclusivity).  
 Path: LCM_AI/.claude/rules/process/SubsystemGovernancePolicy.md  
-Source: .agents/rules/SubsystemGovernancePolicy.md v10.2.0 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted)  
+Source: .agents/rules/SubsystemGovernancePolicy.md v10.8.0 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.6.4  
+Version: 10.8.4  
 Status: Draft  
 Date: 2026-11-14 22:07:25
 

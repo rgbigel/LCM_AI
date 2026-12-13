@@ -3,7 +3,7 @@ Module: .claude/hooks/invoke_claude_eol_hook.py
 Purpose: Claude Code PostToolUse hook (Write|Edit): applies the LCM line-ending policy to the file just written.
 Path: LCM_AI/.claude/hooks/invoke_claude_eol_hook.py
 Authors: Rolf, Claude (Anthropic)
-Version: 10.7.4
+Version: 10.8.4
 Date: 2026-11-19
 Implementation Choices (BUG-365): replaces Invoke-ClaudeCrlfHook.ps1; the policy itself lives only in
   LCM_Inventory/tools/Repair-LcmLineEndings.py (LF, CRLF for Windows-native types), found by walking up from this

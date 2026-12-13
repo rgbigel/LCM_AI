@@ -3,11 +3,11 @@
 Module: .claude/rules/quality/DocumentationStandardsPolicy.md  
 Purpose: Claude adapter projection of DocumentationStandardsPolicy (tripartite docs, audience scoping, DOX headers, install runbooks, versioning, retention, App slicing, preservation, timestamps, rationale, data design).  
 Path: LCM_AI/.claude/rules/quality/DocumentationStandardsPolicy.md  
-Source: .agents/rules/DocumentationStandardsPolicy.md v10.3.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-400 + BUG-403 (uncommitted)  
+Source: .agents/rules/DocumentationStandardsPolicy.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-400 + BUG-403 + CRP-405 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.6.6  
+Version: 10.8.7  
 Status: Draft  
-Date: 2026-12-12 19:34:08
+Date: 2026-12-13 16:39:31
 
 ---
 
@@ -16,7 +16,7 @@ Date: 2026-12-12 19:34:08
 - **RULE-DOC-003** General docs begin with the DOX header (`# Title`, Module, Purpose, Path, Authors, Version `M.Y.Z`, Status, Date). Rule files: lines 1-5 YAML frontmatter (`name`, `description`, `globs`), then the DOX header. [Claude] Every file Claude produces carries a DOX header (WORKPLAN D-03). (Rule files deviating: FINDINGS F-33.)
 - **RULE-DOC-003.1** Proposal/specification contracts follow GoalFirstDesignPolicy; docs keep traceability to the accepted Gate 0 target; the binding core invariant "Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity" applies.
 - **RULE-DOC-004** Repos that deploy payloads keep `install/Installation.md` (7 phases: prerequisites, layout, preflight, deployment, verification, servicing, rollback/uninstall); complex installs may use numbered sub-documents; no `README.md` in `install/`; foreign repos only as prerequisite assertions.
-- **RULE-DOC-005** A new major version (`+1.0.0`) resets minor and patch to 0 for all modules, specs, scripts and manifests (`NewVersion = M.0.0`, e.g. 10.2.5 -> 11.0.0; per RULE-REV-007); release `+0.1.0` keeps the patch level; GoodNight push `+0.0.1` only for changed components. Global baseline references (`.vscode/settings.json`, `.github/agents/Config.json`, agent profiles, DOX headers) point to the active baseline (outside the LCM core in the form of RULE-DOC-013); common governance lives in `.agents/rules/`, subsystem specifics in repository `docs/`.
+- **RULE-DOC-005** A new major version (`+1.0.0`) resets minor and patch to 0 for all modules, specs, scripts and manifests (`NewVersion = M.0.0`, e.g. 10.2.5 -> 11.0.0; per RULE-REV-007); release `+0.1.0` moves every LCM core component to `M.m+1.0` (patch reset); commit `+0.0.1` only for changed components, never a change of the method version `M.m` (CRP-405, RULE-REV-007). Global baseline references (`.vscode/settings.json`, `.github/agents/Config.json`, agent profiles, DOX headers) point to the active baseline (outside the LCM core in the form of RULE-DOC-013); common governance lives in `.agents/rules/`, subsystem specifics in repository `docs/`.
 - **RULE-DOC-006** At major release M flush transient logs, scratch and `Deletions/` older than M-2; never prune permanent evolution history (`{nn}_{Era}-Evolution/`, `{nn}_{Subject}_{MilestoneType}.md`, `Classification: permanent-evolution-history`).
 - **RULE-DOC-007** Optional `App: #` slicing with consistent sections across all three docs; split layout `docs/App#<N>-<Slug>/` directly under `docs/`; index table in root Architecture; Constituent Manifest Table per App; `App:` header annotation; `data/catalog/apps.json`; cross-App only via registered contracts (`data/catalog/contracts.json`); submodules are an App form; consolidation only by operator decision.
 - **RULE-DOC-008** No spec/architecture document may be replaced, condensed or lose sections without operator approval; outdated content is updated in place with a status line; removals of more than a few lines are proposed first and named in the commit message; superseded content stays reachable.

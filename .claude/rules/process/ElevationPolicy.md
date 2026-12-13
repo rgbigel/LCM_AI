@@ -3,9 +3,9 @@
 Module: .claude/rules/process/ElevationPolicy.md  
 Purpose: Claude adapter projection of ElevationPolicy (elevation metadata, guarded self-elevation, anti-drift, elevated tests, console persistence, privilege-aware routing, admin dependency disclosure).  
 Path: LCM_AI/.claude/rules/process/ElevationPolicy.md  
-Source: .agents/rules/ElevationPolicy.md v10.2.0 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted)  
+Source: .agents/rules/ElevationPolicy.md v10.8.0 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.6.4  
+Version: 10.8.4  
 Status: Draft  
 Date: 2026-11-14 22:07:25
 

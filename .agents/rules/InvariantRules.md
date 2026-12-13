@@ -9,9 +9,9 @@ Module: InvariantRules
 Purpose: Authoritative invariant rules for workspace behavior, encoding, determinism, language deference, and generation.  
 Path: .agents/rules/InvariantRules.md  
 Authors: Rolf  
-Version: 10.3.1  
+Version: 10.8.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-19 11:44:09
+Date: 2026-12-13 16:36:56
 
 ---
 
@@ -55,8 +55,8 @@ Date: 2026-11-19 11:44:09
 - **universal-header-modification-timestamp-invariant**: Under all circumstances, whenever ANY governed file—whether source code (`*.ps1`, `*.psm1`, `*.py`, `*.go`, `*.js`, `*.cmd`, `*.bat`), configuration (`*.json`, `*.yaml`), or documentation (`*.md`, `*.html`)—is created, revised, or modified, any header date/timestamp metadata field (`Date:`, `LastModified:`, `meta.date`, etc.) `MUST` be updated to the current date or timestamp (`YYYY-MM-DD HH:mm:ss` for specifications/policies, `YYYY-MM-DD` for code/script headers). Leaving stale timestamps upon modifying any asset is strictly prohibited across the entire workspace.
 - **single-commit-version-increment-invariant**: Whenever a component (script, module, document, or configuration file) is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the entire editing cycle leading up to its associated `git commit` (strictly bound to commit, not `push`). Intermediate edits, turns, or iterations prior to committing `MUST NOT` repeatedly increment the version number. Standard SemVer arithmetic applies:
   - Version Bump (Major: `+1.0.0`): Resets the second and third digits to `0` across all repository components (e.g. `10.2.5` → `11.0.0`).
-  - Release Bump (Minor: `+0.1.0`): Applied at formal release boundaries. Release rules **DO NOT** reset the patch digit to `0`; the last digit follows component change state only.
-  - GoodNight Push / Commit (Patch: `+0.0.1`): Applied on commit completion strictly for components that physically changed; unchanged components keep their existing patch digit. Clean state is required at release, not at GoodNight pushes.
+  - Release Bump (Minor: `+0.1.0`): Applied at formal release boundaries; every component of the LCM core becomes `M.m+1.0` (the release resets the patch digit to `0`, CRP-405).
+  - Commit (Patch: `+0.0.1`): Applied on commit completion strictly for components that physically changed, tools included; unchanged components keep their existing patch digit; a patch increment never changes the LCM method version `M.m` (`RULE-REV-007` item 1). Clean state is required at release, not at GoodNight pushes.
 
 ---
 

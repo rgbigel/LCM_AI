@@ -9,9 +9,9 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.3.2  
+Version: 10.8.3  
 Status: Authoritative Policy  
-Date: 2026-12-12 19:34:08
+Date: 2026-12-13 16:36:56
 
 ---
 
@@ -89,9 +89,9 @@ Every LCM-governed repository that deploys or installs operational payloads `MUS
 ### RULE-DOC-005: LCM Major Version Alignment Invariant (`M.Y.Z`)
 Whenever a new major LCM version $M$ (e.g. advancing from `9.x.x` to `10.0.0`) is established and pushed:
 1. **Major Parity & Standard SemVer Reset**: In accordance with `RULE-REV-007` and standard SemVer arithmetic, advancing to a new major version ($+1.0.0$) resets minor ($Y$) and patch ($Z$) digits to `0` across all contained modules, specification documents, scripts, and configuration manifests ($10.2.5 \rightarrow 11.0.0$).
-2. **Release & Push Arithmetic**:
-   - **Minor Release Bumps**: Release increments ($+0.1.0$) increment the minor version while preserving the current patch level.
-   - **GoodNight Push Bumps**: Automated GoodNight push increments ($+0.0.1$) apply strictly to components that actually changed.
+2. **Release & Commit Arithmetic** (CRP-405): The LCM method version is `M.m` (`RULE-REV-007` item 1); every component of the LCM core declares `M.m.p`.
+   - **Minor Release Bumps**: Release increments ($+0.1.0$) move every component to `M.m+1.0`; the release resets the patch digit to `0`.
+   - **Commit Bumps**: Patch increments ($+0.0.1$) apply strictly to components that actually changed, once per commit cycle; they never change `M.m`.
 3. **Transformation Formula**: If a module or spec has version $X.Y.Z$ and the new LCM major version is $M$, the new version becomes:
    $$\text{NewVersion} = M.0.0$$
    *(Example: A module or spec at version `10.2.5` when major version 11 is established becomes `11.0.0`).*

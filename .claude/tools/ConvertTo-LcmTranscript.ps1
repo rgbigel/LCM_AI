@@ -7,7 +7,7 @@
   Purpose: Claude host transcript provider for the shared LCM session analysis (AnalyzeFailures / ShowFailureAnalysis); closes the missing host transcript provider of FINDINGS F-31 for Claude.
   Path: LCM_AI/.claude/tools/ConvertTo-LcmTranscript.ps1
   Authors: Rolf, Claude (Anthropic)
-  Version: 10.6.4
+  Version: 10.8.4
   Status: Draft
   Date: 2026-11-15
 

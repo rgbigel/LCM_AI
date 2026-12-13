@@ -2,9 +2,9 @@
 
 ModulePath: docs/Requirements.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.5
+Version: 10.8.6
 Status: Authoritative Requirements  
-Date: 2026-12-13 16:05:29
+Date: 2026-12-13 16:43:03
 
 ---
 
@@ -18,12 +18,14 @@ An operation or repository is LCM-conformant only when:
 - System prerequisites are verified and active.
 - Required verification evidence is captured and preserved.
 
-At governed commit time, the LCM_AI package version MUST equal the maximum
-semantic version in its owned component metadata, including `.agents/rules`.
-README and the authoritative Architecture, Requirements, and Implementation
-headers MUST agree. Validation MUST inspect staged content, exclude historical
-and third-party evidence, and block mismatches before commit authorization.
-Component minor and patch versions MUST NOT be flattened to the package version.
+The LCM method version is `M.m` (major.minor), held in `.agents/version.json`
+(CRP-405). At governed commit time every versioned component of the LCM core
+repositories MUST declare `M.m.p` with the current `M.m`; the patch digit `p` is
+the component's own and MUST NOT be flattened. A commit raises `p` only for the
+changed components; only a release (`+0.1.0`, patch reset) or a major version
+(`+1.0.0`) changes `M.m`. Validation MUST inspect staged content, exclude
+historical, administrative and third-party evidence, and block mismatches before
+commit authorization.
 
 ---
 

@@ -3,9 +3,9 @@
 Module: .claude/rules/quality/MethodEfficiencyPolicy.md  
 Purpose: Claude adapter projection of MethodEfficiencyPolicy (mechanical artifacts, zero test cascades, DOIT velocity, gate short-circuiting, search dispatch, tool discovery, anti-code-reading, path safety, diagnostic triage).  
 Path: LCM_AI/.claude/rules/quality/MethodEfficiencyPolicy.md  
-Source: .agents/rules/MethodEfficiencyPolicy.md v10.2.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-349 + BUG-395 (uncommitted)  
+Source: .agents/rules/MethodEfficiencyPolicy.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-349 + BUG-395 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.6.4  
+Version: 10.8.4  
 Status: Draft  
 Date: 2026-12-09 17:58:12
 

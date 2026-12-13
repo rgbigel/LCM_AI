@@ -4,9 +4,9 @@ Module: .claude/translation/CANONICAL_HASHES.md
 Purpose: SHA-256 (first 16 hex) of every canonical rule file at the last Claude convergence; lets the next convergence detect changed files even when the canonical rules are not committed.  
 Path: LCM_AI/.claude/translation/CANONICAL_HASHES.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.6.5  
+Version: 10.8.5  
 Status: Draft  
-Date: 2026-12-12 20:17:04
+Date: 2026-12-13 16:40:32
 
 ---
 
@@ -27,24 +27,24 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 
 | File | SHA-256 (16) |
 |:---|:---|
-| AnalysisGovernancePolicy.md | 72EADF3AA9485C12 |
-| CMDRules.md | C3855C7AFC732DDE |
-| DecisionCascadeGovernancePolicy.md | D844258138122F0C |
-| DisplayStandardsPolicy.md | 4E9A49502F952C9D |
-| DocumentationStandardsPolicy.md | 5EF773FC87BD461F |
-| ElevationPolicy.md | C521B59D6958D5E9 |
-| GoalFirstDesignPolicy.md | 409783165CD08732 |
-| GoRules.md | 184B83D0221D14C5 |
-| InvariantRules.md | CB73E83CB85C43D8 |
-| JsonRules.md | C6FE3EFA24E66B1B |
-| LanguagePolicy.md | E930C637A087794E |
-| macro-definitions.md | 4F234F3A95B10085 |
-| MethodEfficiencyPolicy.md | E512C93A971F342E |
-| PowerShellRules.md | 96CE02C6E941DBE1 |
-| PowerShellStandardsPolicy.md | 3378E44422E3B192 |
-| ProposalReviewFlowPolicy.md | 99100811587BDD9A |
-| PythonRules.md | 3E32C3CB2977B924 |
-| RepositoryContextPolicy.md | 334C043DFD50BBBA |
-| ReviewCommitGovernancePolicy.md | F84100CA9E5BF60A |
-| RuleAuthority.md | D7EC2A3B607A8EEC |
-| SubsystemGovernancePolicy.md | F8E7035D21978D7F |
+| AnalysisGovernancePolicy.md | 69DC08233292F1F3 |
+| CMDRules.md | CB1D400510BA8424 |
+| DecisionCascadeGovernancePolicy.md | 7F407665BFCA67E9 |
+| DisplayStandardsPolicy.md | 197347B5B3348CE0 |
+| DocumentationStandardsPolicy.md | 4AF485468B15C54E |
+| ElevationPolicy.md | 7259B6E4B7C3596C |
+| GoalFirstDesignPolicy.md | 01A3122D94E28F34 |
+| GoRules.md | CBFCA44FBAA4586E |
+| InvariantRules.md | 741EF7E4FBD95DE5 |
+| JsonRules.md | B482EE3D0369CBCC |
+| LanguagePolicy.md | 0C16A1EF3E42997E |
+| macro-definitions.md | 766C419B6546F9AD |
+| MethodEfficiencyPolicy.md | 51342F107BC1B5E5 |
+| PowerShellRules.md | 18C2A8984B1636D3 |
+| PowerShellStandardsPolicy.md | 3458E84E4CE1483A |
+| ProposalReviewFlowPolicy.md | 2081A694DE5A0292 |
+| PythonRules.md | DE8ECBE5BB8977B0 |
+| RepositoryContextPolicy.md | 02ACE2D2DEB7E06A |
+| ReviewCommitGovernancePolicy.md | 75A1CD1CC699751A |
+| RuleAuthority.md | 4323A7B60E80B0B0 |
+| SubsystemGovernancePolicy.md | 1CD20B1BBA647336 |

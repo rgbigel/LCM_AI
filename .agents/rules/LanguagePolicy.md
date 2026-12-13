@@ -9,7 +9,7 @@ Module: LanguagePolicy
 Purpose: Authoritative rule enforcing English language usage across all workspace documentation, file names, and code.  
 Path: .agents/rules/LanguagePolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.3.0  
+Version: 10.8.0  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-14 21:40:00  
 

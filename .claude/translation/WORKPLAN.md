@@ -4,7 +4,7 @@ Module: .claude/translation/WORKPLAN.md
 Purpose: Durable record of the agreed task, layout, operator decisions and open questions for the Claude adaptation of the LCM rules; read at the start of every Claude session.  
 Path: LCM_AI/.claude/translation/WORKPLAN.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.6.5  
+Version: 10.8.5  
 Status: Draft  
 Date: 2026-12-10 13:54:31
 

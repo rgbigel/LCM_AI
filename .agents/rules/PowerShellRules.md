@@ -14,7 +14,7 @@ Module: PowerShellRules
 Purpose: Authoritative rules for PowerShell script generation and normalization.  
 Path: .agents/rules/PowerShellRules.md  
 Authors: Rolf  
-Version: 10.2.2  
+Version: 10.8.2  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-19 11:44:09  
 Changelog:  

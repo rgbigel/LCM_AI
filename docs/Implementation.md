@@ -2,9 +2,9 @@
 
 ModulePath: docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.5
+Version: 10.8.6
 Status: Authoritative Implementation  
-Date: 2026-12-13 15:59:53  
+Date: 2026-12-13 16:43:03  
 
 ---
 
@@ -13,14 +13,17 @@ Date: 2026-12-13 15:59:53
 Under LCM 10.0.1, the governance and execution tooling is organized into functional categories across [`LCM_AI`](file:///D:/Git_Repositories/LCM_AI) (Governance Authority & Baseline Source) and [`LCM_Inventory`](file:///D:/Git_Repositories/LCM_Inventory) (Configuration Management Engine).
 
 At governed commit time, `Submit-ReviewResult.ps1` and `Test-ReviewCommitGate.ps1`
-validate the Git index with `LcmPackageVersion.psm1`. The package version in
-README and the three authoritative specifications must equal the maximum
-semantic version in owned component metadata, including `.agents/rules`.
-The scan excludes historical logs, proposals, retained analysis, generated rule
-exports, data, and scaffold templates. Only metadata fields within the first
-30 lines participate; version mentions in prose are not release metadata.
-A mismatch blocks the commit and identifies the required version; metadata must
-be corrected before renewed review, never silently rewritten after acceptance.
+validate the Git index of every LCM core repository (`LCM_AI`, `LCM_Inventory`,
+`LCM_Shared`, `LCM_Supervision`, `LCM_Tools`) with `LcmPackageVersion.psm1`
+(CRP-405): every component metadata line must declare `M.m.p` with the LCM method
+version `M.m` from `.agents/version.json` (now `10.8`); the patch digit is the
+component's own. The scan excludes historical logs, proposals, retained analysis,
+generated rule exports, data, scaffold templates, the authority file, the session
+state `.agents/ACTIVE_SESSION.md` and top-level JSON format versions. Only metadata
+fields within the first 30 lines participate; version mentions in prose are not
+release metadata; a SemVer suffix (`10.8.0-DEPRECATED`) is accepted. A mismatch
+blocks the commit and lists the components outside `M.m`; metadata must be
+corrected before renewed review, never silently rewritten after acceptance.
 
 ### A. PowerShell CLI Tools
 

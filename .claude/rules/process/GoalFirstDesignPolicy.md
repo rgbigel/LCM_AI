@@ -3,9 +3,9 @@
 Module: .claude/rules/process/GoalFirstDesignPolicy.md  
 Purpose: Claude adapter projection of GoalFirstDesignPolicy (target state, Gate 0 Contract, discrepancy-led refinement, traceability, safeguard preservation) and its binding to Claude plan mode.  
 Path: LCM_AI/.claude/rules/process/GoalFirstDesignPolicy.md  
-Source: .agents/rules/GoalFirstDesignPolicy.md v10.2.1 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted)  
+Source: .agents/rules/GoalFirstDesignPolicy.md v10.8.1 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.6.4  
+Version: 10.8.4  
 Status: Draft  
 Date: 2026-11-14 22:07:25
 

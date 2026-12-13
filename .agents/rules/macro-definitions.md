@@ -9,7 +9,7 @@ Module: macro-definitions
 Purpose: Defines operator and agent command macros, bare-word syntax standards, execution routing, and parameter mappings across the workspace.  
 Path: .agents/rules/macro-definitions.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.3.3  
+Version: 10.8.3  
 Status: Authoritative Invariant Rule  
 Date: 2026-12-12 19:07:36  
 

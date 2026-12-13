@@ -2,7 +2,7 @@
   "meta": {
     "module": "tasks.json",
     "path": "LCM_AI/.vscode/tasks.json (served at the workspace root and in other repositories through .vscode junctions, BUG-404)",
-    "version": "10.8.4",
+    "version": "10.8.5",
     "date": "2026-12-13",
     "note": "Every task finds its target from the folder it runs in (workspace root or a single repository) and skips quietly when the target is absent."
   },

@@ -4,7 +4,7 @@ Module: LCM-Onboarding-Architecture.md
 Purpose: Architectural specification for the modular 4-Phase Lifecycle Model (LCM) Repository Onboarding & Update Engine.
 Path: D:/Git_Repositories/LCM_AI/docs/LCM-Onboarding-Architecture.md
 Authors: Rolf, LCM_AI Engine
-Version: 10.8.4
+Version: 10.8.5
 Changelog:
 - 2026-12-13: BUG-404: LCM_AI dot-folders reach other repositories only as directory junctions (`.git` and `.github` stay repository-own); the scaffold no longer instantiates `.vscode` or `.githooks`.
 - 2026-10-13: Codified 4-state LCM_AI lifecycle, LCM repository inventory, and Update mode.

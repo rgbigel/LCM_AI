@@ -12,9 +12,9 @@ Date: 2026-11-17 15:29:34
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-12 20:27:39
-- **Status**: Active (resumed at 2026-12-13 15:13:39; last GoodNight 2026-12-12 20:27:39)
-- **GoodNight Timestamp**: 2026-12-12 20:27:39
+- **Last Updated**: 2026-12-13 17:47:41
+- **Status**: Quiescent (GoodNight completed at 2026-12-13 17:47:41)
+- **GoodNight Timestamp**: 2026-12-13 17:47:41
 - **Resumption Timestamp**: 2026-12-13 15:13:39
 - **LCM Version**: 10.7.4 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,14 +42,18 @@ Date: 2026-11-17 15:29:34
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-13 (GoodMorning 15:13:39); previous: chat of 2026-12-12 (closed 2026-12-12 20:26:13)
-- **Last Activity**: 2026-12-13 17:28:04
-- **Current Task**: BUG-404 (root .venv and .vscode are junctions into LCM_AI; .vscode content reconciled) verified 2026-12-13, at Gate 2 (bcr 404). Session 2026-12-12 closed. CRP-339 Rule_Analysis (Gemini review) verified and corrected into the real bundle (01-03). BUG-401 (Google Drive mirror equals workspace; rule export of all 21 files; rev. 1 best-effort deletion, rev. 2 ReadOnly) and BUG-402 (today's Macrium image from disk; mount child output kept out of the BCR result) completed and pushed / completed. BUG-403 (main documentation follows every commit): `tools/lcm_doc_check.py` audit + COMPLETE gate, RULE-DOC-011 (5), documentation of all five governed repositories brought in line with the code (audit 0 discrepancies), completed. CRP-397 (BCR baseline choice): redesigned to the operator's decisions - identity = last cm_activity.log entry inside the image, pin until -Unpin (lost pin remounts a known image), side-by-side mounts, tools never dismount, catalog `LCM_Inventory/bcr_baselines.json` (current situation only); docs, RULE-REV-012 (3), BCR macro; verified, its changes committed as WIP with BUG-401/403.
-- **Next Step**: CRP-397 Gate 2 (`bcr 397`) with operator live tests: `bcr -Image <yesterday>` mounts a second baseline and pins it; `Start-MacriumDailyBackup -Mount` while pinned keeps the pin; `bcr -ListBaselines` after a mount outside LCM shows it with its state; restart then `bcr` remounts the pinned image. Then CRP-398 Gate 1 review (`bcr 398`); D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CDR/AR rename, CRP-339) -> CRP-372 -> CRP-373.
+- **Status**: Closed (2026-12-13 17:47:12)
+- **Session ID**: chat of 2026-12-13 (GoodMorning 15:13:39, closed 2026-12-13 17:47:12); previous: chat of 2026-12-12
+- **Last Activity**: 2026-12-13 17:47:12
+- **Current Task**: Session 2026-12-13 closed. Pushed (PUBLISH 17:45): BUG-404 (every LCM_AI dot-folder elsewhere only as a junction; .git/.github repository-own; root .venv/.vscode junctions; .vscode reconciled; scaffold without .vscode/.githooks), CRP-405 (LCM method version major.minor 10.8; patch digit per component, release resets it; rules REV-007/DOC-005/invariant; version gate over all five LCM core repositories; 362 headers aligned), CRP-406 (governed commits take the disk state, -StagedOnly retired; .vscode root-relative with the task launcher Invoke-LcmTask.ps1), CRP-397 (BCR baseline choice). CRP-339 rule material updated; CRP-253/CRP-371 got the sandbox remark and the Macrium finding (junctions in a mounted image keep their D: target; the mount refuses creating junctions). BCR baseline pinned to G: (image 07-07, identity 2026-12-10 13:55:55).
+- **Next Step**: CRP-398 Gate 1 review (do / Proceed / changes); then D-44 order: CRP-371 step 2 (repair sweep, now with the .vscode part done) -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CDR/AR rename, CRP-339 incl. the BUG-404 dot-folder principle) -> CRP-372 -> CRP-373; CRP-253 sandbox design (Macrium mount cannot re-point junctions).
 - **Open Operator Decisions**: CRP-398 Gate 1 acceptance (do / Proceed / changes). Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-13) BCR pin on G: stays until `bcr -Unpin`; the push skipped the BCR scratch cleanup because the review window was open.
+  - (2026-12-13) ShowFailureAnalysis test expects template v10.0.1 (failed before at v10.2.1, now v10.8.1): stale expectation like FailureModeAnalysis 2.
+  - (2026-12-13) The root repository tracks LCM_Tools/docs/{Architecture,Implementation,Requirements}.md and LCM_Tools/tools/Sync-LCMResearchSnapshot.ps1 (changed in both repositories); Submit-ReviewResult.ps1 declares its version at line 61, outside the 30-line window of the version gate.
+  - (2026-12-13) BUG-404 commits in BackgroundModifier, BGMSAMVInv, BootEntryManager, OutlookVBAConversion are local only (non-core repositories held by default, BUG-389).
   - (2026-12-13) COMPLETE with cross-repository obligations of non-governed repositories: Complete-Review.ps1 resolves the obligations only after all commits, so the root commit is refused while they are open (BUG-404 needed manual Complete-LcmCrossRepositoryReviewObligation).
   - (2026-12-12) ProposalCompletion test "commits only the remaining repositories of a completed item" (CRP-346 R1) fails, identically with the committed Complete-Review.ps1 (pre-existing; no requirement checked yet).
   - (2026-12-12) `LCM_Tools/tools/Test-PowerShellHklmState.ps1` carries the header of `Set-MachineWideExecutionPolicy.ps1` (documented as found in LCM_Tools Implementation, not fixed).

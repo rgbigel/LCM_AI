@@ -2,9 +2,9 @@
 
 ModulePath: docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.6
+Version: 10.8.7
 Status: Authoritative Implementation  
-Date: 2026-12-13 16:43:03  
+Date: 2026-12-13 17:26:48  
 
 ---
 
@@ -212,7 +212,7 @@ they do not replace authoritative NTFS reads or imply deployed adapters.
 
 ## 3. Setup Python for Google Antigravity
 
-Google Antigravity provides agentic AI pair programming capabilities. The Python virtual environment lives physically in `LCM_AI/.venv` (git-ignored); the workspace root `.venv` is an NTFS directory junction to it, so `.venv\Scripts\python.exe` below the workspace root stays the interpreter path (BUG-404). The workspace IDE settings follow the same pattern: `LCM_AI/.vscode/` (`settings.json`, `tasks.json`, tracked by LCM_AI) is served at the root through the junction `.vscode`; only the workspace root is a VS Code workspace folder, so `${workspaceFolder}` in the tasks is the workspace root. A new setup creates the environment in `LCM_AI` and links it with `mklink /J .venv LCM_AI\.venv`.
+Google Antigravity provides agentic AI pair programming capabilities. The Python virtual environment lives physically in `LCM_AI/.venv` (git-ignored); the workspace root `.venv` is an NTFS directory junction to it, so `.venv\Scripts\python.exe` below the workspace root stays the interpreter path (BUG-404). The workspace IDE settings follow the same pattern: `LCM_AI/.vscode/` (`settings.json`, `tasks.json`, tracked by LCM_AI) is served at the root through the junction `.vscode`; only the workspace root is a VS Code workspace folder, so `${workspaceFolder}` in the tasks is the workspace root. In-root paths in `.vscode` are relative (CRP-406, CRP-371): `settings.json` uses `${workspaceFolder}`, and the tasks name LCM tools only - `.vscode/Invoke-LcmTask.ps1` finds the git root at run time (nearest folder upwards holding `LCM_Inventory`) and runs `LCM_Inventory/tools/<Tool>.ps1` or a repository's `tools/Test-RepoReadiness.ps1`, so a moved or mounted git root needs no text change in `.vscode`. A new setup creates the environment in `LCM_AI` and links it with `mklink /J .venv LCM_AI\.venv`.
 
 ### Setup Instructions
 

@@ -2,9 +2,9 @@
   "meta": {
     "module": "tasks.json",
     "path": "LCM_AI/.vscode/tasks.json (served at the workspace root and in other repositories through .vscode junctions, BUG-404)",
-    "version": "10.8.5",
+    "version": "10.8.6",
     "date": "2026-12-13",
-    "note": "Every task finds its target from the folder it runs in (workspace root or a single repository) and skips quietly when the target is absent."
+    "note": "Tasks name LCM tools only; .vscode/Invoke-LcmTask.ps1 resolves the git root at run time (CRP-406, CRP-371) and skips quietly when the target is absent."
   },
   "version": "2.0.0",
   "tasks": [
@@ -12,11 +12,7 @@
       "label": "Initialize ADMINMODE",
       "type": "process",
       "command": "pwsh",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "$t = Join-Path '${workspaceFolder}' 'LCM_Inventory/tools/Initialize-AdminMode.ps1'; if (-not (Test-Path $t)) { $t = Join-Path '${workspaceFolder}' '../LCM_Inventory/tools/Initialize-AdminMode.ps1' }; if (Test-Path $t) { & $t } else { Write-Output 'Initialize ADMINMODE skipped: LCM_Inventory not found from this folder' }"
-      ],
+      "args": ["-NoProfile", "-File", "${workspaceFolder}/.vscode/Invoke-LcmTask.ps1", "-Tool", "Initialize-AdminMode", "-Folder", "${workspaceFolder}"],
       "presentation": {
         "reveal": "never",
         "panel": "dedicated",
@@ -43,13 +39,7 @@
       "label": "LCM: Run Decision Gate (LEV with Fallback)",
       "type": "process",
       "command": "pwsh",
-      "args": [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-Command",
-        "$t = Join-Path '${workspaceFolder}' 'LCM_Inventory/tools/Invoke-LcmDecisionGate.ps1'; if (-not (Test-Path $t)) { $t = Join-Path '${workspaceFolder}' '../LCM_Inventory/tools/Invoke-LcmDecisionGate.ps1' }; if (Test-Path $t) { & $t -DiagnosticOnFailure } else { Write-Output 'Decision gate skipped: LCM_Inventory not found from this folder' }"
-      ],
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/.vscode/Invoke-LcmTask.ps1", "-Tool", "Invoke-LcmDecisionGate", "-Folder", "${workspaceFolder}", "-DiagnosticOnFailure"],
       "presentation": {
         "reveal": "always",
         "panel": "new"
@@ -60,13 +50,7 @@
       "label": "LCM: Test Repository Readiness",
       "type": "process",
       "command": "pwsh",
-      "args": [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-Command",
-        "$d = if (Test-Path (Join-Path '${workspaceFolder}' 'tools/Test-RepoReadiness.ps1')) { '${workspaceFolder}' } else { Join-Path '${workspaceFolder}' '${input:readinessRepository}' }; $t = Join-Path $d 'tools/Test-RepoReadiness.ps1'; if (Test-Path $t) { Set-Location $d; & $t } else { Write-Output ('Readiness skipped: no tools/Test-RepoReadiness.ps1 in ' + $d) }"
-      ],
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/.vscode/Invoke-LcmTask.ps1", "-Tool", "Test-RepoReadiness", "-Folder", "${workspaceFolder}", "-Repository", "${input:readinessRepository}"],
       "group": {
         "kind": "test",
         "isDefault": true
@@ -80,10 +64,16 @@
       "type": "pickString",
       "description": "Repository with tools/Test-RepoReadiness.ps1 (used when the task runs at the workspace root)",
       "options": [
+        "AuthorizeMasterUser",
         "BackgroundModifier",
         "BGMSAMVInv",
         "BootEntryManager",
+        "HaSSD06",
+        "HaSSD06_Inventory",
+        "LCM_Inventory",
         "LCM_Shared",
+        "LCM_Supervision",
+        "LCM_Tools",
         "VolumeInventory"
       ],
       "default": "LCM_Shared"

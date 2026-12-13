@@ -4,8 +4,9 @@ Module: LCM-Onboarding-Architecture.md
 Purpose: Architectural specification for the modular 4-Phase Lifecycle Model (LCM) Repository Onboarding & Update Engine.
 Path: D:/Git_Repositories/LCM_AI/docs/LCM-Onboarding-Architecture.md
 Authors: Rolf, LCM_AI Engine
-Version: 10.2.0
+Version: 10.8.4
 Changelog:
+- 2026-12-13: BUG-404: LCM_AI dot-folders reach other repositories only as directory junctions (`.git` and `.github` stay repository-own); the scaffold no longer instantiates `.vscode` or `.githooks`.
 - 2026-10-13: Codified 4-state LCM_AI lifecycle, LCM repository inventory, and Update mode.
 - 2026-10-13: Initial architectural specification and interface definition.
 
@@ -76,7 +77,7 @@ graph TD
     E --> F[Deploy Directory Junctions & Hardlinks]
     F --> G[Phase 3: Template Instantiation & Parameterization]
     G --> H[Auto-Detect & Confirm Tokens]
-    H --> I[Instantiate Docs, Tools, .vscode, LCM_Inventory]
+    H --> I[Instantiate Docs, Tools, .github/agents, LCM_Inventory]
     I --> J[Phase 4: Verification & Baseline Commit]
     J --> K[Run Structural & Hardlink Integrity Audit]
     K --> L[Interactive Operator Confirmation Gate]
@@ -97,9 +98,11 @@ graph TD
 
 ### Phase 2: Governance Rule Seeding (`New-LCMGovernanceLinks`)
 Deploys the **Hybrid Link Model**:
-* **Directory Junctions**:
-  * `<TargetRepo>/.agents/rules/core` $\rightarrow$ `D:\Git_Repositories\LCM_AI\.agents\rules`
-  * `<TargetRepo>/.agents/rules/core` $\rightarrow$ `D:\Git_Repositories\LCM_AI\.agents\rules`
+* **Directory Junctions** (BUG-404: every dot-folder of `LCM_AI` exists in another repository only as a junction to it, never as a physical copy; exempt are `.git` and `.github`, which belong technically to their own repository):
+  * `<TargetRepo>/.agents` $\rightarrow$ `LCM_AI\.agents`
+  * `<TargetRepo>/.githooks` $\rightarrow$ `LCM_AI\.githooks` (shared hook set, `core.hooksPath`, BUG-395)
+  * `<TargetRepo>/.vscode` $\rightarrow$ `LCM_AI\.vscode` (shared settings and tasks; every task finds its target from the folder it runs in)
+  * Each junction is excluded locally (`.git/info/exclude`) and covered by the junction guard (`LCM_Inventory/tools/lcm_junction_guard.py --apply`).
 * **File Hardlinks**:
   * `<TargetRepo>/AGENTS.md` $\rightarrow$ `D:\Git_Repositories\LCM_AI\AGENTS.md`
   * `<TargetRepo>/GEMINI.md` $\rightarrow$ `D:\Git_Repositories\LCM_AI\GEMINI.md`
@@ -109,7 +112,7 @@ Deploys the **Hybrid Link Model**:
 
 ### Phase 3: Template Instantiation & Parameterization (`Expand-LCMTemplate`)
 * Substitutes detected/supplied tokens across all `.template` files in `templates/repo-scaffold/`.
-* Instantiates `docs/`, `tools/`, `.vscode/`, `.github/agents/`, `LCM_Inventory/config.json`, and `LCM_Inventory/overrides.json`.
+* Instantiates `docs/`, `tools/`, `.github/agents/`, `LCM_Inventory/config.json`, and `LCM_Inventory/overrides.json` (no dot-folder of `LCM_AI` is instantiated; see Phase 2).
 * In **Update Mode** (`-Update`), updates standard tools and documentation templates while strictly preserving target-specific entries in `LCM_Inventory/overrides.json`.
 
 ### Phase 4: Verification & Baseline Commit (`Test-LCMIntegrity`)

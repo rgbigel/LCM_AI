@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "module": "settings.json",
+    "path": "LCM_AI/.vscode/settings.json (served at the workspace root through the junction .vscode, BUG-404)",
+    "version": "10.8.4",
+    "config_type": "vscode-workspace-settings",
+    "description": "Root workspace settings for D:\\Git_Repositories with Python venv and LCM governance.",
+    "authors": [
+      "Rolf",
+      "Workspace_AI"
+    ],
+    "changelog": [
+      "1.0.0 - Workspace settings configuration",
+      "1.1.0 - Configured shared Python .venv interpreter, tool execution policies, and ignored non-git repositories",
+      "10.8.4 - BUG-404: physical home LCM_AI/.vscode, root .vscode is a junction"
+    ]
+  },
+  "python.defaultInterpreterPath": "D:\\Git_Repositories\\.venv\\Scripts\\python.exe",
+  "python.analysis.autoSearchPaths": true,
+  "python.analysis.extraPaths": [
+    "D:\\Git_Repositories\\HaSSD06",
+    "D:\\Git_Repositories\\HaSSD06\\tools",
+    "D:\\Git_Repositories\\HaSSD06_Inventory\\tools",
+    "D:\\Git_Repositories\\SharedModules"
+  ],
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none",
+    "reportMissingTypeStubs": "none",
+    "reportGeneralTypeIssues": "none",
+    "reportUnknownMemberType": "none",
+    "reportUnknownVariableType": "none"
+  },
+  "antigravity.toolExecutionPolicy": "always-proceed",
+  "antigravity.fileAccessPolicy": "allow",
+  "antigravity.terminalExecutionPolicy": "always-proceed",
+  "antigravity.autoExecuteCommands": true,
+  "ag-quota.language": "en",
+  "terminal.integrated.defaultProfile.windows": "PowerShell 7",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell 7": {
+      "path": "D:\\Tools\\PowerShell\\7\\pwsh.exe",
+      "icon": "terminal-powershell"
+    },
+    "Windows PowerShell": {
+      "path": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    "Command Prompt": {
+      "path": [
+        "${env:windir}\\Sysnative\\cmd.exe",
+        "${env:windir}\\System32\\cmd.exe"
+      ],
+      "args": [],
+      "icon": "terminal-cmd"
+    }
+  },
+  "powershell.powerShellAdditionalExePaths": {
+    "PowerShell 7": "D:\\Tools\\PowerShell\\7\\pwsh.exe"
+  },
+  "powershell.powerShellDefaultVersion": "PowerShell 7",
+  "files.eol": "\n",
+  "[bat]": {
+    "files.eol": "\r\n"
+  },
+  "files.encoding": "utf8",
+  "files.autoSave": "off",
+  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "workbench.editor.labelFormat": "short",
+  "workbench.editor.decorations.badges": true,
+  "workbench.editor.decorations.colors": true,
+  "workbench.editor.closeEmptyGroups": true,
+  "diffEditor.experimental.showMoves": true,
+  "git.openDiffOnClick": false,
+  "antigravity.autoOpenFiles": true,
+  "explorer.excludeGitIgnore": false,
+  "search.useIgnoreFiles": false,
+  "search.exclude": {
+    "**/.venv/**": true,
+    "**/__pycache__/**": true,
+    "**/node_modules/**": true
+  },
+  "python-envs.pythonProjects": [
+    {
+      "path": ".",
+      "envManager": "ms-python.python:venv",
+      "packageManager": "ms-python.python:pip"
+    }
+  ]
+}

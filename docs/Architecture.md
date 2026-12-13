@@ -6,7 +6,7 @@ Path: D:/Git_Repositories/LCM_AI/docs/Architecture.md
 Authors: Rolf, LCM_AI Engine  
 Version: 10.8.4
 Status: Authoritative Architecture  
-Date: 2026-11-20 15:59:45
+Date: 2026-12-13 15:59:53
 
 ---
 
@@ -313,12 +313,13 @@ Every governed repository conforms to the standard LCM directory layout:
 ```
 <GovernedRepository>/
 ├── .git/                     # Git distributed version control database
-├── .agents/
-│   └── rules                 # [NTFS Directory Junction] -> D:\Git_Repositories\.agents\rules
+├── .agents/                  # [NTFS Directory Junction] -> LCM_AI\.agents
+├── .githooks/                # [NTFS Directory Junction] -> LCM_AI\.githooks (shared hook set)
+├── .github/                  # Repository-own (GitHub), like .git; never shared
 ├── LCM_Inventory/
 │   ├── config.json           # Target metadata, absorbed version (10.0.0), execution context
 │   └── overrides.json        # Documented rule deviations & custom hooks
-├── .vscode/                  # Workspace IDE settings (CRLF, UTF-8, strict Pester)
+├── .vscode/                  # [NTFS Directory Junction] -> LCM_AI\.vscode (shared settings and tasks)
 ├── docs/
 │   ├── README.md             # Component summary & index linking tripartite docs
 │   ├── Architecture.md       # User-facing mental model, workflows, topology

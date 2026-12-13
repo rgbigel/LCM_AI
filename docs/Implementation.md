@@ -4,7 +4,7 @@ ModulePath: docs/Implementation.md
 Authors: Rolf, LCM_AI Engine  
 Version: 10.8.4
 Status: Authoritative Implementation  
-Date: 2026-12-12 20:21:32  
+Date: 2026-12-13 15:59:53  
 
 ---
 
@@ -209,7 +209,7 @@ they do not replace authoritative NTFS reads or imply deployed adapters.
 
 ## 3. Setup Python for Google Antigravity
 
-Google Antigravity provides agentic AI pair programming capabilities. The Python virtual environment is established at the workspace root container level.
+Google Antigravity provides agentic AI pair programming capabilities. The Python virtual environment lives physically in `LCM_AI/.venv` (git-ignored); the workspace root `.venv` is an NTFS directory junction to it, so `.venv\Scripts\python.exe` below the workspace root stays the interpreter path (BUG-404). The workspace IDE settings follow the same pattern: `LCM_AI/.vscode/` (`settings.json`, `tasks.json`, tracked by LCM_AI) is served at the root through the junction `.vscode`; only the workspace root is a VS Code workspace folder, so `${workspaceFolder}` in the tasks is the workspace root. A new setup creates the environment in `LCM_AI` and links it with `mklink /J .venv LCM_AI\.venv`.
 
 ### Setup Instructions
 

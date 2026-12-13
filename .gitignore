@@ -25,3 +25,5 @@ data/readiness/
 .copilot/Methods/
 # Python byte-code caches (BUG-377)
 __pycache__/
+# BUG-404: shared Python virtual environment (root .venv is a junction to it)
+.venv/

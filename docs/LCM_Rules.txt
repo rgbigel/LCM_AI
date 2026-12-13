@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-12 20:27:59 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8.4 | Exporter: 10.2.2*
+> *Exported on: 2026-12-13 17:45:26 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
 
 ---
 
@@ -49,7 +49,7 @@ Module: RuleAuthority
 Purpose: Defines canonical rule authority, governance hierarchy, multi-host adapter standards, and mandatory cross-reference synchronization across the workspace.  
 Path: .agents/rules/RuleAuthority.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.3.0  
+Version: 10.8.0  
 Status: Authoritative Policy  
 Date: 2026-11-14 22:25:00
 
@@ -114,7 +114,7 @@ Module: GoalFirstDesignPolicy
 Purpose: Defines Goal-First execution, Gate 0 target-state contracts, discrepancy-led design refinement, and traceability from implementation work to an accepted target state.  
 Path: .agents/rules/GoalFirstDesignPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.2.1  
+Version: 10.8.1  
 Status: Authoritative Policy  
 Date: 2026-11-14 21:40:00
 
@@ -171,9 +171,9 @@ Module: InvariantRules
 Purpose: Authoritative invariant rules for workspace behavior, encoding, determinism, language deference, and generation.  
 Path: .agents/rules/InvariantRules.md  
 Authors: Rolf  
-Version: 10.3.1  
+Version: 10.8.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-19 11:44:09
+Date: 2026-12-13 16:36:56
 
 ---
 
@@ -217,8 +217,8 @@ Date: 2026-11-19 11:44:09
 - **universal-header-modification-timestamp-invariant**: Under all circumstances, whenever ANY governed file—whether source code (`*.ps1`, `*.psm1`, `*.py`, `*.go`, `*.js`, `*.cmd`, `*.bat`), configuration (`*.json`, `*.yaml`), or documentation (`*.md`, `*.html`)—is created, revised, or modified, any header date/timestamp metadata field (`Date:`, `LastModified:`, `meta.date`, etc.) `MUST` be updated to the current date or timestamp (`YYYY-MM-DD HH:mm:ss` for specifications/policies, `YYYY-MM-DD` for code/script headers). Leaving stale timestamps upon modifying any asset is strictly prohibited across the entire workspace.
 - **single-commit-version-increment-invariant**: Whenever a component (script, module, document, or configuration file) is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the entire editing cycle leading up to its associated `git commit` (strictly bound to commit, not `push`). Intermediate edits, turns, or iterations prior to committing `MUST NOT` repeatedly increment the version number. Standard SemVer arithmetic applies:
   - Version Bump (Major: `+1.0.0`): Resets the second and third digits to `0` across all repository components (e.g. `10.2.5` → `11.0.0`).
-  - Release Bump (Minor: `+0.1.0`): Applied at formal release boundaries. Release rules **DO NOT** reset the patch digit to `0`; the last digit follows component change state only.
-  - GoodNight Push / Commit (Patch: `+0.0.1`): Applied on commit completion strictly for components that physically changed; unchanged components keep their existing patch digit. Clean state is required at release, not at GoodNight pushes.
+  - Release Bump (Minor: `+0.1.0`): Applied at formal release boundaries; every component of the LCM core becomes `M.m+1.0` (the release resets the patch digit to `0`, CRP-405).
+  - Commit (Patch: `+0.0.1`): Applied on commit completion strictly for components that physically changed, tools included; unchanged components keep their existing patch digit; a patch increment never changes the LCM method version `M.m` (`RULE-REV-007` item 1). Clean state is required at release, not at GoodNight pushes.
 
 ---
 
@@ -240,7 +240,7 @@ Module: ElevationPolicy
 Purpose: Defines mandatory elevation, runner delegation, and privilege interception rules across all repositories.  
 Path: .agents/rules/ElevationPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.2.0  
+Version: 10.8.0  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-14 21:40:00
 
@@ -333,7 +333,7 @@ Module: LanguagePolicy
 Purpose: Authoritative rule enforcing English language usage across all workspace documentation, file names, and code.  
 Path: .agents/rules/LanguagePolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.3.0  
+Version: 10.8.0  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-14 21:40:00  
 
@@ -360,7 +360,7 @@ Module: RepositoryContextPolicy
 Purpose: Defines automatic active-document repository detection, fast-tier context priming, candidate fallback, and scan optimization invariants.  
 Path: .agents/rules/RepositoryContextPolicy.md  
 Authors: Rolf, LCM_AI  
-Version: 10.3.2  
+Version: 10.8.2  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-20 16:18:50
 
@@ -424,7 +424,7 @@ Module: ProposalReviewFlowPolicy
 Purpose: Enforces ticket-first proposals, batch commands, Beyond Compare 5 review gates, granularity controls, and LCM_Inventory dual-commit synchronization.  
 Path: .agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.3.5  
+Version: 10.8.5  
 Status: Authoritative Policy  
 Date: 2026-11-19 11:44:09
 
@@ -1020,9 +1020,9 @@ Module: ReviewCommitGovernancePolicy
 Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session directory junction reviews.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.3.3  
+Version: 10.8.4  
 Status: Authoritative Policy  
-Date: 2026-12-12 20:17:03
+Date: 2026-12-13 16:36:56
 
 ---
 
@@ -1078,11 +1078,13 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
    - Enforces the Push Auto-Reset Invariant: both `LCM Mode` and `Testing Mode` unconditionally revert to `ON`.
 
 ### RULE-REV-007: Mandatory Automatic Semantic Version Increment per Change Invariant
-1. **Universal Version Increment Invariant**: Every change, proposal, or bug fix committed to any LCM-governed repository `MUST` increment that repository's semantic version before or during review commit according to standard SemVer arithmetic:
-   - **Version Bump (Major: `+1.0.0`)**: Applied for global platform architectural transitions governed by `RULE-DOC-005`, resetting both the second (minor) and third (patch) digits to `0` across all repository components (e.g. `10.2.5` → `11.0.0`).
-   - **Release Bump (Minor: `+0.1.0`)**: Applied at formal release boundaries. Release rules **DO NOT** reset the patch digit to `0`; the last digit follows component change state only.
-   - **GoodNight Push / Commit (Patch: `+0.0.1`)**: Applied on commit completion strictly for components that physically changed; unchanged components keep their existing patch digit. Clean state is required at release, not at GoodNight pushes.
-2. **Synchronized Artifact Updates**:
+1. **LCM Method Version Invariant** (CRP-405, operator 2026-12-13): The LCM method version is `M.m` (major.minor; authority `LCM_AI/.agents/version.json`, currently `10.8`); there are no sub-versions of the methodology. Every versioned component of the LCM core repositories (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Tools`: documents, rules, tools, modules, scripts, tests, configuration) `MUST` declare `M.m.p` with the current `M.m`; the patch digit `p` is the component's own and may differ between components. Version arithmetic:
+   - **Major (`+1.0.0`)**: global platform transition governed by `RULE-DOC-005`; every component becomes `M+1.0.0` (e.g. `10.8.5` → `11.0.0`).
+   - **Release (Minor `+0.1.0`)**: formal release boundary; every component becomes `M.m+1.0` - the release resets every patch digit to `0` (e.g. `10.8.7` → `10.9.0`).
+   - **Commit (Patch `+0.0.1`)**: on commit completion, once per commit cycle, strictly for components that physically changed - tools included; unchanged components keep their patch digit. Individual changes never change `M.m`.
+   - **Exempt (no version)**: scratch, administrative data (logs, ledgers and their projections, review receipts, `RULE-EFF-001` artifacts), temporary tests and prototypes, proposal bundles, templates (they carry the versions of scaffolded repositories), top-level format versions of configuration files (e.g. the VS Code tasks schema `2.0.0`).
+   - **Outside the LCM core**: repositories carry their own version and reference the LCM baseline only (`RULE-DOC-013`).
+   - **Enforcement**: `Assert-LcmPackageVersion` (`LCM_Inventory/modules/LcmPackageVersion.psm1`) blocks the review commit of an LCM core repository while any component declares another `M.m`.2. **Synchronized Artifact Updates**:
    - The incremented version `MUST` be updated in:
      - DOX metadata headers of modified scripts and modules (`Version: M.Y.Z`).
      - Tripartite specifications (`Architecture.md`, `Requirements.md`, `Implementation.md`).
@@ -1165,7 +1167,7 @@ Module: MethodEfficiencyPolicy
 Purpose: Defines auto-acceptance, zero-test-trigger invariants, and method efficiency rules for generated inventory telemetry, logs, DOIT mode execution velocity, and tool discovery.  
 Path: .agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.2.3  
+Version: 10.8.3  
 Status: Authoritative Invariant Rule  
 Date: 2026-12-09 17:58:12
 
@@ -1283,7 +1285,7 @@ Module: AnalysisGovernancePolicy
 Purpose: Defines modal separation between Read-Only Analysis and Governed Implementation, intent wake words, provenance tagging, search fencing, circuit breaker protocol, and Control Hub runtime state transparency.  
 Path: .agents/rules/AnalysisGovernancePolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.2.1  
+Version: 10.8.1  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-14 22:25:00
 
@@ -1434,7 +1436,7 @@ Module: DecisionCascadeGovernancePolicy
 Purpose: Authoritative governance policy for System-1/System-2 Decision Cascade, Sub-85% Low-Confidence Triage, Standalone Gate 2A Documentation Checkpoint, and Pre-Push Clean State switch reset.  
 Path: .agents/rules/DecisionCascadeGovernancePolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.2.1  
+Version: 10.8.1  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-14 21:40:00
 
@@ -1520,7 +1522,7 @@ Module: PowerShellStandardsPolicy
 Purpose: Defines mandatory PowerShell 7 (pwsh) standards for strict mode resilience, verb compliance, string interpolation, intermediate code execution, and pipeline hygiene.  
 Path: .agents/rules/PowerShellStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.3.0  
+Version: 10.8.0  
 Status: Authoritative Policy  
 Date: 2026-11-14 21:40:00
 
@@ -1885,7 +1887,7 @@ Module: PowerShellRules
 Purpose: Authoritative rules for PowerShell script generation and normalization.  
 Path: .agents/rules/PowerShellRules.md  
 Authors: Rolf  
-Version: 10.2.2  
+Version: 10.8.2  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-19 11:44:09  
 Changelog:  
@@ -1933,7 +1935,7 @@ Module: PythonRules
 Purpose: Authoritative rule definitions for Python code quality, import ordering, string formatting, and linter compliance.  
 Path: .agents/rules/PythonRules.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.2.1  
+Version: 10.8.1  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-19 12:01:29
 
@@ -1975,7 +1977,7 @@ Module: CMDRules
 Purpose: Authoritative rules for CMD batch generation, echo control, error levels, and normalization.  
 Path: .agents/rules/CMDRules.md  
 Authors: Rolf  
-Version: 10.2.0  
+Version: 10.8.0  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-14 21:40:00
 
@@ -2003,7 +2005,7 @@ Module: JsonRules
 Purpose: Authoritative rules for JSON normalization, schema referencing, encoding, and indentation.  
 Path: .agents/rules/JsonRules.md  
 Authors: Rolf  
-Version: 10.2.1  
+Version: 10.8.1  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-19 11:44:09
 
@@ -2032,7 +2034,7 @@ Module: GoRules
 Purpose: Automated AI agent governance directive and strict coding constraints for Go source code generation and refactoring.  
 Path: .agents/rules/GoRules.md  
 Authors: Rolf, LCM_AI  
-Version: 10.3.0  
+Version: 10.8.0  
 Status: Authoritative Invariant Rule  
 Date: 2026-11-14 22:00:00
 
@@ -2102,7 +2104,7 @@ Module: DisplayStandardsPolicy
 Purpose: Governs presentation standards, CSS design system tokens, application topbars, control toolbars, status rails, Lucide iconography, WPF/WinForms desktop GUIs, print-to-PDF paged media, theme persistence, and interactive desktop dispatching across all LCM-generated UI presentations and dashboards.  
 Path: .agents/rules/DisplayStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.2.0  
+Version: 10.8.0  
 Status: Authoritative Policy  
 Date: 2026-11-14 21:40:00
 
@@ -2268,9 +2270,9 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.3.2  
+Version: 10.8.3  
 Status: Authoritative Policy  
-Date: 2026-12-12 19:34:08
+Date: 2026-12-13 16:36:56
 
 ---
 
@@ -2348,9 +2350,9 @@ Every LCM-governed repository that deploys or installs operational payloads `MUS
 ### RULE-DOC-005: LCM Major Version Alignment Invariant (`M.Y.Z`)
 Whenever a new major LCM version $M$ (e.g. advancing from `9.x.x` to `10.0.0`) is established and pushed:
 1. **Major Parity & Standard SemVer Reset**: In accordance with `RULE-REV-007` and standard SemVer arithmetic, advancing to a new major version ($+1.0.0$) resets minor ($Y$) and patch ($Z$) digits to `0` across all contained modules, specification documents, scripts, and configuration manifests ($10.2.5 \rightarrow 11.0.0$).
-2. **Release & Push Arithmetic**:
-   - **Minor Release Bumps**: Release increments ($+0.1.0$) increment the minor version while preserving the current patch level.
-   - **GoodNight Push Bumps**: Automated GoodNight push increments ($+0.0.1$) apply strictly to components that actually changed.
+2. **Release & Commit Arithmetic** (CRP-405): The LCM method version is `M.m` (`RULE-REV-007` item 1); every component of the LCM core declares `M.m.p`.
+   - **Minor Release Bumps**: Release increments ($+0.1.0$) move every component to `M.m+1.0`; the release resets the patch digit to `0`.
+   - **Commit Bumps**: Patch increments ($+0.0.1$) apply strictly to components that actually changed, once per commit cycle; they never change `M.m`.
 3. **Transformation Formula**: If a module or spec has version $X.Y.Z$ and the new LCM major version is $M$, the new version becomes:
    $$\text{NewVersion} = M.0.0$$
    *(Example: A module or spec at version `10.2.5` when major version 11 is established becomes `11.0.0`).*
@@ -2477,7 +2479,7 @@ Module: SubsystemGovernancePolicy
 Purpose: Governs disjunct Subsystem repositories (e.g. Home Assistant OS), dedicated subsystem inventories, JIT ephemeral write authentication, host hardware interlocks, and log segregation.  
 Path: .agents/rules/SubsystemGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.2.0  
+Version: 10.8.0  
 Status: Authoritative Policy  
 Date: 2026-11-14 21:40:00
 
@@ -2562,7 +2564,7 @@ Module: macro-definitions
 Purpose: Defines operator and agent command macros, bare-word syntax standards, execution routing, and parameter mappings across the workspace.  
 Path: .agents/rules/macro-definitions.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.3.3  
+Version: 10.8.3  
 Status: Authoritative Invariant Rule  
 Date: 2026-12-12 19:07:36  
 
@@ -2983,7 +2985,7 @@ All 21 canonical governance policies are organized into three functional tiers u
 | **[RuleAuthority.md](file:///.agents/rules/RuleAuthority.md)** | `RULE-AUTH-001` - `004` | **Governance Hierarchy** | Core Governance | Single physical source of truth (`LCM_AI\.agents\rules\`), multi-host adapter standard (Antigravity, Claude, Gemini, VS Code, Cursor), matrix synchronization, and Tri-Tier Rule Architecture (`RULE-AUTH-004`). |
 | **[GoalFirstDesignPolicy.md](file:///.agents/rules/GoalFirstDesignPolicy.md)** | `RULE-GOAL-001` - `005` | **Goal-First Design** | Workspace-wide | Gate 0 target-state contracts, default no-havoc Non-Goal for ordinary evident work, explicit contracts for structural scope, traceability, and safeguard preservation. |
 | **[ProposalReviewFlowPolicy.md](file:///.agents/rules/ProposalReviewFlowPolicy.md)** | `RULE-LCM-001` - `034` | **Proposal & Review Flow** | Workspace & Child Repos | Proposal-first intent, authoritative Specification acceptance at Gate 1, supplementary plans/walkthroughs, batch commands (`do`, `delete`, `defer`), Beyond Compare 5 review gate, dual-commit sync, Dual-State lifecycle, CM plan archive, Unconditional Plan Review Gate & Anti-Auto-Proceed Invariant (`RULE-LCM-014`), intake gates (`BUG:`, `CRP:`), directional `PROCEED ALL`, 2-attempt loop breaker, credit exhaustion guards, Active App Context (`Workon: A#`), multi-App problem gating, automated tripartite synthesis on `COMPLETE`, Proposal Bundle Directory Architecture (`RULE-LCM-020`), Tool & Macro Synchronization Invariant (`RULE-LCM-021`), Atomic Edit Consolidation & Editor Review Safety Invariant (`RULE-LCM-022`), Minimal Tests Single-Cycle Execution Switch & State Reflection Invariant (`RULE-LCM-023`), Mandatory Pre-Handoff Verification & Zero-Assumption Testing Invariant (`RULE-LCM-024`), Temporary Specification Absorption & Semantic-Delta Restart (`RULE-LCM-025`), Explicit Control-Hub Target & Cohort Action Invariant (`RULE-LCM-026`), Strict Proposal Scope Boundary & Anti-Scope-Creep Invariant (`RULE-LCM-027`), Question Response & Anti-Overreaction Invariant (`RULE-LCM-028`), Boundary Ambiguity & Alternatives Invariant (`RULE-LCM-029`), Session Quiescence & GoodNight / GoodMorning Protocol Invariant (`RULE-LCM-030`), Context Absorption, Reverse-Ticket Invariant & Guaranteed Learned-Advice Retirement (`RULE-LCM-031`), Fix Completeness, Defect-Driven Rule Reconciliation & Operator Disclosure Invariant (`RULE-LCM-032`), Diagnostic Triage Protocol (`RULE-LCM-033`), and LCM Inventory Centralization for Governed Proposals Invariant (`RULE-LCM-034`). |
-| **[ReviewCommitGovernancePolicy.md](file:///.agents/rules/ReviewCommitGovernancePolicy.md)** | `RULE-REV-001` - `014` | **Commit Gating & Review** | Governed Repos & Root | Mandatory review-gated commits (`ACCEPTED`), Gate 2 visual review with 2 authorized bypass exceptions (explicit operator `IMMEDIATELY`/`FORCE` instruction, or critical loop-preventing bug with max 2 attempts), standard SemVer arithmetic (`+1.0.0` Major, `+0.1.0` Minor, `+0.0.1` Patch on commit completion per `RULE-REV-007`; version alignment corrections never need a CRP or BUG, `RULE-REV-007` item 4), reproducible local composite BCompare baselines using time-aligned junction-authority rules snapshots, policy-discovery disclosure, readiness quality gate pass, audit receipts in `LCM_Inventory/data/reviews/`, Zero-Assumption Pre-Review Gate Verification Invariant (`RULE-REV-010`), ADMINMODE rule change authorization (`RULE-REV-011`), Review Tool Window Non-Interference, Title Neutrality, Baseline Currency, Operator Pin & Baseline Re-Creation Prohibition Invariant (`RULE-REV-012`, CRP-397), Baseline Modification Detection & Interactive Dismount Choice Guardrail (`RULE-REV-013`), and Prohibition of Ad-Hoc / Git-Based BCompare Invocations & Exclusivity of BCR Invariant (`RULE-REV-014`). |
+| **[ReviewCommitGovernancePolicy.md](file:///.agents/rules/ReviewCommitGovernancePolicy.md)** | `RULE-REV-001` - `014` | **Commit Gating & Review** | Governed Repos & Root | Mandatory review-gated commits (`ACCEPTED`), Gate 2 visual review with 2 authorized bypass exceptions (explicit operator `IMMEDIATELY`/`FORCE` instruction, or critical loop-preventing bug with max 2 attempts), LCM method version `M.m` for every LCM core component with a per-component patch digit (`+0.0.1` on commit for changed components, tools included; release `+0.1.0` resets the patch digit; major `+1.0.0`) per `RULE-REV-007` (CRP-405); version alignment corrections never need a CRP or BUG, `RULE-REV-007` item 4), reproducible local composite BCompare baselines using time-aligned junction-authority rules snapshots, policy-discovery disclosure, readiness quality gate pass, audit receipts in `LCM_Inventory/data/reviews/`, Zero-Assumption Pre-Review Gate Verification Invariant (`RULE-REV-010`), ADMINMODE rule change authorization (`RULE-REV-011`), Review Tool Window Non-Interference, Title Neutrality, Baseline Currency, Operator Pin & Baseline Re-Creation Prohibition Invariant (`RULE-REV-012`, CRP-397), Baseline Modification Detection & Interactive Dismount Choice Guardrail (`RULE-REV-013`), and Prohibition of Ad-Hoc / Git-Based BCompare Invocations & Exclusivity of BCR Invariant (`RULE-REV-014`). |
 | **[AnalysisGovernancePolicy.md](file:///.agents/rules/AnalysisGovernancePolicy.md)** | `RULE-ANA-001` - `006` | **Analysis Governance** | Workspace & Gemini Sessions | Intent wake words (`ANALYZE` / `IMPLEMENT`), read-only tool lock, provenance tagging (`[VERIFIED]`, `[GAP]`), search radius fence ($\le 2$), Circuit Breaker protocol (`[ANALYSIS RESUMED]`), and runtime state transparency. |
 | **[DecisionCascadeGovernancePolicy.md](file:///.agents/rules/DecisionCascadeGovernancePolicy.md)** | `RULE-DEC-001` - `005` | **Decision Cascade & Docs** | Workspace-wide & Child Repos | System-1/System-2 Decision Cascade architecture, Sub-85% Low-Confidence Operator Triage Invariant (`RULE-DEC-002`), Standalone Gate 2A Documentation Checkpoint (`RULE-DEC-003`), automated Gate 2A bypass conditions for low-significance changes and minimal-tests cycles (`RULE-DEC-004`), and Pre-Push Clean State & Relief Switch Reset Invariant (`RULE-DEC-005`). |
 | **[RepositoryContextPolicy.md](file:///.agents/rules/RepositoryContextPolicy.md)** | `RULE-CTX-001` - `006` | **Context Scoping** | Child Repositories | Strict repository boundary separation, deterministic relative path resolution, global configuration reading (`LCM_Inventory/config.json`), and the GoodMorning session start, run by the operator or on operator instruction by an AI host (`RULE-CTX-006`, CRP-350). |

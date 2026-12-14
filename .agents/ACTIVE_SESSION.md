@@ -12,9 +12,9 @@ Date: 2026-12-14 18:33:24
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-13 17:48:26
-- **Status**: Active (resumed at 2026-12-14 12:11:15; last GoodNight 2026-12-13 17:48:26)
-- **GoodNight Timestamp**: 2026-12-13 17:48:26
+- **Last Updated**: 2026-12-14 19:36:28
+- **Status**: Quiescent (GoodNight completed at 2026-12-14 19:36:28)
+- **GoodNight Timestamp**: 2026-12-14 19:36:28
 - **Resumption Timestamp**: 2026-12-14 12:11:15
 - **LCM Version**: 10.7.4 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,14 +42,19 @@ Date: 2026-12-14 18:33:24
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-14 (GoodMorning 12:11:15); previous: chat of 2026-12-13 (closed 2026-12-13 17:47:12)
-- **Last Activity**: 2026-12-14 13:35:00
-- **Current Task**: CRP-398 (do 2026-12-14) at Gate 2: T1 lifecycle tables generated from the ProposalReviewFlowPolicy rule table (tools/lcm_lifecycle_tables.py, modules/LcmLifecycleData.psm1, COMPLETE check), T2 item_kinds, T3 16 document templates (docs/DataDesign-Proposals/blobs/templates, modules/ProposalCatalogData.psm1), T4 App catalog tables + modules/LcmAppCatalog.psm1 (apps.json deleted; RULE-DOC-007 items 6/7 changed, projection and hashes synced), T5 ProposalManager 4228 -> 3254 lines. Verified; BCR launched on the pinned G: baseline.
-- **Next Step**: CRP-398 Gate 2 (AR): BCR review + live tests, then COMPLETE 398 (commits LCM_Inventory and LCM_AI; LCM_AI rule commit needs ADMINMODE). Then D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CDR/AR rename, CRP-339) -> CRP-372 -> CRP-373; CRP-253 sandbox design.
-- **Open Operator Decisions**: CRP-398 Gate 2 disposition. Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
+- **Status**: Closed (2026-12-14 19:35:29)
+- **Session ID**: chat of 2026-12-14 (GoodMorning 12:11:15, closed 2026-12-14 19:35:29); previous: chat of 2026-12-13 (closed 2026-12-13 17:47:12)
+- **Last Activity**: 2026-12-14 19:35:29
+- **Current Task**: Finished and committed (not pushed): CRP-398 (lifecycle/catalog tables, templates, App catalog), BUG-407 (all workspace junctions -> relative symlinks, also on G:; link tools, RULE-REV-008 item 7, ignore entries), CRP-371 final (no absolute git-root path below the root, RULE-ENV-003, readiness gate fails on findings, prose junction -> link), BUG-409 (DO daemon 10.2.12: PATH .exe started directly, raw cmd /c line; daemon restarted). Completion fixes on the way: version gate exempts templates, submodule changes do not mark the parent, Guardrail recognises a link itself, Complete-Review resolves obligations of a completed item right after each commit.
+- **Next Step**: Q1: the two completion gaps (repository name with spaces: "MSG file conversion" .gitignore uncommitted; deletion LCM_Inventory/data/catalog/apps.json not committed by the bookkeeping commit) - (a) one BUG for both, or (b) commit the two leftovers by hand. Q2: PUBLISH now, or first CRP-408 (JunctionState -> LinkState) / D-44 order (next CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set -> CRP-372 -> CRP-373).
+- **Open Operator Decisions**: Q1 and Q2 above. Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-14) Not pushed: CRP-398, BUG-407, CRP-371, BUG-409 are completed locally (LCM repositories, root and 17 repositories outside the LCM core).
+  - (2026-12-14) Uncommitted leftovers: `MSG file conversion/.gitignore` (completion tool refuses repository names with spaces); `LCM_Inventory/data/catalog/apps.json` deleted on disk but still tracked; administration data in LCM_Inventory and LCM_Supervision (rides with the next commit).
+  - (2026-12-14) Documented exceptions of the git-root check: LCM_AI/.claude/settings.json (hook commands) and LCM_AI/.agents/mcp_config.json (Antigravity); root .mcp.json now uses ${Git_Root} - verify the Home Assistant MCP server at the next Claude start.
+  - (2026-12-14) DO daemon: commands that are not a PATH .exe (e.g. .cmd trampolines) still run through cmd.exe /c (operator: trampolines stay for now).
+  - (2026-12-14) Test-ExternalTools: registered rg.exe path missing (D:\Tools\rg\ripgrep-15.2.0-...), rg works from PATH.
   - (2026-12-14) Tests failing without CRP-398 (found in the full run): ControlHubSafety `{{REPO_NAME}}` in the rendered hub comes from LCM_Shared/docs/Implementation.md (committed 2026-12-13); TrampolineBanner 2 (Cmd/ShowTools.cmd no longer exists); tests/LcmDisplayFreshness.test.cjs 10 of 11 fail; ControlHubLaunchFilters.test.cjs restore-state test fails (`document is not defined`).
   - (2026-12-14) tests/AnalysisGovernance.Tests.ps1 writes the live data/session_state/active_session.json (Set-LcmOperatingMode), not isolated.
   - (2026-12-14) LEARNED_ADVICE "Completion with foreign pending work ... -StagedOnly" contradicts CRP-406 (-StagedOnly retired); to be marked [CONTRADICTS: CRP-406]. ACTIVE_SESSION section 1 still names LCM Version 10.7.4 (now 10.8).
@@ -57,7 +62,6 @@ Date: 2026-12-14 18:33:24
   - (2026-12-13) ShowFailureAnalysis test expects template v10.0.1 (failed before at v10.2.1, now v10.8.1): stale expectation like FailureModeAnalysis 2.
   - (2026-12-13) The root repository tracks LCM_Tools/docs/{Architecture,Implementation,Requirements}.md and LCM_Tools/tools/Sync-LCMResearchSnapshot.ps1 (changed in both repositories); Submit-ReviewResult.ps1 declares its version at line 61, outside the 30-line window of the version gate.
   - (2026-12-13) BUG-404 commits in BackgroundModifier, BGMSAMVInv, BootEntryManager, OutlookVBAConversion are local only (non-core repositories held by default, BUG-389).
-  - (2026-12-13) COMPLETE with cross-repository obligations of non-governed repositories: Complete-Review.ps1 resolves the obligations only after all commits, so the root commit is refused while they are open (BUG-404 needed manual Complete-LcmCrossRepositoryReviewObligation).
   - (2026-12-12) ProposalCompletion test "commits only the remaining repositories of a completed item" (CRP-346 R1) fails, identically with the committed Complete-Review.ps1 (pre-existing; no requirement checked yet).
   - (2026-12-12) `LCM_Tools/tools/Test-PowerShellHklmState.ps1` carries the header of `Set-MachineWideExecutionPolicy.ps1` (documented as found in LCM_Tools Implementation, not fixed).
   - (2026-12-12) Every COMPLETE now runs the documentation gate (BUG-403): code without a main-documentation change is refused unless the bundle states "Documentation impact: none (<reason>)".

@@ -1,6 +1,6 @@
-# Lifecycle Model (LCM) Authoritative Governance Framework
+﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-13 17:48:50 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
+> *Exported on: 2026-12-14 19:36:41 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
 
 ---
 
@@ -49,9 +49,9 @@ Module: RuleAuthority
 Purpose: Defines canonical rule authority, governance hierarchy, multi-host adapter standards, and mandatory cross-reference synchronization across the workspace.  
 Path: .agents/rules/RuleAuthority.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.0  
+Version: 10.8.2  
 Status: Authoritative Policy  
-Date: 2026-11-14 22:25:00
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -59,7 +59,7 @@ Date: 2026-11-14 22:25:00
 
 ### `RULE-AUTH-001` (Single Source of Truth, Zero Rule Forking & Multi-Host Adapters)
 - **Canonical Physical Hub**: `LCM_AI\.agents\rules\` is the single, authoritative physical host and primary commit gate for all LCM governance rules.
-- **Root & Child Discovery**: The root workspace container links `.agents\rules\` directly to `LCM_AI\.agents\rules\` via NTFS directory junction (`mklink /J`), avoiding rule commit churn on the root container. All governed child repositories link their local `.agents\rules` directory to this canonical hub.
+- **Root & Child Discovery**: The root workspace container links its `.agents` folder to `LCM_AI\.agents` via a relative directory symbolic link (`.agents -> LCM_AI\.agents`, `RULE-REV-008` item 7), avoiding rule commit churn on the root container. All governed child repositories link their `.agents` folder to the same hub (`..\LCM_AI\.agents`); the rules are reached as `.agents\rules` through the link.
 - **No Independent Truth**: Child repositories and IDE adapter surfaces `MUST NOT` fork, maintain conflicting local copies, or override core governance policies without an approved Change Request.
 - **Multi-Host Adapter Standard**: Specialized host-adapter environments (specifically **Claude Code** in `.claude/`, **Antigravity** in `.agents/`, **Gemini** in `GEMINI.md`, **VS Code** in `.vscode/`, and **Cursor** in `.cursor/`) are recognized as sanctioned, read-only projections of the canonical rule hub, provided each adapter:
   1. Derives from and explicitly references an authoritative `LCM_AI` Git commit baseline.
@@ -72,10 +72,10 @@ Date: 2026-11-14 22:25:00
 
 ### `RULE-AUTH-002` (Mandatory Rule Matrix & Host Adapter Synchronization Invariant)
 Whenever an existing rule is updated, or a new rule/policy is created ("invented"), the author or AI agent `MUST` update all discovery entrypoints and registered host adapters in the same change set:
-1. **Root Quick-Reference Table**: Update [`AGENTS.md`](../../AGENTS.md) with the new rule name, rule codes (`RULE-*`), domain, scope, and key invariant.
-2. **Comprehensive Matrix**: Update [`LCM_AI/docs/LCM-Rules-Cross-Reference.md`](LCM-Rules-Cross-Reference.md) with the full metadata, enforcing scripts, and quality gate mappings.
-3. **Registered Host Adapters**: Synchronize registered host adapter indexes and rule files ([`CLAUDE.md`](../../CLAUDE.md), `.claude/rules/`, [`GEMINI.md`](../../GEMINI.md)) to prevent silent rule staleness.
-4. **Child Link Verification**: Verify that the newly created or modified rule is immediately visible across all child repository `.agents\rules` links using [`LCM_Inventory/tools/Test-LCMRuleHealth.ps1`](../../LCM_Inventory/tools/Test-LCMRuleHealth.ps1).
+1. **Root Quick-Reference Table**: Update [`AGENTS.md`](../../../AGENTS.md) with the new rule name, rule codes (`RULE-*`), domain, scope, and key invariant.
+2. **Comprehensive Matrix**: Update [`LCM_AI/docs/LCM-Rules-Cross-Reference.md`](../../docs/LCM-Rules-Cross-Reference.md) with the full metadata, enforcing scripts, and quality gate mappings.
+3. **Registered Host Adapters**: Synchronize registered host adapter indexes and rule files ([`CLAUDE.md`](../../../CLAUDE.md), `.claude/rules/`, [`GEMINI.md`](../../../GEMINI.md)) to prevent silent rule staleness.
+4. **Child Link Verification**: Verify that the newly created or modified rule is immediately visible across all child repository `.agents` links using [`LCM_Inventory/tools/Test-LCMRuleHealth.ps1`](../../../LCM_Inventory/tools/Test-LCMRuleHealth.ps1).
 
 ### `RULE-AUTH-003` (Goal-First Authority Alignment)
 The canonical `GoalFirstDesignPolicy.md` defines the Gate 0 Contract and traceability requirements. Other governance policies may apply those requirements but MUST NOT redefine a conflicting target-state or bypass rule.
@@ -171,9 +171,9 @@ Module: InvariantRules
 Purpose: Authoritative invariant rules for workspace behavior, encoding, determinism, language deference, and generation.  
 Path: .agents/rules/InvariantRules.md  
 Authors: Rolf  
-Version: 10.8.2  
+Version: 10.8.3  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-13 16:36:56
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -207,7 +207,7 @@ Date: 2026-12-13 16:36:56
   Zero syntax errors or parse warnings are tolerated.
 - **no-verbosity-and-zero-padding**: Minimal, direct, and non-repetitive communication; zero conversational padding, greetings, pleasantries, or preamble/postamble framing.
 - **explicit-reasoning**: Provide clear, deterministic technical rationale for all actions, architecture, and diagnostics.
-- **english-default-language**: English invariant for all code, comments, documentation, and commit messages (governed authoritatively by [`LanguagePolicy.md`](../.agents/rules/LanguagePolicy.md)).
+- **english-default-language**: English invariant for all code, comments, documentation, and commit messages (governed authoritatively by [`LanguagePolicy.md`](LanguagePolicy.md)).
 - **timestamp-header-rule**: Mandatory response output header on every assistant response in the exact format:
   `YYYYMMDD_HHMM "<short-task-description>"`
   Permanent, automated mechanism inherited across all sessions. **Macro Retirement**: Legacy `@tsr` is permanently dropped and retired across all platforms and host adapters. **Host Exception Provision**: Claude Code operates under an explicit operator waiver (2026-11-13 decision) exempting its responses from emitting this chat header. Datetime format and precision invariants remain strictly enforced.
@@ -360,9 +360,9 @@ Module: RepositoryContextPolicy
 Purpose: Defines automatic active-document repository detection, fast-tier context priming, candidate fallback, and scan optimization invariants.  
 Path: .agents/rules/RepositoryContextPolicy.md  
 Authors: Rolf, LCM_AI  
-Version: 10.8.2  
+Version: 10.8.3  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-20 16:18:50
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -372,7 +372,7 @@ Date: 2026-11-20 16:18:50
 At the start of every interaction or when switching focus, the agent `MUST` automatically identify the target repository from:
 1. The currently active document / cursor file path in the IDE metadata.
 2. Explicitly referenced repository paths in the user request.
-3. Fallback for headless environments or absent IDE cursor metadata: Inspect the active proposal context (`docs/Proposals/`) or default to workspace root (`Git_Repositories\`) guided by [.agents/ACTIVE_CONTEXT.md](../.agents/ACTIVE_CONTEXT.md).
+3. Fallback for headless environments or absent IDE cursor metadata: Inspect the active proposal context (`docs/Proposals/`) or default to workspace root (`Git_Repositories\`) guided by [.agents/ACTIVE_CONTEXT.md](../ACTIVE_CONTEXT.md).
 
 ### `RULE-CTX-002` (Fast-Tier Repository Context Priming)
 When active work begins on a specific repository (e.g. `VolumeInventory`, `BootEntryManager`, `HaSSD06`, `BackgroundModifier`), the agent `MUST` prime its working context in a single targeted tier by reading:
@@ -389,7 +389,7 @@ The agent `MUST NOT` run multi-step recursive discovery scans (`list_dir`, broad
 
 ### `RULE-CTX-004` (Methodology Awareness)
 The agent `MUST` remain aware of the global LCM triad at all times:
-* **`LCM_AI`**: Governs release baselines (governed by [`.agents/version.json`](../.agents/version.json)), templates, and quality gates.
+* **`LCM_AI`**: Governs release baselines (governed by [`.agents/version.json`](../version.json)), templates, and quality gates.
 * **`LCM_Inventory`**: Configuration Management engine, audit ledger, and cross-repo CR indexing.
 * **`LCM_Shared`**: Reusable functional atom library (`Logging`, `VolumeAtoms`, `BcdAtoms`, Python helpers).
 
@@ -424,9 +424,9 @@ Module: ProposalReviewFlowPolicy
 Purpose: Enforces ticket-first proposals, batch commands, Beyond Compare 5 review gates, granularity controls, and LCM_Inventory dual-commit synchronization.  
 Path: .agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.5  
+Version: 10.8.7  
 Status: Authoritative Policy  
-Date: 2026-11-19 11:44:09
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -557,7 +557,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 
 ### RULE-LCM-004: Visual Diff Review & Exemption Scope
 - **Governed Repositories & Root Container**: Every governed repository and the Root Container (`Git_Repositories`) `MUST` undergo visual diff review via `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` before commit, subject to authorized exceptions in `RULE-REV-001`.
-- **Single-Session Junction Review**: In accordance with `RULE-REV-008`, dual-session review is retired. Beyond Compare traverses NTFS directory junctions inline within a single review session via `<FollowSymLinks Value="True"/>`, ensuring changes across source code and junction-backed governance rules remain inspectable in one unified comparison.
+- **Single-Session Link Review**: In accordance with `RULE-REV-008`, dual-session review is retired. Beyond Compare traverses the workspace links (relative directory symlinks, `RULE-REV-008` item 7) inline within a single review session via `<FollowSymLinks Value="True"/>`, ensuring changes across source code and link-backed governance rules remain inspectable in one unified comparison against the mounted baseline.
 - **Privileged Subsystem Data Exemption vs. Tool Scrutiny**:
   - **Dynamic Configuration & Ledger Data Exemption (`RULE-EFF-001`)**: Ledger data, review staging receipts, baseline manifests, telemetry logs, generated artifacts, routine test output, and scratch generation outputs located in `LCM_Inventory` (`data/`, `logs/`, `scratch/`) are auto-accepted mechanical evidence and exempt from visual diff review stops. An operator may request an unfiltered BCR peek at exempt paths; resulting advice is non-blocking.
   - **Executable Tools & Documentation Scrutiny**: All permanent scripts, PowerShell modules, test suites, and architectural documentation located in `LCM_Inventory` (`tools/`, `modules/`, `docs/`, `tests/`, `Cmd/`) are first-class governed LCM software assets and `MUST` undergo visual diff review via `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` prior to commit.
@@ -739,7 +739,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 
 ### RULE-LCM-013: Mandatory Pre-Push Gemini AI & Knowledge Base Synchronization Invariant
 1. **Mandatory Automated Pre-Push Execution**: Every `PUSH` operation executed via `Invoke-LCM_Push.ps1`, whether multi-repository or targeting a single repository (`-Repositories <repo>`), `MUST` automatically execute the `Update-Gemini.ps1` pipeline prior to pushing commits to remote Git repositories. Direct manual `git push` invocations that bypass `Invoke-LCM_Push.ps1` are prohibited.
-2. **Context & Rules Mirroring Parity**: This guarantees that all canonical LCM rules (21 files, [`LCM_AI/docs/LCM_Rules_Gemini_Export.md`](LCM_Rules_Gemini_Export.md)), plain-text `.txt` mirrors, tool catalogs, and full workspace knowledge base exports (`D:\GDrive\LCM`) are 100% synchronized with the pushed Git baseline at the moment of remote dispatch.
+2. **Context & Rules Mirroring Parity**: This guarantees that all canonical LCM rules (21 files, [`LCM_AI/docs/LCM_Rules_Gemini_Export.md`](../../docs/LCM_Rules_Gemini_Export.md)), plain-text `.txt` mirrors, tool catalogs, and full workspace knowledge base exports (`D:\GDrive\LCM`) are 100% synchronized with the pushed Git baseline at the moment of remote dispatch.
 3. **Automated Export Commit**: If the `Update-Gemini` pipeline updates the consolidated rules export in `LCM_AI`, those changes `MUST` be staged and committed immediately before dispatching the push to `origin/main`.
 
 ### RULE-LCM-014: Dual-Gate Architecture & CRP Planning Gate Invariant
@@ -1017,26 +1017,26 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 # File: ReviewCommitGovernancePolicy.md
 
 Module: ReviewCommitGovernancePolicy  
-Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session directory link reviews.  
+Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session link reviews with relative workspace links.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.4  
+Version: 10.8.6  
 Status: Authoritative Policy  
-Date: 2026-12-13 16:36:56
+Date: 2026-12-14 18:17:27
 
 ---
 
 ## 1. Governance Rules
 
 ### RULE-REV-001: Mandatory Review-Gated Commits & Gate 2 Non-Circumvention Invariant
-1. **Mandatory Visual Review Gate (Gate 2)**: Every Git commit action for source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent junction traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
+1. **Mandatory Visual Review Gate (Gate 2)**: Every Git commit action for source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent link traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
 2. **Strict Gate 2 Non-Circumvention Baseline**: Beyond Compare visual diff review is non-circumventable for code/tools/specs across all items by default. Even critical, urgent, or internally generated BUGs normally execute in `DOIT` mode (`always-proceed = $true`) without a Gate 1 planning pause, but halt at Gate 2 for operator review before reaching `completed`.
 3. **Authorized Exceptions to Gating**:
    There are two (2) authorized exceptions to this rule:
    1. **Explicit Operator Directive (`IMMEDIATELY`, `FORCE`)**: The user can explicitly INSTRUCT (`IMMEDIATELY`, `FORCE`) to bypass review confirmation and advance directly into the Implementation Phase / review commit without confirming the visual review.
    2. **Critical Flow-Impeding BUG & Loop Breaker**: The system has detected a BUG that impedes the intended flow in a critical manner, especially when the task would lead to an unavoidable loop or recursion that the user cannot circumvent or fix. In this scenario, the system may proceed autonomously, engaging `-MinimalTests` to prevent cascading test recursions, but there `MUST BE NO MORE THAN TWO (2) ATTEMPTS` to resolve the issue before halting.
    - **Mandatory Audit Logging Invariant**: In either exception case, the fact, rationale, and specific trigger `MUST` be explicitly documented in the accompanying `BUG` or `CRP` proposal bundle and recorded in the Configuration Management ledger.
-   - **Quality Gate, Syntax & Language Non-Bypass Invariant**: Taking an authorized exception to bypass manual visual review strictly waives only the interactive visual diff inspection step. It `MUST NEVER` bypass, waive, or relax syntax validation (PowerShell AST parser checks, Python compilation), language rules ([`LanguagePolicy.md`](../.agents/rules/LanguagePolicy.md) English invariant), or baseline repository readiness quality gates (`Test-RepoReadiness.ps1`). All modified files `MUST` compile cleanly with zero syntax errors and satisfy all language and formatting invariants prior to commit.
+   - **Quality Gate, Syntax & Language Non-Bypass Invariant**: Taking an authorized exception to bypass manual visual review strictly waives only the interactive visual diff inspection step. It `MUST NEVER` bypass, waive, or relax syntax validation (PowerShell AST parser checks, Python compilation), language rules ([`LanguagePolicy.md`](LanguagePolicy.md) English invariant), or baseline repository readiness quality gates (`Test-RepoReadiness.ps1`). All modified files `MUST` compile cleanly with zero syntax errors and satisfy all language and formatting invariants prior to commit.
 4. **Exemption Scope**: Generated artifacts, scratch content, data, logs, and routine test output
    defined in `RULE-EFF-001` are exempt from mandatory visual review gating. BCR may inspect
    them unfiltered on request and may emit helpful advisory findings, but those findings do not
@@ -1098,8 +1098,8 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
    - Corrections that only align declared versions (DOX `Version:` headers, tripartite specifications, `README.md` baseline lines, manifests) with the version that the CM consistency mechanism mandates (this rule, `RULE-DOC-005`, `Assert-LcmPackageVersion`) `MUST NOT` be registered as a CRP or BUG: the consistency mechanism already mandates them.
    - They are applied directly and ride with the review and commit of the change set that requires them (exception to `RULE-LCM-010` and `RULE-LCM-001`).
 
-### RULE-REV-008: Transparent Single-Session Directory Junction Review (FollowSymLinks)
-1. **Transparent Directory Junction Traversal**: Beyond Compare 5 review sessions `MUST` configure `<FollowSymLinks Value="True"/>` in `BCSessions.xml`, enabling Beyond Compare to traverse NTFS directory junctions (such as `.agents\rules`) inline within the primary review session.
+### RULE-REV-008: Transparent Single-Session Link Review (FollowSymLinks) and Relative Workspace Links
+1. **Transparent Link Traversal**: Beyond Compare 5 review sessions `MUST` configure `<FollowSymLinks Value="True"/>` in `BCSessions.xml`, enabling Beyond Compare to traverse workspace links (such as `<repo>\.agents`) inline within the primary review session.
 2. **Unified Single-Window Invariant**: Dual-session Beyond Compare review dispatch is retired. All repository review comparisons execute in a single Beyond Compare window without opening a separate link review instance.
 3. **Baseline Model Hierarchy & Composite Local Baseline Identity**:
    - **Primary Model**: In accordance with `RULE-REV-014`, the authoritative primary baseline comparison for all reviews across the workspace is **BCR** (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), which evaluates the live workspace root (`Git_Repositories`) against the workspace root on the mounted Macrium Reflect backup drive (`<MountedDrive>:\Git_Repositories`) using the operator-owned `_LCM` Beyond Compare profile.
@@ -1107,6 +1107,9 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
 4. **Historical Link Semantics**: The baseline `MUST` contain only files present in the selected committed rules snapshot. A file visible through the live link but absent from every available committed snapshot `MUST` remain absent on the left and appear as a live-only addition on the right; the launcher `MUST NOT copy` mutable working-tree authority content into a historical baseline.
 5. **Identity and Cache Clarity**: The baseline cache identity and pane title `MUST` display the target local SHA, selected rules source, and selected rules SHA. A launcher `MUST NOT` invent or fall back to an unrelated version label when a real version artifact is unavailable.
 6. **Exclusion Filter Alignment**: Review exclusion filter lists `MUST NOT` filter out `-.agents\rules\`, ensuring all governance rule diffs remain directly inspectable in the primary review pane.
+7. **Relative Workspace Links (BUG-407)**: Every link inside the workspace (child `.agents`, `.githooks`, `.vscode`; root `.agents`, `.claude`, `.copilot`, `.githooks`, `.vscode`, `docs`, `.github\agents`; `LCM_AI\.copilot\Rules`) `MUST` be a directory symbolic link whose target is relative to the folder of the link (for example `<repo>\.agents -> ..\LCM_AI\.agents`), never an NTFS junction and never an absolute target. A mounted baseline image resolves a relative link inside the image, so the left pane shows the baseline behind every link; an absolute junction target resolves to the live workspace and makes every linked path compare live against live. Junctions cannot be created on a mounted image; symlinks can (Windows Developer Mode, no elevation). Converting a mounted baseline that still holds junctions replaces them by the same relative symlinks.
+   - Tools that create workspace links `MUST` create relative symlinks (absolute only across drives); checks `MUST` accept junctions and symlinks and resolve a relative target against the folder of the link before comparing it.
+   - Git sees a symlink as a file: ignore entries for links `MUST NOT` carry a trailing slash (`.agents`, not `.agents/`).
 
 ### RULE-REV-009: Review Discovery Disclosure and Durable Governance Closure
 1. **Operator Visibility**: When an agent discovers that a review defect, tool repair, or validation result changes the durable review contract, it `MUST` tell the operator before claiming the implementation is complete. The disclosure `MUST` distinguish the implemented code change from the pending governance or documentation change.
@@ -1167,9 +1170,9 @@ Module: MethodEfficiencyPolicy
 Purpose: Defines auto-acceptance, zero-test-trigger invariants, and method efficiency rules for generated inventory telemetry, logs, DOIT mode execution velocity, and tool discovery.  
 Path: .agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.3  
+Version: 10.8.5  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-09 17:58:12
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -1211,7 +1214,7 @@ Human operators and AI assistants `MUST NOT` hand-edit `inventory.json`, `INVENT
 
 ### RULE-EFF-005 (Quality Gate Short-Circuiting & Negative-Outcome Prevention)
 1. **Short-Circuit on Upstream Failure**: Multi-phase quality gates (`Test-RepoReadiness.ps1`, `Test-WorkspaceReadiness.ps1`) `MUST` execute tiered validations in prerequisite order (`Structure` $\rightarrow$ `Formatting` $\rightarrow$ `GovernanceLinks` $\rightarrow$ `ElevationConsistency` $\rightarrow$ `DocumentationFabric` $\rightarrow$ `PesterSuite`). If any structural tier fails, execution `MUST` abort immediately with a diagnostic message without executing downstream test suites.
-2. **Zero Negative-Outcome Execution**: Agents and runners `MUST NEVER` dispatch tests or commands whose operational prerequisites (e.g. elevation, required modules, linked links) are known to be absent.
+2. **Zero Negative-Outcome Execution**: Agents and runners `MUST NEVER` dispatch tests or commands whose operational prerequisites (e.g. elevation, required modules, workspace links) are known to be absent.
 
 ### RULE-EFF-006 (Agent Direct Execution Alignment — Reserved)
 Reserved for future use. See RULE-EFF-004 for current agent execution policy.
@@ -1246,6 +1249,7 @@ Reserved for future use. See RULE-EFF-004 for current agent execution policy.
   1. `$PSScriptRoot` for same-repository references.
   2. Registered trampolines in `LCM_Inventory/DoT/` for cross-repository dispatch.
   3. An explicit `Resolve-Path` / `Test-Path` pre-flight check before any path is consumed.
+- **Git-Root-Relative References (CRP-371)**: A reference to anything inside the git root (the folder that holds the repositories) `MUST NOT` contain the absolute path of the root (drive and root folder name). Code derives the root at run time from its own location (`$PSScriptRoot` / `__file__`, anchored as above) or, for payloads that run outside the tree (installed copies of repositories outside the LCM core), from the machine variable `Git_Root`; commands dispatched through the DO daemon are root-relative (its working folder is the root); documentation writes root-relative paths (`LCM_Inventory/tools/<Tool>.ps1`) and links relative to the document, computed between the real (link-resolved) locations. Paths outside the root (machine tools such as `D:\Tools\...`) stay absolute. Host configuration files whose program offers no root variable are documented exceptions of `LCM_Inventory/tools/Test-LcmGitRootPaths.py`; `Test-RepoReadiness.ps1` gate 3 runs it and fails on any other finding. Generated or historical data (`data/`, `logs/`, `scratch/`, `out/`, proposal bundles, `.copilot/History/`) is excluded.
 
 ---
 
@@ -1285,9 +1289,9 @@ Module: AnalysisGovernancePolicy
 Purpose: Defines modal separation between Read-Only Analysis and Governed Implementation, intent wake words, provenance tagging, search fencing, circuit breaker protocol, and Control Hub runtime state transparency.  
 Path: .agents/rules/AnalysisGovernancePolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.1  
+Version: 10.8.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-14 22:25:00
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -1306,7 +1310,7 @@ Goal-First design is the required analytical starting point. Analysts establish 
 ### RULE-ANA-000 (Step 0 Rule-Baseline Equivalence Gate)
 1. **Mandatory First Step**: Before beginning Level 1 or any later LCM analysis level, the analyst `MUST` compare the active rule source with the authoritative `LCM_AI/.agents/rules/` source.
 2. **Linkage & Adapter Verification**:
-   - For native environments linked via directory links (e.g. `.agents/rules/`), verify link resolution and content integrity.
+   - For native environments linked via workspace links (relative directory symlinks, e.g. `.agents`, `RULE-REV-008` item 7), verify link resolution and content integrity.
    - For translated multi-host adapters (e.g. `.claude/rules/` per `RULE-AUTH-004`), verify baseline commit equality, tier mapping, and adapter drift check (`Test-LCMRuleHealth.ps1`) rather than raw byte-hash equivalence.
 3. **Result Marker**: Record the result at the start of the analysis artifact as exactly one of:
    - `Check 0: OK` — linkage, baseline commit, and rules integrity verified.
@@ -1436,9 +1440,9 @@ Module: DecisionCascadeGovernancePolicy
 Purpose: Authoritative governance policy for System-1/System-2 Decision Cascade, Sub-85% Low-Confidence Triage, Standalone Gate 2A Documentation Checkpoint, and Pre-Push Clean State switch reset.  
 Path: .agents/rules/DecisionCascadeGovernancePolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.1  
+Version: 10.8.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -1458,7 +1462,7 @@ Date: 2026-11-14 21:40:00
 
 ### RULE-DEC-001: Multi-Stage System-1 Decision Cascade Architecture
 1. Any automated proposal or code evaluation tool shall coordinate through the single orchestrator entry point (`Invoke-LcmDecisionGate.ps1`).
-2. **Stage 0 (Deterministic Pre-Gate)**: Executes pure, zero-latency PowerShell validation (YAML frontmatter, scope boundaries, link integrity, elevation governance). Hard violations immediately halt execution with exit code 1 without invoking remote services.
+2. **Stage 0 (Deterministic Pre-Gate)**: Executes pure, zero-latency PowerShell validation (YAML frontmatter, scope boundaries, rule link integrity, elevation governance). Hard violations immediately halt execution with exit code 1 without invoking remote services.
 3. **Stage 1 (System-1 Decider Client)**: Encapsulates `/v1/systemone` HTTP protocol (`noul`, `choice`, `score`). Enforces a strict timeout of $\le 1500\text{ms}$. If unconfigured, offline, or timed out, execution transparently delegates to Stage 2.
 4. **Stage 2 (System-2 Fallback Adapter)**: Executes baseline LCM deterministic quality gates (`Test-RepoReadiness.ps1` / `Test-GeneralReadiness.ps1`), guaranteeing zero functional regression.
 
@@ -1522,9 +1526,9 @@ Module: PowerShellStandardsPolicy
 Purpose: Defines mandatory PowerShell 7 (pwsh) standards for strict mode resilience, verb compliance, string interpolation, intermediate code execution, and pipeline hygiene.  
 Path: .agents/rules/PowerShellStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.0  
+Version: 10.8.2  
 Status: Authoritative Policy  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -1727,7 +1731,7 @@ Unlike filesystem cmdlets (`Get-Content`, `Test-Path`, `Set-Content`), `Import-M
 Brute-force file-by-file recursion (`icacls /T`, `takeown /R`) across entire storage volumes causes millions of redundant disk writes and extreme execution latency (15-45 minutes).
 - **Mandatory Invariant**:
   1. Scripts managing NTFS security descriptors `MUST` establish container and object inheritance (`(OI)(CI)(F)`) on parent/root nodes and re-enable clean inheritance (`/inheritance:e`) to allow child objects to inherit permissions dynamically in 0ms.
-  2. Explicit `icacls` or `takeown` executions `MUST` be targeted specifically to directory nodes where inheritance is severed or blocked (`Acl.AreAccessRulesProtected == $true`), explicit `DENY` rules are present, or directory links require `/L` link-level authorization.
+  2. Explicit `icacls` or `takeown` executions `MUST` be targeted specifically to directory nodes where inheritance is severed or blocked (`Acl.AreAccessRulesProtected == $true`), explicit `DENY` rules are present, or directory links (junctions, symbolic links) require `/L` link-level authorization.
   3. Blind whole-volume recursive rewriting across millions of healthy inheriting files is strictly prohibited.
 
 ---
@@ -2270,9 +2274,9 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.3  
+Version: 10.8.4  
 Status: Authoritative Policy  
-Date: 2026-12-13 16:36:56
+Date: 2026-12-14 12:39:25
 
 ---
 
@@ -2396,10 +2400,10 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
      `| Relative Path | Role / Layer | Primary Cmdlets / Entrypoints | Pester Test Suite |`
 5. **Code DOX Header Annotation**:
    - Every script, module, or UI asset belonging to an App `MUST` declare `App: App: N - <Title>` in its standard DOX metadata header.
-6. **Machine-Readable Registry (`data/catalog/apps.json`)**:
-   - Repositories utilizing App slicing `MUST` maintain a zero-drift machine-readable catalog at `data/catalog/apps.json`, synchronized via AST scanning.
+6. **Machine-Readable Registry (App catalog)**:
+   - Repositories utilizing App slicing `MUST` be represented in the zero-drift machine-readable App catalog: the tables `apps` and `app_constituents` of `LCM_Inventory/data/proposals/proposals.db`, synchronized by scanning the tripartite documents and DOX headers (`Sync-LcmAppCatalog`).
 7. **Inter-App Contract Governance (The "Glue")**:
-   - Apps `MUST NOT` communicate via private internal functions or implicit global variables. All cross-App interactions `MUST` be governed by declared, registered Public Interface Contracts (Cmdlet Exports, JSON Schemas, REST DTOs, Event Broadcasts) cataloged in `data/catalog/contracts.json`.
+   - Apps `MUST NOT` communicate via private internal functions or implicit global variables. All cross-App interactions `MUST` be governed by declared, registered Public Interface Contracts (Cmdlet Exports, JSON Schemas, REST DTOs, Event Broadcasts) cataloged in the table `app_contracts` of the App catalog.
 8. **Submodules as an App form**: a git submodule is a normal form of the App method for subdividing a large set of functionality of a repository. Consolidating several repositories into one repository with an App per former repository is permitted, but `MUST` only be done by explicit operator decision.
 
 ### RULE-DOC-008: Specification Preservation Invariant
@@ -3000,7 +3004,7 @@ All 21 canonical governance policies are organized into three functional tiers u
 | **[InvariantRules.md](file:///.agents/rules/InvariantRules.md)** | `INVARIANT-RULES` | **Core Formatting & Output** | Workspace-wide | Question Response Invariant, Boundary Ambiguity & Alternatives Invariant, determinism, reproducibility, ASCII default, 2-space indentation, LF newlines (CRLF only for cmd/bat/reg/VBA), UTF-8 without BOM, zero-assumption testing, mandatory pre-handoff syntax/AST validation, Comment & Documentation Preservation Invariant, Universal Header Modification Timestamp Invariant, Single-Commit Version Increment Invariant, and Language Deference Hierarchy (generic formatting yields to language rules). |
 | **[LanguagePolicy.md](file:///.agents/rules/LanguagePolicy.md)** | `LANGUAGE-POLICY`, `RULE-LANG-001` - `005` | **Localization & Naming** | Global Workspace | English-always invariant for code, comments, documentation, filenames, and commit messages. |
 | **[DocumentationStandardsPolicy.md](file:///.agents/rules/DocumentationStandardsPolicy.md)** | `RULE-DOC-001` - `013` | **Documentation Standards** | All `*.md`, `docs/`, `install/` | Tripartite specifications (`Architecture.md`, `Requirements.md`, `Implementation.md`), universal `install/Installation.md` runbook, DOX metadata headers, `M.Y.Z` major parity, $M-2$ retention horizon, App-Centric Modular Architecture (`App: #`) with Constituent Manifests & Contract Governance, Comment & Documentation Preservation Invariant (`RULE-DOC-009`), Mandatory Modification Timestamp Update Invariant (`RULE-DOC-010`), Implementation Choices, Rationale & Caveats Synchronization Invariant, main documentation follows every commit with a COMPLETE gate (`RULE-DOC-011`, BUG-403), Data Design Specification Standard (`RULE-DOC-012`), and Repository Version and LCM Baseline Reference (`RULE-DOC-013`: own repository version, e.g. `1.0.0`; main docs reference `(LCM Baseline: x.y.z)`). |
-| **[MethodEfficiencyPolicy.md](file:///.agents/rules/MethodEfficiencyPolicy.md)** | `RULE-EFF-001` - `009`, `RULE-ENV-003` | **Method Efficiency** | CM Telemetry & Evidence | Auto-acceptance of mechanical evidence (incl. SQL ledger projections), zero-test cascade on telemetry, bookkeeping never aborts a commit or push and is committed with every commit (`RULE-EFF-002`), short-circuit on quality gate failures, DOIT autonomous execution velocity, search dispatch routing (`Search-Everything.ps1`/`rg.exe`), tool catalog discovery, zero speculative relative pathing, and Anti-Code-Reading & Direct Goal Execution Invariant (`RULE-EFF-009`). |
+| **[MethodEfficiencyPolicy.md](file:///.agents/rules/MethodEfficiencyPolicy.md)** | `RULE-EFF-001` - `009`, `RULE-ENV-003` | **Method Efficiency** | CM Telemetry & Evidence | References inside the git root relative to it (`RULE-ENV-003`, CRP-371), auto-acceptance of mechanical evidence (incl. SQL ledger projections), zero-test cascade on telemetry, bookkeeping never aborts a commit or push and is committed with every commit (`RULE-EFF-002`), short-circuit on quality gate failures, DOIT autonomous execution velocity, search dispatch routing (`Search-Everything.ps1`/`rg.exe`), tool catalog discovery, zero speculative relative pathing, and Anti-Code-Reading & Direct Goal Execution Invariant (`RULE-EFF-009`). |
 
 ### 1.3 Language-Specific Standards & Presentation (`lang/` — Path-Scoped)
 
@@ -3018,15 +3022,15 @@ All 21 canonical governance policies are organized into three functional tiers u
 
 ## 2. Rule Discovery Architecture
 - **Canonical Hub**: `LCM_AI\.agents\rules\` (21 authoritative rule files organized into Process, Quality, and Language tiers; physical owner & primary commit gate).
-- **Root & Child Discovery**: Root `.agents\rules` links to `LCM_AI\.agents\rules` via link, eliminating root commit churn. Every governed child repository links `.agents/rules` directly to this hub, guaranteeing 100% rule discovery whether opening the workspace root or an individual repository folder.
+- **Root & Child Discovery**: Root `.agents` links to `LCM_AI\.agents` via a relative directory symlink (`RULE-REV-008` item 7: workspace links are relative symlinks so a mounted baseline resolves them inside the image), eliminating root commit churn. Every governed child repository links `.agents` to this hub the same way (`..\LCM_AI\.agents`), guaranteeing 100% rule discovery whether opening the workspace root or an individual repository folder.
 
 ---
 
 ## 3. Durable Memory & System Troubleshooting Context
 - **Active Troubleshooting Thread**: Mouse focus/flicker investigation & background services isolation.
 - **Logitech Suppression Status**: Audited against `KillLogitechUpdateFull.ps1` (54/54 items 100% enforced, 0 reversions).
-- **Authoritative System Restore Tool**: [`tools/Restore-SystemSettings.ps1`](../../LCM_Inventory/tools/Restore-SystemSettings.ps1).
-- **Active Session State File**: [`.agents/ACTIVE_SESSION.md`](../.agents/ACTIVE_SESSION.md).
+- **Authoritative System Restore Tool**: [`tools/Restore-SystemSettings.ps1`](LCM_Inventory/tools/Restore-SystemSettings.ps1).
+- **Active Session State File**: [`.agents/ACTIVE_SESSION.md`](.agents/ACTIVE_SESSION.md).
 
 ---
 

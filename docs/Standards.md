@@ -1,17 +1,17 @@
-# version: 10.8.0
+# version: 10.8.1
 
 Module: LCM_AI/Standards
 Purpose: Authoritative specification of repository structure, file roles, and standard practices.
 Path: docs/Standards.md
 Authors: Rolf, LCM_AI Engine
 Version: 10.8.0
-Date: 2026-10-13
+Date: 2026-12-14
 Changelog:
 - 2026-10-13: Bumped to LCM Version 10.0.0 (Minor version release: Subsystem Governance & Acceptance).
 - 2026-10-13: Bumped to LCM Version 10.0.0 (+10.0.0 patch release).
 - 2026-10-13: Bumped to LCM Version 10.0.0 (Tripartite documentation standard release).
 - 2026-10-13: Bumped to LCM Version 5.0.0.
-- 2026-10-13: Added linking standards and designated Junction Link Magic tool.
+- 2026-10-13: Added linking standards and designated Link Link Magic tool.
 - 2026-10-13: Normalized Markdown metadata header.
 
 STANDARDS
@@ -22,10 +22,10 @@ STANDARDS
 - durable-memory: strict versioning required
 - variable-memory: patch-only versioning
 
-LINKING-AND-JUNCTION-STANDARDS
-- directory-junctions: used for immutable rule directories (.agents/rules/core, .agents/rules/core)
+LINKING-AND-LINK-STANDARDS
+- directory-links: used for immutable rule directories (.agents/rules/core, .agents/rules/core)
 - file-hardlinks: used for top-level entrypoints (AGENTS.md, GEMINI.md, .copilot/instructions.md)
-- visual-tool: Junction Link Magic is the designated interactive GUI utility for scanning, inspecting, and managing NTFS junctions and hardlinks across repositories
+- visual-tool: Link Link Magic is the designated interactive GUI utility for scanning, inspecting, and managing links and hardlinks across repositories
 
 VERSIONING-STANDARDS
 - MAJOR: breaking change, structural change

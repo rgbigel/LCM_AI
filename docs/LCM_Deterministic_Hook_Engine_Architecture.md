@@ -73,7 +73,7 @@ Executes immediately following tool execution:
 * **Audit Logger**: Appends execution telemetry to `LCM_Inventory/logs/hooks_audit.log`.
 
 ### 3. `SessionStart` / `SessionResume` Handler (`Invoke-LcmSessionAudit.ps1`)
-* Verifies health of all `.agents/rules` junctions across child repositories.
+* Verifies health of all `.agents/rules` links across child repositories.
 * Audits system hardware invariants (AMD ULPS, DWM MPO=5, PowerToys FindMyMouse=False, 54/54 Logitech suppressions).
 
 ---
@@ -93,7 +93,7 @@ Executes immediately following tool execution:
         "args": [
           "-NoProfile",
           "-ExecutionPolicy", "Bypass",
-          "-File", "D:/Git_Repositories/LCM_Inventory/tools/hooks/Enforce-LcmPreToolPolicy.ps1"
+          "-File", "LCM_Inventory/tools/hooks/Enforce-LcmPreToolPolicy.ps1"
         ],
         "timeoutSeconds": 5
       }
@@ -106,7 +106,7 @@ Executes immediately following tool execution:
         "args": [
           "-NoProfile",
           "-ExecutionPolicy", "Bypass",
-          "-File", "D:/Git_Repositories/LCM_Inventory/tools/hooks/Enforce-LcmPostToolPolicy.ps1"
+          "-File", "LCM_Inventory/tools/hooks/Enforce-LcmPostToolPolicy.ps1"
         ],
         "timeoutSeconds": 5
       }
@@ -114,12 +114,12 @@ Executes immediately following tool execution:
     "SessionStart": [
       {
         "name": "LCM-Session-Initializer",
-        "description": "Validates repository junctions and hardware invariants on startup.",
+        "description": "Validates repository links and hardware invariants on startup.",
         "command": "pwsh.exe",
         "args": [
           "-NoProfile",
           "-ExecutionPolicy", "Bypass",
-          "-File", "D:/Git_Repositories/LCM_Inventory/tools/hooks/Invoke-LcmSessionAudit.ps1"
+          "-File", "LCM_Inventory/tools/hooks/Invoke-LcmSessionAudit.ps1"
         ],
         "timeoutSeconds": 10
       }
@@ -134,7 +134,7 @@ Executes immediately following tool execution:
 
 1. **Phase 1 (Core PreToolUse Engine)**: Implement `Enforce-LcmPreToolPolicy.ps1` with Git commit/push gating and boundary validation.
 2. **Phase 2 (AST & Quality PostToolUse)**: Implement `Enforce-LcmPostToolPolicy.ps1` with real-time PowerShell and Python AST linting.
-3. **Phase 3 (Session Invariant Auditing)**: Implement `Invoke-LcmSessionAudit.ps1` to audit NTFS junctions and hardware invariants.
+3. **Phase 3 (Session Invariant Auditing)**: Implement `Invoke-LcmSessionAudit.ps1` to audit links and hardware invariants.
 4. **Phase 4 (Manifest & Integration)**: Deploy `.agents/hooks.json` and register into global Antigravity config (`C:\Users\rgbig\.gemini\config\hooks.json`).
 
 

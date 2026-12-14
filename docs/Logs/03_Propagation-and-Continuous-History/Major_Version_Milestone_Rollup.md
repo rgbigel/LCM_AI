@@ -4,10 +4,10 @@ Module: docs/Logs/03_Propagation-and-Continuous-History/Major_Version_Milestone_
 Purpose: Consolidated archive of high-level milestones rolled up at major version boundaries.
 Path: docs/Logs/03_Propagation-and-Continuous-History/Major_Version_Milestone_Rollup.md
 Authors: Rolf, Workspace_AI Engine, Claude
-Version: 10.7.4
+Version: 10.8.5
 Status: Authoritative Historical Ledger
 Classification: permanent-evolution-history
-Date: 2026-11-18 16:12:38
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -21,9 +21,9 @@ This ledger records consolidated milestone rollups. At each major version releas
 
 * **Architecture**: Formalized the 2-level LCM Proposal architecture (`Requirements.md` and `Implementation-and-Tooling.md`) spanning 9 governance domains and 72+ requirements.
 * **Lineage Sanitization**: Completed full purge of legacy crash recovery residue, eliminated obsolete `AI-` / `GC` / `AC` prefixes, and archived historical lineage under `docs/Logs/01_Pre-AI-Evolution/`.
-* **Repository Inventory**: Audited all 33 child directories under `D:\Git_Repositories\`; aligned `git.ignoredRepositories` to the exact 10 non-git directories and compiled `LCM-Repository-Inventory.md`.
-* **Onboarding Engine (`Invoke-LCMOnboardRepo`)**: Implemented modular 4-Phase onboarding and update engine (`tools/Onboarding/LCMOnboarding.psm1`) utilizing cross-drive NTFS directory junctions for `.agents/rules/core` and `.agents/rules/core`, plus hardlinks/fallbacks for root agent instructions.
-* **Visual Link Tooling**: Designated Junction Link Magic as the approved interactive GUI tool for scanning and managing cross-repo junctions.
+* **Repository Inventory**: Audited all 33 child directories under `Git_Repositories\`; aligned `git.ignoredRepositories` to the exact 10 non-git directories and compiled `LCM-Repository-Inventory.md`.
+* **Onboarding Engine (`Invoke-LCMOnboardRepo`)**: Implemented modular 4-Phase onboarding and update engine (`tools/Onboarding/LCMOnboarding.psm1`) utilizing cross-drive directory links for `.agents/rules/core` and `.agents/rules/core`, plus hardlinks/fallbacks for root agent instructions.
+* **Visual Link Tooling**: Designated Link Link Magic as the approved interactive GUI tool for scanning and managing cross-repo links.
 * **Quality Gates (`WorkspaceQualityGates.psm1`)**: Consolidated readiness assertions into unified, reusable gates executed by `Test-WorkspaceReadiness.ps1`.
 * **Dual Governance Flows**: Codified separate control flows for upstream design iteration in `Workspace_AI` vs downstream repository onboarding and version synchronization.
 
@@ -66,4 +66,4 @@ Each applied cleanup run appends one block here: run ID, time, current major M, 
 * **Ledger**: 149 proposals compacted to rows (see LCM_Inventory/docs/Proposals/LEDGER_COMPLETED.md).
 * **Retrieval anchors (HEAD before deletion)**: Git_Repositories d49cb27, LCM_AI bc4cf88, LCM_Inventory 44f911a.
 * **Protected and kept**: none.
-* **Manifest**: D:\Git_Repositories\LCM_Inventory\data\analysis\history\CLEANUP-20261118_220338.json (hash 0b8f684c7ecfcab8b277b7ebbbce47ce7ca1066b47cace822766585720e28216).
+* **Manifest**: LCM_Inventory\data\analysis\history\CLEANUP-20261118_220338.json (hash 0b8f684c7ecfcab8b277b7ebbbce47ce7ca1066b47cace822766585720e28216).

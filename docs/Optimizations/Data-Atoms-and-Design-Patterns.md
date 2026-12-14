@@ -2,9 +2,9 @@
 
 Module: docs/Optimizations/Data-Atoms-and-Design-Patterns.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.2.0
+Version: 10.8.1
 Status: Authoritative Design Document  
-Date: 2026-10-13
+Date: 2026-12-14
 
 ---
 
@@ -12,7 +12,7 @@ Date: 2026-10-13
 
 A critical finding from session telemetry across both the active run (`f0c912b4...`) and the preceding session (`d70cb53b...`) is that execution time is heavily dominated by **redundant, brute-force state discovery**. 
 
-Agents repeatedly re-query git repository boundaries, parse the 400KB `proposals.json` ledger, re-scan directory trees for NTFS junctions, and poll process tables using transient PowerShell scripts. By formalizing these repeated information needs into **Data Atoms** (comparable to functional atoms in the Lifecycle Model), we can design a high-performance in-memory cache and future relational database schema that drastically reduces turn duration and agent tool churn.
+Agents repeatedly re-query git repository boundaries, parse the 400KB `proposals.json` ledger, re-scan directory trees for links, and poll process tables using transient PowerShell scripts. By formalizing these repeated information needs into **Data Atoms** (comparable to functional atoms in the Lifecycle Model), we can design a high-performance in-memory cache and future relational database schema that drastically reduces turn duration and agent tool churn.
 
 ---
 
@@ -21,13 +21,13 @@ Agents repeatedly re-query git repository boundaries, parse the 400KB `proposals
 ### Atom 1: `RepoStateAtom` (Git Repository Matrix)
 
 * **Behavioral Pattern Observed**:
-  * Repeated execution of `Get-ChildItem -Directory | ForEach-Object { git rev-parse; git status }` across 24 directories in `D:\Git_Repositories`.
+  * Repeated execution of `Get-ChildItem -Directory | ForEach-Object { git rev-parse; git status }` across 24 directories in `Git_Repositories`.
   * Occurred dozens of times across both sessions to verify clean working trees and branch tracking.
 * **Proposed Entity Schema**:
   ```json
   {
     "repo_name": "LCM_Shared",
-    "root_path": "D:/Git_Repositories/LCM_Shared",
+    "root_path": "LCM_Shared",
     "is_git": true,
     "current_branch": "main",
     "head_commit": "a1b2c3d",
@@ -43,17 +43,17 @@ Agents repeatedly re-query git repository boundaries, parse the 400KB `proposals
 
 ---
 
-### Atom 2: `GovernanceJunctionAtom` (NTFS Junction & Hardlink Registry)
+### Atom 2: `GovernanceJunctionAtom` (Link & Hardlink Registry)
 
 * **Behavioral Pattern Observed**:
-  * Ad-hoc script loops verifying whether `.agents/rules` is a junction pointing to `LCM_AI/.agents/rules`, whether `.mcp.json` is a hard link, and checking for orphaned junction targets.
+  * Ad-hoc script loops verifying whether `.agents/rules` is a link pointing to `LCM_AI/.agents/rules`, whether `.mcp.json` is a hard link, and checking for orphaned link targets.
 * **Proposed Entity Schema**:
   ```json
   {
     "repo_name": "LCM_Shared",
     "link_path": ".agents/rules",
     "link_type": "Junction",
-    "target_path": "D:/Git_Repositories/LCM_AI/.agents/rules",
+    "target_path": "LCM_AI/.agents/rules",
     "is_healthy": true,
     "checked_at": "2026-09-28T20:00:00Z"
   }
@@ -72,15 +72,15 @@ Agents repeatedly re-query git repository boundaries, parse the 400KB `proposals
   ```json
   {
     "tool_id": "Show-Subsystems",
-    "script_path": "D:/Git_Repositories/LCM_Inventory/tools/hub/Show-Subsystems.ps1",
+    "script_path": "LCM_Inventory/tools/hub/Show-Subsystems.ps1",
     "short_name": "ShowSubsystems",
     "prefixed_short_name": "LCMShowSubsystems",
     "category": "Hub",
     "requires_elevation": false,
     "has_help_flag": true,
     "trampoline_files": [
-      "D:/Git_Repositories/LCM_Inventory/Cmd/ShowSubsystems.cmd",
-      "D:/Git_Repositories/LCM_Inventory/Cmd/LCMShowSubsystems.cmd"
+      "LCM_Inventory/Cmd/ShowSubsystems.cmd",
+      "LCM_Inventory/Cmd/LCMShowSubsystems.cmd"
     ],
     "is_retired": false,
     "hash_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -128,7 +128,7 @@ Agents repeatedly re-query git repository boundaries, parse the 400KB `proposals
     "session_id": 1,
     "command_line": "pwsh ... LcmDesktopDaemon.ps1",
     "status": "Online",
-    "active_log_file": "D:/Git_Repositories/LCM_Inventory/data/logs/lcm-internal/LcmDesktopDaemon-20260928.log",
+    "active_log_file": "LCM_Inventory/data/logs/lcm-internal/LcmDesktopDaemon-20260928.log",
     "started_at": "2026-09-28T19:30:00Z"
   }
   ```
@@ -177,7 +177,7 @@ graph TD
     end
 
     subgraph Physical_Filesystem["Physical Workspace & Git Repositories"]
-        FS_GIT["Git Repositories (D:/Git_Repositories/*)"]
+        FS_GIT["Git Repositories (*)"]
         FS_FILES["Source Files & Markdown Docs"]
         FS_PROC["Windows Process Runtime / Sockets"]
     end

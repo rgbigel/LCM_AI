@@ -2,15 +2,15 @@
 
 Module: docs/Optimizations/Post-Restructruring-Checks.md
 Authors: GitHub Copilot
-Version: 10.2.0
+Version: 10.8.1
 Status: Audit Record
-Date: 2026-10-13
+Date: 2026-12-14
 
 ---
 
 ## 1. Scope
 
-This record summarizes a read-only post-restructuring audit initiated from `D:\Git_Repositories`. No files were edited, staged, committed, pushed, or executed through mutating governance workflows during the audit.
+This record summarizes a read-only post-restructuring audit initiated from `Git_Repositories`. No files were edited, staged, committed, pushed, or executed through mutating governance workflows during the audit.
 
 ## 2. Verified Routing
 
@@ -19,20 +19,20 @@ This record summarizes a read-only post-restructuring audit initiated from `D:\G
 The active rule-discovery topology resolves as follows:
 
 ```text
-D:\Git_Repositories\.agents
+.agents
   -> LCM_AI\.agents
   -> LCM_AI\.agents\rules
 ```
 
 - `LCM_AI\.agents\rules` is the physical canonical rule directory.
-- The root `.agents` and `.copilot` directories are junctions to `LCM_AI`.
-- `LCM_Inventory\.agents\rules` is a junction to `LCM_AI\.agents\rules`.
-- `LCM_Supervision\.agents\rules` routes indirectly through the root `.agents\rules` junction.
+- The root `.agents` and `.copilot` directories are links to `LCM_AI`.
+- `LCM_Inventory\.agents\rules` is a link to `LCM_AI\.agents\rules`.
+- `LCM_Supervision\.agents\rules` routes indirectly through the root `.agents\rules` link.
 - All 23 discovered repositories exposing `.agents\rules` converge on the canonical `LCM_AI` rule directory.
 
 ### Tools
 
-Tool discovery is catalog-routed through `LCM_Inventory\config\tool_catalog.json` and launchers in `LCM_Inventory\Cmd`, rather than through a single LCM_Inventory tool junction.
+Tool discovery is catalog-routed through `LCM_Inventory\config\tool_catalog.json` and launchers in `LCM_Inventory\Cmd`, rather than through a single LCM_Inventory tool link.
 
 - All 201 catalog targets exist.
 - All 201 catalog short names have a matching `.cmd` launcher.
@@ -43,7 +43,7 @@ Tool discovery is catalog-routed through `LCM_Inventory\config\tool_catalog.json
 
 ### 3.1 Duplicate Git Ownership of Canonical Rules
 
-The physical junction topology converges correctly, but Git ownership does not yet match the declared single primary commit gate:
+The physical link topology converges correctly, but Git ownership does not yet match the declared single primary commit gate:
 
 - `LCM_AI` tracks 16 files under `.agents\rules`.
 - `LCM_Inventory` tracks 17 files under `.agents\rules`.

@@ -4,9 +4,9 @@ Module: .claude/books/How-I-Understand-LCM-Inventory.md
 Purpose: Book 2 - Claude's reading of the LCM_Inventory documentation (the machine room of LCM), in the same order and with the same yardstick as Book 1; findings written as the plot.  
 Path: LCM_AI/.claude/books/How-I-Understand-LCM-Inventory.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Draft (Book 2 complete, documentation only)  
-Date: 2026-11-15 17:47:30
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -21,7 +21,7 @@ Date: 2026-11-15 17:47:30
 
 ## Chapter 1 - The Promise (README.md, 10.2.1, 2026-10-18)
 
-LCM_Inventory presents itself as the Configuration Management system for everything under `D:\Git_Repositories\`: inventory and classification of every directory, special tracking of LCM_AI's four lifecycle states, LCM version upgrades, commit/push audit, a central change-request index, baselines and drift detection. It lists CLI workflows, a Beyond Compare integration ("RR" shortcut), methodology anchors and the directory layout.
+LCM_Inventory presents itself as the Configuration Management system for everything under `Git_Repositories\`: inventory and classification of every directory, special tracking of LCM_AI's four lifecycle states, LCM version upgrades, commit/push audit, a central change-request index, baselines and drift detection. It lists CLI workflows, a Beyond Compare integration ("RR" shortcut), methodology anchors and the directory layout.
 
 **How I understand it:** the registry, the clerk and the machine room of LCM - it records what exists, what changed, what was decided and reviewed, and it owns the machinery that moves a proposal through its life.
 
@@ -38,14 +38,14 @@ Plot points:
 
 ## Chapter 2 - The House (Architecture.md, 10.2.1, 2026-10-18)
 
-The document draws three surfaces (HTML dashboards, CLI tools, data stores), a proposal lifecycle, cohorts (CRP-259, current and precise), the Macrium BCR gate as a sequence, the junction topology, the documentation-reconciliation service and ADMINMODE. It begins with two late additions (1.1 daemon availability, 1.2 original proposal intake) placed before section 1.
+The document draws three surfaces (HTML dashboards, CLI tools, data stores), a proposal lifecycle, cohorts (CRP-259, current and precise), the Macrium BCR gate as a sequence, the link topology, the documentation-reconciliation service and ADMINMODE. It begins with two late additions (1.1 daemon availability, 1.2 original proposal intake) placed before section 1.
 
 **How I understand the house:** a ledger at the center, a Control Hub as the window onto it, a review gate in front of every commit, a daemon that lets background agents reach the operator's desktop, and a rule hub projected into every repository.
 
 Plot points:
 
 - **N-A1 Fourth lifecycle vocabulary.** Diagram: `suggested -> approved -> completed -> review_gated -> accepted -> pushed`. Rules and this repository's own Implementation 4.1: `suggested -> in_progress -> verified -> in_review -> completed -> pushed`. Section 2.1 of the same document already adopts the flat `state`/`state_reason` record - the diagram contradicts its own text.
-- **N-A2 The rule hub is placed in LCM_Inventory** ("canonical physical storage for all 17 authoritative governance policies at `LCM_Inventory/.agents/rules/`"). Rules today: 21 files, physically in `LCM_AI/.agents/rules/` (RULE-AUTH-001; observed: root `.agents` is a junction to `LCM_AI\.agents`).
+- **N-A2 The rule hub is placed in LCM_Inventory** ("canonical physical storage for all 17 authoritative governance policies at `LCM_Inventory/.agents/rules/`"). Rules today: 21 files, physically in `LCM_AI/.agents/rules/` (RULE-AUTH-001; observed: root `.agents` is a link to `LCM_AI\.agents`).
 - **N-A3 The daemon is described as PowerShell** (`LcmDesktopDaemon.ps1`) with a `/hub-events` stream that reloads every open hub on completion. Observed: port 9876 is served by the Go `do.exe daemon`; `/hub-events` exists only in `tools/LcmDesktopDaemon.ps1` and a test - the running daemon has no such route. The documented automatic hub reload therefore cannot happen; CRP-335 restored only the manual Refresh.
 - **N-A4 Data stores** named as `proposals.json`, `tool_catalog.json`; today the SQLite databases are authoritative (D-21) and documented in this repository's own DataDesign files.
 - **N-A5 Tool names in the house plan** (`Show-CmControlHub.ps1`, `Show-LcmActiveLauncher.ps1`, `Invoke-WorkspacePush.ps1`) - several differ from the tools in use (`Show-LcmControl.ps1`, `Invoke-LCM_Push.ps1`).
@@ -115,7 +115,7 @@ A real 7-phase runbook (RULE-DOC-004): prerequisites, layout, preflight, deploym
 ### CM_POLICIES.md and LCM_METHODOLOGY_AND_MEMORY_ANCHOR.md (10.2.0, 2026-10-13)
 
 - **N-P1 Fifth lifecycle vocabulary.** CM_POLICIES 3: a two-tier model, plan state `bug / suggested / approved / deferred / rejected / completed` and progress state `undecided / queued / in_progress / verification / completed / blocked / failed`. Its own section 5.3 then declares the flat `state`/`state_reason` record. (The `progress_state` column survives in `proposals.db` with values such as `verification`, `undecided`, `pushed` - observed.)
-- **N-P2 "Approach 1" in full:** physical `LCM_Inventory/.agents/` holding rules, `hooks.json`, `mcp_config.json`, `ACTIVE_SESSION.md`, `ACTIVE_CONTEXT.md`; root `.agents` and child `.agents/rules` as junctions into it; Git tracks the physical path. Today the physical owner is LCM_AI (Book 1, RULE-AUTH-001, CLAUDE.md, observed junction).
+- **N-P2 "Approach 1" in full:** physical `LCM_Inventory/.agents/` holding rules, `hooks.json`, `mcp_config.json`, `ACTIVE_SESSION.md`, `ACTIVE_CONTEXT.md`; root `.agents` and child `.agents/rules` as links into it; Git tracks the physical path. Today the physical owner is LCM_AI (Book 1, RULE-AUTH-001, CLAUDE.md, observed link).
 
 ---
 
@@ -139,7 +139,7 @@ The machine room's manual describes machines that were replaced: the rules' home
 
 ### The threads
 
-1. **Where do the rules live?** Five LCM_Inventory documents (README, Architecture, Implementation, CM_POLICIES, Methodology Anchor) say `LCM_Inventory/.agents/` (17 rules), with the root junction pointing there. LCM_AI's documents, the rules themselves, `Installation.md` and the disk say `LCM_AI/.agents/` (21 rules). Two repositories each claim, in "authoritative" documents, to be the physical owner.
+1. **Where do the rules live?** Five LCM_Inventory documents (README, Architecture, Implementation, CM_POLICIES, Methodology Anchor) say `LCM_Inventory/.agents/` (17 rules), with the root link pointing there. LCM_AI's documents, the rules themselves, `Installation.md` and the disk say `LCM_AI/.agents/` (21 rules). Two repositories each claim, in "authoritative" documents, to be the physical owner.
 2. **The migration that forgot (PowerShell daemon -> Go `do` daemon).** Documented and implemented in the PowerShell daemon, absent in the Go daemon:
    - (a) display refresh re-renders - restored by CRP-335 (2026-11-15);
    - (b) `/hub-events` completion push to every open hub - still absent;

@@ -2,9 +2,9 @@
 
 Module: Workspace-Rules.md
 Purpose: Defines workspace documentation and operational rules for Workspace-Rules.
-Path: D:/Git_Repositories/LCM_AI/.github/agents/Workspace-Rules.md
+Path: LCM_AI/.github/agents/Workspace-Rules.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Reconciled with LCM 10.0.0; codified System Prerequisites mandate, ElevationPolicy.md (RULE-ELEV-001..004) authority, and Assert-RepoDocumentationFabric quality gate.
 - 2026-10-13: Consolidated Workspace-Rules authority, canonical LCM_AI paths, agent registry requirements, and WorkspaceLog governance logging.
@@ -26,12 +26,12 @@ Workspace rules apply to LCM_AI and to workspace-level control
 operations performed from LCM_AI.
 
 Canonical workspace root:
-- D:\Git_Repositories\LCM_AI
+- LCM_AI
 
 Canonical workspace control directories:
-- D:\Git_Repositories\LCM_AI\.agents\rules
-- D:\Git_Repositories\LCM_AI\.copilot\Rules
-- D:\Git_Repositories\LCM_AI\.github\agents
+- LCM_AI\.agents\rules
+- LCM_AI\.copilot\Rules
+- LCM_AI\.github\agents
 
 Authority order:
 1. Canonical Governance Rules (.agents/rules/ and .copilot/Rules/)
@@ -147,7 +147,7 @@ Workspace agents must not:
 Workspace-level files:
 - must use absolute Windows paths
 - example:
-  D:\Git_Repositories\LCM_AI\.github\agents\Workspace-Rules.md
+  LCM_AI\.github\agents\Workspace-Rules.md
 
 Repository-level files:
 - must use repo-relative paths

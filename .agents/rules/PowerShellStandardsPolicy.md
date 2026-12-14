@@ -9,9 +9,9 @@ Module: PowerShellStandardsPolicy
 Purpose: Defines mandatory PowerShell 7 (pwsh) standards for strict mode resilience, verb compliance, string interpolation, intermediate code execution, and pipeline hygiene.  
 Path: .agents/rules/PowerShellStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.1  
+Version: 10.8.2  
 Status: Authoritative Policy  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -155,7 +155,7 @@ All PowerShell scripts, automation tools, and diagnostic reporters that launch i
 2. **Mandatory Desktop Dispatch Routing**:
    Desktop GUI execution `MUST` be routed through the DO gateway (`LCM_Inventory\DoT\do.exe` / `do.cmd`) communicating with the background Session 1 Desktop Daemon on port 9876:
    ```powershell
-   $doExe = "D:\Git_Repositories\LCM_Inventory\DoT\do.exe"
+   $doExe = "LCM_Inventory\DoT\do.exe"
    if (Test-Path $doExe) {
      & $doExe "explorer.exe `"$htmlPath`"" | Out-Null
    } else {
@@ -252,7 +252,7 @@ When an AI agent or automated script invokes PowerShell commands via `pwsh -Comm
 - **Mandatory Invariant**:
   ```powershell
   pwsh -NoProfile -Command @'
-    $target = 'D:\Git_Repositories'
+    $target = 'Git_Repositories'
     Write-Host "Target: $target"
   '@
   ```
@@ -277,7 +277,7 @@ When inspecting, reading, or hashing files in active, synchronized, or cloud-mir
 
 ### RULE-PS-018: Reparse Point & Link Shell Extension (LSE) Safe Deletion Invariant
 NTFS directory junctions and symbolic links represent discrete filesystem reparse pointers.
-- **Mandatory Invariant**: Deleting a junction or link `MUST NEVER` invoke naive recursive deletion (`Remove-Item -Recurse -Force`) without reparse verification, as some PowerShell engines traverse into the junction and delete physical target files.
+- **Mandatory Invariant**: Deleting a link or link `MUST NEVER` invoke naive recursive deletion (`Remove-Item -Recurse -Force`) without reparse verification, as some PowerShell engines traverse into the link and delete physical target files.
 - **Safe Deletion**:
   1. Inspect the reparse attribute: `$item.Attributes -band [System.IO.FileAttributes]::ReparsePoint`.
   2. Call `.Delete()` directly on the filesystem item: `(Get-Item -LiteralPath $path -Force).Delete()`.

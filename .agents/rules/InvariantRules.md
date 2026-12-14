@@ -9,9 +9,9 @@ Module: InvariantRules
 Purpose: Authoritative invariant rules for workspace behavior, encoding, determinism, language deference, and generation.  
 Path: .agents/rules/InvariantRules.md  
 Authors: Rolf  
-Version: 10.8.2  
+Version: 10.8.3  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-13 16:36:56
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -45,7 +45,7 @@ Date: 2026-12-13 16:36:56
   Zero syntax errors or parse warnings are tolerated.
 - **no-verbosity-and-zero-padding**: Minimal, direct, and non-repetitive communication; zero conversational padding, greetings, pleasantries, or preamble/postamble framing.
 - **explicit-reasoning**: Provide clear, deterministic technical rationale for all actions, architecture, and diagnostics.
-- **english-default-language**: English invariant for all code, comments, documentation, and commit messages (governed authoritatively by [`LanguagePolicy.md`](file:///d:/Git_Repositories/.agents/rules/LanguagePolicy.md)).
+- **english-default-language**: English invariant for all code, comments, documentation, and commit messages (governed authoritatively by [`LanguagePolicy.md`](LanguagePolicy.md)).
 - **timestamp-header-rule**: Mandatory response output header on every assistant response in the exact format:
   `YYYYMMDD_HHMM "<short-task-description>"`
   Permanent, automated mechanism inherited across all sessions. **Macro Retirement**: Legacy `@tsr` is permanently dropped and retired across all platforms and host adapters. **Host Exception Provision**: Claude Code operates under an explicit operator waiver (2026-11-13 decision) exempting its responses from emitting this chat header. Datetime format and precision invariants remain strictly enforced.

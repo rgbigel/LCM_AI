@@ -2,11 +2,11 @@
 
 Module: LCM-Onboarding-Architecture.md
 Purpose: Architectural specification for the modular 4-Phase Lifecycle Model (LCM) Repository Onboarding & Update Engine.
-Path: D:/Git_Repositories/LCM_AI/docs/LCM-Onboarding-Architecture.md
+Path: LCM_AI/docs/LCM-Onboarding-Architecture.md
 Authors: Rolf, LCM_AI Engine
-Version: 10.8.5
+Version: 10.8.6
 Changelog:
-- 2026-12-13: BUG-404: LCM_AI dot-folders reach other repositories only as directory junctions (`.git` and `.github` stay repository-own); the scaffold no longer instantiates `.vscode` or `.githooks`.
+- 2026-12-13: BUG-404: LCM_AI dot-folders reach other repositories only as directory links (`.git` and `.github` stay repository-own); the scaffold no longer instantiates `.vscode` or `.githooks`.
 - 2026-10-13: Codified 4-state LCM_AI lifecycle, LCM repository inventory, and Update mode.
 - 2026-10-13: Initial architectural specification and interface definition.
 
@@ -18,7 +18,7 @@ created: 2026-08-15T17:46:00
 
 ## 1. Executive Overview & Scope
 
-The **Lifecycle Model (LCM) Onboarding Engine** (`Invoke-LCMOnboardRepo`) standardizes, governs, and upgrades software repositories under `D:\Git_Repositories` managed by the parent solution workspace `D:\VSCode-Workspaces\Solution.code-workspace`.
+The **Lifecycle Model (LCM) Onboarding Engine** (`Invoke-LCMOnboardRepo`) standardizes, governs, and upgrades software repositories under `Git_Repositories` managed by the parent solution workspace `D:\VSCode-Workspaces\Solution.code-workspace`.
 
 `LCM_AI` serves as the Git-tracked design and engineering workshop where all rules, methodologies, operational templates, and onboarding tooling live.
 
@@ -74,7 +74,7 @@ graph TD
     C -->|No| D[Prompt & Create Pre-LCM Initial Baseline Commit]
     C -->|Yes| E[Phase 2: Governance Rule Seeding]
     D --> E
-    E --> F[Deploy Directory Junctions & Hardlinks]
+    E --> F[Deploy Directory Links & Hardlinks]
     F --> G[Phase 3: Template Instantiation & Parameterization]
     G --> H[Auto-Detect & Confirm Tokens]
     H --> I[Instantiate Docs, Tools, .github/agents, LCM_Inventory]
@@ -87,7 +87,7 @@ graph TD
 ```
 
 ### Phase 1: Discovery & Pre-Flight Audit (`Test-LCMPreFlight`)
-* **Target Validation & Self-Onboarding Guard**: Verifies target exists under `D:\Git_Repositories\<TargetRepo>` and immediately blocks self-onboarding on `LCM_AI` or legacy directories (`Workspace_AC`, `Workspace_GC`).
+* **Target Validation & Self-Onboarding Guard**: Verifies target exists under `<TargetRepo>` and immediately blocks self-onboarding on `LCM_AI` or legacy directories (`Workspace_AC`, `Workspace_GC`).
 * **LCM Inventory & Version Detection**:
   * Inspects target for `LCM_Inventory/config.json`.
   * If present, extracts `lcm_version` and determines whether the repository is up-to-date or requires an **Update / Refresh**.
@@ -98,17 +98,17 @@ graph TD
 
 ### Phase 2: Governance Rule Seeding (`New-LCMGovernanceLinks`)
 Deploys the **Hybrid Link Model**:
-* **Directory Junctions** (BUG-404: every dot-folder of `LCM_AI` exists in another repository only as a junction to it, never as a physical copy; exempt are `.git` and `.github`, which belong technically to their own repository):
+* **Directory Links** (BUG-404: every dot-folder of `LCM_AI` exists in another repository only as a link to it, never as a physical copy; exempt are `.git` and `.github`, which belong technically to their own repository):
   * `<TargetRepo>/.agents` $\rightarrow$ `LCM_AI\.agents`
   * `<TargetRepo>/.githooks` $\rightarrow$ `LCM_AI\.githooks` (shared hook set, `core.hooksPath`, BUG-395)
   * `<TargetRepo>/.vscode` $\rightarrow$ `LCM_AI\.vscode` (shared settings and tasks; every task finds its target from the folder it runs in)
-  * Each junction is excluded locally (`.git/info/exclude`) and covered by the junction guard (`LCM_Inventory/tools/lcm_junction_guard.py --apply`).
+  * Each link is excluded locally (`.git/info/exclude`) and covered by the link guard (`LCM_Inventory/tools/lcm_junction_guard.py --apply`).
 * **File Hardlinks**:
-  * `<TargetRepo>/AGENTS.md` $\rightarrow$ `D:\Git_Repositories\LCM_AI\AGENTS.md`
-  * `<TargetRepo>/GEMINI.md` $\rightarrow$ `D:\Git_Repositories\LCM_AI\GEMINI.md`
-  * `<TargetRepo>/.copilot/instructions.md` $\rightarrow$ `D:\Git_Repositories\LCM_AI\.copilot\instructions.md`
+  * `<TargetRepo>/AGENTS.md` $\rightarrow$ `LCM_AI\AGENTS.md`
+  * `<TargetRepo>/GEMINI.md` $\rightarrow$ `LCM_AI\GEMINI.md`
+  * `<TargetRepo>/.copilot/instructions.md` $\rightarrow$ `LCM_AI\.copilot\instructions.md`
 * **Operator Link Tooling & Inspection**:
-  * **Junction Link Magic**: The designated interactive Windows GUI utility for scanning, verifying, creating, and managing NTFS directory junctions, reparse points, and hardlinks across all repository drives. All programmatic junctions created by `LCMOnboarding.psm1` are fully compatible with and verifiable in Junction Link Magic.
+  * **Link Link Magic**: The designated interactive Windows GUI utility for scanning, verifying, creating, and managing directory links, reparse points, and hardlinks across all repository drives. All programmatic links created by `LCMOnboarding.psm1` are fully compatible with and verifiable in Link Link Magic.
 
 ### Phase 3: Template Instantiation & Parameterization (`Expand-LCMTemplate`)
 * Substitutes detected/supplied tokens across all `.template` files in `templates/repo-scaffold/`.
@@ -116,7 +116,7 @@ Deploys the **Hybrid Link Model**:
 * In **Update Mode** (`-Update`), updates standard tools and documentation templates while strictly preserving target-specific entries in `LCM_Inventory/overrides.json`.
 
 ### Phase 4: Verification & Baseline Commit (`Test-LCMIntegrity`)
-* **Structural & Link Integrity**: Validates all junction targets, hardlinks, JSON syntax, and PowerShell script tokens.
+* **Structural & Link Integrity**: Validates all link targets, hardlinks, JSON syntax, and PowerShell script tokens.
 * **DryRun Simulation Support**: In `-DryRun` mode, validates coverage of planned actions without requiring physical files on disk.
 * **Interactive Review Gate**: Presents a summary of changes and requests explicit operator confirmation.
 * **Commit Generation**:
@@ -129,13 +129,13 @@ Deploys the **Hybrid Link Model**:
 
 ```powershell
 # Initial Onboarding (Interactive step-by-step)
-.\tools\Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "D:\Git_Repositories\<TargetRepo>" -StepByStep
+.\tools\Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "<TargetRepo>" -StepByStep
 
 # Read-Only Dry-Run Preview
-.\tools\Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "D:\Git_Repositories\<TargetRepo>" -DryRun
+.\tools\Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "<TargetRepo>" -DryRun
 
 # Update / Upgrade Existing Onboarded Repository to Latest LCM Release
-.\tools\Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "D:\Git_Repositories\<TargetRepo>" -Update
+.\tools\Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "<TargetRepo>" -Update
 ```
 
 

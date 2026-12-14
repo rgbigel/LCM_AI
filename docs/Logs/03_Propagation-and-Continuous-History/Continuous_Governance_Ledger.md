@@ -4,10 +4,10 @@ Module: docs/Logs/03_Propagation-and-Continuous-History/Continuous_Governance_Le
 Purpose: Active, chronological log of changes, verification runs, and propagation events for the current release cycle.
 Path: docs/Logs/03_Propagation-and-Continuous-History/Continuous_Governance_Ledger.md
 Authors: Rolf, Workspace_AI Engine
-Version: 6.0.0
+Version: 10.8.1
 Status: Authoritative Historical Ledger
 Classification: permanent-evolution-history
-Date: 2026-08-15
+Date: 2026-12-14
 
 ---
 
@@ -24,7 +24,7 @@ Date: 2026-08-15
 | **`CGL-007`** | 2026-08-15 19:15 | Codified `Working/` scratchpad and `.agents/skills/` standard (`LCM-REQ-005`, `LCM-REQ-006`). | Quality Gates Suite: PASS | Accepted | Proposed |
 | **`CGL-008`** | 2026-08-15 20:15 | Added `-DryRun` simulation mode and Update mode to `LCMOnboarding.psm1`. | Module syntax parse: PASS | Accepted | Proposed |
 | **`CGL-010`** | 2026-08-15 20:50 | Reconciled authority order in `Workspace-Rules.md`; whitelisted `docs/Logs/` in quality gates. | `Assert-StaleAuthorityReferences`: PASS | Accepted | Proposed |
-| **`CGL-011`** | 2026-08-15 21:00 | Codified Junction Link Magic as designated visual link GUI; removed cross-volume error blocker. | `New-LCMGovernanceLinks`: PASS | Accepted | Proposed |
+| **`CGL-011`** | 2026-08-15 21:00 | Codified Link Link Magic as designated visual link GUI; removed cross-volume error blocker. | `New-LCMGovernanceLinks`: PASS | Accepted | Proposed |
 | **`CGL-012`** | 2026-08-15 21:20 | Bumped version to **LCM pre-release Version 4.1.0**; created repository inventory matrix in `LCM-Repository-Inventory.md`. | Full Suite `Test-WorkspaceReadiness`: PASS | Accepted | Release Ready |
 
 ---

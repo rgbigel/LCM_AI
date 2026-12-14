@@ -2,11 +2,11 @@
 
 Module: DirectoryRules.md
 Purpose: Defines workspace directory structure rules and LCM governance alignment.
-Path: D:/Git_Repositories/LCM_AI/.github/agents/DirectoryRules.md
+Path: LCM_AI/.github/agents/DirectoryRules.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
-- 2026-10-13: Reconciled with LCM 10.0.0; authorized .github/agents/ for agent discovery, root AGENTS.md/GEMINI.md hardlinks, LCM_Inventory/ configuration, and governance rule junctions.
+- 2026-10-13: Reconciled with LCM 10.0.0; authorized .github/agents/ for agent discovery, root AGENTS.md/GEMINI.md hardlinks, LCM_Inventory/ configuration, and governance rule links.
 - 2026-10-13: Normalized Markdown metadata header.
 
 =====================================================================
@@ -44,8 +44,8 @@ Mandatory Repository Structure:
 - must contain .vscode/ with settings.json and tasks.json
 - must contain .github/agents/RepoAgentIndex.md (for Copilot custom agent discovery)
 - must contain AGENTS.md and GEMINI.md (hardlinks to LCM_AI authority)
-- must contain .agents/rules/core (NTFS directory junction to LCM_AI/.agents/rules)
-- must contain .copilot/Rules/core (NTFS directory junction to LCM_AI/.copilot/Rules)
+- must contain .agents/rules/core (directory link to LCM_AI/.agents/rules)
+- must contain .copilot/Rules/core (directory link to LCM_AI/.copilot/Rules)
 - must contain tools/Test-RepoReadiness.ps1 and tools/QualityGates/RepoQualityGates.psm1
 - if elevation_required is true: must contain tools/Invoke-ElevatedTest.ps1
 
@@ -69,8 +69,8 @@ Characteristics:
 Directory name: LCM_AI
 Characteristics:
 - Canonical root authority for LCM governance rules, tripartite templates, and quality gate definitions
-- Contains .agents/rules/ (projected across all repos via junction)
-- Contains .copilot/Rules/ (projected across all repos via junction)
+- Contains .agents/rules/ (projected across all repos via link)
+- Contains .copilot/Rules/ (projected across all repos via link)
 - Contains templates/repo-scaffold/ for all repository scaffolding
 
 =====================================================================

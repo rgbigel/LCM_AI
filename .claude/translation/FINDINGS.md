@@ -4,9 +4,9 @@ Module: .claude/translation/FINDINGS.md
 Purpose: Register of incomplete, unclear, contradictory or host-specific LCM rules found while mapping .agents/rules to the Claude adapter; numbered, quotable, each with a proposed resolution and current status.  
 Path: LCM_AI/.claude/translation/FINDINGS.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Draft  
-Date: 2026-11-14 22:29:32
+Date: 2026-12-14 18:33:24
 
 ---
 
@@ -26,7 +26,7 @@ Existence checks ("does not exist") were run on 2026-11-14 against the files on 
 |:---|:---|:---|:---|
 | C1 | GoodMorning AI vs operator | RESOLVED | RULE-CTX-006 now operator-exclusive. |
 | C2 | `+10.0.0` increments | RESOLVED, but see F-18 | RULE-REV-007 restored; RULE-DOC-005 now contradicts it. |
-| C3 | Dual-session junction review | RESOLVED | RULE-LCM-004 single session per RULE-REV-008. |
+| C3 | Dual-session link review | RESOLVED | RULE-LCM-004 single session per RULE-REV-008. |
 | C4 | Two lifecycle vocabularies | OPEN (see F-20) | CRP-326 6.2 does not list LCM-007/LCM-016; both still use sync points. |
 | C5 | `proposals.json` vs `proposals.db` | OPEN (see F-46) | Item 5 transition protocol absent from all rules. |
 | C6 | Rule count, `.iew.` typo | RESOLVED | LCM-013 says 21 files; typo gone. |
@@ -72,7 +72,7 @@ Existence checks ("does not exist") were run on 2026-11-14 against the files on 
 | F-30 | RULE-LCM-024, RULE-LCM-028, RULE-LCM-029, RULE-REV-010, RULE-PS-021 vs INVARIANT-RULES | REDUNDANT | Duplicates have diverged: LCM-024/REV-010 lack Go in the syntax gate; LCM-028 keeps the old example that INV replaced. | One owner (INVARIANT-RULES); others reference it. |
 | F-31 | RULE-LCM-022, RULE-LCM-021.2, RULE-ANA-001.2, RULE-ANA-007, macros `ar`, `S` | HOST-CONTEXT | Antigravity-specific mechanics (`multi_replace_file_content`, editor pending-diff state, bare-word `@` popup, `files/` workspace, host transcript provider, copilot profile). | Keep as host annotations per RULE-AUTH-001.3; state host-neutral intent. |
 | F-32 | RULE-ANA-000 | HOST-CONTEXT | Check 0 compares `.copilot/Rules/` hashes; translated adapters (AUTH-001) can never hash-match. | Define Check 0 per adapter: baseline commit equality plus clean canonical tree. |
-| F-33 | macro-definitions, PowerShellRules, GoRules, LanguagePolicy vs RULE-DOC-003.2 | STALE / IMPRECISE | Headers deviate (banners, `# version:` comments, `Changelog:`, GoRules frontmatter after an HTML block with `alwaysApply`); macro file claims source authority `LCM_Inventory/.agents/rules/...` (junction to LCM_AI); `tsr` macro still described as automated. | Normalize headers; fix authority line; drop the `tsr` entry. |
+| F-33 | macro-definitions, PowerShellRules, GoRules, LanguagePolicy vs RULE-DOC-003.2 | STALE / IMPRECISE | Headers deviate (banners, `# version:` comments, `Changelog:`, GoRules frontmatter after an HTML block with `alwaysApply`); macro file claims source authority `LCM_Inventory/.agents/rules/...` (link to LCM_AI); `tsr` macro still described as automated. | Normalize headers; fix authority line; drop the `tsr` entry. |
 | F-34 | RULE-AUTH-004 vs rule frontmatter | IMPRECISE | Loading scope in AUTH-004 differs from file globs: DocumentationStandardsPolicy `*.md` (quality = universal), PowerShellRules and DisplayStandardsPolicy `*` (lang = path-scoped), GoRules `alwaysApply: true`. | Align globs with AUTH-004. |
 | F-35 | RULE-PS-008, RULE-DOC-003, RULE-DOC-010, INV/universal-header-modification-timestamp | IMPRECISE | Date format: `YYYY-MM-DD` (PS-008, DOC-003 template) vs mandatory `YYYY-MM-DD HH:mm:ss` (DOC-010) vs either (INV). | One format per file class. |
 | F-36 | INV/mandatory-pre-handoff-syntax-gate, CMDRules | GAP | `*.cmd` is gated, no parser named. | Name a check or exempt CMD explicitly. |

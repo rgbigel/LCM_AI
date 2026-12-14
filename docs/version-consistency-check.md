@@ -1,8 +1,8 @@
-# version: 10.8.0
+# version: 10.8.1
 
 Module: version-consistency-check.md
 Purpose: Defines workspace documentation and operational rules for version-consistency-check.
-Path: D:/Git_Repositories/LCM_AI/docs/version-consistency-check.md
+Path: LCM_AI/docs/version-consistency-check.md
 Authors: Rolf
 Version: 10.8.0
 Changelog:

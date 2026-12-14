@@ -41,7 +41,7 @@
     "required": {
       "content_indexing_enabled": "1"
     },
-    "includeFolderMustCover": "D:\\Git_Repositories",
+    "includeFolderMustCover": ".",
     "includeFileTypesMustCover": ["*.md", "*.ps1", "*.psm1", "*.json"]
   }
 }

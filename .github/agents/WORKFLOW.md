@@ -2,9 +2,9 @@
 
 Module: WORKFLOW.md
 Purpose: Defines workspace operational workflow and LCM 10.0.0 change governance.
-Path: D:/Git_Repositories/LCM_AI/.github/agents/WORKFLOW.md
+Path: LCM_AI/.github/agents/WORKFLOW.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Reconciled with LCM 10.0.0; codified 1-File-Per-CR architecture (CR-yyyyMMdd_HHmmss.md), proposal-first dry-run simulation, quality gates, and automated elevated testing.
 - 2026-10-13: Normalized Markdown metadata header.
@@ -43,7 +43,7 @@ Phase 1: Discovery & Pre-Flight Audit
 
 Phase 2: Proposal Generation & Dry-Run Simulation
 - Generates single-file Change Request in Docs/Methods/Proposals/CR-yyyyMMdd_HHmmss.md.
-- Simulates rule junctions, template instantiation, and script updates in dry-run mode.
+- Simulates rule links, template instantiation, and script updates in dry-run mode.
 - Pauses for human operator review and explicit acceptance.
 
 Phase 3: Governed Execution
@@ -55,7 +55,7 @@ Phase 4: Verification & Baseline Commit
 - Runs Test-RepoReadiness.ps1 across all quality gates:
   * Assert-RepoStructure
   * Assert-RepoFormatting (UTF-8 without BOM)
-  * Assert-RepoGovernanceLinks (Junctions & Hardlinks)
+  * Assert-RepoGovernanceLinks (Links & Hardlinks)
   * Assert-RepoElevationConsistency (RULE-ELEV-001..004)
   * Assert-RepoDocumentationFabric (Prerequisites & DOX)
 - Executes elevated test runner (Invoke-ElevatedTest.ps1) emitting out/test_results.json.

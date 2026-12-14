@@ -9,9 +9,9 @@ Module: RepositoryContextPolicy
 Purpose: Defines automatic active-document repository detection, fast-tier context priming, candidate fallback, and scan optimization invariants.  
 Path: .agents/rules/RepositoryContextPolicy.md  
 Authors: Rolf, LCM_AI  
-Version: 10.8.2  
+Version: 10.8.3  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-20 16:18:50
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -21,7 +21,7 @@ Date: 2026-11-20 16:18:50
 At the start of every interaction or when switching focus, the agent `MUST` automatically identify the target repository from:
 1. The currently active document / cursor file path in the IDE metadata.
 2. Explicitly referenced repository paths in the user request.
-3. Fallback for headless environments or absent IDE cursor metadata: Inspect the active proposal context (`docs/Proposals/`) or default to workspace root (`D:\Git_Repositories\`) guided by [.agents/ACTIVE_CONTEXT.md](file:///d:/Git_Repositories/.agents/ACTIVE_CONTEXT.md).
+3. Fallback for headless environments or absent IDE cursor metadata: Inspect the active proposal context (`docs/Proposals/`) or default to workspace root (`Git_Repositories\`) guided by [.agents/ACTIVE_CONTEXT.md](../ACTIVE_CONTEXT.md).
 
 ### `RULE-CTX-002` (Fast-Tier Repository Context Priming)
 When active work begins on a specific repository (e.g. `VolumeInventory`, `BootEntryManager`, `HaSSD06`, `BackgroundModifier`), the agent `MUST` prime its working context in a single targeted tier by reading:
@@ -38,7 +38,7 @@ The agent `MUST NOT` run multi-step recursive discovery scans (`list_dir`, broad
 
 ### `RULE-CTX-004` (Methodology Awareness)
 The agent `MUST` remain aware of the global LCM triad at all times:
-* **`LCM_AI`**: Governs release baselines (governed by [`.agents/version.json`](file:///d:/Git_Repositories/.agents/version.json)), templates, and quality gates.
+* **`LCM_AI`**: Governs release baselines (governed by [`.agents/version.json`](../version.json)), templates, and quality gates.
 * **`LCM_Inventory`**: Configuration Management engine, audit ledger, and cross-repo CR indexing.
 * **`LCM_Shared`**: Reusable functional atom library (`Logging`, `VolumeAtoms`, `BcdAtoms`, Python helpers).
 

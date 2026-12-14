@@ -1,7 +1,7 @@
 # Workspace Active Context & LCM Operational Manifest
 
 **Last Updated:** 2026-12-13 17:48:26
-**Workspace Root:** `D:\Git_Repositories`  
+**Workspace Root:** `Git_Repositories`  
 **Governance Framework:** Lifecycle Model (LCM V10.8, `.agents/version.json`)  
 **Parent Workspace:** `D:\VSCode-Workspaces\Solution.code-workspace`
 
@@ -13,7 +13,7 @@ The workspace operates on a triadic governance and implementation structure:
 
 ```mermaid
 graph TB
-    subgraph SolutionWorkspace["Solution Workspace (D:/Git_Repositories)"]
+    subgraph SolutionWorkspace["Solution Workspace (Git_Repositories)"]
         WAI["LCM_AI<br/>(Authoritative LCM Workshop & Baselines)"]
         WI["LCM_Inventory<br/>(CM Engine, Auditing & Drift Detection)"]
         SM["LCM_Shared<br/>(Central Reusable PowerShell Atoms)"]
@@ -21,23 +21,23 @@ graph TB
     end
 
     WAI -->|"LCM Release Baseline (V10.8)"| WI
-    WAI -->|"NTFS Junctions & Scaffolds"| REPOS
+    WAI -->|"Links & Scaffolds"| REPOS
     SM -->|"Exported Atoms (Logging, VolumeAtoms, BcdAtoms)"| REPOS
     WI -->|"Audits, CM Ledgers & CR Indexing"| REPOS & WAI & SM
 
 ```
 
-1. **[LCM_AI](file:///d:/Git_Repositories/LCM_AI/README.md) (Governance & Methodology Baseline Authority):**
+1. **[LCM_AI](../README.md) (Governance & Methodology Baseline Authority):**
    * Releases and maintains the authoritative LCM standard (currently `V10.8`, `.agents/version.json`).
    * Owns repository templates (`templates/repo-scaffold/`), onboarding engines (`Invoke-LCMOnboardRepo.ps1`), and quality gates (`WorkspaceQualityGates.psm1`, `Test-WorkspaceReadiness.ps1`).
-   * Projects governance via NTFS directory junctions into onboarded repositories.
+   * Projects governance via directory links into onboarded repositories.
 
-2. **[LCM_Inventory](file:///d:/Git_Repositories/LCM_Inventory/README.md) (Configuration Management & Auditing):**
-   * Tracks lifecycle state across all 33+ directories under `D:\Git_Repositories\`.
+2. **[LCM_Inventory](../../LCM_Inventory/README.md) (Configuration Management & Auditing):**
+   * Tracks lifecycle state across all 33+ directories under `Git_Repositories\`.
    * Classifies directories: `active-design-workshop`, `lcm-governed`, `standard-git`, `non-git`, `legacy-retired`, `parent-infra`.
    * Manages append-only CM audit trail (`logs/cm_activity.log`), baseline snapshots (`data/baselines/`), and global Change Request (CR) indexes.
 
-3. **[LCM_Shared](file:///d:/Git_Repositories/LCM_Shared/README.md) (Central Reusable PowerShell Atoms):**
+3. **[LCM_Shared](../../LCM_Shared/README.md) (Central Reusable PowerShell Atoms):**
    * Decoupled library of reusable functional modules:
      * `Logging.psm1`: Structured session logging and transcript capture.
      * `VolumeAtoms.psm1`: Low-level volume, serial, `fltmc`, and EFI System Partition resolution.
@@ -49,18 +49,18 @@ graph TB
 ## 2. Environment & Tooling Invariants
 
 * **Tooling Authority Root:** `D:\Tools\`
-* **Python Runtime:** Python 3.14 Base at `D:\Tools\Python314\python.exe` and Shared Virtualenv at `D:\Git_Repositories\.venv\Scripts\python.exe` (with `google-antigravity` SDK).
+* **Python Runtime:** Python 3.14 Base at `D:\Tools\Python314\python.exe` and Shared Virtualenv at `.venv\Scripts\python.exe` (with `google-antigravity` SDK).
 * **PowerShell Runtime:** PowerShell 7 (`pwsh.exe` 7.0+) at `D:\Tools\PowerShell\7\pwsh.exe`.
 * **Visual Differential Review:** Beyond Compare 5 at `D:\Tools\Beyond Compare 5\BCompare.exe` via `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` / `Submit-ReviewResult.ps1` (`RR.ps1`).
 * **Fast Search & Content Indexing:** `Everything.exe` and `es.exe` (v1.5.0.1418b (x64)+) at `D:\Tools\Everything 1.5a\`.
-  * Index Database: `A:\EverythingIndex\Everything.db` (Indexed roots: `D:\Git_Repositories\**`, `D:\Tools\**`, `D:\OneDrive\Documents\**`).
+  * Index Database: `A:\EverythingIndex\Everything.db` (Indexed roots: `Git_Repositories\**`, `D:\Tools\**`, `D:\OneDrive\Documents\**`).
   * IPC Communication: `\\.\pipe\Everything IPC`.
 * **Permanent Memory Architecture:** LCM durable memory is formally anchored across reboots in:
   1. `.agents/ACTIVE_CONTEXT.md` (Workspace state and active work streams)
   2. `.copilot/CopilotTools.md` (Tool paths and indexer specifications)
   3. `.agents/rules/` (Authoritative invariant rules)
   4. [`.agents/LEARNED_ADVICE.md`](./LEARNED_ADVICE.md) (Learned advice from operator and AIs; accepted entries are binding, `/learn` adds candidates; read at session start together with this file)
-* **IDE Settings ([.vscode/settings.json](file:///d:/Git_Repositories/.vscode/settings.json)):**
+* **IDE Settings ([.vscode/settings.json](../.vscode/settings.json)):**
   * `antigravity.toolExecutionPolicy`: `always-proceed`
   * `antigravity.fileAccessPolicy`: `allow`
   * `antigravity.terminalExecutionPolicy`: `always-proceed`
@@ -74,21 +74,21 @@ graph TB
 
 ## 3. LCM Governance Rules & Exceptions
 
-All rules in [.agents/rules/](file:///d:/Git_Repositories/.agents/rules/) are authoritative:
+All rules in [.agents/rules/](rules) are authoritative:
 
-1. **[ReviewCommitGovernancePolicy.md](file:///d:/Git_Repositories/.agents/rules/ReviewCommitGovernancePolicy.md):**
+1. **[ReviewCommitGovernancePolicy.md](rules/ReviewCommitGovernancePolicy.md):**
    * `RULE-REV-001`: Commits require prior validated review disposition (`completed` / `completed_with_edits`).
    * `RULE-REV-004`: Review-gating takes strict precedence over general permissions.
    * **Exemption:** `HaSSD06` workspace is **exempt** from mandatory review-gating.
-2. **[MethodEfficiencyPolicy.md](file:///d:/Git_Repositories/.agents/rules/MethodEfficiencyPolicy.md):**
+2. **[MethodEfficiencyPolicy.md](rules/MethodEfficiencyPolicy.md):**
    * `RULE-EFF-001`: Mechanical telemetry, baseline snapshots, and logs are automatically accepted without review gates.
    * `RULE-EFF-002`: Zero-test cascade on log/evidence mutations.
    * `RULE-EFF-004`: Direct execution only under `DOIT`, up to Gate 2 (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), never past it; outside `DOIT` the Gate 0 / Gate 1 pauses stay binding.
-3. **[ElevationPolicy.md](file:///d:/Git_Repositories/.agents/rules/ElevationPolicy.md):**
+3. **[ElevationPolicy.md](rules/ElevationPolicy.md):**
    * `RULE-ELEV-001` through `RULE-ELEV-003`: Explicit `ElevationRequired` declared in `AGENTS.md` and audited in `LCM_Inventory/data/inventory.json`; `-NoElevation` support for automated runners.
-4. **[LanguagePolicy.md](file:///d:/Git_Repositories/.agents/rules/LanguagePolicy.md):**
+4. **[LanguagePolicy.md](rules/LanguagePolicy.md):**
    * English required across code, comments, and docs (`RULE-LANG-001` - `RULE-LANG-005`).
-5. **[RepositoryContextPolicy.md](file:///d:/Git_Repositories/.agents/rules/RepositoryContextPolicy.md):**
+5. **[RepositoryContextPolicy.md](rules/RepositoryContextPolicy.md):**
    * `RULE-CTX-001`: Active document / path scope resolution.
    * `RULE-CTX-002`: Fast-tier ingestion (`data/inventory.json`, `README.md`, proposals) with unonboarded candidate fallback.
    * `RULE-CTX-003`: Zero redundant scan invariant.
@@ -100,11 +100,11 @@ All rules in [.agents/rules/](file:///d:/Git_Repositories/.agents/rules/) are au
 
 ## 4. Active Work Streams & Task State
 
-### Stream A: Home Assistant / Tuya $\rightarrow$ IKEA Migration ([HaSSD06](file:///d:/Git_Repositories/HaSSD06/))
+### Stream A: Home Assistant / Tuya $\rightarrow$ IKEA Migration ([HaSSD06](../../HaSSD06))
 * **Goal:** Migrate 11 Tuya WLAN smart plugs to IKEA Zigbee (INSPELNING / TRETAKT) on Zigbee2MQTT (Sonoff MG24 Dongle, Channel 25).
 * **Key Artifacts:**
-  * Mapping matrix: [tuya_ikea_mapping_matrix.csv](file:///d:/Git_Repositories/HaSSD06/docs/Migration/tuya_ikea_mapping_matrix.csv)
-  * Checklist: [MIGRATION_CHECKLIST.md](file:///d:/Git_Repositories/HaSSD06/docs/Migration/MIGRATION_CHECKLIST.md)
+  * Mapping matrix: [tuya_ikea_mapping_matrix.csv](../../HaSSD06/docs/Migration/tuya_ikea_mapping_matrix.csv)
+  * Checklist: [MIGRATION_CHECKLIST.md](../../HaSSD06/docs/Migration/MIGRATION_CHECKLIST.md)
   * MCP Server: `homeassistant-readonly` (`http://192.168.10.6:8123`)
 
 ### Stream B: Workspace AI & Antigravity Setup
@@ -131,7 +131,7 @@ Analyze these workflow mismatches with the operator before changing policy or to
 
 1. **Accepted changes under `data/`:** [`LCM_Inventory/tools/Submit-ReviewResult.ps1`](../../LCM_Inventory/tools/Submit-ReviewResult.ps1) excludes `data/` in its normal path filter. `-StagedOnly` allows `data/proposals/proposals.json` only, so the accepted catalog refresh in `data/catalog/apps.json` and `data/adminmode.json` could not use RR. Operator authorized those exact paths for commit, but the pre-commit hook then blocked a direct commit without its one-use RR authorization.
 2. **Conflicting commit routes:** [`LCM_Inventory/tools/Test-ReviewCommitGate.ps1`](../../LCM_Inventory/tools/Test-ReviewCommitGate.ps1) enforces exact RR authorization, while [`LCM_Inventory/tools/Invoke-WorkspaceGoodNight.ps1`](../../LCM_Inventory/tools/Invoke-WorkspaceGoodNight.ps1) commits with `--no-verify`. Clarify the intended supported route for operator-authorized accepted work that the RR path filter excludes; do not assume either bypass is the desired routine.
-3. **Workspace-root BCR path mapping:** [`LCM_Inventory/tools/Invoke-MacriumBcrReview.ps1`](../../LCM_Inventory/tools/Invoke-MacriumBcrReview.ps1) resolves repository names below `D:\Git_Repositories`; the root obligation named `Git_Repositories` was therefore treated as a nested repository and failed. The user-accepted full-workspace BCR covered the root review, but exact-obligation BCR could not.
+3. **Workspace-root BCR path mapping:** [`LCM_Inventory/tools/Invoke-MacriumBcrReview.ps1`](../../LCM_Inventory/tools/Invoke-MacriumBcrReview.ps1) resolves repository names below `Git_Repositories`; the root obligation named `Git_Repositories` was therefore treated as a nested repository and failed. The user-accepted full-workspace BCR covered the root review, but exact-obligation BCR could not.
 4. **Proposal ledger shape:** [`LCM_Inventory/modules/ProposalManager.psm1`](../../LCM_Inventory/modules/ProposalManager.psm1) expects `review_obligation_ledger.entries`, but the stored value was a one-element array. It required normalization before recording the CRP-300 obligations; assess the canonical schema and validation.
 5. **Lifecycle versus commit semantics:** CRP-298 remains `in_review` / `verification` after accepted component commits (the LCM_AI RR used `-SkipLifecycleSynchronization`). Keep unfinished lifecycle state distinct from commit status; decide whether any follow-up synchronization is needed.
 7. **GoodNight snapshot-sync path:** GoodNight completed, but `Update-Gemini.ps1` warned that it could not find `Sync-LCMResearchSnapshot.ps1` in the legacy `LCM_Inventory/tools` or workspace-root `tools` locations. The script now lives in `LCM_Tools/tools`; the Google Drive knowledge-base snapshot step was therefore skipped. Review the launcher/catalog wiring tomorrow; no fix was attempted tonight.
@@ -152,7 +152,7 @@ Analyze these workflow mismatches with the operator before changing policy or to
   * What are the Silent-Audit-Diagnostics doing? Find out and report.
   * 1-day cycle for the `reviews/` `.json` files?
   * The huge size of `CM_CONTROL_HUB.html` is a worry: should its data move into a DB? In general: are CSS capabilities used sufficiently? More testing of HTML code is needed: all functions, actions and buttons must pass before acceptance.
-  * Analyze `LCM_Inventory/data` (what is in it, what is still needed, what belongs elsewhere or can go). In particular: is there anything in it to review, or must it be filtered in the Beyond Compare review (BCR), as the LCM Root junctions must be?
+  * Analyze `LCM_Inventory/data` (what is in it, what is still needed, what belongs elsewhere or can go). In particular: is there anything in it to review, or must it be filtered in the Beyond Compare review (BCR), as the LCM Root links must be?
 
 ---
 

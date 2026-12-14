@@ -9,11 +9,11 @@ paths:
 Module: .claude/rules/lang/PowerShellStandardsPolicy.md  
 Purpose: Claude adapter projection of PowerShellStandardsPolicy (RULE-PS-001..025).  
 Path: LCM_AI/.claude/rules/lang/PowerShellStandardsPolicy.md  
-Source: .agents/rules/PowerShellStandardsPolicy.md v10.8.1 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 (uncommitted)  
+Source: .agents/rules/PowerShellStandardsPolicy.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 + CRP-371 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 10.8.6  
 Status: Draft  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -34,7 +34,7 @@ Date: 2026-12-14 17:44:09
 - **RULE-PS-015** Never `"$var:"`; brace-delimit, use `-f`, and use `$($obj.Prop)` for property access.
 - **RULE-PS-016** Inline/intermediate `pwsh -Command` multi-line or path-bearing code in single-quoted here-strings `@' ... '@`.
 - **RULE-PS-017** Read shared/synced files with `FileShare.ReadWrite`; write via `.tmp` + atomic move with >= 3 backoff retries.
-- **RULE-PS-018** Delete junctions/links only after reparse check via `.Delete()`, LSE or `cmd /c rmdir`; never naive `Remove-Item -Recurse -Force`.
+- **RULE-PS-018** Delete links/links only after reparse check via `.Delete()`, LSE or `cmd /c rmdir`; never naive `Remove-Item -Recurse -Force`.
 - **RULE-PS-019** PS-001..018 apply equally to inline code; `pwsh` 7 only, never `powershell.exe`; PS7 operators preferred. [Claude] Applies to every command Claude sends through its PowerShell tool.
 - **RULE-PS-020** Dot-source class definition files before AST validation of scripts using custom types.
 - **RULE-PS-021** Every created/modified `*.ps1`/`*.psm1`/`*.psd1`/test file passes `[System.Management.Automation.Language.Parser]::ParseInput()` with zero errors before handoff; no readiness claim without tests or parse.

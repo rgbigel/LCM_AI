@@ -3,11 +3,11 @@
 Module: .claude/rules/quality/MethodEfficiencyPolicy.md  
 Purpose: Claude adapter projection of MethodEfficiencyPolicy (mechanical artifacts, zero test cascades, DOIT velocity, gate short-circuiting, search dispatch, tool discovery, anti-code-reading, path safety, diagnostic triage).  
 Path: LCM_AI/.claude/rules/quality/MethodEfficiencyPolicy.md  
-Source: .agents/rules/MethodEfficiencyPolicy.md v10.8.4 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-349 + BUG-395 + BUG-407 (uncommitted)  
+Source: .agents/rules/MethodEfficiencyPolicy.md v10.8.5 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-349 + BUG-395 + BUG-407 + CRP-371 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 10.8.6  
 Status: Draft  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -20,6 +20,6 @@ Date: 2026-12-14 17:44:09
 - **RULE-EFF-007** File-name search MUST use `es.exe` (preferably `LCM_Inventory/tools/Search-Everything.ps1`); direct `es.exe` allowed in interactive desktop sessions, not in Session 0 / scheduled tasks; wrapper fallback order `es.exe` -> Everything HTTP (8080) -> scoped `Get-ChildItem`; content search `es.exe content:` when the index is healthy, else `rg.exe`. [Claude] Operator 2026-11-14: where Claude's built-in tools are not suited, run `es.exe` (and every other named external tool) through DO: `LCM_Inventory\DoT\do.exe "<command>" -sync`. Built-in Glob/Grep only as escape hatch, with the reason stated (large performance cost).
 - **RULE-EFF-008** Tool discovery queries the authoritative catalog `LCM_Inventory/data/tools/tools.db` first (via `Show-ToolIntents.ps1`; `config/tool_catalog.json` transition fallback); no broad unindexed grep across `.ps1/.psm1/.cmd` for signatures. The enforcement section states the same.
 - **RULE-EFF-009** Have an atomic goal before each tool call; resolve commands via `config/tool_intents.json`, the catalog or the database; never read tool source to discover how to run a tool; logs record name, arguments, outcome only. [Claude] Use the catalog and `-h`; reading source is allowed only when the source itself is the subject (BUG, analysis).
-- **RULE-ENV-003** No speculative `..` paths; anchor to `$PSScriptRoot`, `LCM_Inventory/DoT/` trampolines, or an explicit `Resolve-Path`/`Test-Path` preflight.
+- **RULE-ENV-003** No speculative `..` paths; anchor to `$PSScriptRoot`, `LCM_Inventory/DoT/` trampolines, or an explicit `Resolve-Path`/`Test-Path` preflight. References inside the git root never contain its absolute path (CRP-371): code derives the root from its own location (`$PSScriptRoot` / `__file__`) or, for payloads running outside the tree, from the machine variable `Git_Root`; DO commands are root-relative; docs root-relative, links relative to the document (between real locations); paths outside the root stay absolute; exceptions only as documented in `Test-LcmGitRootPaths.py` (readiness gate 3 fails otherwise); `data/`, `logs/`, `scratch/`, `out/`, bundles, `.copilot/History/` excluded.
 - **RULE-EFF-010** On execution, daemon or UI-to-daemon failures run the 5-stage triage (context whodunit -> dispatch/transport on port 9876 -> handler execution -> procedural/lifecycle correctness -> architectural escalation: stop and report); no speculative loops, stop after attempt 2.
 - Enforcement section: readiness runners treat logs/`out/` as non-invalidating; audit syncs may commit as `chore(audit)`/`chore(telemetry)`; direct execution mode applies under `DOIT` only - outside `DOIT`, Gate 1 pauses (RULE-LCM-014) and Gate 0 pauses (RULE-GOAL-002) stay binding.

@@ -4,9 +4,9 @@ Module: .claude/translation/CANONICAL_HASHES.md
 Purpose: SHA-256 (first 16 hex) of every canonical rule file at the last Claude convergence; lets the next convergence detect changed files even when the canonical rules are not committed.  
 Path: LCM_AI/.claude/translation/CANONICAL_HASHES.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 10.8.6  
 Status: Draft  
-Date: 2026-12-14 17:45:47
+Date: 2026-12-14 18:33:36
 
 ---
 
@@ -35,16 +35,16 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 | ElevationPolicy.md | 7259B6E4B7C3596C |
 | GoalFirstDesignPolicy.md | 01A3122D94E28F34 |
 | GoRules.md | CBFCA44FBAA4586E |
-| InvariantRules.md | 741EF7E4FBD95DE5 |
+| InvariantRules.md | 837606B33DCB531B |
 | JsonRules.md | B482EE3D0369CBCC |
 | LanguagePolicy.md | 0C16A1EF3E42997E |
 | macro-definitions.md | 766C419B6546F9AD |
-| MethodEfficiencyPolicy.md | 10C52CDA14CE9103 |
+| MethodEfficiencyPolicy.md | D830FE394958A4E8 |
 | PowerShellRules.md | 18C2A8984B1636D3 |
-| PowerShellStandardsPolicy.md | FF89E01595BAA73E |
-| ProposalReviewFlowPolicy.md | 4BB2D6B75047DAEB |
+| PowerShellStandardsPolicy.md | 97CC6C02E38B69B5 |
+| ProposalReviewFlowPolicy.md | 9DA0B168BF5F8C0C |
 | PythonRules.md | DE8ECBE5BB8977B0 |
-| RepositoryContextPolicy.md | 02ACE2D2DEB7E06A |
-| ReviewCommitGovernancePolicy.md | 2DCC64E781855815 |
-| RuleAuthority.md | 560E5125F65A2C9E |
+| RepositoryContextPolicy.md | 7BC58F67C5A8AC19 |
+| ReviewCommitGovernancePolicy.md | A35C94F98498C9F2 |
+| RuleAuthority.md | 8DFB371F9348C4E0 |
 | SubsystemGovernancePolicy.md | 1CD20B1BBA647336 |

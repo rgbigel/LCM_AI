@@ -2,32 +2,32 @@
 
 Module: LCM_AI/docs/LCM_Subsystem_Architecture.md
 Purpose: Subsystem taxonomy, ownership boundaries, log routing and repository tracking for the current LCM workspace.
-Path: D:/Git_Repositories/LCM_AI/docs/LCM_Subsystem_Architecture.md
+Path: LCM_AI/docs/LCM_Subsystem_Architecture.md
 Authors: Rolf, LCM_AI Engine
-Version: 10.8.0
+Version: 10.8.1
 Status: Authoritative Architecture
-Date: 2026-10-21
+Date: 2026-12-14
 Supersedes: LCM_LCD_Subsystem_Architecture.md (retired two-folder design with `.lcm` / `.lcd`)
 
 ---
 
 ## 1. Summary
 
-The workspace root `D:\Git_Repositories\` is a container of independent Git repositories. Governance
+The workspace root `Git_Repositories\` is a container of independent Git repositories. Governance
 lives in three of them; the rest are governed child repositories. There are no hidden subsystem
 folders. The retired folders `.lcm` and `.lcd` must never exist (enforced by
 `LCM_Inventory/config/structure.lock.json` and `LCM_Inventory/tools/Test-Guardrail.ps1`).
 
 ```mermaid
 graph TB
-    Root["Workspace Root<br/>D:/Git_Repositories"]
+    Root["Workspace Root<br/>Git_Repositories"]
     Root --> INV["LCM_Inventory<br/>Tools · Modules · Config · Hooks · Data"]
     Root --> AI["LCM_AI<br/>Rules · Agents · Templates · Docs"]
     Root --> SH["LCM_Shared<br/>Shared gate scripts and modules"]
     Root --> SUP["LCM_Supervision<br/>Operator hubs · Supervision tasks"]
     Root --> CH["Child repositories<br/>(governed apps)"]
-    AI -->|"Rules, agents (junctions)"| Root
-    AI -->|"Rules (junction .agents/rules)"| CH
+    AI -->|"Rules, agents (links)"| Root
+    AI -->|"Rules (link .agents/rules)"| CH
     INV -->|"Tool dispatch (Cmd trampolines)"| Root
     SUP -->|"Telemetry"| INV
 ```
@@ -53,7 +53,7 @@ graph TB
 | Attribute | Value |
 |:---|:---|
 | **Domain** | Canonical governance rules (`.agents/rules/`), agent definitions, templates, quality gate tooling |
-| **Distribution** | The root `.agents` and `.copilot` entries and each governed repo's `.agents/rules` are junctions into `LCM_AI` |
+| **Distribution** | The root `.agents` and `.copilot` entries and each governed repo's `.agents/rules` are links into `LCM_AI` |
 
 `LCM_AI` is the only physical owner of the rule files. Nothing else keeps copies.
 
@@ -131,7 +131,7 @@ Operator decision 2026-10-09: submodules are a normal form of the App method, us
 Original layout (submodule form):
 
 ```
-D:\Git_Repositories\
+Git_Repositories\
 └── LCM_Inventory\
     └── tools\                  <- boundary: LCDTools
         ├── internal\           <- core internal tools (agent: read-only)
@@ -221,7 +221,7 @@ Status: the live `.gitignore` is currently a blacklist of runtime state (`scratc
 |:---|:---|:---|
 | 1 | No `.lcm` / `.lcd` folders; structure is checked by `Test-Guardrail.ps1 -Scan` | `structure.lock.json` |
 | 2 | Single log sink: `LCM_Inventory/data/logs/` | `RULE-EFF-001` |
-| 3 | Rules have one physical owner (`LCM_AI`) and are distributed by junction | `RULE-AUTHORITY` |
+| 3 | Rules have one physical owner (`LCM_AI`) and are distributed by link | `RULE-AUTHORITY` |
 | 4 | Tool isolation boundary (section 4): changes need a CM proposal and the review gate | `RULE-REV-001` |
 | 5 | Tool discovery through `tool_catalog.json` | `RULE-EFF-008` |
 | 6 | No speculative paths: anchor to `$PSScriptRoot` or a resolved root, no Join-Path chains | `RULE-ENV-003` |
@@ -320,6 +320,6 @@ Status: the 10.0.0 reset is pending; the numbers above are the target state, and
 ## 9. Planned
 
 - Single root variable `LCM_ROOT` (machine/registry value) replacing the Git root, and a `D:\LCM_Root` workspace.
-- Possible SuperJunction scheme (requires an amendment of the junction rule).
+- Possible SuperJunction scheme (requires an amendment of the link rule).
 - Reset of all component versions to 10.0.0.
 - Handy_Tools consolidation (section 4.5), by operator decision only.

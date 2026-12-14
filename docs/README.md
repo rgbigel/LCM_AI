@@ -2,11 +2,11 @@
 
 Module: docs/README.md  
 Purpose: Master documentation catalog for the Lifecycle Model (LCM) framework.  
-Path: D:/Git_Repositories/LCM_AI/docs/README.md  
+Path: LCM_AI/docs/README.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.0
+Version: 10.8.1
 Status: Authoritative Standard  
-Date: 2026-10-13
+Date: 2026-12-14
 
 ---
 
@@ -18,7 +18,7 @@ The LCM governance tooling requires:
 - **NTFS Filesystem**: Directory junctions (`mklink /J`) & file hardlinks (`mklink /H`).
 - **Python Environment for Antigravity**: `.venv` (Python 3.10+), `google-antigravity` SDK & `agy` CLI.
 - **Beyond Compare 5**: Mandatory interactive visual diff review tool.
-- **Antigravity IDE / VS Code**: Multi-root parent solution workspace (`D:\Git_Repositories\`).
+- **Antigravity IDE / VS Code**: Multi-root parent solution workspace (`Git_Repositories\`).
 
 ---
 
@@ -36,7 +36,7 @@ The authoritative Lifecycle Model (LCM) documentation is codified across three c
 ## 3. Specialized Architecture & Governance References
 
 - **[LCM-Rules-Cross-Reference.md](LCM-Rules-Cross-Reference.md)** — Master matrix of all 14 governance policies, formal rule codes (`RULE-*`), and enforcing tools.
-- **[LCM-Configuration-Management.md](LCM-Configuration-Management.md)** — Configuration Management (CM) operational engine, junction CR mirroring, and drift detection.
+- **[LCM-Configuration-Management.md](LCM-Configuration-Management.md)** — Configuration Management (CM) operational engine, link CR mirroring, and drift detection.
 - **[LCM-Onboarding-Architecture.md](LCM-Onboarding-Architecture.md)** — 4-Phase repository onboarding and update pipeline.
 - **[LCM-Repository-Inventory.md](LCM-Repository-Inventory.md)** — Multi-repository classification and state matrix.
 - **[MODULES_INVENTORY_REPORT.md](MODULES_INVENTORY_REPORT.md)** — Historical architectural influences and repository derivation analysis.

@@ -4,9 +4,9 @@ Module: PC_Host_Subsystem_Architecture_Proposal.md
 Purpose: Authoritative architectural proposal and specification for modeling the physical Host PC as a dedicated Lifecycle Model (LCM) Subsystem.  
 Path: LCM_AI/docs/PC_Host_Subsystem_Architecture_Proposal.md  
 Authors: Rolf, LCM_AI Architecture Engine  
-Version: 10.8.0
+Version: 10.8.1
 Status: Architectural Proposal  
-Date: 2026-10-13
+Date: 2026-12-14
 
 ---
 
@@ -28,7 +28,7 @@ By modeling the **Host PC itself as a first-class Lifecycle Model Subsystem (`Ho
 
 ```mermaid
 graph TD
-    Root["LCM Multi-Repository Governance Root<br>D:/Git_Repositories/"]
+    Root["LCM Multi-Repository Governance Root<br>Git_Repositories/"]
     
     subgraph HostSubsystem["Host Machine Subsystem: HostSystem_PC"]
         H_Docs["Tripartite Documentation<br>• docs/Architecture.md<br>• docs/Requirements.md<br>• docs/Implementation.md"]
@@ -100,7 +100,7 @@ Per `RULE-DOC-004`, `HostSystem_PC` will implement the standard 7-phase runbook 
 | **Phase 3** | **Core Toolchain & Package Installation** | Automated WinGet / Scoop batch installation (`winget import -i data/winget_packages.json`), PowerShell 7 runtime, Git, Beyond Compare 5. |
 | **Phase 4** | **Hardware Drivers & Invariant Locking** | AMD Radeon RX 580 driver deployment, ULPS suppression, DWM MPO overlay lock (`Set-MouseFlickerInvariants.ps1`), Logitech update suppression (54/54 items). |
 | **Phase 5** | **System Personalization & Shell Setup** | Master execution of `00-Apply_All_Customizations.ps1` (steps `@00` through `@22`), Fira fonts installation, shell context menus, Explorer settings. |
-| **Phase 6** | **LCM Workspace & Tooling Registration** | Cloning `D:\Git_Repositories`, configuring NTFS rule junctions, registering `LcmDesktopDaemon` (Port 9876 auto-start and auto-restart policy), compiling `tool_catalog.json`. |
+| **Phase 6** | **LCM Workspace & Tooling Registration** | Cloning `Git_Repositories`, configuring NTFS rule links, registering `LcmDesktopDaemon` (Port 9876 auto-start and auto-restart policy), compiling `tool_catalog.json`. |
 | **Phase 7** | **Post-Install Verification & Baseline Audit** | Running `Invoke-WorkspaceAudit.ps1` and `Audit-HostBaseline.ps1` to confirm 100% drift-free operational readiness. |
 
 ---
@@ -124,9 +124,9 @@ pwsh -File tools/Audit-HostBaseline.ps1 -Export
 ## 6. Implementation Roadmap & Next Steps
 
 1. **Step 1: Initialize Repository**:
-   - Create `D:\Git_Repositories\HostSystem_PC` (or `PC_Host_Configuration`).
+   - Create `HostSystem_PC` (or `PC_Host_Configuration`).
    - Establish `LCM_Inventory/config.json` with `type = "subsystem"` and `domain = "host_pc"`.
-   - Deploy canonical `.agents/rules` NTFS junction.
+   - Deploy canonical `.agents/rules` link.
 2. **Step 2: Generate Core Tripartite Documents**:
    - `docs/Architecture.md`: Detailed hardware, OS, and software layer models.
    - `docs/Requirements.md`: Invariant rules, stability baselines, and performance thresholds.

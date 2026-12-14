@@ -9,9 +9,9 @@ Module: RuleAuthority
 Purpose: Defines canonical rule authority, governance hierarchy, multi-host adapter standards, and mandatory cross-reference synchronization across the workspace.  
 Path: .agents/rules/RuleAuthority.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.1  
+Version: 10.8.2  
 Status: Authoritative Policy  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -32,10 +32,10 @@ Date: 2026-12-14 17:44:09
 
 ### `RULE-AUTH-002` (Mandatory Rule Matrix & Host Adapter Synchronization Invariant)
 Whenever an existing rule is updated, or a new rule/policy is created ("invented"), the author or AI agent `MUST` update all discovery entrypoints and registered host adapters in the same change set:
-1. **Root Quick-Reference Table**: Update [`AGENTS.md`](file:///d:/Git_Repositories/AGENTS.md) with the new rule name, rule codes (`RULE-*`), domain, scope, and key invariant.
-2. **Comprehensive Matrix**: Update [`LCM_AI/docs/LCM-Rules-Cross-Reference.md`](file:///d:/Git_Repositories/LCM_AI/docs/LCM-Rules-Cross-Reference.md) with the full metadata, enforcing scripts, and quality gate mappings.
-3. **Registered Host Adapters**: Synchronize registered host adapter indexes and rule files ([`CLAUDE.md`](file:///d:/Git_Repositories/CLAUDE.md), `.claude/rules/`, [`GEMINI.md`](file:///d:/Git_Repositories/GEMINI.md)) to prevent silent rule staleness.
-4. **Child Link Verification**: Verify that the newly created or modified rule is immediately visible across all child repository `.agents` links using [`LCM_Inventory/tools/Test-LCMRuleHealth.ps1`](file:///d:/Git_Repositories/LCM_Inventory/tools/Test-LCMRuleHealth.ps1).
+1. **Root Quick-Reference Table**: Update [`AGENTS.md`](../../../AGENTS.md) with the new rule name, rule codes (`RULE-*`), domain, scope, and key invariant.
+2. **Comprehensive Matrix**: Update [`LCM_AI/docs/LCM-Rules-Cross-Reference.md`](../../docs/LCM-Rules-Cross-Reference.md) with the full metadata, enforcing scripts, and quality gate mappings.
+3. **Registered Host Adapters**: Synchronize registered host adapter indexes and rule files ([`CLAUDE.md`](../../../CLAUDE.md), `.claude/rules/`, [`GEMINI.md`](../../../GEMINI.md)) to prevent silent rule staleness.
+4. **Child Link Verification**: Verify that the newly created or modified rule is immediately visible across all child repository `.agents` links using [`LCM_Inventory/tools/Test-LCMRuleHealth.ps1`](../../../LCM_Inventory/tools/Test-LCMRuleHealth.ps1).
 
 ### `RULE-AUTH-003` (Goal-First Authority Alignment)
 The canonical `GoalFirstDesignPolicy.md` defines the Gate 0 Contract and traceability requirements. Other governance policies may apply those requirements but MUST NOT redefine a conflicting target-state or bypass rule.

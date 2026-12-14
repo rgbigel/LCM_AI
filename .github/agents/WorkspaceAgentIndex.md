@@ -2,9 +2,9 @@
 
 Module: WorkspaceAgentIndex.md
 Purpose: Defines workspace documentation and operational rules for WorkspaceAgentIndex.
-Path: D:/Git_Repositories/LCM_AI/.github/agents/WorkspaceAgentIndex.md
+Path: LCM_AI/.github/agents/WorkspaceAgentIndex.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Reconciled with LCM 10.0.0; registered ElevationPolicy.md (RULE-ELEV-001..004), codified 5 System Prerequisites, and registered Assert-RepoDocumentationFabric gate.
 - 2026-10-13: Consolidated Workspace-Rules authority, canonical LCM_AI paths, and WorkspaceLog agent registration.
@@ -41,7 +41,7 @@ and treat tripartite DOX specifications as authoritative.
 - Every repository README.md MUST contain a "## System Prerequisites" section listing:
   1. PowerShell 7 (pwsh.exe 7.0+)
   2. Git for Windows
-  3. NTFS Filesystem (directory junctions & hardlinks)
+  3. NTFS Filesystem (directory links & hardlinks)
   4. Python Environment for Antigravity (.venv)
   5. Component-specific Compiler / Runtime (.NET 8 SDK or C++ Toolchain)
 
@@ -198,7 +198,7 @@ Audit logs must not modify documentation.
 13. Agent Metadata
 =====================================================================
 - all workspace agents reside in:
-  D:\Git_Repositories\LCM_AI\.github\agents\
+  LCM_AI\.github\agents\
 - all workspace agents follow @technical format
 - all workspace agents must comply with:
   - Workspace-Rules.md

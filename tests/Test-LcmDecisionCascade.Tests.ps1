@@ -8,8 +8,8 @@
            end-to-end delegation per CRP-252 invariants.
   Path: LCM_AI/tests/Test-LcmDecisionCascade.Tests.ps1
   Authors: rgbig, LCM_AI Engine
-  Version: 10.8.1
-  Date: 2026-11-12 08:50:00
+  Version: 10.8.2
+  Date: 2026-12-14 18:17:27
 #>
 
 [CmdletBinding()]
@@ -68,7 +68,7 @@ Write-Host "`n[2/5] Testing Stage 0 Deterministic Pre-Gate..." -ForegroundColor 
 $stage0Script = Join-Path $toolsDir 'Test-LcmDeterministicGate.ps1'
 
 # Test 2.1: Valid specification file
-$validSpec = 'D:\Git_Repositories\LCM_Inventory\docs\Proposals\CRP-317-Eliminate-Git-Root-Escape-Fallback-Logic-for-Multi\Specification.md'
+$validSpec = (([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))) + '\LCM_Inventory\docs\Proposals\CRP-317-Eliminate-Git-Root-Escape-Fallback-Logic-for-Multi\Specification.md')
 $s0Valid = & $stage0Script -ProposalPath $validSpec
 Assert-Test -Name 'Stage 0 accepts valid specification' -Condition ($s0Valid.Passed -eq $true -and $s0Valid.ProposalId -eq 'CRP-317')
 
@@ -106,7 +106,7 @@ Assert-Test -Name 'Stage 1 respects strict timeout <= 1500ms' -Condition ($stopw
 Write-Host "`n[4/5] Testing Stage 2 Fallback Adapter..." -ForegroundColor Cyan
 $stage2Script = Join-Path $toolsDir 'Invoke-LcmStageTwoFallback.ps1'
 
-$s2Result = & $stage2Script -RepositoryPath 'D:\Git_Repositories\LCM_AI'
+$s2Result = & $stage2Script -RepositoryPath (([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))) + '\LCM_AI')
 Assert-Test -Name 'Stage 2 returns valid structured contract' -Condition ($s2Result.Confidence -eq 1.0 -and -not [string]::IsNullOrWhiteSpace($s2Result.Decision))
 
 # ------------------------------------------------------------------------------

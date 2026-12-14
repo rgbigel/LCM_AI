@@ -1,8 +1,8 @@
-# version: 10.8.0
+# version: 10.8.1
 
 Module: version-bump-procedure.md
 Purpose: Defines workspace documentation and operational rules for version-bump-procedure and LCM Major Version Alignment.
-Path: D:/Git_Repositories/LCM_AI/docs/version-bump-procedure.md
+Path: LCM_AI/docs/version-bump-procedure.md
 Authors: Rolf
 Version: 10.8.0
 Changelog:

@@ -2,22 +2,22 @@
 
 Module: docs/Optimizations/Implementation-Plan-for-Post-Restructruring-Checks.md
 Authors: GitHub Copilot
-Version: 10.2.0
+Version: 10.8.1
 Status: Proposed Implementation Plan
-Date: 2026-10-13
+Date: 2026-12-14
 
 ---
 
 ## 1. Purpose
 
-This plan implements the findings in `Post-Restructruring-Checks.md`. Its goal is to make the rule-junction topology, Git ownership, discovery documentation, and whitespace quality gates consistent before a governance commit.
+This plan implements the findings in `Post-Restructruring-Checks.md`. Its goal is to make the rule-link topology, Git ownership, discovery documentation, and whitespace quality gates consistent before a governance commit.
 
 ## 2. Scope and Decision
 
 ### In Scope
 
 - Make `LCM_AI` the only Git owner of canonical files under `.agents\rules`.
-- Preserve the existing physical junction topology, which already resolves rules correctly.
+- Preserve the existing physical link topology, which already resolves rules correctly.
 - Synchronize the root quick reference and cross-reference matrix with `LCM_AI\.agents\rules` as the canonical rule hub.
 - Remove unintended trailing whitespace from changed files.
 - Re-run non-mutating structural, syntax, JSON, catalog, launcher, and whitespace checks.
@@ -31,15 +31,15 @@ This plan implements the findings in `Post-Restructruring-Checks.md`. Its goal i
 
 ### Required Ownership Decision
 
-`LCM_AI` is the canonical physical rule host and the sole repository permitted to track `.agents\rules` files. `LCM_Inventory` retains only its `.agents\rules` junction and must not retain those paths in its Git index.
+`LCM_AI` is the canonical physical rule host and the sole repository permitted to track `.agents\rules` files. `LCM_Inventory` retains only its `.agents\rules` link and must not retain those paths in its Git index.
 
 ## 3. Implementation Steps
 
 ### Step 1: Capture Pre-Change Evidence
 
 1. Record `git status --short` for the root workspace, `LCM_AI`, and `LCM_Inventory`.
-2. Record the current junction targets for:
-   - `D:\Git_Repositories\.agents`
+2. Record the current link targets for:
+   - `.agents`
    - `LCM_Inventory\.agents\rules`
    - `LCM_Supervision\.agents\rules`
 3. Record the list of rules tracked by each authority repository and their overlap.
@@ -48,13 +48,13 @@ Success condition: the evidence confirms that the physical targets already conve
 
 ### Step 2: Remove Duplicate Rule Tracking from LCM_Inventory
 
-1. Confirm that every `LCM_Inventory\.agents\rules` file is supplied by the existing junction to `LCM_AI\.agents\rules`.
-2. Remove only `.agents\rules` paths from the `LCM_Inventory` Git index while preserving the live junction and target files.
-3. Add `.agents\rules/` to `LCM_Inventory/.gitignore` so the junctioned files cannot be re-added to its Git index.
+1. Confirm that every `LCM_Inventory\.agents\rules` file is supplied by the existing link to `LCM_AI\.agents\rules`.
+2. Remove only `.agents\rules` paths from the `LCM_Inventory` Git index while preserving the live link and target files.
+3. Add `.agents\rules/` to `LCM_Inventory/.gitignore` so the linked files cannot be re-added to its Git index.
 4. Do not remove or rewrite files in `LCM_AI\.agents\rules`.
-5. Verify that `git -C LCM_Inventory ls-files .agents/rules` returns no canonical rule files, `check-ignore` matches the junctioned rule files, and `git -C LCM_AI ls-files .agents/rules` remains complete.
+5. Verify that `git -C LCM_Inventory ls-files .agents/rules` returns no canonical rule files, `check-ignore` matches the linked rule files, and `git -C LCM_AI ls-files .agents/rules` remains complete.
 
-Success condition: rule content remains visible through the `LCM_Inventory` junction, but only `LCM_AI` tracks canonical rule files.
+Success condition: rule content remains visible through the `LCM_Inventory` link, but only `LCM_AI` tracks canonical rule files.
 
 ### Step 3: Synchronize Authority Documentation
 
@@ -64,11 +64,11 @@ Update these documentation entrypoints in the same change set:
    - Replace the obsolete `LCM_Inventory\.agents\rules` physical-authority statement with `LCM_AI\.agents\rules`.
    - Update the authority diagram and any related explanatory prose.
    - Update baseline/version and date metadata to reflect the authority migration.
-2. `D:\Git_Repositories/AGENTS.md`
+2. `AGENTS.md`
    - Verify that its quick-reference wording and topology section identify `LCM_AI` as the canonical physical host.
-   - Correct any remaining references that identify `LCM_Inventory` as the rule source rather than its consumer junction.
+   - Correct any remaining references that identify `LCM_Inventory` as the rule source rather than its consumer link.
 3. `LCM_AI/.agents/rules/RuleAuthority.md`
-   - Verify its wording still matches the final junction implementation; edit only if the final topology differs from its existing `LCM_AI` declaration.
+   - Verify its wording still matches the final link implementation; edit only if the final topology differs from its existing `LCM_AI` declaration.
 
 Success condition: all discovery entrypoints name `LCM_AI\.agents\rules` as the canonical physical hub, and no entrypoint claims `LCM_Inventory` is the physical rule host.
 
@@ -89,7 +89,7 @@ Success condition: `git diff --check` passes independently in the root workspace
 
 Run the following read-only checks after implementation:
 
-1. Resolve the root and child `.agents\rules` junction targets and confirm convergence on `LCM_AI\.agents\rules`.
+1. Resolve the root and child `.agents\rules` link targets and confirm convergence on `LCM_AI\.agents\rules`.
 2. Compare `git ls-files .agents/rules` in `LCM_AI` and `LCM_Inventory`; overlap must be zero.
 3. Parse all changed standalone PowerShell files with the PowerShell AST parser.
 4. Import `LcmDaemon.psm1` to validate daemon class-loading order.

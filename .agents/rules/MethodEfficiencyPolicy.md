@@ -9,9 +9,9 @@ Module: MethodEfficiencyPolicy
 Purpose: Defines auto-acceptance, zero-test-trigger invariants, and method efficiency rules for generated inventory telemetry, logs, DOIT mode execution velocity, and tool discovery.  
 Path: .agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -88,6 +88,7 @@ Reserved for future use. See RULE-EFF-004 for current agent execution policy.
   1. `$PSScriptRoot` for same-repository references.
   2. Registered trampolines in `LCM_Inventory/DoT/` for cross-repository dispatch.
   3. An explicit `Resolve-Path` / `Test-Path` pre-flight check before any path is consumed.
+- **Git-Root-Relative References (CRP-371)**: A reference to anything inside the git root (the folder that holds the repositories) `MUST NOT` contain the absolute path of the root (drive and root folder name). Code derives the root at run time from its own location (`$PSScriptRoot` / `__file__`, anchored as above) or, for payloads that run outside the tree (installed copies of repositories outside the LCM core), from the machine variable `Git_Root`; commands dispatched through the DO daemon are root-relative (its working folder is the root); documentation writes root-relative paths (`LCM_Inventory/tools/<Tool>.ps1`) and links relative to the document, computed between the real (link-resolved) locations. Paths outside the root (machine tools such as `D:\Tools\...`) stay absolute. Host configuration files whose program offers no root variable are documented exceptions of `LCM_Inventory/tools/Test-LcmGitRootPaths.py`; `Test-RepoReadiness.ps1` gate 3 runs it and fails on any other finding. Generated or historical data (`data/`, `logs/`, `scratch/`, `out/`, proposal bundles, `.copilot/History/`) is excluded.
 
 ---
 

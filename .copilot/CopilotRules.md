@@ -5,9 +5,9 @@
 
 Module: CopilotRules.md
 Purpose: Defines workspace documentation and operational rules for CopilotRules.
-Path: D:/Git_Repositories/LCM_AI/.copilot/CopilotRules.md
+Path: LCM_AI/.copilot/CopilotRules.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Normalized Markdown metadata header.
 

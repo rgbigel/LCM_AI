@@ -2,15 +2,15 @@
 
 ModulePath: docs/Requirements.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.7
+Version: 10.8.8
 Status: Authoritative Requirements  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-14 18:17:27
 
 ---
 
 ## 1. Scope & Governance Authority
 
-This document specifies the normative requirements for the **LCM_AI Lifecycle Model (LCM) Version 10.0.1**, governing `LCM_AI`, `LCM_Inventory`, and all component repositories within the multi-root solution workspace (`D:\Git_Repositories\`).
+This document specifies the normative requirements for the **LCM_AI Lifecycle Model (LCM) Version 10.0.1**, governing `LCM_AI`, `LCM_Inventory`, and all component repositories within the multi-root solution workspace (`Git_Repositories\`).
 
 An operation or repository is LCM-conformant only when:
 - All applicable `MUST` and `MUST NOT` normative constraints are satisfied.
@@ -51,7 +51,7 @@ The workstation `MUST` provide Beyond Compare 5 (`D:\Tools\Beyond Compare 5\BCom
 ## 3. Governance Authority & Precedence
 
 ### LCM-REQ-001 - Single Canonical Authority Root
-[`LCM_AI`](file:///D:/Git_Repositories/LCM_AI) is the sole canonical authority root for LCM baseline rules, prompt instructions, quality gates, and standard repository templates. Target repository links `MUST` point back to `LCM_AI` and `MUST NOT` become divergent independent authority.
+[`LCM_AI`](..) is the sole canonical authority root for LCM baseline rules, prompt instructions, quality gates, and standard repository templates. Target repository links `MUST` point back to `LCM_AI` and `MUST NOT` become divergent independent authority.
 
 ### LCM-REQ-002 - Unambiguous Precedence Hierarchy
 When rule sources overlap, the following strict authority order `MUST` govern:
@@ -78,7 +78,7 @@ The `Working/` directory in any repository is a temporary scratchpad. Files insi
 ## 4. Lifecycle State Model
 
 ### LCM-REQ-010 - Explicit Repository Classification
-Every directory under `D:\Git_Repositories\` `MUST` be assigned an explicit classification by the Configuration Management system:
+Every directory under `Git_Repositories\` `MUST` be assigned an explicit classification by the Configuration Management system:
 - `active-design-workshop`: `LCM_AI` (incubation and baseline authority).
 - `configuration-management`: `LCM_Inventory` (inventory, auditing, and CR catalog).
 - `lcm-governed`: Repositories with active LCM links and `LCM_Inventory/config.json`.
@@ -114,7 +114,7 @@ Related Change Requests `MAY` be grouped into named test bundles under `LCM_Inve
 ## 6. Verification & Quality Gates
 
 ### LCM-REQ-030 - Quality Gate Self-Readiness
-Before releasing an LCM baseline or bumping versions, `LCM_AI` `MUST` pass [`Test-WorkspaceReadiness.ps1`](file:///D:/Git_Repositories/LCM_Inventory/tools/Test-WorkspaceReadiness.ps1) with a full `OK` status across all governance rules, dry-run profiles, and integrity checks.
+Before releasing an LCM baseline or bumping versions, `LCM_AI` `MUST` pass [`Test-WorkspaceReadiness.ps1`](../../LCM_Inventory/tools/Test-WorkspaceReadiness.ps1) with a full `OK` status across all governance rules, dry-run profiles, and integrity checks.
 
 ### LCM-REQ-031 - Target Repository Readiness
 Every LCM-governed component repository `MUST` provide a local `tools/Test-RepoReadiness.ps1` script backed by `tools/QualityGates/RepoQualityGates.psm1` to verify local file integrity, JSON syntax, and rule link health.

@@ -5,9 +5,9 @@
 
 Module: CopilotTools.md
 Purpose: Defines workspace documentation and operational rules for CopilotTools.
-Path: D:/Git_Repositories/LCM_AI/.copilot/CopilotTools.md
+Path: LCM_AI/.copilot/CopilotTools.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Normalized Markdown metadata header.
 
@@ -17,7 +17,7 @@ TOOLS-ENTRY
 - type: search-indexer
 - path: "D:\\Tools\\Everything 1.5a\\Everything.exe"
 - alternate_path: "D:\\Tools\\Everything\\Everything.exe"
-- usage: fast file search; content indexing enabled for D:\Git_Repositories
+- usage: fast file search; content indexing enabled for Git_Repositories
 - version: 1.5.0.1418b (x64)+
 - notes: Target production path is D:\Tools\Everything\Everything.exe
 

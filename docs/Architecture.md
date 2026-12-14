@@ -2,25 +2,25 @@
 
 Module: docs/Architecture.md  
 Purpose: Authoritative architectural specification for the Lifecycle Model (LCM) multi-repository governance framework.  
-Path: D:/Git_Repositories/LCM_AI/docs/Architecture.md  
+Path: LCM_AI/docs/Architecture.md  
 Authors: Rolf, LCM_AI Engine, Claude  
-Version: 10.8.6
+Version: 10.8.7
 Status: Authoritative Architecture  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-14 18:17:27
 
 ---
 
 ## 1. System Topology & Decoupled Governance Architecture
 
 The Lifecycle Model operates across the current physical LCM roots under
-`D:\Git_Repositories\`. It separates **baseline authority (`LCM_AI`)**,
+`Git_Repositories\`. It separates **baseline authority (`LCM_AI`)**,
 **operational configuration management (`LCM_Inventory`)**, **reusable modules
 (`LCM_Shared`)**, and the dedicated backup and supervision subsystems.
 
 ```mermaid
 graph TB
     classDef default font-size:8pt;
-    subgraph RootContainer["Root Solution Container<br/>(D:/Git_Repositories/)"]
+    subgraph RootContainer["Root Solution Container<br/>(Git_Repositories/)"]
         direction TB
         CanonicalHub["Canonical Rule Hub<br/>LCM_AI/.agents/rules/<br/>(authoritative policies)"]
         RootEntry["Root Governance Entry Point<br/>AGENTS.md"]
@@ -57,7 +57,7 @@ To eliminate rule divergence across multi-repository workspaces, LCM employs a *
 ```mermaid
 graph TD
     classDef default font-size:8pt;
-    Hub["Canonical Rule Hub<br/>D:/Git_Repositories/LCM_AI/.agents/rules/<br/>(authoritative rules)"]
+    Hub["Canonical Rule Hub<br/>LCM_AI/.agents/rules/<br/>(authoritative rules)"]
     
     Hub -->|relative symlink| J1["LCM_Inventory/.agents"]
     Hub -->|relative symlink| J2["LCM_Shared/.agents"]
@@ -67,11 +67,11 @@ graph TD
 ```
 
 ### Invariants:
-1. **Single Source of Truth (`RULE-AUTHORITY`)**: The authoritative rule files reside canonically at `D:\Git_Repositories\LCM_AI\.agents\rules\`.
+1. **Single Source of Truth (`RULE-AUTHORITY`)**: The authoritative rule files reside canonically at `LCM_AI\.agents\rules\`.
 2. **Zero Drift Spoke Deployment**: Each current governed LCM root projects
    `.agents\rules` from the canonical hub as required by its active governance
    configuration.
-3. **Mandatory Matrix Sync**: Any rule modification requires corresponding updates to both [`AGENTS.md`](file:///d:/Git_Repositories/AGENTS.md) and [`LCM_AI/docs/LCM-Rules-Cross-Reference.md`](file:///d:/Git_Repositories/LCM_AI/docs/LCM-Rules-Cross-Reference.md).
+3. **Mandatory Matrix Sync**: Any rule modification requires corresponding updates to both [`AGENTS.md`](../../AGENTS.md) and [`LCM_AI/docs/LCM-Rules-Cross-Reference.md`](LCM-Rules-Cross-Reference.md).
 4. **Git Insulation**: `.agents/` is included in each child repository's `.gitignore` to prevent committing physical rule duplicates during git pulls or clones.
 
 ---
@@ -88,7 +88,7 @@ sequenceDiagram
     participant PL as LCM_Inventory (Proposals Ledger)
     participant BC as Beyond Compare 5 (Visual Review)
     participant Temp as Temp Review Cache (%TEMP%\BC_Review)
-    participant Live as Live Working Tree (D:\Git_Repositories\<Repo>)
+    participant Live as Live Working Tree (<Repo>)
 
     User->>Agent: Conversational Questions & Ideas
     Agent->>PL: Takes note as "Proposal" (State: suggested, #n)
@@ -268,7 +268,7 @@ test, requested review change, or failed local commit returns the proposal to
 
 After a successful local commit is recorded, the proposed lifecycle may run a
 scoped BCR cleanup for the explicit proposal or bug and repository. It removes
-only that dynamic named session, review cache, and live/baseline junction
+only that dynamic named session, review cache, and live/baseline link
 artifacts after preview and ownership verification. Cleanup preserves unrelated
 saved sessions, open windows, and other proposals' artifacts. A cleanup failure
 is recorded as operational evidence and does not reverse a successful commit or
@@ -439,9 +439,9 @@ graph TD
 
 ---
 
-## 9. Automated Regression CRP Lifecycle & Cycle Governance ([CRP-135](file:///D:/Git_Repositories/LCM_Inventory/docs/Proposals/CRP-135-LCM-10.0.0-Determining-And-Enforcing-Regression-CRPs.md))
+## 9. Automated Regression CRP Lifecycle & Cycle Governance ([CRP-135](../../LCM_Inventory/docs/Proposals/CRP-135-LCM-10.0.0-Determining-And-Enforcing-Regression-CRPs.md))
 
-To manage cross-repository ripple effects deterministically, LCM implements automated regression proposal derivation and Directed Acyclic Graph (DAG) cycle governance established by [CRP-135](file:///D:/Git_Repositories/LCM_Inventory/docs/Proposals/CRP-135-LCM-10.0.0-Determining-And-Enforcing-Regression-CRPs.md):
+To manage cross-repository ripple effects deterministically, LCM implements automated regression proposal derivation and Directed Acyclic Graph (DAG) cycle governance established by [CRP-135](../../LCM_Inventory/docs/Proposals/CRP-135-LCM-10.0.0-Determining-And-Enforcing-Regression-CRPs.md):
 
 ```mermaid
 graph TD
@@ -479,7 +479,7 @@ graph TD
 
 ---
 
-## 10. App-Centric Architectural Decomposition, Active Context Engine & Cross-App Problem Governance ([CRP-048](file:///D:/Git_Repositories/LCM_Inventory/docs/Proposals/CRP-048-LCM-10.0.0-App-Centric-Architecture-Engine.md))
+## 10. App-Centric Architectural Decomposition, Active Context Engine & Cross-App Problem Governance ([CRP-048](../../LCM_Inventory/docs/Proposals/CRP-048-LCM-10.0.0-App-Centric-Architecture-Engine.md))
 
 As governed repositories scale from single-purpose scripts into multifaceted systems, monolithic tripartite documentation creates cognitive friction, documentation sprawl, and excessive LLM context consumption during automated code generation. 
 

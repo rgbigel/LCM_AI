@@ -39,7 +39,7 @@
     {
       "name": "workspace-location",
       "input": "@profile status",
-      "expect": "workspace-root = D:\\Git_Repositories"
+      "expect": "workspace-root = ."
     }
   ]
 }

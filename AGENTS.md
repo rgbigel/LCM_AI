@@ -1,8 +1,8 @@
-<!-- Governed by root LCM standard: D:\Git_Repositories\AGENTS.md -->
+<!-- Governed by root LCM standard: AGENTS.md -->
 # Antigravity Workspace Instructions - LCM_AI
 
 **Workspace**: LCM_AI
-**Root Governance Authority**: [`D:\Git_Repositories\AGENTS.md`](file:///D:/Git_Repositories/AGENTS.md)
+**Root Governance Authority**: [`AGENTS.md`](../AGENTS.md)
 **Canonical Source Authority**: `.agents/rules/` (Canonical Physical Hub & Commit Gate)
 
 ---
@@ -40,7 +40,7 @@ The following rules govern all code generation, refactoring, and agent behaviors
 
 2. **Quality Gates & Self-Readiness**:
    - Run `./tools/Test-WorkspaceReadiness.ps1` to validate workspace health before and after significant updates.
-   - Target repositories under `D:\Git_Repositories\` must be inspected via dry-run before modifications.
+   - Target repositories under `Git_Repositories\` must be inspected via dry-run before modifications.
 
 3. **Direct Execution & RR Review Gating**:
    - Agents must proceed directly with tool actions, commands, and edits under `always-proceed` / `allow` without generating redundant interactive chat planning blocks or approval pauses.

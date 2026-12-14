@@ -4,10 +4,10 @@ Module: LCM-Repository-Inventory.md
 Purpose: Preserves a pre-migration repository inventory snapshot for historical reference; it is not a statement of the current physical LCM-root topology.
 Path: docs/LCM-Repository-Inventory.md
 Authors: Rolf, LCM_AI Engine
-Version: 10.8.0
+Version: 10.8.1
 Status: Historical Archive - Not Current Topology
 Classification: historical-archive
-Date: 2026-10-13
+Date: 2026-12-14
 
 ---
 
@@ -20,8 +20,8 @@ Date: 2026-10-13
 ## 1. Executive Summary & Version Baseline
 
 * **Current Global LCM Baseline**: **`LCM pre-release Version 10.0.0`**
-* **Active Upstream Design Workshop**: [`LCM_AI`](file:///d:/Git_Repositories/LCM_AI) (Clean, Governed, LCM 10.0.0)
-* **Total Discovered Child Directories**: 33 directories under `D:\Git_Repositories\`
+* **Active Upstream Design Workshop**: [`LCM_AI`](..) (Clean, Governed, LCM 10.0.0)
+* **Total Discovered Child Directories**: 33 directories under `Git_Repositories\`
 * **Governance Status Breakdown**:
   * **Active Design Workshop (LCM Engine 10.0.0)**: 1 (`LCM_AI`)
   * **Candidate Onboarded Target (LCM 10.0.0 Dry-Run Verified)**: 1 (`VolumeInventory`)
@@ -80,13 +80,13 @@ Date: 2026-10-13
 
 ### 2. Onboarded & Candidate Repositories (`VolumeInventory`)
 * **Current Version**: `10.0.0`.
-* **Transition Path**: Run `Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "D:\Git_Repositories\VolumeInventory" -Update` to update junctions, hardlinks, and templates to `10.0.0`.
+* **Transition Path**: Run `Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "VolumeInventory" -Update` to update links, hardlinks, and templates to `10.0.0`.
 
 ### 3. Standard Git Repositories (14 Repositories)
 * **Status**: Currently un-onboarded.
 * **Transition Path**: Converted one-by-one under operator review using:
   ```powershell
-  .\tools\Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "D:\Git_Repositories\<TargetRepo>" -StepByStep
+  .\tools\Invoke-LCMOnboardRepo.ps1 -TargetRepositoryPath "<TargetRepo>" -StepByStep
   ```
 
 ### 4. Non-Git Directories (10 Directories)

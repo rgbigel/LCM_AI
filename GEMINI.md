@@ -1,4 +1,4 @@
-<!-- Governed by root LCM standard: D:\Git_Repositories\GEMINI.md -->
+<!-- Governed by root LCM standard: GEMINI.md -->
 # GEMINI.md - LCM Governance Directive (LCM_AI)
 
 Antigravity / Gemini follows the workspace LCM rules; there are no Gemini-specific rules or tools.

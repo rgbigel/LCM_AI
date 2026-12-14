@@ -3,11 +3,11 @@
 Module: .claude/rules/process/ProposalReviewFlowPolicy.md  
 Purpose: Claude adapter projection of ProposalReviewFlowPolicy (proposal-first intake, lifecycle, gates, switches, bundles, commands, scope fences, session protocol).  
 Path: LCM_AI/.claude/rules/process/ProposalReviewFlowPolicy.md  
-Source: .agents/rules/ProposalReviewFlowPolicy.md v10.8.6 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-350 + CRP-346 + CRP-359 + BUG-365 + BUG-407 (uncommitted)  
+Source: .agents/rules/ProposalReviewFlowPolicy.md v10.8.7 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-350 + CRP-346 + CRP-359 + BUG-365 + BUG-407 + CRP-371 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.7  
+Version: 10.8.8  
 Status: Draft  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-14 18:17:27
 
 ---
 

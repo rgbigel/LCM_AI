@@ -2,9 +2,9 @@
 
 Module: MIGRATION-Rules.md
 Purpose: Defines workspace documentation and operational rules for MIGRATION-Rules.
-Path: D:/Git_Repositories/LCM_AI/.github/agents/MIGRATION-Rules.md
+Path: LCM_AI/.github/agents/MIGRATION-Rules.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Normalized Markdown metadata header.
 
@@ -122,7 +122,7 @@ Add atoms, add modules, mark deprecated modules, mark promoted atoms, update ver
 Repo is migrated when modules normalized, atoms classified, LCM_Shared reuse resolved, inventory updated, documentation complete, versioning updated, ACTIONS.md marked complete.
 
 ## 10. Inventory Rules
-Inventory file: D:\Git_Repositories\MODULES_INVENTORY_REPORT.md
+Inventory file: MODULES_INVENTORY_REPORT.md
 
 Must track modules, atoms, LCM_Shared atoms, version numbers, repo migration status, atom promotion history, deprecated modules, reuse relationships.
 

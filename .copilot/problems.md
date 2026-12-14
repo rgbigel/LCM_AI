@@ -5,9 +5,9 @@
 
 Module: problems.md
 Purpose: Defines workspace documentation and operational rules for problems.
-Path: D:/Git_Repositories/LCM_AI/.copilot/problems.md
+Path: LCM_AI/.copilot/problems.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Normalized Markdown metadata header.
 

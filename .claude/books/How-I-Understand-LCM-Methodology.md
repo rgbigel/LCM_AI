@@ -4,9 +4,9 @@ Module: .claude/books/How-I-Understand-LCM-Methodology.md
 Purpose: Book 1 - Claude's reading of the LCM_AI documentation (README -> Architecture -> Requirements -> Implementation -> implementation-level siblings), told as a story, with the consistency, completeness and quality findings written as "the plot of the crime".  
 Path: LCM_AI/.claude/books/How-I-Understand-LCM-Methodology.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Draft (Book 1 complete; operator review recorded in Appendices B and C)  
-Date: 2026-11-16 21:43:29
+Date: 2026-12-14 18:17:27
 
 ---
 
@@ -29,7 +29,7 @@ A manager-level page: what use the reader can expect from LCM_* (all of it, not 
 
 `LCM_AI/README.md` (2026-11-14, baseline 10.6.4) is an engineer's entry card:
 
-1. **Prerequisites**: PowerShell 7, Git, NTFS junctions/hardlinks, a Python venv with the Google Antigravity SDK, Antigravity IDE / VS Code, Beyond Compare 5.
+1. **Prerequisites**: PowerShell 7, Git, links/hardlinks, a Python venv with the Google Antigravity SDK, Antigravity IDE / VS Code, Beyond Compare 5.
 2. **Documentation index**: the tripartite set (Requirements, Architecture, Implementation).
 3. **Extended guides**: CM architecture, CRP-135 regression lifecycle, onboarding, repository inventory, standards, conventions, logs.
 4. **Verification commands**: `Test-WorkspaceReadiness.ps1`, `Invoke-LCMOnboardRepo.ps1 -Update`, `Invoke-BeyondCompareReview.ps1`.
@@ -59,11 +59,11 @@ The shape of the "house" (the ant hill) for a technically minded reader: what on
 
 ### The house as the document draws it (version 10.6.4, 2026-11-14)
 
-1. **Topology.** One root container `D:\Git_Repositories\`. A triad: LCM_AI (baseline authority, quality gates, specs), LCM_Inventory (CM engine, proposals ledger, review audit, rule health), LCM_Shared (reusable PowerShell atoms). LCM_Supervision as a subsystem. Rules live once, in `LCM_AI/.agents/rules/`, and are projected into the other repositories by NTFS junctions ("hub and spoke").
+1. **Topology.** One root container `Git_Repositories\`. A triad: LCM_AI (baseline authority, quality gates, specs), LCM_Inventory (CM engine, proposals ledger, review audit, rule health), LCM_Shared (reusable PowerShell atoms). LCM_Supervision as a subsystem. Rules live once, in `LCM_AI/.agents/rules/`, and are projected into the other repositories by links ("hub and spoke").
 2. **Proposal and review stream.** Ideas become proposals in a ledger; the operator says "do"; the agent changes the live tree; Beyond Compare shows baseline (left) against live (right); the operator accepts; a review receipt is written; a review-gated commit follows; LCM_Inventory records it.
 3. **Control Hub.** A lifecycle rail for decisions plus a separate execution ledger for evidence; cohorts (`COH-<prime>`) coordinate several CRPs into one review; Gate 1 is planning, Gate 2 is the BCR decision; `DOIT` reaches Gate 2 but never passes it.
 4. **CM engine tools** (diagnostics, reconciliation, proposal CLI, review queue, action runner, audit logging).
-5. **Standard repository layout** (docs tripartite, install, modules, tools, tests, junctioned `.agents/rules`).
+5. **Standard repository layout** (docs tripartite, install, modules, tools, tests, linked `.agents/rules`).
 6. **Governed upgrades** (proposal-first, `-Execute` only on instruction).
 7. **Desktop REST bridge daemon** on port 9876 so background agents can open GUI tools in the operator's desktop session; short-name `.cmd` launchers.
 8. **DOX principle** - documentation drives implementation - and a bottom-up method to synthesize the tripartite documents from existing code.
@@ -100,7 +100,7 @@ Stale facts against today's system (observed 2026-11-15):
 Missing rooms (completeness):
 
 - **A-14** No word on: LCM_Tools and LCM_Supervision's purpose (LCM_Shared even appears twice in the topology diagram, LCM_Tools not at all); the Macrium baseline as the review anchor; the multi-host continuity layer (`.agents/ACTIVE_SESSION.md`, `ACTIVE_CONTEXT.md`, `LEARNED_ADVICE.md`) and GoodMorning/GoodNight; the SQLite ledgers; versioning and release (major/minor/patch); the sanctioned host adapters (Claude Code `.claude/`, Antigravity).
-- **A-15 Junction target differs within the document.** Section 2: each repo's `.agents/rules` junction points to `LCM_AI/.agents/rules`. Section 5: `.agents/rules -> D:\Git_Repositories\.agents\rules` (the root container).
+- **A-15 Link target differs within the document.** Section 2: each repo's `.agents/rules` link points to `LCM_AI/.agents/rules`. Section 5: `.agents/rules -> .agents\rules` (the root container).
 
 Quality (fitness for the intended reader):
 
@@ -147,7 +147,7 @@ Contradictions with the canonical rules:
 Stale or internally inconsistent:
 
 - **Q-10 Version identity.** Header 10.6.4; scope sentence "Version 10.0.1"; REQ-003 "LCM 10.0.0".
-- **Q-11 Classification depends on a missing file (REQ-010).** `lcm-governed` = "active junctions and `LCM_Inventory/config.json`".
+- **Q-11 Classification depends on a missing file (REQ-010).** `lcm-governed` = "active links and `LCM_Inventory/config.json`".
 - **Q-12 Proposed requirements carry MUST (REQ-042..045).** A "proposed" MUST cannot be tested or enforced; there is no status saying who decides and when.
 - **Q-13 Three ID schemes.** `LCM-REQ-SYS-nnn`, `LCM-REQ-nnn`, `REQ-LCM-196`.
 - **Q-14 Header.** `ModulePath:` instead of the DOX header (Module, Purpose, Path, ...; RULE-DOC-003).
@@ -187,7 +187,7 @@ Less than from any other document. The honest part is section 2: it says plainly
 - **I-1 The machine room is missing.** None of today's central components appear: `ProposalManager.psm1` (the lifecycle engine), `Invoke-ProposalAction.ps1`, `proposals.db` and `Sync-LcmProposalsDb.ps1`, `tools.db`, `BCR.cmd` / `Invoke-MacriumBcrReview.ps1`, `Show-LcmControl.ps1` (Control Hub), the Go `do` gateway and daemon (`src/do/`), the display modules, `Invoke-LCM_GoodMorning.ps1` / `Invoke-LCM_GoodNight.ps1`, `Save-AllSessionMemory.ps1`, `Invoke-LCM_Push.ps1`, `Update-Gemini.ps1`, the learned-advice tools.
 - **I-2 Listed tools that the rules retired or replaced.** `Invoke-BeyondCompareReview.ps1` and `Clear-BCReviewTemp.ps1` (pre-BCR review), `ChangeRequestManager.psm1` (CR-* files), `LcmDesktopDaemon.ps1` with `LcmDaemonCore.psm1` (today the Go daemon serves 9876).
 - **I-3 Repository column versus link.** Tools listed as "LCM_AI" link into `LCM_Inventory/tools/`.
-- **I-4 Data design is absent.** No schema for `proposals.db` / `proposals.sql`, `tools.db`, `apps.json`, `active_session.json`, review receipts, `cm_activity.log`. RULE-DOC-012 requires a `DataDesign` document for repositories with structured databases (that may belong to Book 2, LCM_Inventory). The one schema shown (`config.json`) belongs to a file that does not exist and lists the junction `.agents/rules/core` twice; the rules folder has no `core` subfolder.
+- **I-4 Data design is absent.** No schema for `proposals.db` / `proposals.sql`, `tools.db`, `apps.json`, `active_session.json`, review receipts, `cm_activity.log`. RULE-DOC-012 requires a `DataDesign` document for repositories with structured databases (that may belong to Book 2, LCM_Inventory). The one schema shown (`config.json`) belongs to a file that does not exist and lists the link `.agents/rules/core` twice; the rules folder has no `core` subfolder.
 - **I-5 Traceability covers a third.** 14 of about 40 requirements; REQ-002 is traced to "`Workspace-Rules.md` & `LanguagePolicy.md`" (LanguagePolicy is about English); no test traceability (RULE-DOC-001 requires it).
 - **I-6 Design choices cite rules that changed.** "Mandatory `OPEN` state" and "directional `PROCEED ALL`" (RULE-LCM-015/016): today intake creates `suggested`, and `Proceed` is exactly one state step; there is no `PROCEED ALL` rule.
 - **I-7 Installation material in the wrong document.** The Antigravity Python setup is an installation runbook step (RULE-DOC-004 -> `install/Installation.md`).
@@ -199,11 +199,11 @@ Less than from any other document. The honest part is section 2: it says plainly
 |:---|:---|:---|:---|
 | `LCM_Deterministic_Hook_Engine_Architecture.md` | Proposed, 10.0.0 | Antigravity `PreToolUse` / `PostToolUse` / `SessionStart` hooks that block unreviewed commits, enforce encoding and boundaries, audit after each tool call | Host-specific (Antigravity tool names); RULE-AUTH-001 wants host-neutral intent with host mechanics in adapters. Its session hook audits PC hardware settings (ULPS, MPO, Logitech): SystemConfiguration matters inside LCM governance. Since 2026-11-15 the Claude adapter has a real PostToolUse hook (CRLF) - the first realized piece, on the "other" host. |
 | `LCM_Subsystem_Architecture.md` | Authoritative, 10.2.0 | Subsystem boundaries, single log sink, tool isolation boundary, tracking policy, version synchronization | The best-kept document: every design section ends with a "Status:" line stating what is real. But: "governance lives in three repos" then lists four, LCM_Tools absent; "all logs to `LCM_Inventory/data/logs/`" while RULE-EFF-001 and today's tools also write `LCM_Inventory/logs/`; tool discovery via `config/tool_catalog.json` (D-21: `tools.db`); version parity model (see plot thread 2); "10.0.0 reset pending, tooling at 7.x" is stale. `ACTIVE_CONTEXT.md` (2026-10-13) says a 10.0.0 version of this document is NOT ACCEPTED; the current 10.2.0 says "Authoritative" - which holds is unclear. |
-| `LCM-Configuration-Management.md` | Authoritative, 10.2.0 | CM roles, CR architecture with junction mirroring of per-repo proposal folders, upgrade workflow, drift, baselines, priming | Built entirely on the CR-* generation (per-repo `Docs/Methods/Proposals`, `change_requests/<Repo>` junctions); RULE-CTX-002 quoted with `config.json` and `docs/Methods/Proposals/`, which the current rule no longer says. |
-| `LCM-Onboarding-Architecture.md` | 10.2.0 | LCM_AI's own 4-state life (workshop -> verification -> dormant baseline -> unlocked) and the 4-phase onboarding of a target repo | The LCM_AI "dormant baseline" state exists in no rule. Onboarding hardlinks `AGENTS.md` from LCM_AI into every target, but RULE-ELEV-001 expects each repository's own `AGENTS.md` to declare its elevation: a shared hardlink gives all repos the same line. Junction line duplicated (`.agents/rules/core` twice; no `core` subfolder exists). Front matter placed after the header. |
+| `LCM-Configuration-Management.md` | Authoritative, 10.2.0 | CM roles, CR architecture with link mirroring of per-repo proposal folders, upgrade workflow, drift, baselines, priming | Built entirely on the CR-* generation (per-repo `Docs/Methods/Proposals`, `change_requests/<Repo>` links); RULE-CTX-002 quoted with `config.json` and `docs/Methods/Proposals/`, which the current rule no longer says. |
+| `LCM-Onboarding-Architecture.md` | 10.2.0 | LCM_AI's own 4-state life (workshop -> verification -> dormant baseline -> unlocked) and the 4-phase onboarding of a target repo | The LCM_AI "dormant baseline" state exists in no rule. Onboarding hardlinks `AGENTS.md` from LCM_AI into every target, but RULE-ELEV-001 expects each repository's own `AGENTS.md` to declare its elevation: a shared hardlink gives all repos the same line. Link line duplicated (`.agents/rules/core` twice; no `core` subfolder exists). Front matter placed after the header. |
 | `LCM-Repository-Inventory.md` | Historical archive | 2026-08 directory matrix | Correctly marked historical - but the root README still advertises it as the current "classification and state matrix across all 33+ directories". |
-| `Standards.md`, `version-bump-procedure.md`, `version-consistency-check.md` | 10.2.0 | Terse rule lists: naming, junctions, versioning, parity checks | First line `# version: 10.2.0` instead of a title; changelogs claim bumps "to 10.0.0" three times on one day and to 5.0.0 / 4.1.0 afterwards. Versioning content conflicts with the rules (plot thread 2). Parity checks read `.github/agents/*.json`, `.vscode/settings.json` and per-repo `config.json`. |
-| `Workspace Conventions.md`, `Workspace-Location.md` | 10.2.0 | Paths and conventions | Canonical workspace root `D:\Git_Repositories\LCM_AI` (the rest of LCM says `D:\Git_Repositories`); `.copilot/` declared "authoritative control directory for Workspace rules" - contradicts RULE-AUTH-001; `Working/` scratch. |
+| `Standards.md`, `version-bump-procedure.md`, `version-consistency-check.md` | 10.2.0 | Terse rule lists: naming, links, versioning, parity checks | First line `# version: 10.2.0` instead of a title; changelogs claim bumps "to 10.0.0" three times on one day and to 5.0.0 / 4.1.0 afterwards. Versioning content conflicts with the rules (plot thread 2). Parity checks read `.github/agents/*.json`, `.vscode/settings.json` and per-repo `config.json`. |
+| `Workspace Conventions.md`, `Workspace-Location.md` | 10.2.0 | Paths and conventions | Canonical workspace root `LCM_AI` (the rest of LCM says `Git_Repositories`); `.copilot/` declared "authoritative control directory for Workspace rules" - contradicts RULE-AUTH-001; `Working/` scratch. |
 | `Parent_Workspace_Solution.md` | Authoritative, 10.2.0 | Mirror of the VS Code multi-root workspace | Accurate and useful; matches the folders this Claude session sees. Mirrored 2026-09-04; header says "LCM V10.0.0". |
 | `Requisites/README.md` | (no header) | External tools declared as data (`external-tools.json`), machine value `Git_Root` | Important and nowhere else: the workspace root comes from the machine registry value `Git_Root` (the Go daemon reads it too). Missing from README and Requirements. No DOX header. |
 | `MODULES_INVENTORY_REPORT.md` | Historical reference | Origins of the repository structure; DOX methodology reference (agent0ai/dox) | Fine as history. |
@@ -212,7 +212,7 @@ Less than from any other document. The honest part is section 2: it says plainly
 | `PC_Host_Subsystem_Architecture_Proposal.md` | Architectural proposal | Model the PC itself as a subsystem `HostSystem_PC` with a 7-phase re-provisioning runbook | A proposal living in LCM_AI docs instead of the ledger; overlaps the existing `SystemConfiguration` subsystem. Out of LCM scope for this book - noted only. |
 | `OneDrive-Sync-Diagnostic-and-Repair-Guide.md` | Authoritative runbook | OneDrive repair, `AuthorizeMasterUser` ACLs | Not about LCM; belongs to the workstation subsystem. Out of scope - noted only. |
 | `Optimizations/*` (3) | Design / audit / proposed plan | Data atoms for faster state discovery; a Copilot post-restructuring audit and its plan | Point-in-time records of 2026-10; no status saying whether done. |
-| `LCM-Rules-Cross-Reference.md` | Authoritative, 10.6.4 | Matrix of all 21 rules, junction deployment, precedence | Current with the rules (it is part of the RULE-AUTH-002 sync set). Its precedence section is a different ordering from Requirements REQ-002 (plot thread 3). `docs/README.md` still describes it as "14 governance policies". |
+| `LCM-Rules-Cross-Reference.md` | Authoritative, 10.6.4 | Matrix of all 21 rules, link deployment, precedence | Current with the rules (it is part of the RULE-AUTH-002 sync set). Its precedence section is a different ordering from Requirements REQ-002 (plot thread 3). `docs/README.md` still describes it as "14 governance policies". |
 | `AGENTS.md`, `GEMINI.md` (LCM_AI root) | - | Host entry instructions for Antigravity / Gemini | `AGENTS.md` lists 17 of 21 rule files (AnalysisGovernance, DecisionCascade, GoalFirstDesign, GoRules missing); `GEMINI.md` lists 9 and still contains the unexpanded template token `$targetName`. Both instruct "proceed directly ... without approval pauses", which contradicts the Gate 1 halt (RULE-LCM-014), DOIT-only direct execution (RULE-EFF-004) and the question invariant. |
 
 ---
@@ -225,7 +225,7 @@ Read with the rules as the yardstick, the documents tell one story, even where t
 
 **The parts.**
 
-- **LCM_AI - the law and the method.** Owns the rules (`.agents/rules/`, projected into every governed repository by junctions), the methodology documents (this book's subject), templates and quality gates. It is the version lead.
+- **LCM_AI - the law and the method.** Owns the rules (`.agents/rules/`, projected into every governed repository by links), the methodology documents (this book's subject), templates and quality gates. It is the version lead.
 - **LCM_Inventory - the registry and the machine room.** Owns the proposal ledger (`proposals.db`), the proposal bundles, review receipts, the activity log, inventory and baselines, the tool catalog (`tools.db`) and the tools themselves, the Control Hub and the DO gateway/daemon. (Book 2.)
 - **LCM_Shared - the atoms.** Reusable modules.
 - **LCM_Supervision - the operator's surfaces** (hubs, scheduled supervision).
@@ -263,7 +263,7 @@ Between LCM 10.0.0 (2026-08..10) and 10.6.4 (2026-11-14) the rules moved in gove
 7. **Missing rooms.** LCM_Tools, LCM_Supervision's purpose, Macrium baselines, the continuity layer, the SQLite ledgers, the DO gateway, the AI host adapters, `Git_Root`, versioning/release as a process - all absent or scattered (A-14, Q-15, I-1, Requisites).
 8. **Proposed, decided, historical - all look alike.** "Proposed" sections and "Proposed" requirements with MUST sit in authoritative documents without decision records (A-4, A-17, Q-12, Hook Engine). Good counter-examples exist: `LCM_Subsystem_Architecture.md` (Status lines), `Implementation.md` section 2, `LCM-Repository-Inventory.md` (historical warning).
 9. **No acceptance criteria.** Requirements rarely say how fulfilment is decided (Q-16), and nothing traces requirements to use cases, rules or tests (Q-17, I-5).
-10. **Housekeeping.** Non-DOX headers (`ModulePath:`, `# version:` first line, front matter after the header), a template token left unexpanded, duplicated junction lines and a non-existent `rules/core` folder, version numbers used as section numbers, out-of-scope runbooks in the methodology folder.
+10. **Housekeeping.** Non-DOX headers (`ModulePath:`, `# version:` first line, front matter after the header), a template token left unexpanded, duplicated link lines and a non-existent `rules/core` folder, version numbers used as section numbers, out-of-scope runbooks in the methodology folder.
 
 ### The motive and the method
 
@@ -284,7 +284,7 @@ No single wrong decision; a missing gate. Content reconciliation of the methodol
 5. **Requirements: one ID scheme, one requirement per lifecycle function, and an acceptance criterion for each**; trace each to its RULE-*. REQ-046 is the model to copy.
 6. **Implementation: rebuild the tool/module tables from `tools.db`** (Subsystem LCM) rather than by hand, and add the data design (or point to LCM_Inventory's DataDesign documents).
 7. **Add the missing gate:** a documentation-reconciliation check in `COMPLETE` (or at least in `PUBLISH`) that lists which tripartite sections a CRP touches - REQ-041.3 made executable.
-8. **Small fixes:** `AGENTS.md` / `GEMINI.md` rule lists and the "proceed without pauses" sentence; `$targetName`; duplicated junction lines; `docs/README.md` versus root README; move OneDrive and PC-host material to their subsystem.
+8. **Small fixes:** `AGENTS.md` / `GEMINI.md` rule lists and the "proceed without pauses" sentence; `$targetName`; duplicated link lines; `docs/README.md` versus root README; move OneDrive and PC-host material to their subsystem.
 
 ---
 
@@ -302,9 +302,9 @@ Commissioned 2026-11-16 by the operator: check `.copilot`, then `.gemini`, and a
 
 ### A.1 `.copilot` (VS Code Copilot profile)
 
-Root `.copilot` is a junction to `LCM_AI\.copilot`: 17 files plus `Rules/` and `Logs/`, tracked in LCM_AI, all at version 10.2.0, last changed 2026-11-10 or earlier.
+Root `.copilot` is a link to `LCM_AI\.copilot`: 17 files plus `Rules/` and `Logs/`, tracked in LCM_AI, all at version 10.2.0, last changed 2026-11-10 or earlier.
 
-- **H-C1 Rules converged.** `Rules/` is a junction to `LCM_AI\.agents\rules`; 21 of 21 files identical. FINDINGS F-32 (Check 0 hashing `.copilot/Rules/`) is moot: they match by construction.
+- **H-C1 Rules converged.** `Rules/` is a link to `LCM_AI\.agents\rules`; 21 of 21 files identical. FINDINGS F-32 (Check 0 hashing `.copilot/Rules/`) is moot: they match by construction.
 - **H-C2 Loading not wired [INFERRED].** Nothing in `.vscode/settings.json` points Copilot at `.copilot`, and there is no `.github/copilot-instructions.md`. Copilot's standard discovery does not read `.copilot/`, so the profile is most likely inert. The operator's open check of 2026-10-13 ("does Copilot really follow the `.agents` rules?", ACTIVE_CONTEXT) remains open.
 - **H-C3 A second authority set.** `instructions.md` (an `@`-command language with `@S`, `@IRA`, `ADM*` operators and the retired timestamp header), `CopilotRules.md` (CRLF - contradicts D-28 Option B), `Standards.md` / `version-bump-procedure.md` / `version-consistency-check.md` (own versioning: "MINOR+1, PATCH=0" contradicts RULE-REV-007 "release does not reset patch"). `Workspace-Location.md`, `Workspace Conventions.md` and `instructions.md` declare `.copilot` "authoritative" - contradicts RULE-AUTH-001.
 - **H-C4 Dangling references.** `Config.json`, `MEMORY.md` and `Workspace-Location.md` list `MyTools.md`, `tests/profile-tests.md`, and `macro-definitions.md` / `InvariantRules.md` at top level (they exist only under `Rules/`); `VSCode_Agent.md` needs `Fixes/` and `Atoms/` - all missing. The `APPLY <fix-module>` pipeline is dead.
@@ -312,13 +312,13 @@ Root `.copilot` is a junction to `LCM_AI\.copilot`: 17 files plus `Rules/` and `
 - **H-C6 Empty variable memory.** `projects.md`, `problems.md`, `servicing-notes.md` contain only "(empty)".
 - **H-C7 Next door in `.github/`.** `hooks/lcm-guardrails.json` is a Copilot `preToolUse` hook running `pwsh ... LCM_Inventory/tools/Test-Guardrail.ps1` - the only Copilot-side enforcement found (belongs in the Book 3 L2 inventory). `extensions/lcm-control-hub/` (2026-10-01) not checked.
 
-**Verdict:** the rules part passes (junction). The profile part fails the test: hand-written copies, not generated, not drift-checked, partly contradicting current rules, and probably not loaded at all.
+**Verdict:** the rules part passes (link). The profile part fails the test: hand-written copies, not generated, not drift-checked, partly contradicting current rules, and probably not loaded at all.
 
 ### A.2 Gemini / Antigravity
 
 - **H-G1 Pointers pass.** Root `GEMINI.md` points to `.agents/rules/`, `AGENTS.md` and the cross-reference. Six child `GEMINI.md` files (71 bytes, identical) and `SystemConfiguration/GEMINI.md` are pointer-only.
 - **H-G2 `LCM_AI/GEMINI.md` fails.** Generated 2026-10-13 with an unresolved `$targetName`; lists 9 of 21 rules; restates invariants that have since moved (CRLF; "proceed ... without approval pauses", which outside DOIT conflicts with the Gate 1 halt RULE-LCM-014; `RR.ps1`; `Test-WorkspaceReadiness.ps1`). Already named in Chapter 8 item 8; unchanged since.
-- **H-G3 No workspace `.gemini/` folder.** The user-level `~/.gemini` holds host state (plugins, sidecars, user settings, conversations). Antigravity "projects" (`~/.gemini/config/projects/*.json`, `projects.json` mapping `d:\git_repositories`) hold only folder links, permission grants and review/auto-execution settings - no rules: pass. The knowledge store `~/.gemini/antigravity/knowledge` is empty (lock file only). Not inspected: `brain/`, conversations (host transcripts).
+- **H-G3 No workspace `.gemini/` folder.** The user-level `~/.gemini` holds host state (plugins, sidecars, user settings, conversations). Antigravity "projects" (`~/.gemini/config/projects/*.json`, `projects.json` mapping `Git_Repositories`) hold only folder links, permission grants and review/auto-execution settings - no rules: pass. The knowledge store `~/.gemini/antigravity/knowledge` is empty (lock file only). Not inspected: `brain/`, conversations (host transcripts).
 - **H-G4 Permission policy lives outside LCM.** Two plugin projects and the Obsidian Vault project run with `artifactReviewMode: TURBO` (Obsidian also `autoExecutionPolicy: AUTO`); user settings carry global permission grants. Not a rule copy, but an enforcement setting no LCM tool sees (input for Book 3).
 
 ### A.3 Standing check
@@ -327,7 +327,7 @@ Every further host folder that comes up (`.github` agents/instructions, `.cursor
 
 ### A.4 What I would do
 
-1. **`.copilot`:** make the Copilot binding a CRP-339 host binding file (`.github/copilot-instructions.md` or `AGENTS.md` pointing to `.agents/rules`), keep the `Rules/` junction only if something still reads it, and retire the 10.2.0 profile files (operator decision; RULE-DOC-008 applies to removals).
+1. **`.copilot`:** make the Copilot binding a CRP-339 host binding file (`.github/copilot-instructions.md` or `AGENTS.md` pointing to `.agents/rules`), keep the `Rules/` link only if something still reads it, and retire the 10.2.0 profile files (operator decision; RULE-DOC-008 applies to removals).
 2. **`LCM_AI/GEMINI.md`:** replace with a pointer like the root file (CRP-339).
 3. **ACTIVE_CONTEXT anchor 2:** point to `tools.db` instead of `CopilotTools.md`; drop the `copilot profile` wording from macros `S` / `profile status` when CRP-339 rewrites macro-definitions.
 
@@ -337,7 +337,7 @@ Operator remarks on Book 1, recorded per plot point. They are binding for the do
 
 ### B.1 Standing agreements
 
-- **Host convergence is settled (CRP-339).** The concern that claude.ai Projects or other host features could erode convergence is closed by the extra degree of convergence agreed in CRP-339 (one compact canonical rule set, `.claude/rules` junction, host binding files). It is treated as fixed and is not reopened here.
+- **Host convergence is settled (CRP-339).** The concern that claude.ai Projects or other host features could erode convergence is closed by the extra degree of convergence agreed in CRP-339 (one compact canonical rule set, `.claude/rules` link, host binding files). It is treated as fixed and is not reopened here.
 - **Reading contracts / JSON to SQLite.** For every JSON file already intended to move to SQLite, compare its content with the database and remove the JSON side. The difficult cases found so far are sorted out with the operator. Together with the General_Tools CRP, this gives a cleaner base for later passes.
 - **Order of rework.** The README is the oldest and most incorrect document, so it needs the largest change and is reworked last, bottom up.
 

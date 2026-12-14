@@ -4,9 +4,9 @@ Module: docs/Parent_Workspace_Solution.md
 Purpose: Authoritative mirror of the parent VS Code workspace configuration into LCM documentation hierarchy.  
 Path: LCM_AI/docs/Parent_Workspace_Solution.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Authoritative Standard  
-Date: 2026-11-06  
+Date: 2026-12-14  
 
 **Mirrored From**: `D:\VSCode-Workspaces\Solution.code-workspace`  
 **Mirrored At**: 2026-09-04  
@@ -20,7 +20,7 @@ Date: 2026-11-06
 | :--- | :--- |
 | **File Path** | `D:\VSCode-Workspaces\Solution.code-workspace` |
 | **Type** | VS Code Multi-Root Workspace |
-| **Governance Role** | Parent infra container — references `D:\Git_Repositories` as primary root |
+| **Governance Role** | Parent infra container — references `Git_Repositories` as primary root |
 
 ---
 
@@ -30,7 +30,7 @@ The workspace registers the following root folders:
 
 | # | Path | Role |
 | :-- | :--- | :--- |
-| 1 | `D:/Git_Repositories` | **Primary** — LCM workspace root; all governed repositories, `LCM_Inventory/`, `.agents/`, tooling. |
+| 1 | `Git_Repositories` | **Primary** — LCM workspace root; all governed repositories, `LCM_Inventory/`, `.agents/`, tooling. |
 | 2 | `D:/OneDrive/cmd` | **Supplementary** — OneDrive-synced CLI scripts and user-level command files. |
 | 3 | `C:/Temp` | **Transient** — Temporary scratch space; not governance-tracked. |
 | 4 | `../OneDrive/cmd/runtimes` | **Runtimes** — Relative reference to OneDrive-synced runtime binaries. |
@@ -42,7 +42,7 @@ The workspace registers the following root folders:
 ```json
 {
   "folders": [
-    { "path": "D:/Git_Repositories" },
+    { "path": "Git_Repositories" },
     { "path": "D:/OneDrive/cmd" },
     { "path": "C:/Temp" },
     { "path": "../OneDrive/cmd/runtimes" }
@@ -67,13 +67,13 @@ The workspace registers the following root folders:
 
 ### 4.1 Version Invariant
 - The canonical LCM version is **`V10.0.0`**, tracked in:
-  - [`.agents/ACTIVE_CONTEXT.md`](file:///D:/Git_Repositories/.agents/ACTIVE_CONTEXT.md) — `Governance Framework: Lifecycle Model (LCM V10.0.0)`
-  - [`.agents/ACTIVE_SESSION.md`](file:///D:/Git_Repositories/.agents/ACTIVE_SESSION.md) — `LCM Version: V10.0.0`
+  - [`.agents/ACTIVE_CONTEXT.md`](../.agents/ACTIVE_CONTEXT.md) — `Governance Framework: Lifecycle Model (LCM V10.0.0)`
+  - [`.agents/ACTIVE_SESSION.md`](../.agents/ACTIVE_SESSION.md) — `LCM Version: V10.0.0`
 - Header-level version metadata in `.ps1` files is left to quality-management (`QM`) tools and is **not** directly bumped during workspace-level version increments.
 
 ### 4.2 Pre-Push Enforcement
-- The pre-push pipeline via [`LCM_Inventory/tools/Invoke-LCM_Push.ps1`](file:///D:/Git_Repositories/LCM_Inventory/tools/Invoke-LCM_Push.ps1) enforces that all LCM subsystems are pushed **simultaneously** ([RULE-LCM-005](file:///D:/Git_Repositories/.agents/rules/ProposalReviewFlowPolicy.md)).
-- The `Update-Gemini` pipeline is triggered automatically as Step 0 before push ([RULE-LCM-013](file:///D:/Git_Repositories/.agents/rules/ProposalReviewFlowPolicy.md)).
+- The pre-push pipeline via [`LCM_Inventory/tools/Invoke-LCM_Push.ps1`](../../LCM_Inventory/tools/Invoke-LCM_Push.ps1) enforces that all LCM subsystems are pushed **simultaneously** ([RULE-LCM-005](../.agents/rules/ProposalReviewFlowPolicy.md)).
+- The `Update-Gemini` pipeline is triggered automatically as Step 0 before push ([RULE-LCM-013](../.agents/rules/ProposalReviewFlowPolicy.md)).
 
 ### 4.3 Parent Workspace Metadata Alignment
 - This `LCM_AI/docs/Parent_Workspace_Solution.md` document must be updated whenever `Solution.code-workspace` changes its `folders` array or registers new pre-approved terminal patterns.
@@ -85,7 +85,7 @@ The workspace registers the following root folders:
 
 | Document | Path |
 | :--- | :--- |
-| LCM Subsystem Architecture | [`LCM_AI/docs/LCM_Subsystem_Architecture.md`](file:///D:/Git_Repositories/LCM_AI/docs/LCM_Subsystem_Architecture.md) |
-| Active Context | [`.agents/ACTIVE_CONTEXT.md`](file:///D:/Git_Repositories/.agents/ACTIVE_CONTEXT.md) |
-| Active Session | [`.agents/ACTIVE_SESSION.md`](file:///D:/Git_Repositories/.agents/ACTIVE_SESSION.md) |
-| Proposal Review Flow Policy | [`.agents/rules/ProposalReviewFlowPolicy.md`](file:///D:/Git_Repositories/.agents/rules/ProposalReviewFlowPolicy.md) |
+| LCM Subsystem Architecture | [`LCM_AI/docs/LCM_Subsystem_Architecture.md`](LCM_Subsystem_Architecture.md) |
+| Active Context | [`.agents/ACTIVE_CONTEXT.md`](../.agents/ACTIVE_CONTEXT.md) |
+| Active Session | [`.agents/ACTIVE_SESSION.md`](../.agents/ACTIVE_SESSION.md) |
+| Proposal Review Flow Policy | [`.agents/rules/ProposalReviewFlowPolicy.md`](../.agents/rules/ProposalReviewFlowPolicy.md) |

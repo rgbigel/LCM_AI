@@ -2,23 +2,23 @@
 
 Module: Workspace-Location.md
 Purpose: Defines workspace documentation and operational rules for Workspace-Location.
-Path: D:/Git_Repositories/LCM_AI/docs/Workspace-Location.md
+Path: LCM_AI/docs/Workspace-Location.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Bumped to LCM pre-release Version 4.1.0.
 - 2026-10-13: Normalized Markdown metadata header.
 
 All Workspace paths MUST be absolute and MUST reference the canonical root:
 
-`D:/Git_Repositories/LCM_AI`
+`LCM_AI`
 
 The Workspace MUST NOT contain localized folder names. All directory names MUST be ASCII-only.
-- D:\Git_Repositories
+- Git_Repositories
 
 The `.copilot` directory is the authoritative control directory for Workspace rules, invariants, tools, and agent definitions.
 COPILOT-DIRECTORY
-- path: D:\Git_Repositories\LCM_AI\.copilot\
+- path: LCM_AI\.copilot\
 - purpose: authoritative control files
 - rule: all profile behavior scoped to workspace-root
 

@@ -2,9 +2,9 @@
 
 Module: ATOM-Building.md
 Purpose: Defines workspace documentation and operational rules for ATOM-Building.
-Path: D:/Git_Repositories/LCM_AI/.github/agents/ATOM-Building.md
+Path: LCM_AI/.github/agents/ATOM-Building.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Normalized Markdown metadata header.
 

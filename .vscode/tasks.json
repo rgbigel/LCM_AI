@@ -1,7 +1,7 @@
 {
   "meta": {
     "module": "tasks.json",
-    "path": "LCM_AI/.vscode/tasks.json (served at the workspace root and in other repositories through .vscode junctions, BUG-404)",
+    "path": "LCM_AI/.vscode/tasks.json (served at the workspace root and in other repositories through .vscode links, BUG-404)",
     "version": "10.8.6",
     "date": "2026-12-13",
     "note": "Tasks name LCM tools only; .vscode/Invoke-LcmTask.ps1 resolves the git root at run time (CRP-406, CRP-371) and skips quietly when the target is absent."

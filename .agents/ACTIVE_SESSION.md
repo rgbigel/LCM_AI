@@ -4,9 +4,9 @@ Module: .agents/ACTIVE_SESSION.md
 Purpose: Authoritative multi-host session continuity, handoff state, and attention ledger (RULE-LCM-030).  
 Path: .agents/ACTIVE_SESSION.md  
 Authors: Rolf, Antigravity, Claude  
-Version: 10.7.4  
+Version: 10.8.5  
 Status: Authoritative Invariant State  
-Date: 2026-11-17 15:29:34  
+Date: 2026-12-14 18:33:24  
 
 ---
 
@@ -65,7 +65,7 @@ Date: 2026-11-17 15:29:34
   - (2026-12-09) Deferred deep tests (Testing OFF during BUG-399 / CRP-400) did not show in the PUBLISH output; whether they ran is unconfirmed.
   - (2026-12-09) lcm_rule_drift.py is not yet in tools.db (next Update-ToolCatalog.ps1 scan); same for tools/lcm_doc_check.py (2026-12-12).
   - (2026-12-10) VS Code Insiders still shows the update flag after the restart with update (operator 13:30); operator updates before the next session. Claude opens files with code-insiders, never code.
-  - (2026-12-09) Junction guard residual gap: a whole-tree restore from an old commit still writes through a junction (carried into CRP-253).
+  - (2026-12-09) Link guard residual gap: a whole-tree restore from an old commit still writes through a link (carried into CRP-253).
   - Use Case Overview (LCM_Supervision/docs, draft 2026-11-20): when finished, rename Gate 1 -> CDR, Gate 2 -> AR in rules, adapters, ledger texts and displays.
   - Efficiency (operator 2026-11-20): agreed instructions run straight through; no repeated tests; no new tickets unless unavoidable; no trivial questions; open items must go down.
   - Known test failures, not caused by CRP-358: FailureModeAnalysis 2 (expects tool version 10.0.1), ControlHubSafety 1 (CRP-382).

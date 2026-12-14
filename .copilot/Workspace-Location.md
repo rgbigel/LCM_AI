@@ -2,17 +2,17 @@
 
 > Status 2026-11-16: legacy VS Code Copilot profile (10.2.0); not loaded by Copilot's standard discovery. Authoritative rules: `.agents/rules/` (RULE-AUTH-001); where this file differs from them, the rules win.
 
-# version: 10.8.0
+# version: 10.8.1
 # scope: durable-memory
 # location: .copilot/Workspace-Location.md
 # update-policy: manual
 # FORMAT: ascii-only, technical, deterministic
 
 WORKSPACE-ROOT
-- D:\Git_Repositories
+- Git_Repositories
 
 COPILOT-DIRECTORY
-- path: D:\Git_Repositories\.copilot\
+- path: .copilot\
 - purpose: legacy Copilot profile files (rule authority: .agents/rules/, RULE-AUTH-001)
 - rule: all profile behavior scoped to workspace-root
 

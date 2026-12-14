@@ -1,12 +1,12 @@
 {
   "meta": {
     "version": "10.8.0",
-    "config_path": "D:\\Git_Repositories\\.copilot\\config.json",
+    "config_path": ".copilot\\config.json",
     "config_type": "copilot-profile"
   },
   "profile": {
-    "workspace_root": "D:\\Git_Repositories",
-    "copilot_directory": "D:\\Git_Repositories\\.copilot",
+    "workspace_root": ".",
+    "copilot_directory": ".copilot",
     "durable_memory_files": [
       "instructions.md",
       "config.json",
@@ -26,7 +26,7 @@
       "servicing-notes.md"
     ],
     "test_suite": {
-      "directory": "D:\\Git_Repositories\\.copilot\\tests",
+      "directory": ".copilot\\tests",
       "file": "profile-tests.md"
     }
   }

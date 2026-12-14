@@ -3,11 +3,11 @@
 Module: .claude/rules/quality/InvariantRules.md  
 Purpose: Claude adapter projection of INVARIANT-RULES (interaction, verification, encoding, formatting, timestamps, versioning).  
 Path: LCM_AI/.claude/rules/quality/InvariantRules.md  
-Source: .agents/rules/InvariantRules.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-365 + CRP-405 (uncommitted)  
+Source: .agents/rules/InvariantRules.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-365 + CRP-405 + CRP-371 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.6  
+Version: 10.8.7  
 Status: Draft  
-Date: 2026-12-13 16:39:31
+Date: 2026-12-14 18:17:27
 
 ---
 

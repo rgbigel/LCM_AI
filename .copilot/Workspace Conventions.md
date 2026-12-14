@@ -10,16 +10,16 @@ created: 2026-07-11T14:47:33
 \# SECTION: workspace-location  
 \# FORMAT: ascii-only, copyable, no-prose
 WORKSPACE-ROOT  
-- D:\Git_Repositories
+- Git_Repositories
 WORKSPACE-RULES  
 - all copilot control files stored under ".copilot" directory  
-- profile path: D:\Git_Repositories\.copilot\ (rule authority: .agents/rules/, RULE-AUTH-001)  
-- instructions.md stored at: D:\Git_Repositories\\copilot\instructions.md  
-- config.json stored at: D:\Git_Repositories\\copilot\config.json  
-- agent.json stored at: D:\Git_Repositories\\copilot\agent.json  
-- copilot365-agent.json stored at: D:\Git_Repositories\\copilot\copilot365-agent.json  
-- MEMORY.md stored at: D:\Git_Repositories\\copilot\MEMORY.md  
-- test suite stored at: D:\Git_Repositories\\copilot\tests\profile-tests.md
+- profile path: .copilot\ (rule authority: .agents/rules/, RULE-AUTH-001)  
+- instructions.md stored at: copilot\instructions.md  
+- config.json stored at: copilot\config.json  
+- agent.json stored at: copilot\agent.json  
+- copilot365-agent.json stored at: copilot\copilot365-agent.json  
+- MEMORY.md stored at: copilot\MEMORY.md  
+- test suite stored at: copilot\tests\profile-tests.md
 WORKSPACE-CONVENTIONS  
 - workspace root defines authoritative context  
 - all profile behavior is scoped to workspace root  

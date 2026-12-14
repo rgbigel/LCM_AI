@@ -1,7 +1,7 @@
 {
   "meta": {
     "module": "settings.json",
-    "path": "LCM_AI/.vscode/settings.json (served at the workspace root through the junction .vscode, BUG-404)",
+    "path": "LCM_AI/.vscode/settings.json (served at the workspace root through the link .vscode, BUG-404)",
     "version": "10.8.6",
     "config_type": "vscode-workspace-settings",
     "description": "Root workspace settings for the git root (Git_Repositories) with Python venv and LCM governance; in-root paths are relative to the workspace folder (CRP-371, CRP-406).",
@@ -12,7 +12,7 @@
     "changelog": [
       "1.0.0 - Workspace settings configuration",
       "1.1.0 - Configured shared Python .venv interpreter, tool execution policies, and ignored non-git repositories",
-      "10.8.5 - BUG-404: physical home LCM_AI/.vscode, root .vscode is a junction",
+      "10.8.5 - BUG-404: physical home LCM_AI/.vscode, root .vscode is a link",
     ]
   },
   "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",

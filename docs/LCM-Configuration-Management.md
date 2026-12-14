@@ -2,8 +2,8 @@
 
 Module: docs/LCM-Configuration-Management.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.0
-Date: 2026-10-13
+Version: 10.8.1
+Date: 2026-12-14
 Status: Authoritative Methodology Specification  
 
 ---
@@ -16,7 +16,7 @@ The **`LCM_Inventory`** repository serves as the authoritative CM operational en
 
 ```mermaid
 graph TB
-    subgraph SolutionWorkspace["Solution Workspace Container (D:/Git_Repositories)"]
+    subgraph SolutionWorkspace["Solution Workspace Container (Git_Repositories)"]
         direction TB
         WAI["LCM_AI<br/>(Baseline Source & Governance Authority)"]
         WI["LCM_Inventory<br/>(Configuration Management Engine)"]
@@ -24,8 +24,8 @@ graph TB
     end
 
     WAI -->|"Releases LCM Baselines (10.0.0)"| WI
-    WAI -->|"Live Governance Junctions (.agents/rules/core)"| WI
-    WAI -->|"Live Governance Junctions (.agents/rules/core)"| COMP
+    WAI -->|"Live Governance Links (.agents/rules/core)"| WI
+    WAI -->|"Live Governance Links (.agents/rules/core)"| COMP
     WI -->|"Audits States & Detects Drift"| SolutionWorkspace
     WI -->|"Maintains Central CR Index & Bundles"| COMP
     WI -->|"Governed Update Dispatch (Invoke-LCMUpdate)"| COMP
@@ -38,17 +38,17 @@ graph TB
 
 | Role | Authoritative Repository | Scope & Duties |
 | :--- | :--- | :--- |
-| **Methodology & Governance Authority** | [`LCM_AI`](file:///D:/Git_Repositories/LCM_AI) | Defines LCM standards, quality gates, prompt instructions, core rules (`.agents/rules/`), and reusable repository scaffold templates. |
-| **Configuration Management (CM) Engine** | [`LCM_Inventory`](file:///D:/Git_Repositories/LCM_Inventory) | Audits all workspace directories, tracks absorbed/current LCM versions, records commit/push status, manages NTFS junction mirrors for Change Requests, and executes drift evaluations. |
-| **Reusable PowerShell Functional Atoms** | [`LCM_Shared`](file:///D:/Git_Repositories/LCM_Shared) | Central, decoupled library of reusable functional PowerShell modules: `Logging.psm1`, `VolumeAtoms.psm1`, `BcdAtoms.psm1`, `PrivatePaths.psm1`, and `TranscriptTools.psm1`. |
-| **Component Repositories** | `VolumeInventory`, `BootEntryManager`, etc. | Implements specific product features, maintains local `Docs/Methods/Proposals/`, and inherits governance rules via junctions. |
+| **Methodology & Governance Authority** | [`LCM_AI`](..) | Defines LCM standards, quality gates, prompt instructions, core rules (`.agents/rules/`), and reusable repository scaffold templates. |
+| **Configuration Management (CM) Engine** | [`LCM_Inventory`](../../LCM_Inventory) | Audits all workspace directories, tracks absorbed/current LCM versions, records commit/push status, manages link mirrors for Change Requests, and executes drift evaluations. |
+| **Reusable PowerShell Functional Atoms** | [`LCM_Shared`](../../LCM_Shared) | Central, decoupled library of reusable functional PowerShell modules: `Logging.psm1`, `VolumeAtoms.psm1`, `BcdAtoms.psm1`, `PrivatePaths.psm1`, and `TranscriptTools.psm1`. |
+| **Component Repositories** | `VolumeInventory`, `BootEntryManager`, etc. | Implements specific product features, maintains local `Docs/Methods/Proposals/`, and inherits governance rules via links. |
 
 ---
 
 ## 3. Change Request (CR) Architecture
 
-### A. NTFS Junction Link Mirroring
-* To maintain a single source of truth without duplicating files or copying content across repositories, `LCM_Inventory` establishes directory junctions in `change_requests/<RepoName>` linking directly to `<TargetRepo>/Docs/Methods/Proposals`.
+### A. Link Link Mirroring
+* To maintain a single source of truth without duplicating files or copying content across repositories, `LCM_Inventory` establishes directory links in `change_requests/<RepoName>` linking directly to `<TargetRepo>/Docs/Methods/Proposals`.
 * `LCM_Inventory` possesses real-time filesystem visibility into every repository's proposals.
 
 ### B. 1-File-Per-CR Specification
@@ -78,7 +78,7 @@ Automated tools must never mutate target repositories without prior proposal and
       ▼
 [ Step 3: Governed Execution ]
       │ Invoke-LCMUpdate.ps1 -TargetRepository <Repo> -Execute
-      │ └─► Deploys rule junctions (.agents/rules/core, .agents/rules/core)
+      │ └─► Deploys rule links (.agents/rules/core, .agents/rules/core)
       │ └─► Instantiates parameterized templates (LCM_Inventory/, .vscode/, docs/, tools/)
       │ └─► Validates physical integrity
       │ └─► Creates baseline commit in target repository
@@ -96,7 +96,7 @@ Automated tools must never mutate target repositories without prior proposal and
    * Evaluates dirty working copies across all repositories.
    * Identifies unpushed commits (`ahead` of GitHub remotes).
    * Flags outdated LCM versions (`current_lcm_version` $\ne$ `GlobalLCMVersion`).
-   * Validates junction link health.
+   * Validates link link health.
 
 2. **Baseline Snapshots (`New-WorkspaceBaseline`)**:
    * Captures machine-readable JSON snapshots of the entire workspace state under `data/baselines/` (e.g., `BASELINE-10.0.0-20260815.json`).
@@ -129,9 +129,9 @@ Control Hub actions; those remain outside the scope of this methodology update.
 
 To eliminate cold-start discovery scans and maintain instant conversational continuity across IDE sessions:
 
-1. **Root Workspace Manifest ([.agents/ACTIVE_CONTEXT.md](file:///d:/Git_Repositories/.agents/ACTIVE_CONTEXT.md))**:
+1. **Root Workspace Manifest ([.agents/ACTIVE_CONTEXT.md](../.agents/ACTIVE_CONTEXT.md))**:
    * Maintains persistent, single-source operational state (active Python venv, IDE execution policies, active migration/feature streams).
-2. **Authoritative Priming Policy ([.agents/rules/RepositoryContextPolicy.md](file:///d:/Git_Repositories/.agents/rules/RepositoryContextPolicy.md))**:
+2. **Authoritative Priming Policy ([.agents/rules/RepositoryContextPolicy.md](../.agents/rules/RepositoryContextPolicy.md))**:
    * `RULE-CTX-001` (Active Scope Detection): Ingests the target repository path from the active document in IDE metadata.
    * `RULE-CTX-002` (Fast-Tier Ingestion): Automatically inspects `<TargetRepo>/LCM_Inventory/config.json`, `README.md`, and pending proposals in `docs/Methods/Proposals/` in a single targeted step.
    * `RULE-CTX-003` (Zero Redundant Scan Invariant): Forbids multi-step recursive searches across sibling directories when focused on a single repository.

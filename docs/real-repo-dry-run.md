@@ -2,9 +2,9 @@
 
 Module: real-repo-dry-run.md
 Purpose: Describes inspectable LCM_AI real-repository dry-run cases, flows, gates, and non-goals.
-Path: D:/Git_Repositories/LCM_AI/docs/real-repo-dry-run.md
+Path: LCM_AI/docs/real-repo-dry-run.md
 Authors: LCM_AI Engine
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Added read-only target-local proposal cleanup scanner.
 - 2026-10-13: Added target-local method instance bootstrap command and policy.
@@ -23,7 +23,7 @@ This document describes the current read-only dry-run model for applying LCM_AI 
 
 ## Current State
 
-LCM_AI is still the methodology incubation repository. Real-repository testing starts by selecting a repository that already exists under `D:\Git_Repositories`, but methodology evolution itself remains in LCM_AI until further notice.
+LCM_AI is still the methodology incubation repository. Real-repository testing starts by selecting a repository that already exists under `Git_Repositories`, but methodology evolution itself remains in LCM_AI until further notice.
 
 The normal readiness command is:
 
@@ -44,14 +44,14 @@ write_allowed: false
 Current candidate policy:
 
 ```text
-selected_repository: D:\Git_Repositories\VolumeInventory
+selected_repository: VolumeInventory
 dry_run.enabled: false in LCM_AI
 dry_run.status: ready-for-read-only-dry-run when the target-local method instance exists
 action_preview.status: ready-read-only-action-preview when the target-local method instance exists
 write_allowed: false
 ```
 
-Nothing is copied to `D:\Git_Repositories` as a parent-level rule location. The real workspace is the repository set under `D:\Git_Repositories`; LCM_AI remains the place where methodology changes are designed, validated, and accepted before any real repository is changed.
+Nothing is copied to `Git_Repositories` as a parent-level rule location. The real workspace is the repository set under `Git_Repositories`; LCM_AI remains the place where methodology changes are designed, validated, and accepted before any real repository is changed.
 
 LCM_AI may record the candidate identity, but it must not own the target repository's dry-run results, work logs, proposals, or repo-specific decisions. Those belong inside the target repository once its target-local method instance exists.
 
@@ -95,7 +95,7 @@ LCM_AI may hold generic rules, templates, validation logic, and the candidate id
 The bootstrap command for creating the target-local method instance is:
 
 ```powershell
-.\tools/Initialize-RealRepoMethodInstance.ps1 -RepositoryPath "D:\Git_Repositories\VolumeInventory"
+.\tools/Initialize-RealRepoMethodInstance.ps1 -RepositoryPath "VolumeInventory"
 ```
 
 The bootstrap is allowed only after explicit operator approval. It may create the target-local method directories, a manifest, and local README files inside the target repository. It must not stage, commit, or write unrelated target files, and it must not move target-repo outputs back into LCM_AI.
@@ -104,7 +104,7 @@ The old idea of enabling a real-repo dry-run by writing more state into LCM_AI i
 
 ## Repository Lifecycle Boundary Cases
 
-Being located under `D:\Git_Repositories` is not enough to make a repository eligible for LCM_AI operations. A repository can be discovered but blocked, selected as a candidate, placed in read-only dry-run, treated as external intake, considered for cleanup, governed after explicit acceptance, or retired.
+Being located under `Git_Repositories` is not enough to make a repository eligible for LCM_AI operations. A repository can be discovered but blocked, selected as a candidate, placed in read-only dry-run, treated as external intake, considered for cleanup, governed after explicit acceptance, or retired.
 
 Important lifecycle states:
 
@@ -147,7 +147,7 @@ Proposal cleanup is target-local housekeeping. Removing a void proposal file mus
 The read-only cleanup scanner is:
 
 ```powershell
-.\tools/Test-RealRepoProposalCleanup.ps1 -RepositoryPath "D:\Git_Repositories\VolumeInventory"
+.\tools/Test-RealRepoProposalCleanup.ps1 -RepositoryPath "VolumeInventory"
 ```
 
 The scanner reports Markdown proposals that explicitly carry both `disposition: accepted` and an implemented marker such as `implementation_status: implemented`. It does not delete files. Deletion remains a target-local cleanup action that requires explicit acceptance.
@@ -223,13 +223,13 @@ Purpose: record a candidate repository path while keeping dry-run disabled and w
 Command shape:
 
 ```powershell
-.\tools/Set-RealRepoTestPlan.ps1 -RepositoryPath "D:\Git_Repositories\SomeRepo"
+.\tools/Set-RealRepoTestPlan.ps1 -RepositoryPath "SomeRepo"
 ```
 
 The first selected candidate is:
 
 ```text
-D:\Git_Repositories\VolumeInventory
+VolumeInventory
 ```
 
 Selection is rejected if the path is LCM_AI, Workspace_AC, the backup base, or not an existing Git repository.

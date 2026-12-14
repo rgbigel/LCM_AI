@@ -13,9 +13,9 @@ Date: 2026-11-17 15:29:34
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-13 17:48:26
-- **Status**: Quiescent (GoodNight completed at 2026-12-13 17:48:26)
+- **Status**: Active (resumed at 2026-12-14 12:11:15; last GoodNight 2026-12-13 17:48:26)
 - **GoodNight Timestamp**: 2026-12-13 17:48:26
-- **Resumption Timestamp**: 2026-12-13 15:13:39
+- **Resumption Timestamp**: 2026-12-14 12:11:15
 - **LCM Version**: 10.7.4 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (git, read 2026-11-17 15:29):
@@ -42,14 +42,17 @@ Date: 2026-11-17 15:29:34
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-13 17:47:12)
-- **Session ID**: chat of 2026-12-13 (GoodMorning 15:13:39, closed 2026-12-13 17:47:12); previous: chat of 2026-12-12
-- **Last Activity**: 2026-12-13 17:47:12
-- **Current Task**: Session 2026-12-13 closed. Pushed (PUBLISH 17:45): BUG-404 (every LCM_AI dot-folder elsewhere only as a junction; .git/.github repository-own; root .venv/.vscode junctions; .vscode reconciled; scaffold without .vscode/.githooks), CRP-405 (LCM method version major.minor 10.8; patch digit per component, release resets it; rules REV-007/DOC-005/invariant; version gate over all five LCM core repositories; 362 headers aligned), CRP-406 (governed commits take the disk state, -StagedOnly retired; .vscode root-relative with the task launcher Invoke-LcmTask.ps1), CRP-397 (BCR baseline choice). CRP-339 rule material updated; CRP-253/CRP-371 got the sandbox remark and the Macrium finding (junctions in a mounted image keep their D: target; the mount refuses creating junctions). BCR baseline pinned to G: (image 07-07, identity 2026-12-10 13:55:55).
-- **Next Step**: CRP-398 Gate 1 review (do / Proceed / changes); then D-44 order: CRP-371 step 2 (repair sweep, now with the .vscode part done) -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CDR/AR rename, CRP-339 incl. the BUG-404 dot-folder principle) -> CRP-372 -> CRP-373; CRP-253 sandbox design (Macrium mount cannot re-point junctions).
-- **Open Operator Decisions**: CRP-398 Gate 1 acceptance (do / Proceed / changes). Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
+- **Status**: Active
+- **Session ID**: chat of 2026-12-14 (GoodMorning 12:11:15); previous: chat of 2026-12-13 (closed 2026-12-13 17:47:12)
+- **Last Activity**: 2026-12-14 13:35:00
+- **Current Task**: CRP-398 (do 2026-12-14) at Gate 2: T1 lifecycle tables generated from the ProposalReviewFlowPolicy rule table (tools/lcm_lifecycle_tables.py, modules/LcmLifecycleData.psm1, COMPLETE check), T2 item_kinds, T3 16 document templates (docs/DataDesign-Proposals/blobs/templates, modules/ProposalCatalogData.psm1), T4 App catalog tables + modules/LcmAppCatalog.psm1 (apps.json deleted; RULE-DOC-007 items 6/7 changed, projection and hashes synced), T5 ProposalManager 4228 -> 3254 lines. Verified; BCR launched on the pinned G: baseline.
+- **Next Step**: CRP-398 Gate 2 (AR): BCR review + live tests, then COMPLETE 398 (commits LCM_Inventory and LCM_AI; LCM_AI rule commit needs ADMINMODE). Then D-44 order: CRP-371 step 2 -> CRP-382 -> CRP-363 -> CRP-390 + CRP-381 -> rule set (CRP-374, CDR/AR rename, CRP-339) -> CRP-372 -> CRP-373; CRP-253 sandbox design.
+- **Open Operator Decisions**: CRP-398 Gate 2 disposition. Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (operator-side, optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-14) Tests failing without CRP-398 (found in the full run): ControlHubSafety `{{REPO_NAME}}` in the rendered hub comes from LCM_Shared/docs/Implementation.md (committed 2026-12-13); TrampolineBanner 2 (Cmd/ShowTools.cmd no longer exists); tests/LcmDisplayFreshness.test.cjs 10 of 11 fail; ControlHubLaunchFilters.test.cjs restore-state test fails (`document is not defined`).
+  - (2026-12-14) tests/AnalysisGovernance.Tests.ps1 writes the live data/session_state/active_session.json (Set-LcmOperatingMode), not isolated.
+  - (2026-12-14) LEARNED_ADVICE "Completion with foreign pending work ... -StagedOnly" contradicts CRP-406 (-StagedOnly retired); to be marked [CONTRADICTS: CRP-406]. ACTIVE_SESSION section 1 still names LCM Version 10.7.4 (now 10.8).
   - (2026-12-13) BCR pin on G: stays until `bcr -Unpin`; the push skipped the BCR scratch cleanup because the review window was open.
   - (2026-12-13) ShowFailureAnalysis test expects template v10.0.1 (failed before at v10.2.1, now v10.8.1): stale expectation like FailureModeAnalysis 2.
   - (2026-12-13) The root repository tracks LCM_Tools/docs/{Architecture,Implementation,Requirements}.md and LCM_Tools/tools/Sync-LCMResearchSnapshot.ps1 (changed in both repositories); Submit-ReviewResult.ps1 declares its version at line 61, outside the 30-line window of the version gate.

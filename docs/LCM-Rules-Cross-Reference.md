@@ -4,33 +4,33 @@ Module: docs/LCM-Rules-Cross-Reference.md
 Purpose: Authoritative cross-reference matrix cataloging all 21 LCM governance rules, invariants, and enforcement gates.  
 Path: LCM_AI/docs/LCM-Rules-Cross-Reference.md  
 Authors: Rolf & Antigravity AI Assistant  
-Version: 10.8.7  
+Version: 10.8.8  
 Status: Authoritative Policy Matrix  
-Date: 2026-12-13 16:39:31  
+Date: 2026-12-14 17:44:09  
 
 **Governance Authority**: `LCM_AI`  
 **LCM Governance Baseline**: `10.8`  
 
 ---
 
-## 1. Rule Discovery & Junction Architecture
+## 1. Rule Discovery & Link Architecture
 
-All LCM governance rules physically originate from the **Canonical Physical Rule Hub** at `D:\Git_Repositories\LCM_AI\.agents\rules`. The workspace root exposes that directory through a junction, and governed child repositories link directly to the same canonical hub. Derived host adapter projections (Claude Code `.claude/`, `CLAUDE.md`, `GEMINI.md`, Cursor, VS Code) mirror this hub without physical duplication.
+All LCM governance rules physically originate from the **Canonical Physical Rule Hub** at `D:\Git_Repositories\LCM_AI\.agents\rules`. The workspace root exposes it through its `.agents` link, and governed child repositories link their `.agents` folder to the same canonical hub. Every workspace link is a directory symlink with a target relative to its folder (`RULE-REV-008` item 7, BUG-407), so a mounted Macrium baseline resolves the links inside the image. Derived host adapter projections (Claude Code `.claude/`, `CLAUDE.md`, `GEMINI.md`, Cursor, VS Code) mirror this hub without physical duplication.
 
 ```mermaid
 graph TD
     classDef default font-size:8pt;
-    Root["Root discovery junction<br/>D:/Git_Repositories/.agents/rules"]
-    Hub["Canonical Physical Rule Hub<br/>D:/Git_Repositories/LCM_AI/.agents/rules<br/>(21 Authoritative Rule Files)"]
+    Root["Root discovery link<br/>D:/Git_Repositories/.agents"]
+    Hub["Canonical Physical Rule Hub<br/>D:/Git_Repositories/LCM_AI/.agents (rules/)<br/>(21 Authoritative Rule Files)"]
 
-    Root -->|NTFS Junction| Hub
-    Hub -->|NTFS Junction| J1["BootEntryManager/.agents/rules"]
-    Hub -->|NTFS Junction| J2["VolumeInventory/.agents/rules"]
-    Hub -->|NTFS Junction| J3["LCM_Inventory/.agents/rules"]
-    Hub -->|NTFS Junction| J4["LCM_Shared/.agents/rules"]
-    Hub -->|NTFS Junction| J5["BackgroundModifier/.agents/rules"]
-    Hub -->|NTFS Junction| J6["DiskAssignmentStatus/.agents/rules"]
-    Hub -->|NTFS Junction| J7["(All Other Governed Repos...)"]
+    Root -->|relative symlink| Hub
+    Hub -->|relative symlink| J1["BootEntryManager/.agents"]
+    Hub -->|relative symlink| J2["VolumeInventory/.agents"]
+    Hub -->|relative symlink| J3["LCM_Inventory/.agents"]
+    Hub -->|relative symlink| J4["LCM_Shared/.agents"]
+    Hub -->|relative symlink| J5["BackgroundModifier/.agents"]
+    Hub -->|relative symlink| J6["DiskAssignmentStatus/.agents"]
+    Hub -->|relative symlink| J7["(All Other Governed Repos...)"]
     Hub -.->|Host Projection| H1["Claude Code (.claude/ & CLAUDE.md)"]
     Hub -.->|Host Projection| H2["Gemini (GEMINI.md)"]
     Hub -.->|Host Projection| H3["Antigravity (AGENTS.md)"]
@@ -51,7 +51,7 @@ The LCM rules are organized into three distinct tiers per `RULE-AUTH-004`:
 | # | Rule File | Rule Identifiers | Category / Domain | Scope | Key Mandate & Invariants | Enforcing Tools / Quality Gates |
 |:---:|:---|:---|:---|:---|:---|:---|
 | **1** | [ProposalReviewFlowPolicy.md](file:///.agents/rules/ProposalReviewFlowPolicy.md) | `RULE-LCM-001`<br>`RULE-LCM-002`<br>`RULE-LCM-003`<br>`RULE-LCM-004`<br>`RULE-LCM-005`<br>`RULE-LCM-006`<br>`RULE-LCM-007`<br>`RULE-LCM-008`<br>`RULE-LCM-009`<br>`RULE-LCM-010`<br>`RULE-LCM-011`<br>`RULE-LCM-012`<br>`RULE-LCM-013`<br>`RULE-LCM-014`<br>`RULE-LCM-015`<br>`RULE-LCM-016`<br>`RULE-LCM-017`<br>`RULE-LCM-018`<br>`RULE-LCM-019`<br>`RULE-LCM-020`<br>`RULE-LCM-021`<br>`RULE-LCM-022`<br>`RULE-LCM-023`<br>`RULE-LCM-024`<br>`RULE-LCM-025`<br>`RULE-LCM-026`<br>`RULE-LCM-027`<br>`RULE-LCM-028`<br>`RULE-LCM-029`<br>`RULE-LCM-030`<br>`RULE-LCM-031`<br>`RULE-LCM-032`<br>`RULE-LCM-033`<br>`RULE-LCM-034` | **Proposal & Review Flow** | Workspace-wide & Child Repos | • Proposal-first intent (`suggested` state).<br>• Gate 1 formally accepts `Specification.md`; plans and walkthroughs are supplementary.<br>• Batch operations (`do`, `delete`, `defer`).<br>• Review granularity (`coarse` vs `tight`).<br>• Beyond Compare 5 visual review gate.<br>• Dual-commit & push synchronization.<br>• Pause / resume mode controls.<br>• **RULE-LCM-007**: Dual-State Proposal Lifecycle & CM Plan Archive.<br>• **RULE-LCM-008**: Lightweight Bug Reporting.<br>• **RULE-LCM-010**: Mandatory Self-Discovered Bug Registration (item 4: version alignments are exempt, `RULE-REV-007` item 4).<br>• **RULE-LCM-009 / 011 / 012**: Scope & Version-Explicit naming, standalone specifications & Silent YAML Synthesis Invariant.<br>• **RULE-LCM-013**: Pre-push Gemini & Knowledge Base sync.<br>• **RULE-LCM-014**: Specification acceptance at the planning gate and anti-auto-proceed invariant.<br>• **RULE-LCM-015**: Strict `BUG:`/`CRP:` Intake Gate (mandatory `OPEN`).<br>• **RULE-LCM-016**: Directional `PROCEED ALL` & `PROCEED <ID>` triggers.<br>• **RULE-LCM-017**: Autonomous exception boundary & 2-attempt loop breaker.<br>• **RULE-LCM-018**: Credit exhaustion & batch granularity guard.<br>• **RULE-LCM-019**: Active App Context Inheritance (`Workon: A#`), multi-App problem gating & automated tripartite synthesis on `ACCEPT`.<br>• **RULE-LCM-020**: Proposal Bundle Directory Architecture & Git Object Dual Lifecycle.<br>• **RULE-LCM-021**: Tool & Macro Synchronization Invariant (Synchronous macro maintenance & Antigravity IDE bare-word standard).<br>• **RULE-LCM-022**: Atomic Edit Consolidation & Editor Review Safety Invariant.<br>• **RULE-LCM-023**: Minimal Tests Single-Cycle Execution Switch & State Reflection Invariant.<br>• **RULE-LCM-024**: Mandatory Pre-Handoff Verification & Zero-Assumption Testing Invariant.<br>• **RULE-LCM-025**: Temporary Specification Absorption and Semantic-Delta Restart.<br>• **RULE-LCM-026**: Explicit Control-Hub Target and Cohort Action Invariant (including Control Hub action parity).<br>• **RULE-LCM-027**: Strict Proposal Scope Boundary & Anti-Scope-Creep Invariant.<br>• **RULE-LCM-028**: Question Response & Anti-Overreaction Invariant.<br>• **RULE-LCM-029**: Boundary Ambiguity & Alternatives Invariant.<br>• **RULE-LCM-030**: Session Quiescence & GoodNight / GoodMorning Protocol Invariant (incl. session state schema and AI-run day routines, CRP-350).<br>• **RULE-LCM-031**: Context Absorption, Reverse-Ticket Invariant & Guaranteed Learned-Advice Retirement.<br>• **RULE-LCM-032**: Fix Completeness, Defect-Driven Rule Reconciliation & Operator Disclosure Invariant.<br>• **RULE-LCM-033**: Diagnostic Triage Protocol & Architecture Mismatch Escalation Invariant.<br>• **RULE-LCM-034**: LCM Inventory Centralization for Governed Proposals Invariant. | • `ProposalManager.psm1`<br>• `Get-OpenProposals.ps1`<br>• `Get-ReposUnderReview.ps1`<br>• `Invoke-ProposalAction.ps1` |
-| **2** | [ReviewCommitGovernancePolicy.md](file:///.agents/rules/ReviewCommitGovernancePolicy.md) | `RULE-REV-001`<br>`RULE-REV-002`<br>`RULE-REV-003`<br>`RULE-REV-004`<br>`RULE-REV-005`<br>`RULE-REV-006`<br>`RULE-REV-007`<br>`RULE-REV-008`<br>`RULE-REV-009`<br>`RULE-REV-010`<br>`RULE-REV-011`<br>`RULE-REV-012`<br>`RULE-REV-013`<br>`RULE-REV-014` | **Commit Gating & RR** | Governed Repos & Root | • Mandatory review-gated commits (`ACCEPTED`).<br>• Gate 2 visual review with 2 authorized bypass exceptions (operator `IMMEDIATELY`/`FORCE` directive, or critical loop-preventing bug with max 2 attempts).<br>• Readiness quality gate pass requirement.<br>• Immediate halt on rejected/deferred states.<br>• Universal audit receipts in `LCM_Inventory/data/reviews/`.<br>• **RULE-REV-006**: Mandatory Review Stop & Lifecycle Step Invariant.<br>• **RULE-REV-007**: Mandatory Automatic Semantic Version Increment per Change Invariant: LCM method version `M.m` for all LCM core components, patch digit per component, raised on commit for changed components only, reset by a release (CRP-405; item 4: version alignment corrections never need a CRP or BUG).<br>• **RULE-REV-008**: Single-session BCompare review with target-local and time-aligned junction-authority commit identities; stale target-history rule snapshots are prohibited when a contemporaneous authority snapshot exists.<br>• **RULE-REV-009**: Operator disclosure and same-change-set closure for newly discovered review governance.<br>• **RULE-REV-010**: Zero-Assumption Pre-Review Gate Verification Invariant.<br>• **RULE-REV-011**: ADMINMODE Rule-Change Authorization Invariant.<br>• **RULE-REV-012**: Review Tool Window Non-Interference, Title Neutrality, Baseline Currency, Operator Pin & Baseline Re-Creation Prohibition Invariant (CRP-397: pin via `bcr -Drive/-Image`, baselines side by side, tools never dismount).<br>• **RULE-REV-013**: Baseline Modification Detection & Interactive Dismount Choice Guardrail.<br>• **RULE-REV-014**: Prohibition of Ad-Hoc / Git-Based BCompare Invocations & Exclusivity of BCR Invariant. | • `Invoke-BeyondCompareReview.ps1`<br>• `Submit-ReviewResult.ps1`<br>• `RR.ps1`<br>• `Dismount-MacriumCurrentBaseline.ps1` |
+| **2** | [ReviewCommitGovernancePolicy.md](file:///.agents/rules/ReviewCommitGovernancePolicy.md) | `RULE-REV-001`<br>`RULE-REV-002`<br>`RULE-REV-003`<br>`RULE-REV-004`<br>`RULE-REV-005`<br>`RULE-REV-006`<br>`RULE-REV-007`<br>`RULE-REV-008`<br>`RULE-REV-009`<br>`RULE-REV-010`<br>`RULE-REV-011`<br>`RULE-REV-012`<br>`RULE-REV-013`<br>`RULE-REV-014` | **Commit Gating & RR** | Governed Repos & Root | • Mandatory review-gated commits (`ACCEPTED`).<br>• Gate 2 visual review with 2 authorized bypass exceptions (operator `IMMEDIATELY`/`FORCE` directive, or critical loop-preventing bug with max 2 attempts).<br>• Readiness quality gate pass requirement.<br>• Immediate halt on rejected/deferred states.<br>• Universal audit receipts in `LCM_Inventory/data/reviews/`.<br>• **RULE-REV-006**: Mandatory Review Stop & Lifecycle Step Invariant.<br>• **RULE-REV-007**: Mandatory Automatic Semantic Version Increment per Change Invariant: LCM method version `M.m` for all LCM core components, patch digit per component, raised on commit for changed components only, reset by a release (CRP-405; item 4: version alignment corrections never need a CRP or BUG).<br>• **RULE-REV-008**: Single-session BCompare review with target-local and time-aligned link-authority commit identities; stale target-history rule snapshots are prohibited when a contemporaneous authority snapshot exists; every workspace link is a relative directory symlink so a mounted baseline resolves it inside the image (BUG-407).<br>• **RULE-REV-009**: Operator disclosure and same-change-set closure for newly discovered review governance.<br>• **RULE-REV-010**: Zero-Assumption Pre-Review Gate Verification Invariant.<br>• **RULE-REV-011**: ADMINMODE Rule-Change Authorization Invariant.<br>• **RULE-REV-012**: Review Tool Window Non-Interference, Title Neutrality, Baseline Currency, Operator Pin & Baseline Re-Creation Prohibition Invariant (CRP-397: pin via `bcr -Drive/-Image`, baselines side by side, tools never dismount).<br>• **RULE-REV-013**: Baseline Modification Detection & Interactive Dismount Choice Guardrail.<br>• **RULE-REV-014**: Prohibition of Ad-Hoc / Git-Based BCompare Invocations & Exclusivity of BCR Invariant. | • `Invoke-BeyondCompareReview.ps1`<br>• `Submit-ReviewResult.ps1`<br>• `RR.ps1`<br>• `Dismount-MacriumCurrentBaseline.ps1` |
 | **3** | [MethodEfficiencyPolicy.md](file:///.agents/rules/MethodEfficiencyPolicy.md) | `RULE-EFF-001`<br>`RULE-EFF-002`<br>`RULE-EFF-003`<br>`RULE-EFF-004`<br>`RULE-EFF-005`<br>`RULE-EFF-006`<br>`RULE-EFF-007`<br>`RULE-EFF-008`<br>`RULE-EFF-009`<br>`RULE-ENV-003` | **Method Efficiency** | CM Ledgers & Evidence | • Bookkeeping (mechanical artifacts incl. SQL ledger projections, ledger consistency checks) never aborts a commit or push and is committed with every commit (`RULE-EFF-002`, BUG-349, BUG-395).<br>• Auto-acceptance of mechanical evidence (`inventory.json`, logs).<br>• Zero-test cascade invariant on telemetry.<br>• Quality gate short-circuiting on upstream failure.<br>• Zero negative-outcome execution invariant.<br>• **RULE-EFF-004**: DOIT Mode & Autonomous Execution Velocity Standard.<br>• **RULE-EFF-007**: Mandatory Search Dispatch Standard (Everything API / rg.exe).<br>• **RULE-EFF-008**: Canonical Tool Discovery Standard (tool_catalog.json).<br>• **RULE-EFF-009**: Anti-Code-Reading & Direct Goal Execution Invariant.<br>• **RULE-ENV-003**: Zero Speculative Relative Pathing. | • `WorkspaceCM.psm1`<br>• `Invoke-WorkspaceAudit.ps1` |
 | **4** | [ElevationPolicy.md](file:///.agents/rules/ElevationPolicy.md) | `RULE-ELEV-001`<br>`RULE-ELEV-002`<br>`RULE-ELEV-003`<br>`RULE-ELEV-004`<br>`RULE-ELEV-005`<br>`RULE-ELEV-006`<br>`RULE-ELEV-007` | **Security & Privileges** | Workspace-wide | • Least-privilege principle (User default).<br>• Elevated runner delegation for admin tasks.<br>• Auto-detection of privileged commands (`bcdedit`, `DiskPart`, `fltmc`).<br>• Elevated console non-auto-close invariant.<br>• Automated privilege-aware execution & elevation interception.<br>• Caller admin dependency disclosure & anti-staleness invariant. | • `Invoke-ElevatedTest.ps1`<br>• `Get-RepoCMState`<br>• `Invoke-InteractiveDesktop.ps1` |
 | **5** | [RepositoryContextPolicy.md](file:///.agents/rules/RepositoryContextPolicy.md) | `RULE-CTX-001`<br>`RULE-CTX-002`<br>`RULE-CTX-003`<br>`RULE-CTX-004`<br>`RULE-CTX-005`<br>`RULE-CTX-006` | **Context Scoping** | Child Repositories | • Active repository scope resolution.<br>• Fast-tier repository context priming (`LCM_Inventory/config.json`).<br>• Zero redundant recursive scans.<br>• Global LCM triad awareness (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`).<br>• **RULE-CTX-005**: Deterministic Relative Path Resolution.<br>• **RULE-CTX-006**: GoodMorning session start; `Invoke-LCM_GoodMorning.ps1` run by the operator or, on operator instruction, by an AI host (CRP-350). | • `Get-WorkspaceRoot`<br>• `WorkspaceCM.psm1` |
@@ -88,9 +88,9 @@ The LCM rules are organized into three distinct tiers per `RULE-AUTH-004`:
 
 ---
 
-## 3. Child Repository Junction Deployment Matrix
+## 3. Child Repository Link Deployment Matrix
 
-The following diagram visualizes the active NTFS junctions deployed across all governed child repositories, projecting each repository's local `.agents\rules` directly to the Canonical Hub:
+The following diagram visualizes the workspace links deployed across all governed child repositories: each repository's `.agents` folder is a relative directory symlink (`..\LCM_AI\.agents`) to the Canonical Hub, through which `.agents\rules` is reached:
 
 ```mermaid
 flowchart LR
@@ -133,10 +133,10 @@ flowchart LR
         R16["LCM_Inventory/.agents/rules<br/>🟢 Active"]:::repo
     end
 
-    COL1 ===>|"NTFS Junction"| HUB
-    COL2 ===>|"NTFS Junction"| HUB
-    COL3 ===>|"NTFS Junction"| HUB
-    COL4 ===>|"NTFS Junction"| HUB
+    COL1 ===>|"relative symlink"| HUB
+    COL2 ===>|"relative symlink"| HUB
+    COL3 ===>|"relative symlink"| HUB
+    COL4 ===>|"relative symlink"| HUB
 ```
 
 ---

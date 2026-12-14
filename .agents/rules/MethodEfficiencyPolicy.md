@@ -9,9 +9,9 @@ Module: MethodEfficiencyPolicy
 Purpose: Defines auto-acceptance, zero-test-trigger invariants, and method efficiency rules for generated inventory telemetry, logs, DOIT mode execution velocity, and tool discovery.  
 Path: .agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.3  
+Version: 10.8.4  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-09 17:58:12
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -53,7 +53,7 @@ Human operators and AI assistants `MUST NOT` hand-edit `inventory.json`, `INVENT
 
 ### RULE-EFF-005 (Quality Gate Short-Circuiting & Negative-Outcome Prevention)
 1. **Short-Circuit on Upstream Failure**: Multi-phase quality gates (`Test-RepoReadiness.ps1`, `Test-WorkspaceReadiness.ps1`) `MUST` execute tiered validations in prerequisite order (`Structure` $\rightarrow$ `Formatting` $\rightarrow$ `GovernanceLinks` $\rightarrow$ `ElevationConsistency` $\rightarrow$ `DocumentationFabric` $\rightarrow$ `PesterSuite`). If any structural tier fails, execution `MUST` abort immediately with a diagnostic message without executing downstream test suites.
-2. **Zero Negative-Outcome Execution**: Agents and runners `MUST NEVER` dispatch tests or commands whose operational prerequisites (e.g. elevation, required modules, linked junctions) are known to be absent.
+2. **Zero Negative-Outcome Execution**: Agents and runners `MUST NEVER` dispatch tests or commands whose operational prerequisites (e.g. elevation, required modules, workspace links) are known to be absent.
 
 ### RULE-EFF-006 (Agent Direct Execution Alignment — Reserved)
 Reserved for future use. See RULE-EFF-004 for current agent execution policy.

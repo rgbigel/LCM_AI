@@ -9,9 +9,9 @@ Module: PowerShellStandardsPolicy
 Purpose: Defines mandatory PowerShell 7 (pwsh) standards for strict mode resilience, verb compliance, string interpolation, intermediate code execution, and pipeline hygiene.  
 Path: .agents/rules/PowerShellStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Authoritative Policy  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -214,7 +214,7 @@ Unlike filesystem cmdlets (`Get-Content`, `Test-Path`, `Set-Content`), `Import-M
 Brute-force file-by-file recursion (`icacls /T`, `takeown /R`) across entire storage volumes causes millions of redundant disk writes and extreme execution latency (15-45 minutes).
 - **Mandatory Invariant**:
   1. Scripts managing NTFS security descriptors `MUST` establish container and object inheritance (`(OI)(CI)(F)`) on parent/root nodes and re-enable clean inheritance (`/inheritance:e`) to allow child objects to inherit permissions dynamically in 0ms.
-  2. Explicit `icacls` or `takeown` executions `MUST` be targeted specifically to directory nodes where inheritance is severed or blocked (`Acl.AreAccessRulesProtected == $true`), explicit `DENY` rules are present, or directory junctions require `/L` link-level authorization.
+  2. Explicit `icacls` or `takeown` executions `MUST` be targeted specifically to directory nodes where inheritance is severed or blocked (`Acl.AreAccessRulesProtected == $true`), explicit `DENY` rules are present, or directory links (junctions, symbolic links) require `/L` link-level authorization.
   3. Blind whole-volume recursive rewriting across millions of healthy inheriting files is strictly prohibited.
 
 ---

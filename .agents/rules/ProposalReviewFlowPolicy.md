@@ -9,9 +9,9 @@ Module: ProposalReviewFlowPolicy
 Purpose: Enforces ticket-first proposals, batch commands, Beyond Compare 5 review gates, granularity controls, and LCM_Inventory dual-commit synchronization.  
 Path: .agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.5  
+Version: 10.8.6  
 Status: Authoritative Policy  
-Date: 2026-11-19 11:44:09
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -142,7 +142,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 
 ### RULE-LCM-004: Visual Diff Review & Exemption Scope
 - **Governed Repositories & Root Container**: Every governed repository and the Root Container (`D:\Git_Repositories`) `MUST` undergo visual diff review via `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` before commit, subject to authorized exceptions in `RULE-REV-001`.
-- **Single-Session Junction Review**: In accordance with `RULE-REV-008`, dual-session review is retired. Beyond Compare traverses NTFS directory junctions inline within a single review session via `<FollowSymLinks Value="True"/>`, ensuring changes across source code and junction-backed governance rules remain inspectable in one unified comparison.
+- **Single-Session Link Review**: In accordance with `RULE-REV-008`, dual-session review is retired. Beyond Compare traverses the workspace links (relative directory symlinks, `RULE-REV-008` item 7) inline within a single review session via `<FollowSymLinks Value="True"/>`, ensuring changes across source code and link-backed governance rules remain inspectable in one unified comparison against the mounted baseline.
 - **Privileged Subsystem Data Exemption vs. Tool Scrutiny**:
   - **Dynamic Configuration & Ledger Data Exemption (`RULE-EFF-001`)**: Ledger data, review staging receipts, baseline manifests, telemetry logs, generated artifacts, routine test output, and scratch generation outputs located in `LCM_Inventory` (`data/`, `logs/`, `scratch/`) are auto-accepted mechanical evidence and exempt from visual diff review stops. An operator may request an unfiltered BCR peek at exempt paths; resulting advice is non-blocking.
   - **Executable Tools & Documentation Scrutiny**: All permanent scripts, PowerShell modules, test suites, and architectural documentation located in `LCM_Inventory` (`tools/`, `modules/`, `docs/`, `tests/`, `Cmd/`) are first-class governed LCM software assets and `MUST` undergo visual diff review via `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` prior to commit.

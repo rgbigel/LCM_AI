@@ -9,9 +9,9 @@ Module: DecisionCascadeGovernancePolicy
 Purpose: Authoritative governance policy for System-1/System-2 Decision Cascade, Sub-85% Low-Confidence Triage, Standalone Gate 2A Documentation Checkpoint, and Pre-Push Clean State switch reset.  
 Path: .agents/rules/DecisionCascadeGovernancePolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.1  
+Version: 10.8.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -31,7 +31,7 @@ Date: 2026-11-14 21:40:00
 
 ### RULE-DEC-001: Multi-Stage System-1 Decision Cascade Architecture
 1. Any automated proposal or code evaluation tool shall coordinate through the single orchestrator entry point (`Invoke-LcmDecisionGate.ps1`).
-2. **Stage 0 (Deterministic Pre-Gate)**: Executes pure, zero-latency PowerShell validation (YAML frontmatter, scope boundaries, NTFS junction integrity, elevation governance). Hard violations immediately halt execution with exit code 1 without invoking remote services.
+2. **Stage 0 (Deterministic Pre-Gate)**: Executes pure, zero-latency PowerShell validation (YAML frontmatter, scope boundaries, rule link integrity, elevation governance). Hard violations immediately halt execution with exit code 1 without invoking remote services.
 3. **Stage 1 (System-1 Decider Client)**: Encapsulates `/v1/systemone` HTTP protocol (`noul`, `choice`, `score`). Enforces a strict timeout of $\le 1500\text{ms}$. If unconfigured, offline, or timed out, execution transparently delegates to Stage 2.
 4. **Stage 2 (System-2 Fallback Adapter)**: Executes baseline LCM deterministic quality gates (`Test-RepoReadiness.ps1` / `Test-GeneralReadiness.ps1`), guaranteeing zero functional regression.
 

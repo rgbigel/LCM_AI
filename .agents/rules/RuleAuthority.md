@@ -9,9 +9,9 @@ Module: RuleAuthority
 Purpose: Defines canonical rule authority, governance hierarchy, multi-host adapter standards, and mandatory cross-reference synchronization across the workspace.  
 Path: .agents/rules/RuleAuthority.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Authoritative Policy  
-Date: 2026-11-14 22:25:00
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -19,7 +19,7 @@ Date: 2026-11-14 22:25:00
 
 ### `RULE-AUTH-001` (Single Source of Truth, Zero Rule Forking & Multi-Host Adapters)
 - **Canonical Physical Hub**: `LCM_AI\.agents\rules\` is the single, authoritative physical host and primary commit gate for all LCM governance rules.
-- **Root & Child Discovery**: The root workspace container links `D:\Git_Repositories\.agents\rules\` directly to `LCM_AI\.agents\rules\` via NTFS directory junction (`mklink /J`), avoiding rule commit churn on the root container. All governed child repositories link their local `.agents\rules` directory to this canonical hub.
+- **Root & Child Discovery**: The root workspace container links its `.agents` folder to `LCM_AI\.agents` via a relative directory symbolic link (`.agents -> LCM_AI\.agents`, `RULE-REV-008` item 7), avoiding rule commit churn on the root container. All governed child repositories link their `.agents` folder to the same hub (`..\LCM_AI\.agents`); the rules are reached as `.agents\rules` through the link.
 - **No Independent Truth**: Child repositories and IDE adapter surfaces `MUST NOT` fork, maintain conflicting local copies, or override core governance policies without an approved Change Request.
 - **Multi-Host Adapter Standard**: Specialized host-adapter environments (specifically **Claude Code** in `.claude/`, **Antigravity** in `.agents/`, **Gemini** in `GEMINI.md`, **VS Code** in `.vscode/`, and **Cursor** in `.cursor/`) are recognized as sanctioned, read-only projections of the canonical rule hub, provided each adapter:
   1. Derives from and explicitly references an authoritative `LCM_AI` Git commit baseline.
@@ -35,7 +35,7 @@ Whenever an existing rule is updated, or a new rule/policy is created ("invented
 1. **Root Quick-Reference Table**: Update [`AGENTS.md`](file:///d:/Git_Repositories/AGENTS.md) with the new rule name, rule codes (`RULE-*`), domain, scope, and key invariant.
 2. **Comprehensive Matrix**: Update [`LCM_AI/docs/LCM-Rules-Cross-Reference.md`](file:///d:/Git_Repositories/LCM_AI/docs/LCM-Rules-Cross-Reference.md) with the full metadata, enforcing scripts, and quality gate mappings.
 3. **Registered Host Adapters**: Synchronize registered host adapter indexes and rule files ([`CLAUDE.md`](file:///d:/Git_Repositories/CLAUDE.md), `.claude/rules/`, [`GEMINI.md`](file:///d:/Git_Repositories/GEMINI.md)) to prevent silent rule staleness.
-4. **Child Junction Verification**: Verify that the newly created or modified rule is immediately visible across all child repository `.agents\rules` junctions using [`LCM_Inventory/tools/Test-LCMRuleHealth.ps1`](file:///d:/Git_Repositories/LCM_Inventory/tools/Test-LCMRuleHealth.ps1).
+4. **Child Link Verification**: Verify that the newly created or modified rule is immediately visible across all child repository `.agents` links using [`LCM_Inventory/tools/Test-LCMRuleHealth.ps1`](file:///d:/Git_Repositories/LCM_Inventory/tools/Test-LCMRuleHealth.ps1).
 
 ### `RULE-AUTH-003` (Goal-First Authority Alignment)
 The canonical `GoalFirstDesignPolicy.md` defines the Gate 0 Contract and traceability requirements. Other governance policies may apply those requirements but MUST NOT redefine a conflicting target-state or bypass rule.

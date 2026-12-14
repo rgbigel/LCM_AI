@@ -3,10 +3,10 @@
 Module: docs/Architecture.md  
 Purpose: Authoritative architectural specification for the Lifecycle Model (LCM) multi-repository governance framework.  
 Path: D:/Git_Repositories/LCM_AI/docs/Architecture.md  
-Authors: Rolf, LCM_AI Engine  
-Version: 10.8.5
+Authors: Rolf, LCM_AI Engine, Claude  
+Version: 10.8.6
 Status: Authoritative Architecture  
-Date: 2026-12-13 15:59:53
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -37,11 +37,11 @@ graph TB
         end
     end
 
-    CanonicalHub ==>|".agents/rules [NTFS Junction]"| WAI
-    CanonicalHub ==>|".agents/rules [NTFS Junction]"| WI
-    CanonicalHub ==>|".agents/rules [NTFS Junction]"| SM
-    CanonicalHub ==>|".agents/rules [NTFS Junction]"| COMP1
-    CanonicalHub ==>|".agents/rules [NTFS Junction]"| COMP2
+    CanonicalHub ==>|".agents [relative symlink]"| WAI
+    CanonicalHub ==>|".agents [relative symlink]"| WI
+    CanonicalHub ==>|".agents [relative symlink]"| SM
+    CanonicalHub ==>|".agents [relative symlink]"| COMP1
+    CanonicalHub ==>|".agents [relative symlink]"| COMP2
     WAI -->|"Releases LCM Baselines"| WI
     WAI -->|"Releases LCM Baselines"| GovernedRepos
     WI -->|"Audits Drift & Manages Review Receipts"| RootContainer
@@ -52,16 +52,16 @@ graph TB
 
 ## 2. Hub-and-Spoke Rule Discovery Architecture
 
-To eliminate rule divergence across multi-repository workspaces, LCM employs a **Hub-and-Spoke NTFS Junction Projection** model:
+To eliminate rule divergence across multi-repository workspaces, LCM employs a **Hub-and-Spoke Link Projection** model (relative directory symlinks since BUG-407; formerly NTFS junctions, whose absolute targets made a mounted baseline show the live files):
 
 ```mermaid
 graph TD
     classDef default font-size:8pt;
     Hub["Canonical Rule Hub<br/>D:/Git_Repositories/LCM_AI/.agents/rules/<br/>(authoritative rules)"]
     
-    Hub -->|NTFS Junction| J1["LCM_Inventory/.agents/rules"]
-    Hub -->|NTFS Junction| J2["LCM_Shared/.agents/rules"]
-    Hub -->|NTFS Junction| J3["LCM_Supervision/.agents/rules"]
+    Hub -->|relative symlink| J1["LCM_Inventory/.agents"]
+    Hub -->|relative symlink| J2["LCM_Shared/.agents"]
+    Hub -->|relative symlink| J3["LCM_Supervision/.agents"]
 
 
 ```
@@ -294,7 +294,7 @@ flowchart TD
     classDef default font-size:8pt;
     subgraph ENGINE["⚙️ LCM CONFIGURATION MANAGEMENT<br/>ENGINE"]
         direction TB
-        D1["1. Diagnostics<br/>Test-LCMRuleHealth.ps1<br/>Audits junctions, duplicates,<br/>versions"]
+        D1["1. Diagnostics<br/>Test-LCMRuleHealth.ps1<br/>Audits links, duplicates,<br/>versions"]
         D2["2. Reconciliation<br/>Repair-LCMRules.ps1<br/>1-command auto-heal, re-links &<br/>syncs"]
         D3["3. Proposal CLI<br/>Get-OpenProposals.ps1<br/>Fast query for open #n proposals"]
         D4["4. Review Queue<br/>Get-ReposUnderReview.ps1<br/>Scans workspace for active review<br/>stops"]
@@ -313,13 +313,13 @@ Every governed repository conforms to the standard LCM directory layout:
 ```
 <GovernedRepository>/
 ├── .git/                     # Git distributed version control database
-├── .agents/                  # [NTFS Directory Junction] -> LCM_AI\.agents
-├── .githooks/                # [NTFS Directory Junction] -> LCM_AI\.githooks (shared hook set)
+├── .agents/                  # [relative directory symlink] -> ..\LCM_AI\.agents
+├── .githooks/                # [relative directory symlink] -> ..\LCM_AI\.githooks (shared hook set)
 ├── .github/                  # Repository-own (GitHub), like .git; never shared
 ├── LCM_Inventory/
 │   ├── config.json           # Target metadata, absorbed version (10.0.0), execution context
 │   └── overrides.json        # Documented rule deviations & custom hooks
-├── .vscode/                  # [NTFS Directory Junction] -> LCM_AI\.vscode (shared settings and tasks)
+├── .vscode/                  # [relative directory symlink] -> ..\LCM_AI\.vscode (shared settings and tasks)
 ├── docs/
 │   ├── README.md             # Component summary & index linking tripartite docs
 │   ├── Architecture.md       # User-facing mental model, workflows, topology
@@ -340,7 +340,7 @@ Every governed repository conforms to the standard LCM directory layout:
 
 Automated upgrades enforce a **Proposal-First Permission Model**:
 1. **Default Mode (Proposal-Only)**: Calling `Invoke-LCMUpdate.ps1 -TargetRepository <Repo>` generates a proposal document in the target repo's `docs/Proposals/` and executes a read-only DryRun simulation.
-2. **Execute Mode (`-Execute`)**: Requires explicit operator instruction (`do #n Proposals`) to deploy junctions, instantiate templates, execute quality gates, and stage the baseline commit.
+2. **Execute Mode (`-Execute`)**: Requires explicit operator instruction (`do #n Proposals`) to deploy links (relative symlinks), instantiate templates, execute quality gates, and stage the baseline commit.
 
 ---
 
@@ -514,8 +514,8 @@ flowchart TB
         end
     end
 
-    subgraph CATALOG["Authoritative Catalog (apps.json)"]
-        AC["apps.json<br/>(Zero-Drift AST Extraction)"]
+    subgraph CATALOG["Authoritative App Catalog (proposals.db)"]
+        AC["apps / app_constituents / app_contracts<br/>(Zero-Drift Scan)"]
     end
 
     subgraph SURFACES["Display & Execution Surfaces"]
@@ -558,7 +558,7 @@ During the formalization of CRP-048, several architectural approaches were evalu
 
 ---
 
-### 10.3 3-Tier Code-to-App Mapping & Authoritative Catalog (`apps.json`)
+### 10.3 3-Tier Code-to-App Mapping & Authoritative App Catalog
 
 To establish 100% bidirectional traceability between documentation and code without AST re-parsing on every request:
 
@@ -571,7 +571,7 @@ To establish 100% bidirectional traceability between documentation and code with
        App: App: 2 - Dual-State Proposal Governance
    #>
    ```
-3. **Tier 3 (Machine-Readable Catalog `apps.json`)**: Compiled automatically by `Sync-LcmAppCatalog.ps1` into `LCM_Inventory/data/catalog/apps.json` for sub-10ms queries by daemons, CLI runners, and HTML dashboards.
+3. **Tier 3 (Machine-Readable App Catalog)**: Compiled automatically by `Sync-LcmAppCatalog.ps1` into the tables `apps` and `app_constituents` of `LCM_Inventory/data/proposals/proposals.db` (CRP-398; the former `data/catalog/apps.json` is retired) for queries by daemons, CLI runners, and HTML dashboards.
 
 ---
 
@@ -619,7 +619,7 @@ To manage large-scale architectural restructuring, LCM provides high-order opera
 
 - **`Split-LcmArchitectureToApps.ps1`**: Decomposes legacy monolithic tripartite documents into structured `App: #` sections with constituent tables.
 - **`Merge-RepositoriesToApps.ps1`**: Ingests external child repositories into an umbrella repo, preserving their tripartite specifications, code history, and tests as distinct `App: #` slices.
-- **`Sync-LcmAppCatalog.ps1`**: Executes AST zero-drift verification between `Implementation.md`, file headers, and `apps.json`.
+- **`Sync-LcmAppCatalog.ps1`**: Executes the zero-drift scan between `Implementation.md`, file headers, and the App catalog tables (`apps`, `app_constituents`).
 
 ---
 
@@ -642,7 +642,7 @@ flowchart LR
         UI["UI / Console Engine"]
     end
 
-    subgraph GLUE["🏛️ CONTRACT REGISTRY (data/catalog/contracts.json)"]
+    subgraph GLUE["🏛️ CONTRACT REGISTRY (table app_contracts)"]
         C1["REST Contract (/execute, /proposals)"]
         C2["Schema Contract (proposals.json)"]
         C3["Cmdlet Contract (Invoke-ProposalAction)"]
@@ -663,7 +663,7 @@ flowchart LR
 4. **Broadcast Event Contracts (`Type: Broadcast`)**: IPC broadcast channels (e.g. `BroadcastChannel`) and typed event payload definitions.
 
 #### Contract Inventory & Automated Drift Auditing:
-- Every App in `apps.json` explicitly declares its `provides_contracts` and `consumes_contracts`.
+- Every App in the App catalog declares the contracts it provides in the table `app_contracts` (`proposals.db`, CRP-398); consumed contracts are a planned extension (status 2026-12-14: the table is defined, no contract registered yet).
 - The Rule Health checker (`Test-LCMRuleHealth.ps1`) and AST Dependency Prober (`CRP-121`) audit all cross-file calls. Any inter-App invocation bypassing a declared public contract is flagged as an **Unsanctioned Coupling Violation**.
 
 ---

@@ -9,11 +9,11 @@ paths:
 Module: .claude/rules/lang/PowerShellStandardsPolicy.md  
 Purpose: Claude adapter projection of PowerShellStandardsPolicy (RULE-PS-001..025).  
 Path: LCM_AI/.claude/rules/lang/PowerShellStandardsPolicy.md  
-Source: .agents/rules/PowerShellStandardsPolicy.md v10.8.0 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted)  
+Source: .agents/rules/PowerShellStandardsPolicy.md v10.8.1 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Draft  
-Date: 2026-11-14 22:07:25
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -30,7 +30,7 @@ Date: 2026-11-14 22:07:25
 - **RULE-PS-011** GUI/browser/editor/explorer/console launches route through the DO gateway (`LCM_Inventory\DoT\do.exe "<command>"`, `-elevated` for admin) to the Session 1 daemon on port 9876, else `Start-Process`; never in-process `Start-Process -Verb RunAs`.
 - **RULE-PS-012** No bare `(if ...)` in arguments: pre-assign, `$(if ...)`, or ternary.
 - **RULE-PS-013** `Import-Module -Name <path>`, never `-LiteralPath`.
-- **RULE-PS-014** NTFS permissions via inheritance on parent nodes; targeted `icacls`/`takeown` only where inheritance is broken, DENY exists, or `/L` is needed; no whole-volume recursion.
+- **RULE-PS-014** NTFS permissions via inheritance on parent nodes; targeted `icacls`/`takeown` only where inheritance is broken, DENY exists, or `/L` is needed (directory links: junctions, symlinks); no whole-volume recursion.
 - **RULE-PS-015** Never `"$var:"`; brace-delimit, use `-f`, and use `$($obj.Prop)` for property access.
 - **RULE-PS-016** Inline/intermediate `pwsh -Command` multi-line or path-bearing code in single-quoted here-strings `@' ... '@`.
 - **RULE-PS-017** Read shared/synced files with `FileShare.ReadWrite`; write via `.tmp` + atomic move with >= 3 backoff retries.

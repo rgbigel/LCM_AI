@@ -6,9 +6,9 @@ Module: README.md
 Purpose: Executive summary and index of LCM_AI, the authoritative LCM governance baseline.  
 Path: LCM_AI/README.md  
 Authors: Rolf, LCM_AI Engine, Claude  
-Version: 10.8.6  
+Version: 10.8.7  
 Status: Authoritative Reference Baseline  
-Date: 2026-12-13
+Date: 2026-12-14
 
 - **LCM Governance Baseline**: `10.8` (LCM method version, CRP-405)
 
@@ -20,7 +20,7 @@ Before running any LCM tools, quality gates, or AI agent pair-programming workfl
 
 1. **PowerShell 7 (`pwsh.exe` 7.0+)**: Mandatory runtime environment for all scripts, tools, and quality gates (`D:\Tools\PowerShell\7\pwsh.exe`).
 2. **Git for Windows**: Required for distributed version control, SHA auditing, and branch management.
-3. **NTFS Filesystem**: Required for Directory Junctions (`mklink /J`) and Hardlinks (`mklink /H`) to project rules without file duplication.
+3. **NTFS Filesystem**: Required for directory symbolic links with relative targets (`New-Item -ItemType SymbolicLink`, Windows Developer Mode; RULE-REV-008 item 7) and Hardlinks (`mklink /H`) to project rules without file duplication.
 4. **Python for Google Antigravity**: Python 3.10+ virtual environment (`D:\Git_Repositories\.venv`) with `google-antigravity` SDK and `agy` CLI installed.
 5. **Antigravity IDE / VS Code**: Multi-root parent workspace container (`D:\VSCode-Workspaces\Solution.code-workspace`).
 6. **Beyond Compare 5**: Visual differential inspection application (`D:\Tools\Beyond Compare 5\BCompare.exe`) integrated via `Invoke-BeyondCompareReview.ps1` and `Submit-ReviewResult.ps1` (`RR.ps1`) for interactive visual review and formal acceptance recording.
@@ -47,14 +47,14 @@ VS Code **Insiders** is the only VS Code on `PATH`; stable VS Code is intentiona
 The authoritative Lifecycle Model documentation is structured into three foundational specifications:
 
 * **[Requirements (`docs/Requirements.md`)](docs/Requirements.md)**: Normative outcomes, system prerequisites, lifecycle states, visual review subsystem, and acceptance criteria.
-* **[Architecture (`docs/Architecture.md`)](docs/Architecture.md)**: Dual-repo governance topology, NTFS junction projection model, 1-file-per-CR junction mirroring, Beyond Compare review integration, and the 4-phase onboarding pipeline.
+* **[Architecture (`docs/Architecture.md`)](docs/Architecture.md)**: Dual-repo governance topology, link projection model (relative symlinks), 1-file-per-CR link mirroring, Beyond Compare review integration, and the 4-phase onboarding pipeline.
 * **[Implementation (`docs/Implementation.md`)](docs/Implementation.md)**: Complete inventory of PowerShell tools, modules, data schemas, and the requirement traceability matrix.
 
 ---
 
 ## 3. Configuration Management & Extended Guides
 
-* **[Configuration Management Architecture (`docs/LCM-Configuration-Management.md`)](docs/LCM-Configuration-Management.md)**: Details `LCM_Inventory` operational CM, junction CR mirroring, visual review tooling, and drift detection.
+* **[Configuration Management Architecture (`docs/LCM-Configuration-Management.md`)](docs/LCM-Configuration-Management.md)**: Details `LCM_Inventory` operational CM, link CR mirroring, visual review tooling, and drift detection.
 * **[Automated Regression CRP Lifecycle (`CRP-135`)](file:///D:/Git_Repositories/LCM_Inventory/docs/Proposals/CRP-135-LCM-10.0.0-Determining-And-Enforcing-Regression-CRPs.md)**: Normative specification for `RegressionNeeded` property detection, active CRP collision checks, `MaxRegressionDepth = 2` bounding, DAG cycle detection, and `Blocked_Cycle` remediation workflows.
 * **[Repository Onboarding Architecture (`docs/LCM-Onboarding-Architecture.md`)](docs/LCM-Onboarding-Architecture.md)**: Deep dive into the 4-phase onboarding engine.
 * **[Repository Inventory Matrix (`docs/LCM-Repository-Inventory.md`)](docs/LCM-Repository-Inventory.md)**: Classification and state matrix across all 33+ workspace directories.

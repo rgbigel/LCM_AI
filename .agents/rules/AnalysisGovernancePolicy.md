@@ -9,9 +9,9 @@ Module: AnalysisGovernancePolicy
 Purpose: Defines modal separation between Read-Only Analysis and Governed Implementation, intent wake words, provenance tagging, search fencing, circuit breaker protocol, and Control Hub runtime state transparency.  
 Path: .agents/rules/AnalysisGovernancePolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.1  
+Version: 10.8.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-14 22:25:00
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -30,7 +30,7 @@ Goal-First design is the required analytical starting point. Analysts establish 
 ### RULE-ANA-000 (Step 0 Rule-Baseline Equivalence Gate)
 1. **Mandatory First Step**: Before beginning Level 1 or any later LCM analysis level, the analyst `MUST` compare the active rule source with the authoritative `LCM_AI/.agents/rules/` source.
 2. **Linkage & Adapter Verification**:
-   - For native environments linked via NTFS directory junctions (e.g. `.agents/rules/`), verify junction resolution and content integrity.
+   - For native environments linked via workspace links (relative directory symlinks, e.g. `.agents`, `RULE-REV-008` item 7), verify link resolution and content integrity.
    - For translated multi-host adapters (e.g. `.claude/rules/` per `RULE-AUTH-004`), verify baseline commit equality, tier mapping, and adapter drift check (`Test-LCMRuleHealth.ps1`) rather than raw byte-hash equivalence.
 3. **Result Marker**: Record the result at the start of the analysis artifact as exactly one of:
    - `Check 0: OK` — linkage, baseline commit, and rules integrity verified.

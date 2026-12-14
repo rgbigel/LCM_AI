@@ -6,19 +6,19 @@ globs: "*"
 # File: ReviewCommitGovernancePolicy.md
 
 Module: ReviewCommitGovernancePolicy  
-Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session directory junction reviews.  
+Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session link reviews with relative workspace links.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Authoritative Policy  
-Date: 2026-12-13 16:36:56
+Date: 2026-12-14 17:44:09
 
 ---
 
 ## 1. Governance Rules
 
 ### RULE-REV-001: Mandatory Review-Gated Commits & Gate 2 Non-Circumvention Invariant
-1. **Mandatory Visual Review Gate (Gate 2)**: Every Git commit action for source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent junction traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
+1. **Mandatory Visual Review Gate (Gate 2)**: Every Git commit action for source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent link traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
 2. **Strict Gate 2 Non-Circumvention Baseline**: Beyond Compare visual diff review is non-circumventable for code/tools/specs across all items by default. Even critical, urgent, or internally generated BUGs normally execute in `DOIT` mode (`always-proceed = $true`) without a Gate 1 planning pause, but halt at Gate 2 for operator review before reaching `completed`.
 3. **Authorized Exceptions to Gating**:
    There are two (2) authorized exceptions to this rule:
@@ -87,15 +87,18 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
    - Corrections that only align declared versions (DOX `Version:` headers, tripartite specifications, `README.md` baseline lines, manifests) with the version that the CM consistency mechanism mandates (this rule, `RULE-DOC-005`, `Assert-LcmPackageVersion`) `MUST NOT` be registered as a CRP or BUG: the consistency mechanism already mandates them.
    - They are applied directly and ride with the review and commit of the change set that requires them (exception to `RULE-LCM-010` and `RULE-LCM-001`).
 
-### RULE-REV-008: Transparent Single-Session Directory Junction Review (FollowSymLinks)
-1. **Transparent Directory Junction Traversal**: Beyond Compare 5 review sessions `MUST` configure `<FollowSymLinks Value="True"/>` in `BCSessions.xml`, enabling Beyond Compare to traverse NTFS directory junctions (such as `.agents\rules`) inline within the primary review session.
-2. **Unified Single-Window Invariant**: Dual-session Beyond Compare review dispatch is retired. All repository review comparisons execute in a single Beyond Compare window without opening a separate junction review instance.
+### RULE-REV-008: Transparent Single-Session Link Review (FollowSymLinks) and Relative Workspace Links
+1. **Transparent Link Traversal**: Beyond Compare 5 review sessions `MUST` configure `<FollowSymLinks Value="True"/>` in `BCSessions.xml`, enabling Beyond Compare to traverse workspace links (such as `<repo>\.agents`) inline within the primary review session.
+2. **Unified Single-Window Invariant**: Dual-session Beyond Compare review dispatch is retired. All repository review comparisons execute in a single Beyond Compare window without opening a separate link review instance.
 3. **Baseline Model Hierarchy & Composite Local Baseline Identity**:
    - **Primary Model**: In accordance with `RULE-REV-014`, the authoritative primary baseline comparison for all reviews across the workspace is **BCR** (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), which evaluates the live workspace root (`D:\Git_Repositories`) against the workspace root on the mounted Macrium Reflect backup drive (`<MountedDrive>:\Git_Repositories`) using the operator-owned `_LCM` Beyond Compare profile.
-   - **Fallback Model (Headless / Non-Macrium)**: Where Macrium Reflect image mounting is physically unavailable (e.g. headless CI/CD runner per `RULE-REV-001.6`), the left pane `MUST` be exported from the target repository's explicitly resolved local `BaseCommit`; it `MUST NOT` implicitly resolve, fetch, or substitute a remote reference. Where that commit exposes a junction-backed path, the scratch tree `MUST` replace the junction with a committed rules snapshot selected in this order: the target `BaseCommit`; the local committed junction-authority snapshot at or immediately before the target commit timestamp; the nearest target-history ancestor whose Git tree contains the junction path; then the local committed `HEAD` of the live junction authority. The selected source repository, relative path, SHA, and selection source `MUST` be recorded alongside the target SHA. A target-history snapshot that predates the target commit by a later authority snapshot `MUST NOT` be selected.
-4. **Historical Junction Semantics**: The baseline `MUST` contain only files present in the selected committed rules snapshot. A file visible through the live junction but absent from every available committed snapshot `MUST` remain absent on the left and appear as a live-only addition on the right; the launcher `MUST NOT copy` mutable working-tree authority content into a historical baseline.
+   - **Fallback Model (Headless / Non-Macrium)**: Where Macrium Reflect image mounting is physically unavailable (e.g. headless CI/CD runner per `RULE-REV-001.6`), the left pane `MUST` be exported from the target repository's explicitly resolved local `BaseCommit`; it `MUST NOT` implicitly resolve, fetch, or substitute a remote reference. Where that commit exposes a link-backed path, the scratch tree `MUST` replace the link with a committed rules snapshot selected in this order: the target `BaseCommit`; the local committed link-authority snapshot at or immediately before the target commit timestamp; the nearest target-history ancestor whose Git tree contains the link path; then the local committed `HEAD` of the live link authority. The selected source repository, relative path, SHA, and selection source `MUST` be recorded alongside the target SHA. A target-history snapshot that predates the target commit by a later authority snapshot `MUST NOT` be selected.
+4. **Historical Link Semantics**: The baseline `MUST` contain only files present in the selected committed rules snapshot. A file visible through the live link but absent from every available committed snapshot `MUST` remain absent on the left and appear as a live-only addition on the right; the launcher `MUST NOT copy` mutable working-tree authority content into a historical baseline.
 5. **Identity and Cache Clarity**: The baseline cache identity and pane title `MUST` display the target local SHA, selected rules source, and selected rules SHA. A launcher `MUST NOT` invent or fall back to an unrelated version label when a real version artifact is unavailable.
 6. **Exclusion Filter Alignment**: Review exclusion filter lists `MUST NOT` filter out `-.agents\rules\`, ensuring all governance rule diffs remain directly inspectable in the primary review pane.
+7. **Relative Workspace Links (BUG-407)**: Every link inside the workspace (child `.agents`, `.githooks`, `.vscode`; root `.agents`, `.claude`, `.copilot`, `.githooks`, `.vscode`, `docs`, `.github\agents`; `LCM_AI\.copilot\Rules`) `MUST` be a directory symbolic link whose target is relative to the folder of the link (for example `<repo>\.agents -> ..\LCM_AI\.agents`), never an NTFS junction and never an absolute target. A mounted baseline image resolves a relative link inside the image, so the left pane shows the baseline behind every link; an absolute junction target resolves to the live workspace and makes every linked path compare live against live. Junctions cannot be created on a mounted image; symlinks can (Windows Developer Mode, no elevation). Converting a mounted baseline that still holds junctions replaces them by the same relative symlinks.
+   - Tools that create workspace links `MUST` create relative symlinks (absolute only across drives); checks `MUST` accept junctions and symlinks and resolve a relative target against the folder of the link before comparing it.
+   - Git sees a symlink as a file: ignore entries for links `MUST NOT` carry a trailing slash (`.agents`, not `.agents/`).
 
 ### RULE-REV-009: Review Discovery Disclosure and Durable Governance Closure
 1. **Operator Visibility**: When an agent discovers that a review defect, tool repair, or validation result changes the durable review contract, it `MUST` tell the operator before claiming the implementation is complete. The disclosure `MUST` distinguish the implemented code change from the pending governance or documentation change.
@@ -124,7 +127,7 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
    - Automation and AI agents `MUST NEVER` re-launch a Beyond Compare review session while their recorded review window is open; they refresh its `_LCM` tab instead (Full Refresh), also after another baseline drive was selected. Tools never remount a baseline (CRP-397; before: remount only when the underlying image had physically changed). A window is the same review when its compare roots are `<drive>:\Git_Repositories` and `D:\Git_Repositories`; the folder focused below the roots is irrelevant (CRP-346).
    - The comparison dynamically refreshes on filesystem change or manual operator reload, independent of individual CRP identifiers (window title differences are negligible).
    - **Operator Review Markers**: The operator utilizes file modifications and markers on the Left-Hand Side (LHS baseline) to track review progress; introducing a new baseline or remounting wipes out these markers.
-   - **Sandbox State Preservation**: In sandbox environments (where a simulated drive mirrors `D:` with junction adjustments), re-allocating or remounting the baseline causes catastrophic loss of the sandbox state.
+   - **Sandbox State Preservation**: In sandbox environments (where a simulated drive mirrors `D:` with link adjustments), re-allocating or remounting the baseline causes catastrophic loss of the sandbox state.
 
 ---
 

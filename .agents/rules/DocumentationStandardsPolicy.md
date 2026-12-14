@@ -9,9 +9,9 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.3  
+Version: 10.8.4  
 Status: Authoritative Policy  
-Date: 2026-12-13 16:36:56
+Date: 2026-12-14 12:39:25
 
 ---
 
@@ -135,10 +135,10 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
      `| Relative Path | Role / Layer | Primary Cmdlets / Entrypoints | Pester Test Suite |`
 5. **Code DOX Header Annotation**:
    - Every script, module, or UI asset belonging to an App `MUST` declare `App: App: N - <Title>` in its standard DOX metadata header.
-6. **Machine-Readable Registry (`data/catalog/apps.json`)**:
-   - Repositories utilizing App slicing `MUST` maintain a zero-drift machine-readable catalog at `data/catalog/apps.json`, synchronized via AST scanning.
+6. **Machine-Readable Registry (App catalog)**:
+   - Repositories utilizing App slicing `MUST` be represented in the zero-drift machine-readable App catalog: the tables `apps` and `app_constituents` of `LCM_Inventory/data/proposals/proposals.db`, synchronized by scanning the tripartite documents and DOX headers (`Sync-LcmAppCatalog`).
 7. **Inter-App Contract Governance (The "Glue")**:
-   - Apps `MUST NOT` communicate via private internal functions or implicit global variables. All cross-App interactions `MUST` be governed by declared, registered Public Interface Contracts (Cmdlet Exports, JSON Schemas, REST DTOs, Event Broadcasts) cataloged in `data/catalog/contracts.json`.
+   - Apps `MUST NOT` communicate via private internal functions or implicit global variables. All cross-App interactions `MUST` be governed by declared, registered Public Interface Contracts (Cmdlet Exports, JSON Schemas, REST DTOs, Event Broadcasts) cataloged in the table `app_contracts` of the App catalog.
 8. **Submodules as an App form**: a git submodule is a normal form of the App method for subdividing a large set of functionality of a repository. Consolidating several repositories into one repository with an App per former repository is permitted, but `MUST` only be done by explicit operator decision.
 
 ### RULE-DOC-008: Specification Preservation Invariant

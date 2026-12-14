@@ -7,7 +7,7 @@ Version: 10.8.4
 Date: 2026-11-19
 Implementation Choices (BUG-365): replaces Invoke-ClaudeCrlfHook.ps1; the policy itself lives only in
   LCM_Inventory/tools/Repair-LcmLineEndings.py (LF, CRLF for Windows-native types), found by walking up from this
-  file (works through the root .claude junction).
+  file (works through the root .claude link, a relative symlink since BUG-407).
 Implementation Choices (BUG-370): every error and every 'failed' result of repair_file is appended to
   LCM_Inventory/logs/claude-eol-hook.log (timestamp, file, reason); the hook still exits 0, so a line-ending problem
   never interrupts the tool call and nothing is shown in chat. LCM_EOL_HOOK_LOG overrides the log path (tests).

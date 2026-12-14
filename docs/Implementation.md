@@ -2,9 +2,9 @@
 
 ModulePath: docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.7
+Version: 10.8.8
 Status: Authoritative Implementation  
-Date: 2026-12-13 17:26:48  
+Date: 2026-12-14 17:44:09  
 
 ---
 
@@ -212,7 +212,7 @@ they do not replace authoritative NTFS reads or imply deployed adapters.
 
 ## 3. Setup Python for Google Antigravity
 
-Google Antigravity provides agentic AI pair programming capabilities. The Python virtual environment lives physically in `LCM_AI/.venv` (git-ignored); the workspace root `.venv` is an NTFS directory junction to it, so `.venv\Scripts\python.exe` below the workspace root stays the interpreter path (BUG-404). The workspace IDE settings follow the same pattern: `LCM_AI/.vscode/` (`settings.json`, `tasks.json`, tracked by LCM_AI) is served at the root through the junction `.vscode`; only the workspace root is a VS Code workspace folder, so `${workspaceFolder}` in the tasks is the workspace root. In-root paths in `.vscode` are relative (CRP-406, CRP-371): `settings.json` uses `${workspaceFolder}`, and the tasks name LCM tools only - `.vscode/Invoke-LcmTask.ps1` finds the git root at run time (nearest folder upwards holding `LCM_Inventory`) and runs `LCM_Inventory/tools/<Tool>.ps1` or a repository's `tools/Test-RepoReadiness.ps1`, so a moved or mounted git root needs no text change in `.vscode`. A new setup creates the environment in `LCM_AI` and links it with `mklink /J .venv LCM_AI\.venv`.
+Google Antigravity provides agentic AI pair programming capabilities. The Python virtual environment lives physically in `LCM_AI/.venv` (git-ignored); the workspace root `.venv` is a relative directory symlink to it (BUG-407), so `.venv\Scripts\python.exe` below the workspace root stays the interpreter path (BUG-404). The workspace IDE settings follow the same pattern: `LCM_AI/.vscode/` (`settings.json`, `tasks.json`, tracked by LCM_AI) is served at the root through the link `.vscode` (relative symlink); only the workspace root is a VS Code workspace folder, so `${workspaceFolder}` in the tasks is the workspace root. In-root paths in `.vscode` are relative (CRP-406, CRP-371): `settings.json` uses `${workspaceFolder}`, and the tasks name LCM tools only - `.vscode/Invoke-LcmTask.ps1` finds the git root at run time (nearest folder upwards holding `LCM_Inventory`) and runs `LCM_Inventory/tools/<Tool>.ps1` or a repository's `tools/Test-RepoReadiness.ps1`, so a moved or mounted git root needs no text change in `.vscode`. A new setup creates the environment in `LCM_AI` and links it with `New-Item -ItemType SymbolicLink -Path .venv -Target LCM_AI\.venv` (relative target).
 
 ### Setup Instructions
 
@@ -296,9 +296,9 @@ Groups related CRs into single test sequence milestones (e.g., `BUNDLE-2026-01.j
 | :--- | :--- | :--- | :---: |
 | **`LCM-REQ-SYS-001`** | Authoritative PowerShell Runtime | `pwsh.exe 7.0+` enforced in all `.ps1`/`.psm1` headers & execution policies | **Active** |
 | **`LCM-REQ-SYS-002`** | Git Version Control | `Get-RepoCMState` Git inspection; Pre-LCM baseline commit phase | **Active** |
-| **`LCM-REQ-SYS-003`** | NTFS Filesystem & Links | `New-LCMGovernanceLinks` (NTFS junctions & hardlinks) | **Active** |
+| **`LCM-REQ-SYS-003`** | NTFS Filesystem & Links | `New-LCMGovernanceLinks` (relative directory symlinks & hardlinks) | **Active** |
 | **`LCM-REQ-SYS-004`** | Python for Antigravity | `D:\Git_Repositories\.venv` (`google-antigravity`, `agy`) | **Active** |
-| **`LCM-REQ-001`** | Canonical Authority Root | `LCM_AI` authority defined; `.agents/rules/core` junctions | **Active** |
+| **`LCM-REQ-001`** | Canonical Authority Root | `LCM_AI` authority defined; `.agents` links (relative symlinks) | **Active** |
 | **`LCM-REQ-002`** | Precedence Hierarchy | `Workspace-Rules.md` & `LanguagePolicy.md` invariants | **Active** |
 | **`LCM-REQ-004`** | Repository Local Overrides | `LCM_Inventory/overrides.json` parsed by `Expand-LCMTemplate` & `Test-RepoReadiness` | **Active** |
 | **`LCM-REQ-010`** | Explicit Classification | `Get-RepoCMState` classification in `WorkspaceCM.psm1` | **Active** |
@@ -335,4 +335,4 @@ repository. `LCM_Inventory/Cmd/FixDocumentation.cmd` exposes the bare-word comma
 
 | Component | What it does |
 |:---|:---|
-| `.githooks/lcm-preflight.ps1` | Standard pre-push preflight of every governed repository (one physical hook set in `LCM_AI/.githooks`, reached through junctions, BUG-395): PowerShell parse and Pester v5 syntax check over the tracked files of the repository being pushed; a failure blocks the push. |
+| `.githooks/lcm-preflight.ps1` | Standard pre-push preflight of every governed repository (one physical hook set in `LCM_AI/.githooks`, reached through links, BUG-395; relative symlinks since BUG-407): PowerShell parse and Pester v5 syntax check over the tracked files of the repository being pushed; a failure blocks the push. |

@@ -6,7 +6,7 @@
   Purpose: VS Code task launcher. Finds the git root from the folder the task runs in (the nearest folder upwards that
            holds LCM_Inventory) and runs LCM_Inventory/tools/<Tool>.ps1 there, or a repository's own
            tools/Test-RepoReadiness.ps1. Tasks name tools only; no path into the git root is written in tasks.json.
-  Path: LCM_AI/.vscode/Invoke-LcmTask.ps1 (served as .vscode/Invoke-LcmTask.ps1 through the .vscode junctions, BUG-404)
+  Path: LCM_AI/.vscode/Invoke-LcmTask.ps1 (served as .vscode/Invoke-LcmTask.ps1 through the .vscode links, BUG-404; relative symlinks since BUG-407)
   Authors: Rolf, Claude
   Version: 10.8.0
   Date: 2026-12-13

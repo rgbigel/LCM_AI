@@ -2,9 +2,9 @@
 
 ModulePath: docs/Requirements.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.6
+Version: 10.8.7
 Status: Authoritative Requirements  
-Date: 2026-12-13 16:43:03
+Date: 2026-12-14 17:44:09
 
 ---
 
@@ -38,7 +38,7 @@ The LCM environment and all quality gates, onboarding tools, and CM automation `
 Every governed repository `MUST` be an initialized Git repository with an established `main` branch. Git tracking `MUST` be clean prior to executing state transitions or release baseline tags.
 
 ### LCM-REQ-SYS-003 - NTFS Filesystem & Link Support
-The underlying host filesystem `MUST` be NTFS, supporting Directory Junctions (`mklink /J` or `New-Item -ItemType Junction`) and Hardlinks (`New-Item -ItemType HardLink`) for zero-duplication rule projection across sibling repositories.
+The underlying host filesystem `MUST` be NTFS, supporting directory symbolic links with relative targets (`New-Item -ItemType SymbolicLink`; Windows Developer Mode or SeCreateSymbolicLinkPrivilege; RULE-REV-008 item 7, BUG-407: no junctions, so a mounted baseline resolves the links inside the image) and Hardlinks (`New-Item -ItemType HardLink`) for zero-duplication rule projection across sibling repositories.
 
 ### LCM-REQ-SYS-004 - Python Environment for Google Antigravity
 The workspace container `MUST` provide a configured Python virtual environment (`.venv` Python 3.10+) equipped with Google Antigravity SDK (`google-antigravity`), CLI tools (`agy`), and dependencies to enable AI agent leasing, orchestration, and skill discovery.
@@ -81,7 +81,7 @@ The `Working/` directory in any repository is a temporary scratchpad. Files insi
 Every directory under `D:\Git_Repositories\` `MUST` be assigned an explicit classification by the Configuration Management system:
 - `active-design-workshop`: `LCM_AI` (incubation and baseline authority).
 - `configuration-management`: `LCM_Inventory` (inventory, auditing, and CR catalog).
-- `lcm-governed`: Repositories with active LCM junctions and `LCM_Inventory/config.json`.
+- `lcm-governed`: Repositories with active LCM links and `LCM_Inventory/config.json`.
 - `standard-git`: Git-initialized repositories pending LCM onboarding.
 - `non-git`: Folders without `.git` (tracked under `git.ignoredRepositories`).
 - `legacy-retired`: Historical material explicitly classified as archival; it is outside the active LCM-root topology.
@@ -117,10 +117,10 @@ Related Change Requests `MAY` be grouped into named test bundles under `LCM_Inve
 Before releasing an LCM baseline or bumping versions, `LCM_AI` `MUST` pass [`Test-WorkspaceReadiness.ps1`](file:///D:/Git_Repositories/LCM_Inventory/tools/Test-WorkspaceReadiness.ps1) with a full `OK` status across all governance rules, dry-run profiles, and integrity checks.
 
 ### LCM-REQ-031 - Target Repository Readiness
-Every LCM-governed component repository `MUST` provide a local `tools/Test-RepoReadiness.ps1` script backed by `tools/QualityGates/RepoQualityGates.psm1` to verify local file integrity, JSON syntax, and junction health.
+Every LCM-governed component repository `MUST` provide a local `tools/Test-RepoReadiness.ps1` script backed by `tools/QualityGates/RepoQualityGates.psm1` to verify local file integrity, JSON syntax, and rule link health.
 
 ### LCM-REQ-032 - Continuous Drift Evaluation
-The CM engine `MUST` continuously monitor for configuration drift, flagging dirty working copies, outdated LCM versions, unpushed commits, and broken junctions.
+The CM engine `MUST` continuously monitor for configuration drift, flagging dirty working copies, outdated LCM versions, unpushed commits, and broken links.
 
 ### LCM-REQ-033 - Privilege & Elevation Governance
 Every LCM-governed repository `MUST` declare an explicit `execution_context` block inside `LCM_Inventory/config.json` defining `elevation_required`, `minimum_privilege`, and `reason` (enforcing `RULE-ELEV-001`). Repositories requiring Administrator elevation `MUST` provide `tools/Invoke-ElevatedTest.ps1` for automated elevated test handoff.

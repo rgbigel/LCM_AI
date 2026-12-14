@@ -3,15 +3,15 @@
 Module: .claude/rules/process/AnalysisGovernancePolicy.md  
 Purpose: Claude adapter projection of AnalysisGovernancePolicy (Check 0, read-only analysis mode, provenance, search fencing, implementation transition, circuit breaker, analysis artifacts).  
 Path: LCM_AI/.claude/rules/process/AnalysisGovernancePolicy.md  
-Source: .agents/rules/AnalysisGovernancePolicy.md v10.8.1 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted)  
+Source: .agents/rules/AnalysisGovernancePolicy.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Draft  
-Date: 2026-11-14 22:29:19
+Date: 2026-12-14 17:44:09
 
 ---
 
-- **RULE-ANA-000** Step 0 before any analysis level: compare the active rule source with `LCM_AI/.agents/rules/`. Junction-linked native sources: verify junction resolution and content integrity. Translated host adapters (e.g. `.claude/rules/`, RULE-AUTH-004): verify baseline commit equality, tier mapping and the adapter drift check, not byte hashes. Record exactly `Check 0: OK` / `not found` / `mismatch`; not OK halts downstream comparisons; artifacts record paths, linkage, counts, marker. [Claude] Adapter drift check: see FINDINGS F-45 / F-51.
+- **RULE-ANA-000** Step 0 before any analysis level: compare the active rule source with `LCM_AI/.agents/rules/`. Link-connected native sources (relative symlinks, RULE-REV-008 (7)): verify link resolution and content integrity. Translated host adapters (e.g. `.claude/rules/`, RULE-AUTH-004): verify baseline commit equality, tier mapping and the adapter drift check, not byte hashes. Record exactly `Check 0: OK` / `not found` / `mismatch`; not OK halts downstream comparisons; artifacts record paths, linkage, counts, marker. [Claude] Adapter drift check: see FINDINGS F-45 / F-51.
 - **RULE-ANA-001** `ANALYZE` locks `READ_ONLY_ANALYSIS`: no file modification tools, destructive shell or Git mutation; model first (entities, state, actions/transitions, constraints); no code diffs or commit proposals. Expected in `suggested` and at Gate 1 / Gate 2 pauses. [Claude] `ANALYZE` = enter plan mode (read-only).
 - **RULE-ANA-002** Analysis output contract: (1) structured model; (2) evidence with tags `[VERIFIED: <file#line>]`, `[INFERRED]`, `[GAP: <missing>]`; (3) settled facts / retired hypotheses; (4) end with 2-3 options (A/B/C) and pause.
 - **RULE-ANA-003** Search depth <= 2 levels from the target component root; at most 3 primary matches per query; never traverse unrelated sibling repos. [Claude] Use Grep/Glob `path` = component root and `head_limit` 3.

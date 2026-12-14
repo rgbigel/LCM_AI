@@ -6,7 +6,7 @@ Path: LCM_AI/.claude/translation/CANONICAL_HASHES.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.8.5  
 Status: Draft  
-Date: 2026-12-13 16:40:32
+Date: 2026-12-14 17:45:47
 
 ---
 
@@ -27,11 +27,11 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 
 | File | SHA-256 (16) |
 |:---|:---|
-| AnalysisGovernancePolicy.md | 69DC08233292F1F3 |
+| AnalysisGovernancePolicy.md | 8906378F7BCEEDF5 |
 | CMDRules.md | CB1D400510BA8424 |
-| DecisionCascadeGovernancePolicy.md | 7F407665BFCA67E9 |
+| DecisionCascadeGovernancePolicy.md | 854C6367D66C9BA7 |
 | DisplayStandardsPolicy.md | 197347B5B3348CE0 |
-| DocumentationStandardsPolicy.md | 4AF485468B15C54E |
+| DocumentationStandardsPolicy.md | 59247F7E63D9E4BA |
 | ElevationPolicy.md | 7259B6E4B7C3596C |
 | GoalFirstDesignPolicy.md | 01A3122D94E28F34 |
 | GoRules.md | CBFCA44FBAA4586E |
@@ -39,12 +39,12 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 | JsonRules.md | B482EE3D0369CBCC |
 | LanguagePolicy.md | 0C16A1EF3E42997E |
 | macro-definitions.md | 766C419B6546F9AD |
-| MethodEfficiencyPolicy.md | 51342F107BC1B5E5 |
+| MethodEfficiencyPolicy.md | 10C52CDA14CE9103 |
 | PowerShellRules.md | 18C2A8984B1636D3 |
-| PowerShellStandardsPolicy.md | 3458E84E4CE1483A |
-| ProposalReviewFlowPolicy.md | 2081A694DE5A0292 |
+| PowerShellStandardsPolicy.md | FF89E01595BAA73E |
+| ProposalReviewFlowPolicy.md | 4BB2D6B75047DAEB |
 | PythonRules.md | DE8ECBE5BB8977B0 |
 | RepositoryContextPolicy.md | 02ACE2D2DEB7E06A |
-| ReviewCommitGovernancePolicy.md | 75A1CD1CC699751A |
-| RuleAuthority.md | 4323A7B60E80B0B0 |
+| ReviewCommitGovernancePolicy.md | 2DCC64E781855815 |
+| RuleAuthority.md | 560E5125F65A2C9E |
 | SubsystemGovernancePolicy.md | 1CD20B1BBA647336 |

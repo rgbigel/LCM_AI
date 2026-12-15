@@ -6,7 +6,7 @@ Path: .agents/ACTIVE_SESSION.md
 Authors: Rolf, Antigravity, Claude  
 Version: 10.8.5  
 Status: Authoritative Invariant State  
-Date: 2026-12-15 14:07:31  
+Date: 2026-12-15 15:12:26  
 
 ---
 
@@ -36,8 +36,8 @@ Date: 2026-12-15 14:07:31
 - **Status**: Closed (2026-11-14 22:37:21)
 - **Conversation ID**: `777d3833-90fc-46ed-abe9-3ede0d9320a1`
 - **Last Activity**: 2026-11-20 22:51:21
-- **Current Task**: None. Its last task (CRP-331 Batch 1-3) was completed and pushed with COH-331 on 2026-11-17 by Claude.
-- **Next Step**: Steps to take (operator instruction 2026-11-20, ticket CRP-339, written by Claude on operator instruction): CHECK whether Antigravity offers hook points (session start, after file write) usable for host-neutral LCM hooks; report which exist and how they are configured, in the CRP-339 bundle. Nothing else (no other next step without operator permission; common Next Step per CRP-385).
+- **Current Task**: CRP-406 revisions 1-4 completed 2026-12-15 (checkpoint commits; publish marks items pushed only when all their repositories are on the remote; missing remotes created private; -OverwriteRemote; RULE-LCM-013 item 4 publish readiness check); CRP-408 pushed; vocabulary commit / accept / push / publish recorded (ACTIVE_CONTEXT open remark 7).
+- **Next Step**: PUBLISH CRP-406 (revision 4); then Q2 D-44 order (CRP-382, CRP-363, CRP-390 + CRP-381, rule set, CRP-372, CRP-373).
 - **Open Operator Decisions**: None.
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
@@ -45,11 +45,12 @@ Date: 2026-12-15 14:07:31
 - **Status**: Active
 - **Session ID**: chat of 2026-12-15 (GoodMorning 11:42:07); previous: chat of 2026-12-14 (closed 2026-12-14 19:35:29)
 - **Last Activity**: 2026-12-15 12:26:26
-- **Current Task**: CRP-406 revision 1 accepted, completed and pushed 2026-12-15; MSG file conversion renamed to MSG_file_conversion (operator); vocabulary commit / accept / publish recorded (ACTIVE_CONTEXT open remark 7).
-- **Next Step**: Q7 push tool accepts a repository list narrower than the items it marks pushed (fix in an existing item or note); Q2 CRP-408 or D-44 order; Q4 LCM_Subsystem_Architecture.md accepted or not.
+- **Current Task**: CRP-406 revisions 1-4 completed 2026-12-15 (checkpoint commits; publish marks items pushed only when all their repositories are on the remote; missing remotes created private; -OverwriteRemote; RULE-LCM-013 item 4 publish readiness check); CRP-408 pushed; vocabulary commit / accept / push / publish recorded (ACTIVE_CONTEXT open remark 7).
+- **Next Step**: PUBLISH CRP-406 (revision 4); then Q2 D-44 order (CRP-382, CRP-363, CRP-390 + CRP-381, rule set, CRP-372, CRP-373).
 - **Open Operator Decisions**: Q1 and Q2 above. Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-15) OutlookVBAConversion stays unpublished (operator decision): its 58 `scripts/*.py` are converted VBA and fail the publish readiness check (RULE-LCM-013 item 4) until they are real Python.
   - (2026-12-15) CRP-406, CRP-371, CRP-398, BUG-407, BUG-409 pushed (root, LCM_AI, LCM_Inventory, LCM_Shared, LCM_Supervision, LCM_Tools, HaSSD06, HaSSD06_Inventory, OneDriveMaintenance, RollingCalendar); six repositories stay local until LCM convergence.
   - (2026-12-14) Uncommitted leftovers: `MSG_file_conversion/.gitignore` (folder renamed from `MSG file conversion` 2026-12-15, operator; next GoodNight checkpoints it) (`apps.json` deletion committed by GoodNight a162a1e, checked 2026-12-15); administration data in LCM_Inventory and LCM_Supervision (rides with the next commit).
   - (2026-12-14) Documented exceptions of the git-root check: LCM_AI/.claude/settings.json (hook commands) and LCM_AI/.agents/mcp_config.json (Antigravity); root .mcp.json now uses ${Git_Root} - verify the Home Assistant MCP server at the next Claude start.

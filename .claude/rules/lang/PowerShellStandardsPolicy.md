@@ -9,11 +9,11 @@ paths:
 Module: .claude/rules/lang/PowerShellStandardsPolicy.md  
 Purpose: Claude adapter projection of PowerShellStandardsPolicy (RULE-PS-001..025).  
 Path: LCM_AI/.claude/rules/lang/PowerShellStandardsPolicy.md  
-Source: .agents/rules/PowerShellStandardsPolicy.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 + CRP-371 (uncommitted)  
+Source: .agents/rules/PowerShellStandardsPolicy.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 + CRP-371 + CRP-406r1 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.6  
+Version: 10.8.7  
 Status: Draft  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-15 12:22:52
 
 ---
 
@@ -24,7 +24,7 @@ Date: 2026-12-14 18:17:27
 - **RULE-PS-005** Production scripts/modules start with `Set-StrictMode -Version Latest` and `$ErrorActionPreference = 'Stop'`.
 - **RULE-PS-006** Assign `$_` to a named variable in complex pipelines; library functions suppress unneeded output (`$null =`, `[void]`, `| Out-Null`); CLI/user scripts exempt for intended output; ASCII identifiers.
 - **RULE-PS-007** Admin-asserting tests check elevation in `BeforeAll`, skip or restrict to AST/schema checks when unprivileged (live runs via `Invoke-ElevatedTest.ps1`); `BeforeAll`/`AfterAll` only inside `Describe`/`Context`.
-- **RULE-PS-008** Header fields Module, Purpose, Path, Authors, Version, Date in the canonical comment-based help block (`.SYNOPSIS`, `.DESCRIPTION` with `Implementation Choices (<CRP-ID>)`, `.NOTES` Caveats); update Date on every modification; one version increment per commit cycle.
+- **RULE-PS-008** Header fields Module, Purpose, Path, Authors, Version, Date in the canonical comment-based help block (`.SYNOPSIS`, `.DESCRIPTION` with `Implementation Choices (<CRP-ID>)`, `.NOTES` Caveats); update Date on every modification; one version increment per review-acceptance commit (never on checkpoint commits, RULE-REV-001 (7)).
 - **RULE-PS-009** Mutating/diagnostic tools log to `<ToolName>-yyyyMMdd_HHmmss.log` in repo `logs/` or `LCM_Inventory/data/logs/lcm/` (fallback `$env:TEMP/lcm/logs/`), second precision, levels `[INFO] [WARN] [ERROR] [DEBUG] [ACTION] [SUMMARY]`, `[SUMMARY]` footer (tool, version, status, log path, timestamp), support `-ShowAll`/`-Detailed`.
 - **RULE-PS-010** Standalone scripts declare `[Alias('h','?')][switch]$Help`, print full help and exit without mutation; declare admin dependencies (RULE-ELEV-007).
 - **RULE-PS-011** GUI/browser/editor/explorer/console launches route through the DO gateway (`LCM_Inventory\DoT\do.exe "<command>"`, `-elevated` for admin) to the Session 1 daemon on port 9876, else `Start-Process`; never in-process `Start-Process -Verb RunAs`.

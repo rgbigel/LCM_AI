@@ -9,9 +9,9 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Authoritative Policy  
-Date: 2026-12-14 12:39:25
+Date: 2026-12-15 12:22:07
 
 ---
 
@@ -91,7 +91,7 @@ Whenever a new major LCM version $M$ (e.g. advancing from `9.x.x` to `10.0.0`) i
 1. **Major Parity & Standard SemVer Reset**: In accordance with `RULE-REV-007` and standard SemVer arithmetic, advancing to a new major version ($+1.0.0$) resets minor ($Y$) and patch ($Z$) digits to `0` across all contained modules, specification documents, scripts, and configuration manifests ($10.2.5 \rightarrow 11.0.0$).
 2. **Release & Commit Arithmetic** (CRP-405): The LCM method version is `M.m` (`RULE-REV-007` item 1); every component of the LCM core declares `M.m.p`.
    - **Minor Release Bumps**: Release increments ($+0.1.0$) move every component to `M.m+1.0`; the release resets the patch digit to `0`.
-   - **Commit Bumps**: Patch increments ($+0.0.1$) apply strictly to components that actually changed, once per commit cycle; they never change `M.m`.
+   - **Commit Bumps**: Patch increments ($+0.0.1$) apply strictly to components that actually changed, once per review-acceptance commit (`COMPLETE`; checkpoint commits (`RULE-REV-001` item 7) never bump); they never change `M.m`.
 3. **Transformation Formula**: If a module or spec has version $X.Y.Z$ and the new LCM major version is $M$, the new version becomes:
    $$\text{NewVersion} = M.0.0$$
    *(Example: A module or spec at version `10.2.5` when major version 11 is established becomes `11.0.0`).*
@@ -162,7 +162,7 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
 1. **Universal Scope**: Under all circumstances, whenever any governed specification, proposal, plan, architectural document, or documentation asset (`*.md`, `*.json`) is created, revised, or modified, its header `Date:` / timestamp `MUST` be updated to the exact current timestamp (`YYYY-MM-DD HH:mm:ss`).
 2. **Prohibition of Stale Modification Timestamps**: Modifying document body content while leaving a historical or registration-time timestamp unchanged is strictly prohibited.
 3. **Diff Distinction Guarantee**: Every substantive change to a working document must produce an unambiguous timestamp advance in the header metadata, guaranteeing that live working tree copies can never be visually or programmatically conflated with earlier committed baselines or historical revisions.
-4. **Single-Commit Version Increment Invariant**: Whenever a documentation asset, specification, or plan is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the cycle leading up to its associated `git commit` (bound to commit, not `push`). It is incremented again `ONLY IF` modified again in a subsequent commit cycle after a commit occurs.
+4. **Single-Commit Version Increment Invariant**: Whenever a documentation asset, specification, or plan is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the cycle leading up to its associated review-acceptance commit (`COMPLETE`; bound to that commit, not to `push` and not to checkpoint commits (`RULE-REV-001` item 7)). It is incremented again `ONLY IF` modified again in a subsequent commit cycle after a commit occurs.
 
 ---
 
@@ -171,7 +171,7 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
 2. **Operational Caveats & Boundaries (`.NOTES`)**: Scripts and modules executing system operations, elevation, hardware interlocks, or inter-process communication `MUST` document known runtime caveats, platform constraints, timeout behaviors, and failure modes in a dedicated `.NOTES` (PowerShell) or `Caveats:` section.
 3. **Stale Comment & Description Scrubbing**: Modifying parameter signatures, defaults, validation attributes, or internal logic `MUST` be accompanied by a synchronized update to all related Comment-Based Help summaries, `.PARAMETER` documentation, and inline remarks. Leaving obsolete parameters, outdated ranges (e.g. claiming a hardcoded drive range when dynamic lists are used), or stale operational descriptions in comments is strictly prohibited.
 4. **Tripartite Architecture Synchronization**: All architectural choices and normative rules defined in `Specification.md` `MUST` be absorbed into the governing repository's tripartite specifications (`docs/Architecture.md`, `docs/Requirements.md`, `docs/Implementation.md`) prior to CRP closure (`COMPLETE`).
-5. **Main Documentation Follows Every Commit** (BUG-403, operator 2026-12-12): Every commit that changes functional code (scripts, modules, assets) `MUST` carry the matching change of that repository's main documentation (Architecture, Requirements, Implementation, README, Installation, DataDesign), so the main documentation always describes what the code does; the proposal bundle is history, not documentation. Runtime artifacts (e.g. `DoT/` launchers) and administration data (inventory, ledger, logs, receipts, catalog exports) are not documentation subjects. The level of detail is that of the documents' sections, not an exhaustive per-line description. `COMPLETE` refuses a repository whose functional code changed without a main-document change unless a bundle document of the completed items states `Documentation impact: none (<reason>)` (`LCM_Inventory/tools/lcm_doc_check.py gate`; `-Force` continues with a warning). The documentation check (`lcm_doc_check.py audit`) `MUST` locate every discrepancy between main documentation and functional code (undocumented or changed after its description), also those not fixed yet.
+5. **Main Documentation Follows Every Review-Acceptance Commit** (BUG-403, operator 2026-12-12; CRP-406 revision 1): Every review-acceptance commit (`COMPLETE`; not checkpoint commits (`RULE-REV-001` item 7)) that changes functional code (scripts, modules, assets) `MUST` carry the matching change of that repository's main documentation (Architecture, Requirements, Implementation, README, Installation, DataDesign), so the main documentation always describes what the code does; the proposal bundle is history, not documentation. Runtime artifacts (e.g. `DoT/` launchers) and administration data (inventory, ledger, logs, receipts, catalog exports) are not documentation subjects. The level of detail is that of the documents' sections, not an exhaustive per-line description. `COMPLETE` refuses a repository whose functional code changed without a main-document change unless a bundle document of the completed items states `Documentation impact: none (<reason>)` (`LCM_Inventory/tools/lcm_doc_check.py gate`; `-Force` continues with a warning). The documentation check (`lcm_doc_check.py audit`) `MUST` locate every discrepancy between main documentation and functional code (undocumented or changed after its description), also those not fixed yet.
 
 ---
 

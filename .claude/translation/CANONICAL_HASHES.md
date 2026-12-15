@@ -6,7 +6,7 @@ Path: LCM_AI/.claude/translation/CANONICAL_HASHES.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.8.6  
 Status: Draft  
-Date: 2026-12-14 18:33:36
+Date: 2026-12-15 12:23:03
 
 ---
 
@@ -31,20 +31,20 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 | CMDRules.md | CB1D400510BA8424 |
 | DecisionCascadeGovernancePolicy.md | 854C6367D66C9BA7 |
 | DisplayStandardsPolicy.md | 197347B5B3348CE0 |
-| DocumentationStandardsPolicy.md | 59247F7E63D9E4BA |
+| DocumentationStandardsPolicy.md | 744EF0517A571481 |
 | ElevationPolicy.md | 7259B6E4B7C3596C |
 | GoalFirstDesignPolicy.md | 01A3122D94E28F34 |
 | GoRules.md | CBFCA44FBAA4586E |
-| InvariantRules.md | 837606B33DCB531B |
+| InvariantRules.md | 42966E929695E117 |
 | JsonRules.md | B482EE3D0369CBCC |
 | LanguagePolicy.md | 0C16A1EF3E42997E |
 | macro-definitions.md | 766C419B6546F9AD |
 | MethodEfficiencyPolicy.md | D830FE394958A4E8 |
 | PowerShellRules.md | 18C2A8984B1636D3 |
-| PowerShellStandardsPolicy.md | 97CC6C02E38B69B5 |
-| ProposalReviewFlowPolicy.md | 9DA0B168BF5F8C0C |
+| PowerShellStandardsPolicy.md | 4A53B2F0E9395F4B |
+| ProposalReviewFlowPolicy.md | 9A250962FF89475D |
 | PythonRules.md | DE8ECBE5BB8977B0 |
 | RepositoryContextPolicy.md | 7BC58F67C5A8AC19 |
-| ReviewCommitGovernancePolicy.md | A35C94F98498C9F2 |
+| ReviewCommitGovernancePolicy.md | BBF1006F1B4BC01D |
 | RuleAuthority.md | 8DFB371F9348C4E0 |
 | SubsystemGovernancePolicy.md | 1CD20B1BBA647336 |

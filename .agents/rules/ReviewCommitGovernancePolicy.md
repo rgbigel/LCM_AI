@@ -9,16 +9,16 @@ Module: ReviewCommitGovernancePolicy
 Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session link reviews with relative workspace links.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.6  
+Version: 10.8.7  
 Status: Authoritative Policy  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-15 12:22:07
 
 ---
 
 ## 1. Governance Rules
 
 ### RULE-REV-001: Mandatory Review-Gated Commits & Gate 2 Non-Circumvention Invariant
-1. **Mandatory Visual Review Gate (Gate 2)**: Every Git commit action for source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent link traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
+1. **Mandatory Visual Review Gate (Gate 2)**: Every review-acceptance commit (`COMPLETE` / `Submit-ReviewResult.ps1`) of source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent link traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
 2. **Strict Gate 2 Non-Circumvention Baseline**: Beyond Compare visual diff review is non-circumventable for code/tools/specs across all items by default. Even critical, urgent, or internally generated BUGs normally execute in `DOIT` mode (`always-proceed = $true`) without a Gate 1 planning pause, but halt at Gate 2 for operator review before reaching `completed`.
 3. **Authorized Exceptions to Gating**:
    There are two (2) authorized exceptions to this rule:
@@ -32,6 +32,7 @@ Date: 2026-12-14 18:17:27
    create a review gate.
 5. **BCompare Materiality Authority**: Beyond Compare is the sole authority for whether a difference is material. The review launcher MUST enable its insignificant-difference controls. The left pane is a read-only baseline; the operator accepts or rejects the live right-pane worktree on review exit, and any live-pane edits are recorded as "accepted with changes". Raw-byte, Git-diff, line-ending, or whitespace comparisons MUST NOT create review candidates or obstruct review disposition.
 6. **Non-Interactive / Headless Environment Fallback**: If Beyond Compare 5 or Session 1 interactive GUI execution is physically unavailable (e.g. running inside a headless CI/CD runner, container, or non-GUI remote SSH terminal), the agent `SHALL` present unified console diffs alongside the proposal's `Walkthrough.md` verification evidence for explicit terminal disposition before committing.
+7. **Checkpoint Commits** (CRP-406 revision 1, operator 2026-12-15): A commit is a checkpoint of the disk state, not a review statement. A **checkpoint commit** (`Invoke-LCM_GoodNight.ps1`, the bookkeeping commit of `Invoke-LCM_Push.ps1`, administrative data per `RULE-EFF-002`) records the disk state of a repository so that nothing is forgotten; it needs no review disposition, makes no review statement, changes no lifecycle state and no version, and runs neither the review gate nor the version gate (declared to the hook by `LCM_COMMIT_KIND=checkpoint`; all other hook checks keep running, `--no-verify` is not used). Work that was unverified before a checkpoint commit stays unverified: review status lives in the ledger (`proposals.db`, review receipts), never in the commit history. Quality gates (syntax, readiness, tests) bind state transitions (`verified`, Gate 2, `COMPLETE`, `PUSH`), not checkpoint commits. Only the tools named here make checkpoint commits.
 
 ### RULE-REV-002: Completed with Edits Qualification
 When a review outcome is recorded as `Completed with Edits` (or `Completed with Change`):
@@ -42,11 +43,11 @@ When a review outcome is recorded as `Completed with Edits` (or `Completed with 
 
 ### RULE-REV-003: Override & Force Authority for Rejected/Held States
 If a review outcome is `rejected` or `held`:
-1. Automated commit and push pipelines `MUST` halt immediately.
-2. Committing or pushing changes in a rejected or deferred state `IS FORBIDDEN` unless explicitly commanded by the user with a forced override instruction (e.g., `-Force` parameter or unambiguous explicit override prompt).
+1. Automated review-acceptance commit and push pipelines `MUST` halt immediately.
+2. Committing or pushing changes in a rejected or deferred state `IS FORBIDDEN` unless explicitly commanded by the user with a forced override instruction (e.g., `-Force` parameter or unambiguous explicit override prompt). Checkpoint commits (`RULE-REV-001` item 7) stay allowed and leave the state `rejected` / `held` unchanged.
 
 ### RULE-REV-004: Precedence Over General Permission Rules
-The review-gating rules (`RULE-REV-001` through `RULE-REV-003`) take strict precedence over any general "all commands are permitted" or automated background execution policies in effect across the workspace.
+The review-gating rules (`RULE-REV-001` through `RULE-REV-003`) take strict precedence over any general "all commands are permitted" or automated background execution policies in effect across the workspace. The precedence governs review-acceptance commits; checkpoint commits (`RULE-REV-001` item 7) are not review actions.
 
 ### RULE-REV-005: Universal Audit & Change Request Traceability
 Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held`) `MUST` be recorded with an immutable timestamp, reviewer identity, repository HEAD SHA, and notes into:
@@ -70,7 +71,7 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
 1. **LCM Method Version Invariant** (CRP-405, operator 2026-12-13): The LCM method version is `M.m` (major.minor; authority `LCM_AI/.agents/version.json`, currently `10.8`); there are no sub-versions of the methodology. Every versioned component of the LCM core repositories (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Tools`: documents, rules, tools, modules, scripts, tests, configuration) `MUST` declare `M.m.p` with the current `M.m`; the patch digit `p` is the component's own and may differ between components. Version arithmetic:
    - **Major (`+1.0.0`)**: global platform transition governed by `RULE-DOC-005`; every component becomes `M+1.0.0` (e.g. `10.8.5` → `11.0.0`).
    - **Release (Minor `+0.1.0`)**: formal release boundary; every component becomes `M.m+1.0` - the release resets every patch digit to `0` (e.g. `10.8.7` → `10.9.0`).
-   - **Commit (Patch `+0.0.1`)**: on commit completion, once per commit cycle, strictly for components that physically changed - tools included; unchanged components keep their patch digit. Individual changes never change `M.m`.
+   - **Commit (Patch `+0.0.1`)**: on the review-acceptance commit (`COMPLETE`), once per commit cycle, strictly for components that physically changed - tools included; unchanged components keep their patch digit; checkpoint commits (`RULE-REV-001` item 7) never increment. Individual changes never change `M.m`.
    - **Exempt (no version)**: scratch, administrative data (logs, ledgers and their projections, review receipts, `RULE-EFF-001` artifacts), temporary tests and prototypes, proposal bundles, templates (they carry the versions of scaffolded repositories), top-level format versions of configuration files (e.g. the VS Code tasks schema `2.0.0`).
    - **Outside the LCM core**: repositories carry their own version and reference the LCM baseline only (`RULE-DOC-013`).
    - **Enforcement**: `Assert-LcmPackageVersion` (`LCM_Inventory/modules/LcmPackageVersion.psm1`) blocks the review commit of an LCM core repository while any component declares another `M.m`.2. **Synchronized Artifact Updates**:

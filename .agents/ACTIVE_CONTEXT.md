@@ -1,6 +1,6 @@
 # Workspace Active Context & LCM Operational Manifest
 
-**Last Updated:** 2026-12-14 19:37:25
+**Last Updated:** 2026-12-15 13:52:46
 **Workspace Root:** `Git_Repositories`  
 **Governance Framework:** Lifecycle Model (LCM V10.8, `.agents/version.json`)  
 **Parent Workspace:** `D:\VSCode-Workspaces\Solution.code-workspace`
@@ -125,45 +125,43 @@ All rules in [.agents/rules/](rules) are authoritative:
 
 ## Operator Remarks (open, for the next session)
 
-### 2026-10-20: Review/commit workflow friction for tomorrow
+Checked 2026-12-15 by Claude against code and data (operator: "check (not only assume) which October remarks are settled and close them"). The original wording of the closed remarks is in git history of this file (before 2026-12-15).
 
-Analyze these workflow mismatches with the operator before changing policy or tooling. The accepted work is allowed to be committed while its proposal remains unfinished; a commit is not lifecycle completion.
+### Open
 
-1. **Accepted changes under `data/`:** [`LCM_Inventory/tools/Submit-ReviewResult.ps1`](../../LCM_Inventory/tools/Submit-ReviewResult.ps1) excludes `data/` in its normal path filter. `-StagedOnly` allows `data/proposals/proposals.json` only, so the accepted catalog refresh in `data/catalog/apps.json` and `data/adminmode.json` could not use RR. Operator authorized those exact paths for commit, but the pre-commit hook then blocked a direct commit without its one-use RR authorization.
-2. **Conflicting commit routes:** [`LCM_Inventory/tools/Test-ReviewCommitGate.ps1`](../../LCM_Inventory/tools/Test-ReviewCommitGate.ps1) enforces exact RR authorization, while [`LCM_Inventory/tools/Invoke-WorkspaceGoodNight.ps1`](../../LCM_Inventory/tools/Invoke-WorkspaceGoodNight.ps1) commits with `--no-verify`. Clarify the intended supported route for operator-authorized accepted work that the RR path filter excludes; do not assume either bypass is the desired routine.
-3. **Workspace-root BCR path mapping:** [`LCM_Inventory/tools/Invoke-MacriumBcrReview.ps1`](../../LCM_Inventory/tools/Invoke-MacriumBcrReview.ps1) resolves repository names below `Git_Repositories`; the root obligation named `Git_Repositories` was therefore treated as a nested repository and failed. The user-accepted full-workspace BCR covered the root review, but exact-obligation BCR could not.
-4. **Proposal ledger shape:** [`LCM_Inventory/modules/ProposalManager.psm1`](../../LCM_Inventory/modules/ProposalManager.psm1) expects `review_obligation_ledger.entries`, but the stored value was a one-element array. It required normalization before recording the CRP-300 obligations; assess the canonical schema and validation.
-5. **Lifecycle versus commit semantics:** CRP-298 remains `in_review` / `verification` after accepted component commits (the LCM_AI RR used `-SkipLifecycleSynchronization`). Keep unfinished lifecycle state distinct from commit status; decide whether any follow-up synchronization is needed.
-7. **GoodNight snapshot-sync path:** GoodNight completed, but `Update-Gemini.ps1` warned that it could not find `Sync-LCMResearchSnapshot.ps1` in the legacy `LCM_Inventory/tools` or workspace-root `tools` locations. The script now lives in `LCM_Tools/tools`; the Google Drive knowledge-base snapshot step was therefore skipped. Review the launcher/catalog wiring tomorrow; no fix was attempted tonight.
+1. **BCR for the root repository** (2026-10-20 item 3): still open. `Invoke-ProposalAction.ps1 bcr -ReviewObligationId` passes the obligation repository to `Invoke-MacriumBcrReview.ps1`, which joins it below the workspace root and throws for `Git_Repositories` (no `Git_Repositories\Git_Repositories\.git`); `proposals.db` holds 4 root obligations. Suggestion: treat the repository name `Git_Repositories` as the workspace root in that one join (BCR compares the whole workspace anyway; the name only selects the base commit). Ride with the next item that touches BCR.
+2. **Date-only doc headers** (2026-10-13): 31 governed `*.md` files in the five LCM repositories carry `Date: YYYY-MM-DD` without time (RULE-DOC-010 wants seconds), e.g. `LCM_AI/README.md`, `LCM_AI/docs/LCM_Subsystem_Architecture.md`. Suggestion: a one-time alignment that rides with the next documentation commit (version alignment class, no ticket, RULE-REV-007 (4)).
+3. **`LCM_AI/docs/LCM_Subsystem_Architecture.md`** (2026-10-13): marked NOT ACCEPTED then; the file now declares `Status: Authoritative Architecture` (10.8.1). Operator decision needed: accepted now, or what is still wrong (RULE-DOC-008).
+4. **Operator checks** (2026-10-13), not decidable from disk: RULE-EFF-007 search dispatch review; does Copilot follow the `.agents` rules (root `AGENTS.md` exists, no `copilot-instructions.md`); ShowTools / ShowCM under Copilot and Antigravity (live test).
+5. **Pre-review goal check** (2026-10-13): covered by rule (Gate 0 exit criteria RULE-GOAL-002, Gate 2A RULE-DEC-003, live testability advice); no mechanical check of exit criteria before BCR exists. Open as an idea.
+6. **`LCM_Inventory/data` content** (2026-10-13): BCR filtering is settled (RULE-LCM-004: `data/` exempt, peek only). Sizes 2026-12-15: artifacts 36.1 MB (32 files, incl. `CM_CONTROL_HUB.html` 4.8 MB), archives 19.0 MB (161), proposals 4.6 MB, dependencies 4.5 MB, tools 2.9 MB, logs 1.4 MB (664), reviews 0.2 MB (316), tokens 128 files. Open: what in `archives/` and `artifacts/` can go.
+7. **Vocabulary "commit" versus "accept"** (2026-12-15): "commit" = only the Git action (checkpoint of the disk state, no acceptance implied); "accept" = the operator accepts the review, which fulfils the precondition for the review-acceptance commit (`COMPLETE`). "publish" = push, where the LCM rules are checked completely; those checks are not required for a commit (operator 2026-12-15). Accept also requires the rule checks and correct documentation; the documentation is updated before the review starts (BCR), since a review of incorrect documentation makes no sense; publish checks again in full. Applied by memory for now; rule wording later (RULE-REV-001, RULE-LCM-016, macro-definitions `COMPLETE` / `PUBLISH`, RULE-DEC-005).
 
-* 2026-10-13: Beyond Compare review staging still uses a scratch directory as the right-hand comparison side. Avoid this where possible; review the live target directly or make the staging side clearly distinguishable from the live working tree.
-* 2026-10-13: Format generated `.lcm_review.json` files with line breaks so their filter lists are easy to read during review.
-* 2026-10-13: `docs/Architecture/LCM_Subsystem_Architecture.md` (10.0.0) is **NOT ACCEPTED** and needs significant further work. Do not treat it as authoritative. The old text is in git (`git show 5fc0ab5^:docs/Architecture/LCM_LCD_Subsystem_Architecture.md`). Ask the operator what is wrong before editing (RULE-DOC-008).
-* 2026-10-13: the Giant Review is finished and accepted except where indicated; the publish gate is forced to proceed (operator order). All pending corrections are future work.
-* 2026-10-13 CRPs to complete BEFORE the push (operator order):
-  1. DONE: `HaSSD06_Inventory` wrote the identical viewer twice (`SHOW_HA_INVENTORY.html` and `Entities_Inventory_HaSSD06.html`); the duplicate write is removed from `Show-HaInventoryApp.ps1` and the duplicate file deleted.
-  2. DONE for `ACTIVE_CONTEXT.md`: "Last Updated" now carries a full timestamp with time. OPEN: check the other "Last Updated" / "Date:" fields in the workspace and docs headers for date-only values.
-* 2026-10-13 operator checks to do (also before the push):
-  * Check more in `LCM_AI/.agents/rules/MethodEfficiencyPolicy.md`, section `RULE-EFF-007` (search dispatch).
-  * Check whether Copilot really follows the `.agents` rules (it must; otherwise a solution is needed, for example `.github/copilot-instructions.md` pointing to them).
-  * Check that Copilot and Antigravity both work with `ShowTools` and `ShowCM`.
-  * Open question: how do we check that a proposal's goals are met before it goes to review? (A pre-review goal check, for example acceptance criteria per CRP that are verified and reported before the Beyond Compare review.)
-  * `LCM_Inventory/data/logs/lcm-internal` holds an enormous number of log items and should be cleared more often. Proposal: a 1-day recycle (keep one day, archive or delete the rest). Decide where it runs (Good Night, a scheduled task, or the logger itself) and what counts as worth keeping.
-  * What are the Silent-Audit-Diagnostics doing? Find out and report.
-  * 1-day cycle for the `reviews/` `.json` files?
-  * The huge size of `CM_CONTROL_HUB.html` is a worry: should its data move into a DB? In general: are CSS capabilities used sufficiently? More testing of HTML code is needed: all functions, actions and buttons must pass before acceptance.
-  * Analyze `LCM_Inventory/data` (what is in it, what is still needed, what belongs elsewhere or can go). In particular: is there anything in it to review, or must it be filtered in the Beyond Compare review (BCR), as the LCM Root links must be?
+### Closed 2026-12-15 (evidence)
+
+- 2026-10-20 item 1 (data/ paths not committable through RR): `apps.json` retired (CRP-398) and its deletion committed (`LCM_Inventory` a162a1e); `adminmode.json` is git-ignored; administrative data rides with every commit (BUG-395); `-StagedOnly` retired (CRP-406). What remains (the hook still needs `--no-verify` for checkpoint commits) is CRP-406 revision 1.
+- 2026-10-20 item 2 (conflicting commit routes): operator 2026-12-15, a commit is a checkpoint, not a review statement; rule corrections in CRP-406 revision 1.
+- 2026-10-20 item 4 (obligation ledger shape): obligations are the `proposals.db` tables `review_obligations` / `review_obligation_reasons`.
+- 2026-10-20 item 5 (lifecycle versus commit): same principle as item 2; CRP-298 is pushed.
+- 2026-10-20 item 7 (GoodNight snapshot sync): `Update-Gemini.ps1` falls back to `LCM_Tools/tools/Sync-LCMResearchSnapshot.ps1`; the mirror `D:\GDrive\LCM` was written at the last GoodNight (2026-12-14 19:37). Suggestion: resolve the script through `tools.db` (catalog entry exists) instead of two hard-coded places, and delete the deprecated stub `LCM_Inventory/tools/Export-LcmKnowledgeBase.ps1`.
+- 2026-10-13 scratch staging side in BCR: replaced by the mounted Macrium image against the live tree (RULE-REV-008 / RULE-REV-014).
+- 2026-10-13 `.lcm_review.json` line breaks: generated files are multi-line.
+- 2026-10-13 `ACTIVE_CONTEXT.md` Last Updated with time: done.
+- 2026-10-13 `data/logs/lcm-internal` growth: holds 1 file.
+- 2026-10-13 one-day cycle for `reviews/*.json`: not needed, 316 files, 0.2 MB.
+- 2026-10-13 `CM_CONTROL_HUB.html` size / data into a DB: carried by CRP-382 (live data for standard displays from SQLite views, in_progress).
+- 2026-10-13 Silent-Audit-Diagnostics: no file, tool or content by that name exists in the workspace (search 2026-12-15).
+- 2026-10-13 HaSSD06 duplicate viewer: done (marked DONE then).
 
 ---
-
 <!-- SESSION_SNAPSHOT:BEGIN (generated by Save-AllSessionMemory.ps1; do not edit) -->
 ## Session Snapshot
 
-Saved: 2026-12-14 19:37:25
+Saved: 2026-12-15 13:48:14
 
 | Repository | Branch | HEAD | State |
 |---|---|---|---|
-| Git_Repositories | main | 97350dc | committed, unpublished: 3 |
+| Git_Repositories | main | 97350dc | uncommitted: 2 |
 | AuthorizeMasterUser | main | a781cd4 | committed, unpublished: 1 |
 | BackgroundModifier | main | e74b29f | committed, unpublished: 41 |
 | BGMSAMVInv | main | 53304f5 | committed, unpublished: 2 |
@@ -171,13 +169,13 @@ Saved: 2026-12-14 19:37:25
 | HaSSD06 | main | ffb73b1 | committed, unpublished: 1 |
 | HaSSD06_Inventory | main | 2a56ba0 | committed, unpublished: 1 |
 | InstallFonts | main | 4dfb176 | committed, no upstream |
-| LCM_AI | main | f3103d0 | committed, unpublished: 3 |
-| LCM_Inventory | main | a162a1e | committed, unpublished: 8 |
+| LCM_AI | main | 63ff34e | uncommitted: 15 |
+| LCM_Inventory | main | a162a1e | uncommitted: 16 |
 | LCM_Shared | main | 429c4e7 | committed, unpublished: 2 |
 | LCM_Supervision | main | 922049b | uncommitted: 2 |
 | LCM_Tools | main | 5a0fd14 | committed, unpublished: 2 |
 | MacriumTemplateUpdater | main | 1297562 | committed, no upstream |
-| MSG file conversion | main | da554c3 | uncommitted: 1 |
+| MSG_file_conversion | main | da554c3 | uncommitted: 1 |
 | NextBootTray | main | a50d19e | committed, no upstream |
 | OneDriveMaintenance | main | 58f4bc3 | committed, unpublished: 1 |
 | OutlookVBAConversion | main | 8e9f007 | committed, no upstream |

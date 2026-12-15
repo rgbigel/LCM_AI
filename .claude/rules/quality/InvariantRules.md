@@ -3,11 +3,11 @@
 Module: .claude/rules/quality/InvariantRules.md  
 Purpose: Claude adapter projection of INVARIANT-RULES (interaction, verification, encoding, formatting, timestamps, versioning).  
 Path: LCM_AI/.claude/rules/quality/InvariantRules.md  
-Source: .agents/rules/InvariantRules.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-365 + CRP-405 + CRP-371 (uncommitted)  
+Source: .agents/rules/InvariantRules.md v10.8.4 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-365 + CRP-405 + CRP-371 + CRP-406r1 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.7  
+Version: 10.8.8  
 Status: Draft  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-15 12:22:52
 
 ---
 
@@ -37,5 +37,5 @@ Date: 2026-12-14 18:17:27
 - **english-default-language** English for code, comments, docs, commit messages; governed authoritatively by LanguagePolicy (`RULE-LANG-001..005`).
 - **tool-and-log-timestamp-precision** Tool and log timestamps at least to seconds; minute format only for the chat header.
 - **universal-header-modification-timestamp-invariant** Creating or modifying any governed file updates its header date field to the current timestamp: `YYYY-MM-DD HH:mm:ss` for specifications/policies, `YYYY-MM-DD` for code/script headers. [Claude] Get the time from a tool call.
-- **single-commit-version-increment-invariant** One increment per component per commit cycle (bound to commit, not push). Major `+1.0.0` resets minor and patch for all components (10.2.5 -> 11.0.0); release `+0.1.0` resets the patch digit (every LCM core component becomes `M.m+1.0`); patch `+0.0.1` on commit only for changed components, never a change of the method version `M.m` (CRP-405); clean state required at release, not at GoodNight pushes. (Conflict with RULE-DOC-005: FINDINGS F-18.)
+- **single-commit-version-increment-invariant** One increment per component per commit cycle (bound to the review-acceptance commit `COMPLETE`, not to push and not to checkpoint commits, RULE-REV-001 (7)). Major `+1.0.0` resets minor and patch for all components (10.2.5 -> 11.0.0); release `+0.1.0` resets the patch digit (every LCM core component becomes `M.m+1.0`); patch `+0.0.1` on the review-acceptance commit only for changed components, never a change of the method version `M.m` (CRP-405); clean state required at release, not at GoodNight pushes. (Conflict with RULE-DOC-005: FINDINGS F-18.)
 - Legacy macros `@THR`, `@TRH`, `@IRA` superseded; `@tsr` retired; `@ml` shows ordered visible messages.

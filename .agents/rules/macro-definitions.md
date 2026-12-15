@@ -9,9 +9,9 @@ Module: macro-definitions
 Purpose: Defines operator and agent command macros, bare-word syntax standards, execution routing, and parameter mappings across the workspace.  
 Path: .agents/rules/macro-definitions.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.3  
+Version: 10.8.4  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-12 19:07:36  
+Date: 2026-12-15 15:00:24  
 
 ---
 
@@ -212,7 +212,9 @@ MACRO: PUBLISH
 - rules:
   - 'publish <repo>' or 'PUBLISH <repo>' -> executes 'pwsh -File LCM_Inventory/tools/Invoke-LCM_Push.ps1 -Repositories <repo>'
   - `push` and `PUSH` remain backward-compatible aliases.
-  - requires every target proposal to be completed and LCM_Inventory to be ahead before any remote dispatch
+  - pushes every repository with commits ahead of its remote (repositories held until LCM convergence stay local); a completed proposal becomes pushed only when all its repositories are on the remote; a narrower list widens to them (CRP-406)
+  - a repository without a remote gets a private GitHub remote (an existing GitHub repository of that name is linked); a remote without upstream gets it with the push (CRP-406)
+  - 'publish <repo> -OverwriteRemote' replaces the remote history of the named repositories outside the LCM core with the local one (forced push with lease; operator decision per case, CRP-406)
 
 <!-- MANAGED-SHOW-MACROS-START -->
 ## Managed Catalog Show* Command Macros (Auto-Synchronized by CRP-280)

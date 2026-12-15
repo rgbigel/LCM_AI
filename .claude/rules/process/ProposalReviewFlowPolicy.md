@@ -3,11 +3,11 @@
 Module: .claude/rules/process/ProposalReviewFlowPolicy.md  
 Purpose: Claude adapter projection of ProposalReviewFlowPolicy (proposal-first intake, lifecycle, gates, switches, bundles, commands, scope fences, session protocol).  
 Path: LCM_AI/.claude/rules/process/ProposalReviewFlowPolicy.md  
-Source: .agents/rules/ProposalReviewFlowPolicy.md v10.8.8 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-350 + CRP-346 + CRP-359 + BUG-365 + BUG-407 + CRP-371 + CRP-406r1 (uncommitted)  
+Source: .agents/rules/ProposalReviewFlowPolicy.md v10.8.9 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-350 + CRP-346 + CRP-359 + BUG-365 + BUG-407 + CRP-371 + CRP-406r4 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.9  
+Version: 10.8.10  
 Status: Draft  
-Date: 2026-12-15 12:22:52
+Date: 2026-12-15 15:06:11
 
 ---
 
@@ -42,7 +42,7 @@ Date: 2026-12-15 12:22:52
 - **RULE-LCM-010** A self-discovered bug in a permanent tool/script/module/UI MUST be registered as a BUG in `proposals.db` (governed tools) with bundle and fixed in DOIT (Gate 2 still binding); no silent hotfixes. Exception: version alignment corrections are never registered (RULE-REV-007 item 4).
 - **RULE-LCM-011** BUG bundle `docs/Proposals/<nnn>_BUG-<Slug>/` (shared counter); frontmatter Bug-ID, Scope, Version, Affected-Repos, Severity, Status, Root-Cause.
 - **RULE-LCM-012** Every non-bug feature/tool/workflow/policy proposal needs a standalone `Specification.md` in `LCM_Inventory/docs/Proposals/` linked by `bundle_id`. Missing spec or YAML fence MUST NOT fail transitions: `ProposalSpecificationState.psm1` scaffolds and injects/extends the YAML block (`CRP-ID`, `Title`, `Scope`, `Status`, `Plan-State`, `Progress-State`, `Priority`, `App-ID`); unresolvable conflicts halt for operator triage.
-- **RULE-LCM-013** Every PUSH runs `Update-Gemini.ps1` first (rules export, 21 files, `D:\GDrive\LCM` mirror), commits export changes, then pushes; direct `git push` bypassing `Invoke-LCM_Push.ps1` is prohibited. [Claude] Claude pushes only via `PUBLISH` / `Invoke-LCM_Push.ps1`, never raw `git push` (hook candidate).
+- **RULE-LCM-013** Every PUBLISH runs `Update-Gemini.ps1` first (rules export, 21 files, `D:\GDrive\LCM` mirror), commits export changes, then pushes; direct `git push` bypassing `Invoke-LCM_Push.ps1` is prohibited. (4) Publish is not push (push = only the Git action): every PUBLISH runs `Test-GeneralReadiness.ps1` for every repository it publishes, before its remote is created or pushed; a failing repository is not published (LCM core failure blocks the cohort); own files only; no bypass (CRP-406). [Claude] Claude pushes only via `PUBLISH` / `Invoke-LCM_Push.ps1`, never raw `git push` (hook candidate).
 - **RULE-LCM-014** CRPs are born `suggested`; at Gate 1 scaffold bundle, register, present plan, then UNCONDITIONALLY HALT: no source/script/config/test change unless `IMMEDIATELY`/`FORCE`. `Proceed` -> `in_progress` (interactive checkpoints); `do` -> `in_progress` + DOIT. Gate 2 (BC5) is mandatory except RULE-REV-001. `Specification.md` is the only document requiring formal acceptance; ledger records accepting operator, timestamp, path, scope. [Claude] Gate 1 halt = remain in plan mode / end turn.
 - **RULE-LCM-015** Intake: `CRP:` -> `suggested`, halt at Gate 1; `BUG:` -> DOIT to Gate 2. Priority 0..10 orders batches, never bypasses Gate 2.
 - **RULE-LCM-016** `Proceed` = exactly one state step (Gate 1 `suggested` -> `in_progress`; review decision `in_review` -> `completed` with disposition, SemVer increment, local commit); `do` = DOIT to Gate 2; `COMPLETE <CRP|BUG|repo|cohort>` / `COMPLETE ALL` = review completion + local commit, list changed files and scope amendments first, never push; commits every changed governed repository (others as obligations, origin last); on a `completed` item commits only the remaining repositories without a lifecycle change (CRP-346); `PUSH` = completed cohort with `LCM_Inventory`, any missing/remote-less/not-ahead member blocks all, resets modes to ON.

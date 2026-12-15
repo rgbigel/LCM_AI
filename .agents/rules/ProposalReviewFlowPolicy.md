@@ -9,9 +9,9 @@ Module: ProposalReviewFlowPolicy
 Purpose: Enforces ticket-first proposals, batch commands, Beyond Compare 5 review gates, granularity controls, and LCM_Inventory dual-commit synchronization.  
 Path: .agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.8  
+Version: 10.8.9  
 Status: Authoritative Policy  
-Date: 2026-12-15 12:22:07
+Date: 2026-12-15 15:06:11
 
 ---
 
@@ -326,6 +326,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 1. **Mandatory Automated Pre-Push Execution**: Every `PUSH` operation executed via `Invoke-LCM_Push.ps1`, whether multi-repository or targeting a single repository (`-Repositories <repo>`), `MUST` automatically execute the `Update-Gemini.ps1` pipeline prior to pushing commits to remote Git repositories. Direct manual `git push` invocations that bypass `Invoke-LCM_Push.ps1` are prohibited.
 2. **Context & Rules Mirroring Parity**: This guarantees that all canonical LCM rules (21 files, [`LCM_AI/docs/LCM_Rules_Gemini_Export.md`](../../docs/LCM_Rules_Gemini_Export.md)), plain-text `.txt` mirrors, tool catalogs, and full workspace knowledge base exports (`D:\GDrive\LCM`) are 100% synchronized with the pushed Git baseline at the moment of remote dispatch.
 3. **Automated Export Commit**: If the `Update-Gemini` pipeline updates the consolidated rules export in `LCM_AI`, those changes `MUST` be staged and committed immediately before dispatching the push to `origin/main`.
+4. **Publish Is Not Push - Readiness of Every Published Repository** (CRP-406, operator 2026-12-15): `PUBLISH` is the governed release step; a push is only the Git action inside it. Every `PUBLISH` `MUST` run the general readiness check (`Test-GeneralReadiness.ps1`) for every repository it publishes, before that repository's remote is created or pushed; a repository that fails is not published (reported with its failing gates; LCM core failures block the cohort, so no item moves to `pushed`). The check covers the repository's own files only (nested repositories excluded). `Invoke-LCM_Push.ps1` enforces it; there is no bypass switch.
 
 ### RULE-LCM-014: Dual-Gate Architecture & CRP Planning Gate Invariant
 1. **CRP Birth in SUGGESTED State**: For any non-bug Change Request Proposal (`CRP`), the proposal `MUST` birth in the **`SUGGESTED`** state under the Normal Review Cycle.

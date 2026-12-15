@@ -3,11 +3,11 @@
 Module: .claude/rules/process/macro-definitions.md  
 Purpose: Claude adapter projection of macro-definitions (operator command words and their governed targets).  
 Path: LCM_AI/.claude/rules/process/macro-definitions.md  
-Source: .agents/rules/macro-definitions.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-350 + CRP-346 + CRP-397 (uncommitted)  
+Source: .agents/rules/macro-definitions.md v10.8.4 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-350 + CRP-346 + CRP-397 + CRP-406r4 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.6  
+Version: 10.8.7  
 Status: Draft  
-Date: 2026-12-12 19:07:36
+Date: 2026-12-15 15:00:24
 
 ---
 
@@ -37,7 +37,7 @@ Date: 2026-12-12 19:07:36
 | `continue` (`CONTINUE`, `reopen`, `ReOpen`, `resume`) | restore held CRP/BUG/cohort to active flow | restores `resume_state`, clears `held`; `cohort reopen` only when no cohort is open |
 | `COMPLETE` (`complete`, `completed`) | review completion + local commit | exact scope or `all`; shows unreviewed live paths; closes BC window; never pushes |
 | `FixDocumentation` | `LCM_Inventory/tools/Fix-Documentation.ps1 <scope> [-Apply]` | dry run default; explicit payloads only; BCompare review before commit |
-| `PUBLISH` (`publish`, `push`, `PUSH`) | `LCM_Inventory/tools/Invoke-LCM_Push.ps1 -Repositories <repo>` | completed targets only, `LCM_Inventory` ahead |
+| `PUBLISH` (`publish`, `push`, `PUSH`) | `LCM_Inventory/tools/Invoke-LCM_Push.ps1 [-Repositories <repo>] [-OverwriteRemote]` | every repository ahead (held ones stay local); item pushed only when all its repositories are on the remote, narrower list widens; missing remote created private; `-OverwriteRemote` only for named repositories outside the LCM core (CRP-406) |
 | Managed `Show*` macros (CRP-280, synced from `config/tool_catalog.json`) | e.g. `ShowCM` -> `Show-LcmControl.ps1`, `ShowDaemon`, `ShowLastLog`, `ShowActions`, `ShowRules`, `ShowRepos`, `ShowToolIntents`, `ShowSupervision`, `ShowPathPS`, ... | IDE-hosted display when supported; external browser only on explicit operator action |
 | `ar` (`AR`, `AnalyzeReasoning`) | reasoning/trace analysis | needs a host transcript provider [Claude: none; FINDINGS F-31] |
 | `tsr` | permanently retired workspace-wide | superseded by INV timestamp rules and RULE-DOC-010 |

@@ -6,7 +6,7 @@ Path: .agents/ACTIVE_SESSION.md
 Authors: Rolf, Antigravity, Claude  
 Version: 10.8.5  
 Status: Authoritative Invariant State  
-Date: 2026-12-15 13:39:09  
+Date: 2026-12-15 14:07:31  
 
 ---
 
@@ -45,12 +45,12 @@ Date: 2026-12-15 13:39:09
 - **Status**: Active
 - **Session ID**: chat of 2026-12-15 (GoodMorning 11:42:07); previous: chat of 2026-12-14 (closed 2026-12-14 19:35:29)
 - **Last Activity**: 2026-12-15 12:26:26
-- **Current Task**: CRP-406 revision 1 (checkpoint commits: rules REV-001 item 7 / REV-003 / REV-004 / REV-007 / version invariant / DOC-011 (5) / PS-008 / LCM-030; hook pass via LCM_COMMIT_KIND=checkpoint; GoodNight checkpoints every repository; -Preview never mutates) at Gate 2 (verified, BCR launched 2026-12-15). Earlier this session: October remarks checked and closed (ACTIVE_CONTEXT), stale -StagedOnly advice removed (CRP-406).
-- **Next Step**: Operator Gate 2 review of CRP-406 revision 1 (BCR), then COMPLETE. Open: Q2 PUBLISH now / CRP-408 / D-44 order; Q4 LCM_Subsystem_Architecture.md accepted or not.
+- **Current Task**: CRP-406 revision 1 accepted, completed and pushed 2026-12-15; MSG file conversion renamed to MSG_file_conversion (operator); vocabulary commit / accept / publish recorded (ACTIVE_CONTEXT open remark 7).
+- **Next Step**: Q7 push tool accepts a repository list narrower than the items it marks pushed (fix in an existing item or note); Q2 CRP-408 or D-44 order; Q4 LCM_Subsystem_Architecture.md accepted or not.
 - **Open Operator Decisions**: Q1 and Q2 above. Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
-  - (2026-12-14) Not pushed: CRP-398, BUG-407, CRP-371, BUG-409 are completed locally (LCM repositories, root and 17 repositories outside the LCM core).
+  - (2026-12-15) CRP-406, CRP-371, CRP-398, BUG-407, BUG-409 pushed (root, LCM_AI, LCM_Inventory, LCM_Shared, LCM_Supervision, LCM_Tools, HaSSD06, HaSSD06_Inventory, OneDriveMaintenance, RollingCalendar); six repositories stay local until LCM convergence.
   - (2026-12-14) Uncommitted leftovers: `MSG_file_conversion/.gitignore` (folder renamed from `MSG file conversion` 2026-12-15, operator; next GoodNight checkpoints it) (`apps.json` deletion committed by GoodNight a162a1e, checked 2026-12-15); administration data in LCM_Inventory and LCM_Supervision (rides with the next commit).
   - (2026-12-14) Documented exceptions of the git-root check: LCM_AI/.claude/settings.json (hook commands) and LCM_AI/.agents/mcp_config.json (Antigravity); root .mcp.json now uses ${Git_Root} - verify the Home Assistant MCP server at the next Claude start.
   - (2026-12-14) DO daemon: commands that are not a PATH .exe (e.g. .cmd trampolines) still run through cmd.exe /c (operator: trampolines stay for now).

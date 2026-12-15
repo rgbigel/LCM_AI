@@ -1,6 +1,6 @@
 # Workspace Active Context & LCM Operational Manifest
 
-**Last Updated:** 2026-12-15 13:52:46
+**Last Updated:** 2026-12-15 14:19:07
 **Workspace Root:** `Git_Repositories`  
 **Governance Framework:** Lifecycle Model (LCM V10.8, `.agents/version.json`)  
 **Parent Workspace:** `D:\VSCode-Workspaces\Solution.code-workspace`
@@ -131,7 +131,7 @@ Checked 2026-12-15 by Claude against code and data (operator: "check (not only a
 
 1. **BCR for the root repository** (2026-10-20 item 3): still open. `Invoke-ProposalAction.ps1 bcr -ReviewObligationId` passes the obligation repository to `Invoke-MacriumBcrReview.ps1`, which joins it below the workspace root and throws for `Git_Repositories` (no `Git_Repositories\Git_Repositories\.git`); `proposals.db` holds 4 root obligations. Suggestion: treat the repository name `Git_Repositories` as the workspace root in that one join (BCR compares the whole workspace anyway; the name only selects the base commit). Ride with the next item that touches BCR.
 2. **Date-only doc headers** (2026-10-13): 31 governed `*.md` files in the five LCM repositories carry `Date: YYYY-MM-DD` without time (RULE-DOC-010 wants seconds), e.g. `LCM_AI/README.md`, `LCM_AI/docs/LCM_Subsystem_Architecture.md`. Suggestion: a one-time alignment that rides with the next documentation commit (version alignment class, no ticket, RULE-REV-007 (4)).
-3. **`LCM_AI/docs/LCM_Subsystem_Architecture.md`** (2026-10-13): marked NOT ACCEPTED then; the file now declares `Status: Authoritative Architecture` (10.8.1). Operator decision needed: accepted now, or what is still wrong (RULE-DOC-008).
+3. **`LCM_AI/docs/LCM_Subsystem_Architecture.md`** (2026-10-13): operator 2026-12-15: still unfinished (planned architecture, `Status: Draft`), contradictions with the implementation removed (tool catalog, GoodNight checkpoint commits, whitelist closed as original design, section 7 = CRP-405 version model, proposals.db, section 9 obsolete plans). Open: the remaining planned parts until the operator accepts the document.
 4. **Operator checks** (2026-10-13), not decidable from disk: RULE-EFF-007 search dispatch review; does Copilot follow the `.agents` rules (root `AGENTS.md` exists, no `copilot-instructions.md`); ShowTools / ShowCM under Copilot and Antigravity (live test).
 5. **Pre-review goal check** (2026-10-13): covered by rule (Gate 0 exit criteria RULE-GOAL-002, Gate 2A RULE-DEC-003, live testability advice); no mechanical check of exit criteria before BCR exists. Open as an idea.
 6. **`LCM_Inventory/data` content** (2026-10-13): BCR filtering is settled (RULE-LCM-004: `data/` exempt, peek only). Sizes 2026-12-15: artifacts 36.1 MB (32 files, incl. `CM_CONTROL_HUB.html` 4.8 MB), archives 19.0 MB (161), proposals 4.6 MB, dependencies 4.5 MB, tools 2.9 MB, logs 1.4 MB (664), reviews 0.2 MB (316), tokens 128 files. Open: what in `archives/` and `artifacts/` can go.

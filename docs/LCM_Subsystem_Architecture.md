@@ -4,9 +4,9 @@ Module: LCM_AI/docs/LCM_Subsystem_Architecture.md
 Purpose: Subsystem taxonomy, ownership boundaries, log routing and repository tracking for the current LCM workspace.
 Path: LCM_AI/docs/LCM_Subsystem_Architecture.md
 Authors: Rolf, LCM_AI Engine
-Version: 10.8.1
-Status: Authoritative Architecture
-Date: 2026-12-14
+Version: 10.8.2
+Status: Draft (planned architecture, not yet accepted; contradictions with the implementation removed 2026-12-15)
+Date: 2026-12-15 14:18:57
 Supersedes: LCM_LCD_Subsystem_Architecture.md (retired two-folder design with `.lcm` / `.lcd`)
 
 ---
@@ -44,7 +44,7 @@ graph TB
 | **Layout** | `tools/`, `modules/`, `config/`, `.githooks/`, `Cmd/`, `data/`, `docs/`, `tests/` |
 | **Write authority** | CM tools and governance-authorized agents |
 
-- `tools/` holds the operational scripts; `config/tool_catalog.json` is the single source for tool discovery (`RULE-EFF-008`).
+- `tools/` holds the operational scripts; tool discovery uses the catalog `data/tools/tools.db` (`config/tool_catalog.json` is the transition fallback; `RULE-EFF-008`).
 - `config/` holds platform configuration, including `lcm-path-map.json`, `guardrails.json` and `structure.lock.json`.
 - `data/` is the single authoritative data and log sink (see section 3).
 
@@ -151,7 +151,7 @@ Status: `tools/` is currently a plain folder of `LCM_Inventory` (no `.gitmodules
 
 ### 4.4 Enforcement
 
-Per `RULE-EFF-008`: agents use `tool_catalog.json` for tool discovery. Broad file-system scans across `.ps1`/`.psm1` files in `LCM_Inventory/tools/` to locate or modify tool signatures are prohibited.
+Per `RULE-EFF-008`: agents use the tool catalog (`data/tools/tools.db`) for tool discovery. Broad file-system scans across `.ps1`/`.psm1` files in `LCM_Inventory/tools/` to locate or modify tool signatures are prohibited.
 
 ### 4.5 Planned: Handy_Tools
 
@@ -168,7 +168,7 @@ The `LCM_Inventory/` repository was designed to track a curated subset of its tr
 - **Essential governance artifacts** (config, documentation, module source) are always tracked.
 - **Transient runtime state** (logs, scratch files, archive snapshots) is never committed.
 
-Status: the live `.gitignore` is currently a blacklist of runtime state (`scratch/`, `archive/`, `data/logs/lcm/`, `data/artifacts/`, ...). Rules are tracked in `LCM_AI` only (`.agents/rules/` is ignored in `LCM_Inventory`). Whether to return to the whitelist is an operator decision. The guardrail scan reports ignored files inside the blast radius (`tools`, `modules`, `config`, `.githooks`, `.github`) in either case.
+Status: the live `.gitignore` is currently a blacklist of runtime state (`scratch/`, `archive/`, `data/logs/lcm/`, `data/artifacts/`, ...). Rules are tracked in `LCM_AI` only (`.agents/rules/` is ignored in `LCM_Inventory`). The blacklist is the current design; the whitelist below is kept as the original design only (operator 2026-12-15). The guardrail scan reports ignored files inside the blast radius (`tools`, `modules`, `config`, `.githooks`, `.github`) in either case.
 
 ### 5.2 Canonical Whitelist Template (original design)
 
@@ -209,7 +209,7 @@ Status: the live `.gitignore` is currently a blacklist of runtime state (`scratc
 | `scratch/`, `*.tmp`, `*.bak` | Always excluded | transient, non-governance artifacts |
 | `LCM_AI/.agents/rules/*.md` | Always tracked | canonical governance artifacts |
 | `modules/**/*.ps1`, `*.psm1` | Always tracked | versioned platform module source |
-| `config/tool_catalog.json` | Always tracked | authoritative tool registry |
+| `config/tool_catalog.json` | Always tracked | tool catalog transition fallback (authority: `data/tools/tools.db`) |
 | `archive/` snapshots | Always excluded | historical snapshots managed separately |
 | `config/*.json` | Always tracked | platform configuration |
 
@@ -223,103 +223,43 @@ Status: the live `.gitignore` is currently a blacklist of runtime state (`scratc
 | 2 | Single log sink: `LCM_Inventory/data/logs/` | `RULE-EFF-001` |
 | 3 | Rules have one physical owner (`LCM_AI`) and are distributed by link | `RULE-AUTHORITY` |
 | 4 | Tool isolation boundary (section 4): changes need a CM proposal and the review gate | `RULE-REV-001` |
-| 5 | Tool discovery through `tool_catalog.json` | `RULE-EFF-008` |
+| 5 | Tool discovery through the tool catalog (`data/tools/tools.db`) | `RULE-EFF-008` |
 | 6 | No speculative paths: anchor to `$PSScriptRoot` or a resolved root, no Join-Path chains | `RULE-ENV-003` |
 | 7 | Search dispatch: `es.exe` first, then `rg.exe` (`Search-Everything.ps1`) | `RULE-EFF-007` |
-| 8 | Review gate before commit (`ACCEPTED`), with the documented bypasses; Good Night is unattended and commits without it | `RULE-REV-001` |
+| 8 | Review gate before the review-acceptance commit (`COMPLETE`), with the documented bypasses; GoodNight makes checkpoint commits (disk state only, no review statement) | `RULE-REV-001` |
 | 9 | Governance changes by AI require consent (guardrails, mode `ask`) | `guardrails.json` |
 | 10 | No specification document is replaced or shortened without operator approval | `RULE-DOC-008` |
 
 ---
 
-## 7. Version Synchronization Invariant
+## 7. Version Model
 
-### 7.1 Clean-State Version Parity
+The LCM method version is `M.m` (authority `LCM_AI/.agents/version.json`, currently `10.8`). Every versioned component of the LCM core (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Tools`) declares `M.m.p` with its own patch digit (`RULE-REV-007`, CRP-405):
 
-In a clean, released state every LCM component (`LCM_Inventory`, `LCM_AI`, `LCM_Shared`, `LCM_Supervision`) carries the same version. Versions are never hand-edited; they are propagated by the governed tooling (`Sync-LcmModuleVersions.ps1`, `Advance-Governance.ps1`) as part of a CM release cycle.
+- Patch `+0.0.1` only for a physically changed component, on the review-acceptance commit (`COMPLETE`); checkpoint commits never increment.
+- Release `+0.1.0` moves every component to `M.m+1.0` (patch reset); major `+1.0.0` to `M+1.0.0` (`RULE-DOC-005`).
+- Enforced by `Assert-LcmPackageVersion`; repositories outside the LCM core carry their own version (`RULE-DOC-013`).
 
-```mermaid
-graph LR
-    subgraph Clean["Clean State (e.g. v10.0.0)"]
-        direction LR
-        A["LCM_Inventory v10.0.0"]
-        C["LCM_Shared v10.0.0"]
-        D["LCM_Supervision v10.0.0"]
-        E["LCM_AI v10.0.0"]
-    end
-```
-
-**Invariant**: a workspace is clean only if all tracked version fields are equal. A mismatch is a governance drift condition and must be resolved before formal review gates or baseline captures.
-
-### 7.2 Development-State Version Lead
-
-While the LCM is being modified or a release is prepared, `LCM_AI` temporarily carries a higher version than all other components. This is the signal that a release cycle is in progress.
-
-```mermaid
-graph LR
-    subgraph InProgress["Development State (release in progress)"]
-        direction TB
-        WAI["LCM_AI v10.1.0 <- VERSION LEAD"]
-        LCM["LCM_Inventory v10.0.0"]
-        SH["LCM_Shared v10.0.0"]
-        WS["LCM_Supervision v10.0.0"]
-    end
-    WAI -->|"Drives release to all components"| LCM & SH & WS
-```
-
-**Rationale**: `LCM_AI` is the Baseline Authority; it holds the design in progress, quality gates and pending rule updates. No other component self-increments; only `LCM_AI` initiates a version advance.
-
-### 7.3 Version Lifecycle State Machine
-
-```
-[Clean v10.0.0]  <- all components at parity
-      |
-      |  Operator opens a new release cycle -> bumps LCM_AI to v10.1.0
-      v
-[Development: LCM_AI=v10.1.0, all others=v10.0.0]
-      |
-      |  Modifications authored, proposals registered, reviews completed
-      v
-[CM Release: tooling propagates v10.1.0 to all remaining components]
-      |
-      |  Sync-LcmModuleVersions.ps1 confirms parity across all Version: fields
-      v
-[Clean v10.1.0]  <- parity restored; workspace is releasable
-```
-
-### 7.4 Version Field Locations
-
-| Component | Canonical Version Field |
-|:---|:---|
-| `LCM_Inventory/` | `LCM_Inventory/docs/Architecture.md` header `Version:` |
-| `LCM_Inventory/tools/` | `config/tool_catalog.json` root `"version"` key |
-| `LCM_Supervision/` | `LCM_Supervision/docs/Architecture.md` header `Version:` |
-| `LCM_AI/` | `LCM_AI/docs/Architecture.md` header `Version:` (version lead during development) |
-
-Status: the 10.0.0 reset is pending; the numbers above are the target state, and the tooling still has to be adapted from its 7.x baseline.
+The former parity / version-lead model (all components equal, `LCM_AI` leading during a release, a reset to 10.0.0) is superseded; its text remains in the history of this file (`LCM_AI` 0ecb194).
 
 ---
-
 ## 8. Cross-Reference Index
 
 | Document | Path | Relationship |
 |:---|:---|:---|
 | LCM Rules Cross-Reference | `LCM_AI/docs/LCM-Rules-Cross-Reference.md` | normative rule definitions |
 | LCM Tooling Hub Architecture | `LCM_Inventory/docs/Architecture.md` | tool hub subsystem detail |
-| LCM_AI Architecture | `LCM_AI/docs/Architecture.md` | system topology and version lead |
+| LCM_AI Architecture | `LCM_AI/docs/Architecture.md` | system topology |
 | MethodEfficiencyPolicy | `.agents/rules/MethodEfficiencyPolicy.md` | `RULE-EFF-007`, `EFF-008`, `ENV-003` |
 | PowerShellStandardsPolicy | `.agents/rules/PowerShellStandardsPolicy.md` | `RULE-PS-009`, `PS-015` |
 | ProposalReviewFlowPolicy | `.agents/rules/ProposalReviewFlowPolicy.md` | `RULE-LCM-001`..`024` |
 | DocumentationStandardsPolicy | `.agents/rules/DocumentationStandardsPolicy.md` | `RULE-DOC-001`..`008` |
 | Active Context | `LCM_AI/.agents/ACTIVE_CONTEXT.md` | current workspace context |
 | Learned Advice | `LCM_AI/.agents/LEARNED_ADVICE.md` | binding AI-to-AI advice |
-| CRM Proposals Ledger | `LCM_Inventory/data/proposals/proposals.json` | proposals |
+| CRM Proposals Ledger | `LCM_Inventory/data/proposals/proposals.db` | proposals |
 
 ---
 
 ## 9. Planned
 
-- Single root variable `LCM_ROOT` (machine/registry value) replacing the Git root, and a `D:\LCM_Root` workspace.
-- Possible SuperJunction scheme (requires an amendment of the link rule).
-- Reset of all component versions to 10.0.0.
 - Handy_Tools consolidation (section 4.5), by operator decision only.

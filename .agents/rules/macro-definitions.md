@@ -9,9 +9,9 @@ Module: macro-definitions
 Purpose: Defines operator and agent command macros, bare-word syntax standards, execution routing, and parameter mappings across the workspace.  
 Path: .agents/rules/macro-definitions.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-15 15:00:24  
+Date: 2026-12-15 17:42:58  
 
 ---
 
@@ -218,7 +218,7 @@ MACRO: PUBLISH
 
 <!-- MANAGED-SHOW-MACROS-START -->
 ## Managed Catalog Show* Command Macros (Auto-Synchronized by CRP-280)
-<!-- The entries below are synchronized from config/tool_catalog.json. Do not edit directly. -->
+<!-- The entries below are synchronized from the tool catalog (tools.db). Do not edit directly. -->
 
 MACRO: ShowHaAuthDialog
 - description: WPF desktop dialog for secure ephemeral credentials with password reveal (RULE-SUB-003).
@@ -233,6 +233,15 @@ MACRO: ShowHaInventoryApp
 - description: Show-HaInventoryApp execution tool.
 - syntax: ShowHaInventoryApp [switches] | @ShowHaInventoryApp [switches]
 - primary target: HaSSD06_Inventory/tools/Show-HaInventoryApp.ps1
+- rules:
+  - IDE-hosted display by default when supported by the host environment
+  - does not automatically launch an external browser when IDE display is unavailable; reports local display URL
+  - external browser launch requires explicit operator action
+
+MACRO: ShowAtoms
+- description: Atoms of the tool store: elevation, owning tool level, intent keys, permitted and scanned callers, CRP-343 conflicts (CRP-363).
+- syntax: ShowAtoms [switches] | @ShowAtoms [switches]
+- primary target: LCM_Inventory/tools/Show-Atoms.py
 - rules:
   - IDE-hosted display by default when supported by the host environment
   - does not automatically launch an external browser when IDE display is unavailable; reports local display URL
@@ -278,6 +287,15 @@ MACRO: ShowHaInventory
 - description: Generates and launches the authoritative Home Assistant HaSSD06 Subsystem Viewer dashboard.
 - syntax: ShowHaInventory [switches] | @ShowHaInventory [switches]
 - primary target: LCM_Inventory/tools/Show-HaInventory.ps1
+- rules:
+  - IDE-hosted display by default when supported by the host environment
+  - does not automatically launch an external browser when IDE display is unavailable; reports local display URL
+  - external browser launch requires explicit operator action
+
+MACRO: ShowHome
+- description: Master home page of all standard displays by subsystem and significance, with call-up and display hierarchy (CRP-410).
+- syntax: ShowHome [switches] | @ShowHome [switches]
+- primary target: LCM_Inventory/tools/Show-Home.py
 - rules:
   - IDE-hosted display by default when supported by the host environment
   - does not automatically launch an external browser when IDE display is unavailable; reports local display URL
@@ -364,6 +382,15 @@ MACRO: ShowRules
   - does not automatically launch an external browser when IDE display is unavailable; reports local display URL
   - external browser launch requires explicit operator action
 
+MACRO: ShowStrategies
+- description: Show-Strategies execution tool.
+- syntax: ShowStrategies [switches] | @ShowStrategies [switches]
+- primary target: LCM_Inventory/tools/Show-Strategies.ps1
+- rules:
+  - IDE-hosted display by default when supported by the host environment
+  - does not automatically launch an external browser when IDE display is unavailable; reports local display URL
+  - external browser launch requires explicit operator action
+
 MACRO: ShowToolIntents
 - description: Show-ToolIntents execution tool.
 - syntax: ShowToolIntents [switches] | @ShowToolIntents [switches]
@@ -405,6 +432,9 @@ MACRO: ar
   - 'ar -TranscriptPath <file> -From <quoted text>' -> analyzes an explicit offline JSON or JSONL export.
   - Legacy numeric offsets require an explicit transcript path and remain a fallback only.
   - generates a structured report in LCM_Inventory/data/logs/ containing Execution Trace, Error Triage & Avoidance Matrix, and Decision Rationale
+
+
+
 
 
 

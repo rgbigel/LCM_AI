@@ -12,9 +12,9 @@ Date: 2026-12-15 15:12:26
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-15 13:48:14
-- **Status**: Active (resumed at 2026-12-15 11:42:07; last GoodNight 2026-12-14 19:37:25)
-- **GoodNight Timestamp**: 2026-12-14 19:37:25
+- **Last Updated**: 2026-12-15 17:57:32
+- **Status**: Quiescent (GoodNight completed at 2026-12-15 17:57:32)
+- **GoodNight Timestamp**: 2026-12-15 17:57:32
 - **Resumption Timestamp**: 2026-12-15 11:42:07
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,12 +42,12 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-15 (GoodMorning 11:42:07); previous: chat of 2026-12-14 (closed 2026-12-14 19:35:29)
-- **Last Activity**: 2026-12-15 12:26:26
-- **Current Task**: CRP-406 revisions 1-4 completed 2026-12-15 (checkpoint commits; publish marks items pushed only when all their repositories are on the remote; missing remotes created private; -OverwriteRemote; RULE-LCM-013 item 4 publish readiness check); CRP-408 pushed; vocabulary commit / accept / push / publish recorded (ACTIVE_CONTEXT open remark 7).
-- **Next Step**: PUBLISH CRP-406 (revision 4); then Q2 D-44 order (CRP-382, CRP-363, CRP-390 + CRP-381, rule set, CRP-372, CRP-373).
-- **Open Operator Decisions**: Q1 and Q2 above. Earlier: CRP-390 Gate 0 contract at its CDR; BC5 `_LCM` profile filter for docs/Proposals/_blobs (optional); BUG-391 / CRP-392 stay held (operator 2026-12-01).
+- **Status**: Closed (2026-12-15 17:57:25)
+- **Session ID**: chat of 2026-12-15 (GoodMorning 11:42:07, closed 2026-12-15 17:57:25); previous: chat of 2026-12-14 (closed 2026-12-14 19:35:29)
+- **Last Activity**: 2026-12-15 17:57:25
+- **Current Task**: CRP-363 (ShowAtoms, ShowToolIntents level / elevation, table scrolling) and CRP-410 (display registry table standard_displays, ShowHome, hierarchical Back, registry-driven DO daemon 10.2.14 and display modules) both verified, BCR at Gate 2; both change LCM_Inventory and share files (one commit by disk state).
+- **Next Step**: live test of CRP-363 + CRP-410 (both in_review; start at ShowHome http://127.0.0.1:9876/): ShowAtoms conflicts filter; ShowToolIntents Level / Elevated / atom link; Back chain Atoms -> Tool Intents -> Tool Explorer -> Home group; Back in ShowCM, Dates, Readiness, Supervision; narrow window (horizontal bar) in Inventory, Readiness, Dates, Hub; then accept 363 410 together (shared LCM_Inventory files) and publish; CRP-411 (data design display, placeholder rows in ShowHome) suggested; then D-44 order (CRP-382, CRP-390 + CRP-381, rule set, CRP-372, CRP-373).
+- **Open Operator Decisions**: Q5 decided 2026-12-15 (a, placeholder now, CRP-411). Earlier: Q1 and Q2 above.
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
   - (2026-12-15) OutlookVBAConversion stays unpublished (operator decision): its 58 `scripts/*.py` are converted VBA and fail the publish readiness check (RULE-LCM-013 item 4) until they are real Python.

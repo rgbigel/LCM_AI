@@ -3,11 +3,11 @@
 Module: .claude/rules/process/macro-definitions.md  
 Purpose: Claude adapter projection of macro-definitions (operator command words and their governed targets).  
 Path: LCM_AI/.claude/rules/process/macro-definitions.md  
-Source: .agents/rules/macro-definitions.md v10.8.4 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-350 + CRP-346 + CRP-397 + CRP-406r4 (uncommitted)  
+Source: .agents/rules/macro-definitions.md v10.8.5 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-350 + CRP-346 + CRP-397 + CRP-406r4 + CRP-363 + CRP-410 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.7  
+Version: 10.8.8  
 Status: Draft  
-Date: 2026-12-15 15:00:24
+Date: 2026-12-15 17:42:58
 
 ---
 
@@ -38,6 +38,6 @@ Date: 2026-12-15 15:00:24
 | `COMPLETE` (`complete`, `completed`) | review completion + local commit | exact scope or `all`; shows unreviewed live paths; closes BC window; never pushes |
 | `FixDocumentation` | `LCM_Inventory/tools/Fix-Documentation.ps1 <scope> [-Apply]` | dry run default; explicit payloads only; BCompare review before commit |
 | `PUBLISH` (`publish`, `push`, `PUSH`) | `LCM_Inventory/tools/Invoke-LCM_Push.ps1 [-Repositories <repo>] [-OverwriteRemote]` | every repository ahead (held ones stay local); item pushed only when all its repositories are on the remote, narrower list widens; missing remote created private; `-OverwriteRemote` only for named repositories outside the LCM core (CRP-406) |
-| Managed `Show*` macros (CRP-280, synced from `config/tool_catalog.json`) | e.g. `ShowCM` -> `Show-LcmControl.ps1`, `ShowDaemon`, `ShowLastLog`, `ShowActions`, `ShowRules`, `ShowRepos`, `ShowToolIntents`, `ShowSupervision`, `ShowPathPS`, ... | IDE-hosted display when supported; external browser only on explicit operator action |
+| Managed `Show*` macros (CRP-280, synced from `config/tool_catalog.json`) | e.g. `ShowCM` -> `Show-LcmControl.ps1`, `ShowDaemon`, `ShowLastLog`, `ShowActions`, `ShowRules`, `ShowRepos`, `ShowToolIntents`, `ShowAtoms` (CRP-363), `ShowHome` (home page of all standard displays, CRP-410), `ShowStrategies`, `ShowSupervision`, `ShowPathPS`, ... | IDE-hosted display when supported; external browser only on explicit operator action |
 | `ar` (`AR`, `AnalyzeReasoning`) | reasoning/trace analysis | needs a host transcript provider [Claude: none; FINDINGS F-31] |
 | `tsr` | permanently retired workspace-wide | superseded by INV timestamp rules and RULE-DOC-010 |

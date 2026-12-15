@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-14 19:36:41 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
+> *Exported on: 2026-12-15 13:57:19 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
 
 ---
 
@@ -171,9 +171,9 @@ Module: InvariantRules
 Purpose: Authoritative invariant rules for workspace behavior, encoding, determinism, language deference, and generation.  
 Path: .agents/rules/InvariantRules.md  
 Authors: Rolf  
-Version: 10.8.3  
+Version: 10.8.4  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-15 12:22:07
 
 ---
 
@@ -215,10 +215,10 @@ Date: 2026-12-14 18:17:27
 - **comment-preservation**: Comments and documentation are first-class assets equivalent to executable code across ALL file formats (`*.ps1`, `*.psm1`, `*.js`, `*.ts`, `*.py`, `*.json`, `*.md`, `*.html`, `*.css`, `*.cmd`, etc.). No redesign, refactoring, code formatting, auto-repair, or optimization may silently delete, strip, or truncate comments, docstrings, or explanatory remarks. Editing comments to update or correct them is permitted; wholesale stripping or deletion of comments is strictly prohibited. For JSON configurations, comment properties (e.g. `_comment`, `//`, `description`, `notes`) must be preserved across serialization and editing.
 - **no-backtick-line-continuations**: Script generation must not use backticks (`` ` ``) for line continuation; use splatting, pipeline wrapping, or parenthesized expressions instead.
 - **universal-header-modification-timestamp-invariant**: Under all circumstances, whenever ANY governed file—whether source code (`*.ps1`, `*.psm1`, `*.py`, `*.go`, `*.js`, `*.cmd`, `*.bat`), configuration (`*.json`, `*.yaml`), or documentation (`*.md`, `*.html`)—is created, revised, or modified, any header date/timestamp metadata field (`Date:`, `LastModified:`, `meta.date`, etc.) `MUST` be updated to the current date or timestamp (`YYYY-MM-DD HH:mm:ss` for specifications/policies, `YYYY-MM-DD` for code/script headers). Leaving stale timestamps upon modifying any asset is strictly prohibited across the entire workspace.
-- **single-commit-version-increment-invariant**: Whenever a component (script, module, document, or configuration file) is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the entire editing cycle leading up to its associated `git commit` (strictly bound to commit, not `push`). Intermediate edits, turns, or iterations prior to committing `MUST NOT` repeatedly increment the version number. Standard SemVer arithmetic applies:
+- **single-commit-version-increment-invariant**: Whenever a component (script, module, document, or configuration file) is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the entire editing cycle leading up to its associated review-acceptance commit (`COMPLETE`; strictly bound to that commit, not to `push` and not to checkpoint commits (`RULE-REV-001` item 7)). Intermediate edits, turns, or iterations prior to committing `MUST NOT` repeatedly increment the version number. Standard SemVer arithmetic applies:
   - Version Bump (Major: `+1.0.0`): Resets the second and third digits to `0` across all repository components (e.g. `10.2.5` → `11.0.0`).
   - Release Bump (Minor: `+0.1.0`): Applied at formal release boundaries; every component of the LCM core becomes `M.m+1.0` (the release resets the patch digit to `0`, CRP-405).
-  - Commit (Patch: `+0.0.1`): Applied on commit completion strictly for components that physically changed, tools included; unchanged components keep their existing patch digit; a patch increment never changes the LCM method version `M.m` (`RULE-REV-007` item 1). Clean state is required at release, not at GoodNight pushes.
+  - Commit (Patch: `+0.0.1`): Applied on the review-acceptance commit (`COMPLETE`; never on checkpoint commits, `RULE-REV-001` item 7) strictly for components that physically changed, tools included; unchanged components keep their existing patch digit; a patch increment never changes the LCM method version `M.m` (`RULE-REV-007` item 1). Clean state is required at release, not at GoodNight pushes.
 
 ---
 
@@ -424,9 +424,9 @@ Module: ProposalReviewFlowPolicy
 Purpose: Enforces ticket-first proposals, batch commands, Beyond Compare 5 review gates, granularity controls, and LCM_Inventory dual-commit synchronization.  
 Path: .agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.7  
+Version: 10.8.8  
 Status: Authoritative Policy  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-15 12:22:07
 
 ---
 
@@ -950,6 +950,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 
 5. **Session State Schema (`.agents/ACTIVE_SESSION.md`, CRP-350)**: every host and every tool reads and writes the file with these meanings only; no host keeps its own copy of this schema.
    - **Workspace GoodNight**: set only by `Invoke-LCM_GoodNight.ps1` (via `Save-AllSessionMemory.ps1 -Quiescent`) as section 1 `GoodNight Timestamp`, together with section 1 `Status: Quiescent (GoodNight completed at <ts>)`. It is the only value for "Resuming from Good Night at ..." (item 4), for every host and for `Invoke-LCM_GoodMorning.ps1`.
+   - **GoodNight checkpoint**: the workspace GoodNight makes a checkpoint commit (`RULE-REV-001` item 7) of every Git repository below the git root that has changes on disk, so that the state is not forgotten; it changes no lifecycle state, no review status and no version (CRP-406 revision 1).
    - **Host session close**: a host closes by writing only its own block. Status vocabulary: `Active` / `Closed (<ts>)`. A host block never says `Quiescent` or `good-night`.
    - **Snapshot save** (`Saved:` in `ACTIVE_CONTEXT.md`, section 1 `Last Updated`): a save event only; it is never read as a GoodNight.
    - **Gaps**: the workspace gap is measured from the workspace GoodNight; each host gap from that host's `Last Activity`. Both are reported with their labels.
@@ -1020,16 +1021,16 @@ Module: ReviewCommitGovernancePolicy
 Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session link reviews with relative workspace links.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.6  
+Version: 10.8.7  
 Status: Authoritative Policy  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-15 12:22:07
 
 ---
 
 ## 1. Governance Rules
 
 ### RULE-REV-001: Mandatory Review-Gated Commits & Gate 2 Non-Circumvention Invariant
-1. **Mandatory Visual Review Gate (Gate 2)**: Every Git commit action for source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent link traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
+1. **Mandatory Visual Review Gate (Gate 2)**: Every review-acceptance commit (`COMPLETE` / `Submit-ReviewResult.ps1`) of source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent link traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
 2. **Strict Gate 2 Non-Circumvention Baseline**: Beyond Compare visual diff review is non-circumventable for code/tools/specs across all items by default. Even critical, urgent, or internally generated BUGs normally execute in `DOIT` mode (`always-proceed = $true`) without a Gate 1 planning pause, but halt at Gate 2 for operator review before reaching `completed`.
 3. **Authorized Exceptions to Gating**:
    There are two (2) authorized exceptions to this rule:
@@ -1043,6 +1044,7 @@ Date: 2026-12-14 18:17:27
    create a review gate.
 5. **BCompare Materiality Authority**: Beyond Compare is the sole authority for whether a difference is material. The review launcher MUST enable its insignificant-difference controls. The left pane is a read-only baseline; the operator accepts or rejects the live right-pane worktree on review exit, and any live-pane edits are recorded as "accepted with changes". Raw-byte, Git-diff, line-ending, or whitespace comparisons MUST NOT create review candidates or obstruct review disposition.
 6. **Non-Interactive / Headless Environment Fallback**: If Beyond Compare 5 or Session 1 interactive GUI execution is physically unavailable (e.g. running inside a headless CI/CD runner, container, or non-GUI remote SSH terminal), the agent `SHALL` present unified console diffs alongside the proposal's `Walkthrough.md` verification evidence for explicit terminal disposition before committing.
+7. **Checkpoint Commits** (CRP-406 revision 1, operator 2026-12-15): A commit is a checkpoint of the disk state, not a review statement. A **checkpoint commit** (`Invoke-LCM_GoodNight.ps1`, the bookkeeping commit of `Invoke-LCM_Push.ps1`, administrative data per `RULE-EFF-002`) records the disk state of a repository so that nothing is forgotten; it needs no review disposition, makes no review statement, changes no lifecycle state and no version, and runs neither the review gate nor the version gate (declared to the hook by `LCM_COMMIT_KIND=checkpoint`; all other hook checks keep running, `--no-verify` is not used). Work that was unverified before a checkpoint commit stays unverified: review status lives in the ledger (`proposals.db`, review receipts), never in the commit history. Quality gates (syntax, readiness, tests) bind state transitions (`verified`, Gate 2, `COMPLETE`, `PUSH`), not checkpoint commits. Only the tools named here make checkpoint commits.
 
 ### RULE-REV-002: Completed with Edits Qualification
 When a review outcome is recorded as `Completed with Edits` (or `Completed with Change`):
@@ -1053,11 +1055,11 @@ When a review outcome is recorded as `Completed with Edits` (or `Completed with 
 
 ### RULE-REV-003: Override & Force Authority for Rejected/Held States
 If a review outcome is `rejected` or `held`:
-1. Automated commit and push pipelines `MUST` halt immediately.
-2. Committing or pushing changes in a rejected or deferred state `IS FORBIDDEN` unless explicitly commanded by the user with a forced override instruction (e.g., `-Force` parameter or unambiguous explicit override prompt).
+1. Automated review-acceptance commit and push pipelines `MUST` halt immediately.
+2. Committing or pushing changes in a rejected or deferred state `IS FORBIDDEN` unless explicitly commanded by the user with a forced override instruction (e.g., `-Force` parameter or unambiguous explicit override prompt). Checkpoint commits (`RULE-REV-001` item 7) stay allowed and leave the state `rejected` / `held` unchanged.
 
 ### RULE-REV-004: Precedence Over General Permission Rules
-The review-gating rules (`RULE-REV-001` through `RULE-REV-003`) take strict precedence over any general "all commands are permitted" or automated background execution policies in effect across the workspace.
+The review-gating rules (`RULE-REV-001` through `RULE-REV-003`) take strict precedence over any general "all commands are permitted" or automated background execution policies in effect across the workspace. The precedence governs review-acceptance commits; checkpoint commits (`RULE-REV-001` item 7) are not review actions.
 
 ### RULE-REV-005: Universal Audit & Change Request Traceability
 Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held`) `MUST` be recorded with an immutable timestamp, reviewer identity, repository HEAD SHA, and notes into:
@@ -1081,7 +1083,7 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
 1. **LCM Method Version Invariant** (CRP-405, operator 2026-12-13): The LCM method version is `M.m` (major.minor; authority `LCM_AI/.agents/version.json`, currently `10.8`); there are no sub-versions of the methodology. Every versioned component of the LCM core repositories (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Tools`: documents, rules, tools, modules, scripts, tests, configuration) `MUST` declare `M.m.p` with the current `M.m`; the patch digit `p` is the component's own and may differ between components. Version arithmetic:
    - **Major (`+1.0.0`)**: global platform transition governed by `RULE-DOC-005`; every component becomes `M+1.0.0` (e.g. `10.8.5` → `11.0.0`).
    - **Release (Minor `+0.1.0`)**: formal release boundary; every component becomes `M.m+1.0` - the release resets every patch digit to `0` (e.g. `10.8.7` → `10.9.0`).
-   - **Commit (Patch `+0.0.1`)**: on commit completion, once per commit cycle, strictly for components that physically changed - tools included; unchanged components keep their patch digit. Individual changes never change `M.m`.
+   - **Commit (Patch `+0.0.1`)**: on the review-acceptance commit (`COMPLETE`), once per commit cycle, strictly for components that physically changed - tools included; unchanged components keep their patch digit; checkpoint commits (`RULE-REV-001` item 7) never increment. Individual changes never change `M.m`.
    - **Exempt (no version)**: scratch, administrative data (logs, ledgers and their projections, review receipts, `RULE-EFF-001` artifacts), temporary tests and prototypes, proposal bundles, templates (they carry the versions of scaffolded repositories), top-level format versions of configuration files (e.g. the VS Code tasks schema `2.0.0`).
    - **Outside the LCM core**: repositories carry their own version and reference the LCM baseline only (`RULE-DOC-013`).
    - **Enforcement**: `Assert-LcmPackageVersion` (`LCM_Inventory/modules/LcmPackageVersion.psm1`) blocks the review commit of an LCM core repository while any component declares another `M.m`.2. **Synchronized Artifact Updates**:
@@ -1526,9 +1528,9 @@ Module: PowerShellStandardsPolicy
 Purpose: Defines mandatory PowerShell 7 (pwsh) standards for strict mode resilience, verb compliance, string interpolation, intermediate code execution, and pipeline hygiene.  
 Path: .agents/rules/PowerShellStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.2  
+Version: 10.8.3  
 Status: Authoritative Policy  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-15 12:22:07
 
 ---
 
@@ -1621,7 +1623,7 @@ All PowerShell scripts (`*.ps1`, `*.psm1`, `*.psd1`) `MUST` contain a standardiz
 
 **Date & Version Update Invariants**:
 - **Date Invariant**: Whenever an existing script is modified, the `Date:` field `MUST` be updated to the current date/timestamp (`YYYY-MM-DD` or `YYYY-MM-DD HH:mm:ss`). AI agents `MUST NOT` leave stale dates upon modifying script files.
-- **Single-Commit Version Increment Invariant**: Whenever a script or module is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the editing cycle leading up to its associated `git commit` (strictly bound to commit, not `push`). Intermediate edits, turns, or iterations prior to committing `MUST NOT` repeatedly increment the version. The version is incremented again `ONLY IF` that script or module is modified again in a subsequent commit cycle after a commit has taken place.
+- **Single-Commit Version Increment Invariant**: Whenever a script or module is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the editing cycle leading up to its associated review-acceptance commit (`COMPLETE`; strictly bound to that commit, not to `push` and not to checkpoint commits (`RULE-REV-001` item 7)). Intermediate edits, turns, or iterations prior to committing `MUST NOT` repeatedly increment the version. The version is incremented again `ONLY IF` that script or module is modified again in a subsequent commit cycle after a commit has taken place.
 
 **Canonical Header Format**:
 ```powershell
@@ -2274,9 +2276,9 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Authoritative Policy  
-Date: 2026-12-14 12:39:25
+Date: 2026-12-15 12:22:07
 
 ---
 
@@ -2356,7 +2358,7 @@ Whenever a new major LCM version $M$ (e.g. advancing from `9.x.x` to `10.0.0`) i
 1. **Major Parity & Standard SemVer Reset**: In accordance with `RULE-REV-007` and standard SemVer arithmetic, advancing to a new major version ($+1.0.0$) resets minor ($Y$) and patch ($Z$) digits to `0` across all contained modules, specification documents, scripts, and configuration manifests ($10.2.5 \rightarrow 11.0.0$).
 2. **Release & Commit Arithmetic** (CRP-405): The LCM method version is `M.m` (`RULE-REV-007` item 1); every component of the LCM core declares `M.m.p`.
    - **Minor Release Bumps**: Release increments ($+0.1.0$) move every component to `M.m+1.0`; the release resets the patch digit to `0`.
-   - **Commit Bumps**: Patch increments ($+0.0.1$) apply strictly to components that actually changed, once per commit cycle; they never change `M.m`.
+   - **Commit Bumps**: Patch increments ($+0.0.1$) apply strictly to components that actually changed, once per review-acceptance commit (`COMPLETE`; checkpoint commits (`RULE-REV-001` item 7) never bump); they never change `M.m`.
 3. **Transformation Formula**: If a module or spec has version $X.Y.Z$ and the new LCM major version is $M$, the new version becomes:
    $$\text{NewVersion} = M.0.0$$
    *(Example: A module or spec at version `10.2.5` when major version 11 is established becomes `11.0.0`).*
@@ -2427,7 +2429,7 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
 1. **Universal Scope**: Under all circumstances, whenever any governed specification, proposal, plan, architectural document, or documentation asset (`*.md`, `*.json`) is created, revised, or modified, its header `Date:` / timestamp `MUST` be updated to the exact current timestamp (`YYYY-MM-DD HH:mm:ss`).
 2. **Prohibition of Stale Modification Timestamps**: Modifying document body content while leaving a historical or registration-time timestamp unchanged is strictly prohibited.
 3. **Diff Distinction Guarantee**: Every substantive change to a working document must produce an unambiguous timestamp advance in the header metadata, guaranteeing that live working tree copies can never be visually or programmatically conflated with earlier committed baselines or historical revisions.
-4. **Single-Commit Version Increment Invariant**: Whenever a documentation asset, specification, or plan is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the cycle leading up to its associated `git commit` (bound to commit, not `push`). It is incremented again `ONLY IF` modified again in a subsequent commit cycle after a commit occurs.
+4. **Single-Commit Version Increment Invariant**: Whenever a documentation asset, specification, or plan is modified under a CRP, BUG, or FIX, its version number `MUST` only be incremented **ONCE** across the cycle leading up to its associated review-acceptance commit (`COMPLETE`; bound to that commit, not to `push` and not to checkpoint commits (`RULE-REV-001` item 7)). It is incremented again `ONLY IF` modified again in a subsequent commit cycle after a commit occurs.
 
 ---
 
@@ -2436,7 +2438,7 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
 2. **Operational Caveats & Boundaries (`.NOTES`)**: Scripts and modules executing system operations, elevation, hardware interlocks, or inter-process communication `MUST` document known runtime caveats, platform constraints, timeout behaviors, and failure modes in a dedicated `.NOTES` (PowerShell) or `Caveats:` section.
 3. **Stale Comment & Description Scrubbing**: Modifying parameter signatures, defaults, validation attributes, or internal logic `MUST` be accompanied by a synchronized update to all related Comment-Based Help summaries, `.PARAMETER` documentation, and inline remarks. Leaving obsolete parameters, outdated ranges (e.g. claiming a hardcoded drive range when dynamic lists are used), or stale operational descriptions in comments is strictly prohibited.
 4. **Tripartite Architecture Synchronization**: All architectural choices and normative rules defined in `Specification.md` `MUST` be absorbed into the governing repository's tripartite specifications (`docs/Architecture.md`, `docs/Requirements.md`, `docs/Implementation.md`) prior to CRP closure (`COMPLETE`).
-5. **Main Documentation Follows Every Commit** (BUG-403, operator 2026-12-12): Every commit that changes functional code (scripts, modules, assets) `MUST` carry the matching change of that repository's main documentation (Architecture, Requirements, Implementation, README, Installation, DataDesign), so the main documentation always describes what the code does; the proposal bundle is history, not documentation. Runtime artifacts (e.g. `DoT/` launchers) and administration data (inventory, ledger, logs, receipts, catalog exports) are not documentation subjects. The level of detail is that of the documents' sections, not an exhaustive per-line description. `COMPLETE` refuses a repository whose functional code changed without a main-document change unless a bundle document of the completed items states `Documentation impact: none (<reason>)` (`LCM_Inventory/tools/lcm_doc_check.py gate`; `-Force` continues with a warning). The documentation check (`lcm_doc_check.py audit`) `MUST` locate every discrepancy between main documentation and functional code (undocumented or changed after its description), also those not fixed yet.
+5. **Main Documentation Follows Every Review-Acceptance Commit** (BUG-403, operator 2026-12-12; CRP-406 revision 1): Every review-acceptance commit (`COMPLETE`; not checkpoint commits (`RULE-REV-001` item 7)) that changes functional code (scripts, modules, assets) `MUST` carry the matching change of that repository's main documentation (Architecture, Requirements, Implementation, README, Installation, DataDesign), so the main documentation always describes what the code does; the proposal bundle is history, not documentation. Runtime artifacts (e.g. `DoT/` launchers) and administration data (inventory, ledger, logs, receipts, catalog exports) are not documentation subjects. The level of detail is that of the documents' sections, not an exhaustive per-line description. `COMPLETE` refuses a repository whose functional code changed without a main-document change unless a bundle document of the completed items states `Documentation impact: none (<reason>)` (`LCM_Inventory/tools/lcm_doc_check.py gate`; `-Force` continues with a warning). The documentation check (`lcm_doc_check.py audit`) `MUST` locate every discrepancy between main documentation and functional code (undocumented or changed after its description), also those not fixed yet.
 
 ---
 
@@ -2989,7 +2991,7 @@ All 21 canonical governance policies are organized into three functional tiers u
 | **[RuleAuthority.md](file:///.agents/rules/RuleAuthority.md)** | `RULE-AUTH-001` - `004` | **Governance Hierarchy** | Core Governance | Single physical source of truth (`LCM_AI\.agents\rules\`), multi-host adapter standard (Antigravity, Claude, Gemini, VS Code, Cursor), matrix synchronization, and Tri-Tier Rule Architecture (`RULE-AUTH-004`). |
 | **[GoalFirstDesignPolicy.md](file:///.agents/rules/GoalFirstDesignPolicy.md)** | `RULE-GOAL-001` - `005` | **Goal-First Design** | Workspace-wide | Gate 0 target-state contracts, default no-havoc Non-Goal for ordinary evident work, explicit contracts for structural scope, traceability, and safeguard preservation. |
 | **[ProposalReviewFlowPolicy.md](file:///.agents/rules/ProposalReviewFlowPolicy.md)** | `RULE-LCM-001` - `034` | **Proposal & Review Flow** | Workspace & Child Repos | Proposal-first intent, authoritative Specification acceptance at Gate 1, supplementary plans/walkthroughs, batch commands (`do`, `delete`, `defer`), Beyond Compare 5 review gate, dual-commit sync, Dual-State lifecycle, CM plan archive, Unconditional Plan Review Gate & Anti-Auto-Proceed Invariant (`RULE-LCM-014`), intake gates (`BUG:`, `CRP:`), directional `PROCEED ALL`, 2-attempt loop breaker, credit exhaustion guards, Active App Context (`Workon: A#`), multi-App problem gating, automated tripartite synthesis on `COMPLETE`, Proposal Bundle Directory Architecture (`RULE-LCM-020`), Tool & Macro Synchronization Invariant (`RULE-LCM-021`), Atomic Edit Consolidation & Editor Review Safety Invariant (`RULE-LCM-022`), Minimal Tests Single-Cycle Execution Switch & State Reflection Invariant (`RULE-LCM-023`), Mandatory Pre-Handoff Verification & Zero-Assumption Testing Invariant (`RULE-LCM-024`), Temporary Specification Absorption & Semantic-Delta Restart (`RULE-LCM-025`), Explicit Control-Hub Target & Cohort Action Invariant (`RULE-LCM-026`), Strict Proposal Scope Boundary & Anti-Scope-Creep Invariant (`RULE-LCM-027`), Question Response & Anti-Overreaction Invariant (`RULE-LCM-028`), Boundary Ambiguity & Alternatives Invariant (`RULE-LCM-029`), Session Quiescence & GoodNight / GoodMorning Protocol Invariant (`RULE-LCM-030`), Context Absorption, Reverse-Ticket Invariant & Guaranteed Learned-Advice Retirement (`RULE-LCM-031`), Fix Completeness, Defect-Driven Rule Reconciliation & Operator Disclosure Invariant (`RULE-LCM-032`), Diagnostic Triage Protocol (`RULE-LCM-033`), and LCM Inventory Centralization for Governed Proposals Invariant (`RULE-LCM-034`). |
-| **[ReviewCommitGovernancePolicy.md](file:///.agents/rules/ReviewCommitGovernancePolicy.md)** | `RULE-REV-001` - `014` | **Commit Gating & Review** | Governed Repos & Root | Mandatory review-gated commits (`ACCEPTED`), Gate 2 visual review with 2 authorized bypass exceptions (explicit operator `IMMEDIATELY`/`FORCE` instruction, or critical loop-preventing bug with max 2 attempts), LCM method version `M.m` for every LCM core component with a per-component patch digit (`+0.0.1` on commit for changed components, tools included; release `+0.1.0` resets the patch digit; major `+1.0.0`) per `RULE-REV-007` (CRP-405); version alignment corrections never need a CRP or BUG, `RULE-REV-007` item 4), reproducible local composite BCompare baselines using time-aligned link-authority rules snapshots, policy-discovery disclosure, readiness quality gate pass, audit receipts in `LCM_Inventory/data/reviews/`, Zero-Assumption Pre-Review Gate Verification Invariant (`RULE-REV-010`), ADMINMODE rule change authorization (`RULE-REV-011`), Review Tool Window Non-Interference, Title Neutrality, Baseline Currency, Operator Pin & Baseline Re-Creation Prohibition Invariant (`RULE-REV-012`, CRP-397), Baseline Modification Detection & Interactive Dismount Choice Guardrail (`RULE-REV-013`), and Prohibition of Ad-Hoc / Git-Based BCompare Invocations & Exclusivity of BCR Invariant (`RULE-REV-014`). |
+| **[ReviewCommitGovernancePolicy.md](file:///.agents/rules/ReviewCommitGovernancePolicy.md)** | `RULE-REV-001` - `014` | **Commit Gating & Review** | Governed Repos & Root | Mandatory review-gated review-acceptance commits (`ACCEPTED`; checkpoint commits of GoodNight and push bookkeeping record the disk state only, no review statement, no lifecycle or version change, `RULE-REV-001` item 7, CRP-406), Gate 2 visual review with 2 authorized bypass exceptions (explicit operator `IMMEDIATELY`/`FORCE` instruction, or critical loop-preventing bug with max 2 attempts), LCM method version `M.m` for every LCM core component with a per-component patch digit (`+0.0.1` on the review-acceptance commit for changed components, tools included; release `+0.1.0` resets the patch digit; major `+1.0.0`) per `RULE-REV-007` (CRP-405); version alignment corrections never need a CRP or BUG, `RULE-REV-007` item 4), reproducible local composite BCompare baselines using time-aligned link-authority rules snapshots, policy-discovery disclosure, readiness quality gate pass, audit receipts in `LCM_Inventory/data/reviews/`, Zero-Assumption Pre-Review Gate Verification Invariant (`RULE-REV-010`), ADMINMODE rule change authorization (`RULE-REV-011`), Review Tool Window Non-Interference, Title Neutrality, Baseline Currency, Operator Pin & Baseline Re-Creation Prohibition Invariant (`RULE-REV-012`, CRP-397), Baseline Modification Detection & Interactive Dismount Choice Guardrail (`RULE-REV-013`), and Prohibition of Ad-Hoc / Git-Based BCompare Invocations & Exclusivity of BCR Invariant (`RULE-REV-014`). |
 | **[AnalysisGovernancePolicy.md](file:///.agents/rules/AnalysisGovernancePolicy.md)** | `RULE-ANA-001` - `006` | **Analysis Governance** | Workspace & Gemini Sessions | Intent wake words (`ANALYZE` / `IMPLEMENT`), read-only tool lock, provenance tagging (`[VERIFIED]`, `[GAP]`), search radius fence ($\le 2$), Circuit Breaker protocol (`[ANALYSIS RESUMED]`), and runtime state transparency. |
 | **[DecisionCascadeGovernancePolicy.md](file:///.agents/rules/DecisionCascadeGovernancePolicy.md)** | `RULE-DEC-001` - `005` | **Decision Cascade & Docs** | Workspace-wide & Child Repos | System-1/System-2 Decision Cascade architecture, Sub-85% Low-Confidence Operator Triage Invariant (`RULE-DEC-002`), Standalone Gate 2A Documentation Checkpoint (`RULE-DEC-003`), automated Gate 2A bypass conditions for low-significance changes and minimal-tests cycles (`RULE-DEC-004`), and Pre-Push Clean State & Relief Switch Reset Invariant (`RULE-DEC-005`). |
 | **[RepositoryContextPolicy.md](file:///.agents/rules/RepositoryContextPolicy.md)** | `RULE-CTX-001` - `006` | **Context Scoping** | Child Repositories | Strict repository boundary separation, deterministic relative path resolution, global configuration reading (`LCM_Inventory/config.json`), and the GoodMorning session start, run by the operator or on operator instruction by an AI host (`RULE-CTX-006`, CRP-350). |

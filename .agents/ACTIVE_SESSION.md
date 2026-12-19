@@ -12,9 +12,9 @@ Date: 2026-12-15 15:12:26
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-18 20:58:44
-- **Status**: Active (resumed at 2026-12-19 13:23:46; last GoodNight 2026-12-18 20:58:44)
-- **GoodNight Timestamp**: 2026-12-18 20:58:44
+- **Last Updated**: 2026-12-19 20:37:56
+- **Status**: Quiescent (GoodNight completed at 2026-12-19 20:37:56)
+- **GoodNight Timestamp**: 2026-12-19 20:37:56
 - **Resumption Timestamp**: 2026-12-19 13:23:46
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,14 +42,18 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-19 (GoodMorning 2026-12-19 13:23:46); previous: chat of 2026-12-18 (closed 2026-12-18 20:56:30)
-- **Last Activity**: 2026-12-19 15:09:08
-- **Current Task**: CRP-363 and CRP-410 accepted together and pushed 2026-12-19 (CRP-410 live-test corrections: Tool Explorer token colors, Execution Output ANSI colors, Control Hub theme switch, Inventory Explorer light mode, print preview with paper sheets / page breaks / grayscale / footer, Tool Intents call counting; column arrow dropped). Registered: CRP-412 (rule files Content-Since), CRP-414 (display tab reuse through a browser extension; carries the HaSSD06 keyboard live test), BUG-413 (BootIdentity missing LoggingTools.psm1), BUG-415 (Show-Supervision writes a scratch copy; generated copy deleted 2026-12-19 so the publish could pass).
-- **Next Step**: D-44 order (CRP-382, CRP-390 + CRP-381, rule set, CRP-372, CRP-373); CRP-412 and CRP-414 after CRP-410 / CRP-363 (now possible); BUG-415 before the next Supervision render reaches a publish; BUG-413 when the operator decides.
-- **Open Operator Decisions**: None. (SR-SUP-2026-12-16-01 report, untracked in the CRP-339 bundle: operator 2026-12-19 decided (b) read-only review, held for now; start only on the operator's word.)
+- **Status**: Closed (2026-12-19 20:37:32)
+- **Session ID**: chat of 2026-12-19 (GoodMorning 2026-12-19 13:23:46, closed 2026-12-19 20:37:32); previous: chat of 2026-12-18 (closed 2026-12-18 20:56:30)
+- **Last Activity**: 2026-12-19 20:37:32
+- **Current Task**: Finished and pushed 2026-12-19: CRP-363, CRP-410, BUG-415, BUG-417, BUG-418, CRP-382 (live data for the standard displays, segments 1-4: resident data service lcm_data_service.py on 9877, daemon 10.2.17 /data route, hub, dates, tools, tool_intents, atoms, home, strategies live), CRP-419 (RULE-DSP-017 display state invariant, RULE-DSP-002 wording, time and source badge on every display, query action, guided live review page ShowLiveReview), BUG-420 (macro sync writes LF), CRP-412 (Content-Since in all 42 rule files, maintained by lcm_rule_drift.py). Registered and open: CRP-414, CRP-416, BUG-413.
+- **Next Step**: Operator chooses: (a) D-44 order CRP-390 + CRP-381, rule set, CRP-372, CRP-373; (b) CRP-414 browser extension for tab reuse (+ deferred HaSSD06 keyboard test); (c) CRP-416 supervision inventory (impact report first); (d) BUG-413 BootIdentity LoggingTools.psm1. Live test still open: CRP-382 segment 4 displays (accepted without a live test report) and a real answer on the ShowLiveReview page.
+- **Open Operator Decisions**: None. (SR-SUP-2026-12-16-01 report: read-only review, held; start only on the operator's word.)
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-19) CRP-419 completed with -Force by operator choice: no live review run recorded (Live Test table in its Specification); the ShowLiveReview page has not recorded a real answer yet.
+  - (2026-12-19) tests/LcmStandardDisplay.Tests.ps1: 2 failures since CRP-410 (the module reads the page title `$page.Content`, the mocked web response has none); not part of CRP-382.
+  - (2026-12-19) Test-LcmGitRootPaths: one finding outside the items of the day, LCM_Inventory/docs/INVENTORY_DASHBOARD.md:13 (generated audit artifact, unchanged).
+  - (2026-12-19) Beyond Compare review window still open: the publishes skipped the BC_Review scratch cleanup.
   - (2026-12-15) OutlookVBAConversion stays unpublished (operator decision): its 58 `scripts/*.py` are converted VBA and fail the publish readiness check (RULE-LCM-013 item 4) until they are real Python.
   - (2026-12-15) CRP-406, CRP-371, CRP-398, BUG-407, BUG-409 pushed (root, LCM_AI, LCM_Inventory, LCM_Shared, LCM_Supervision, LCM_Tools, HaSSD06, HaSSD06_Inventory, OneDriveMaintenance, RollingCalendar); six repositories stay local until LCM convergence.
   - (2026-12-14) Uncommitted leftovers: `MSG_file_conversion/.gitignore` (folder renamed from `MSG file conversion` 2026-12-15, operator; next GoodNight checkpoints it) (`apps.json` deletion committed by GoodNight a162a1e, checked 2026-12-15); administration data in LCM_Inventory and LCM_Supervision (rides with the next commit).

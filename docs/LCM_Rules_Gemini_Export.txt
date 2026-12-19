@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-19 20:15:49 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
+> *Exported on: 2026-12-19 20:35:02 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
 
 ---
 
@@ -49,9 +49,10 @@ Module: RuleAuthority
 Purpose: Defines canonical rule authority, governance hierarchy, multi-host adapter standards, and mandatory cross-reference synchronization across the workspace.  
 Path: .agents/rules/RuleAuthority.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.8.2  
 Status: Authoritative Policy  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -114,9 +115,10 @@ Module: GoalFirstDesignPolicy
 Purpose: Defines Goal-First execution, Gate 0 target-state contracts, discrepancy-led design refinement, and traceability from implementation work to an accepted target state.  
 Path: .agents/rules/GoalFirstDesignPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.1  
+Version: 10.8.2  
+Content-Since: 10.2.1  
 Status: Authoritative Policy  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -171,9 +173,10 @@ Module: InvariantRules
 Purpose: Authoritative invariant rules for workspace behavior, encoding, determinism, language deference, and generation.  
 Path: .agents/rules/InvariantRules.md  
 Authors: Rolf  
-Version: 10.8.4  
+Version: 10.8.5  
+Content-Since: 10.8.4  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-15 12:22:07
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -240,9 +243,10 @@ Module: ElevationPolicy
 Purpose: Defines mandatory elevation, runner delegation, and privilege interception rules across all repositories.  
 Path: .agents/rules/ElevationPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.0  
+Version: 10.8.1  
+Content-Since: 10.2.0  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -333,9 +337,10 @@ Module: LanguagePolicy
 Purpose: Authoritative rule enforcing English language usage across all workspace documentation, file names, and code.  
 Path: .agents/rules/LanguagePolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.0  
+Version: 10.8.1  
+Content-Since: 10.3.0  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-14 21:40:00  
+Date: 2026-12-19 20:30:54  
 
 ---
 
@@ -360,9 +365,10 @@ Module: RepositoryContextPolicy
 Purpose: Defines automatic active-document repository detection, fast-tier context priming, candidate fallback, and scan optimization invariants.  
 Path: .agents/rules/RepositoryContextPolicy.md  
 Authors: Rolf, LCM_AI  
-Version: 10.8.3  
+Version: 10.8.4  
+Content-Since: 10.8.3  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -424,9 +430,10 @@ Module: ProposalReviewFlowPolicy
 Purpose: Enforces ticket-first proposals, batch commands, Beyond Compare 5 review gates, granularity controls, and LCM_Inventory dual-commit synchronization.  
 Path: .agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.9  
+Version: 10.8.10  
+Content-Since: 10.8.9  
 Status: Authoritative Policy  
-Date: 2026-12-15 15:06:11
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -1022,9 +1029,10 @@ Module: ReviewCommitGovernancePolicy
 Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session link reviews with relative workspace links.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.7  
+Version: 10.8.8  
+Content-Since: 10.8.7  
 Status: Authoritative Policy  
-Date: 2026-12-15 12:22:07
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -1173,9 +1181,10 @@ Module: MethodEfficiencyPolicy
 Purpose: Defines auto-acceptance, zero-test-trigger invariants, and method efficiency rules for generated inventory telemetry, logs, DOIT mode execution velocity, and tool discovery.  
 Path: .agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.8.5  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -1292,9 +1301,10 @@ Module: AnalysisGovernancePolicy
 Purpose: Defines modal separation between Read-Only Analysis and Governed Implementation, intent wake words, provenance tagging, search fencing, circuit breaker protocol, and Control Hub runtime state transparency.  
 Path: .agents/rules/AnalysisGovernancePolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.8.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -1443,9 +1453,10 @@ Module: DecisionCascadeGovernancePolicy
 Purpose: Authoritative governance policy for System-1/System-2 Decision Cascade, Sub-85% Low-Confidence Triage, Standalone Gate 2A Documentation Checkpoint, and Pre-Push Clean State switch reset.  
 Path: .agents/rules/DecisionCascadeGovernancePolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.8.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -1529,9 +1540,10 @@ Module: PowerShellStandardsPolicy
 Purpose: Defines mandatory PowerShell 7 (pwsh) standards for strict mode resilience, verb compliance, string interpolation, intermediate code execution, and pipeline hygiene.  
 Path: .agents/rules/PowerShellStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.3  
+Version: 10.8.4  
+Content-Since: 10.8.3  
 Status: Authoritative Policy  
-Date: 2026-12-15 12:22:07
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -1894,9 +1906,10 @@ Module: PowerShellRules
 Purpose: Authoritative rules for PowerShell script generation and normalization.  
 Path: .agents/rules/PowerShellRules.md  
 Authors: Rolf  
-Version: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.2.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-19 11:44:09  
+Date: 2026-12-19 20:30:54  
 Changelog:  
 - 2026-11-06: Added prohibition of implicit confirmation & SupportsShouldProcess over-engineering (RULE-PS-024) mandating bare [CmdletBinding()] and explicit in-code confirmation.  
 - 2026-11-06: Added null-on-left-in-comparisons invariant (RULE-PS-023) enforcing $null on the left side of equality comparisons ($null -eq / $null -ne) per PSScriptAnalyzer PSPossibleIncorrectComparisonWithNull.  
@@ -1942,9 +1955,10 @@ Module: PythonRules
 Purpose: Authoritative rule definitions for Python code quality, import ordering, string formatting, and linter compliance.  
 Path: .agents/rules/PythonRules.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.1  
+Version: 10.8.2  
+Content-Since: 10.2.1  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-19 12:01:29
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -1984,9 +1998,10 @@ Module: CMDRules
 Purpose: Authoritative rules for CMD batch generation, echo control, error levels, and normalization.  
 Path: .agents/rules/CMDRules.md  
 Authors: Rolf  
-Version: 10.8.0  
+Version: 10.8.1  
+Content-Since: 7.0.0  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -2012,9 +2027,10 @@ Module: JsonRules
 Purpose: Authoritative rules for JSON normalization, schema referencing, encoding, and indentation.  
 Path: .agents/rules/JsonRules.md  
 Authors: Rolf  
-Version: 10.8.1  
+Version: 10.8.2  
+Content-Since: 10.2.1  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-19 11:44:09
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -2041,9 +2057,10 @@ Module: GoRules
 Purpose: Automated AI agent governance directive and strict coding constraints for Go source code generation and refactoring.  
 Path: .agents/rules/GoRules.md  
 Authors: Rolf, LCM_AI  
-Version: 10.8.0  
+Version: 10.8.1  
+Content-Since: 10.3.0  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-14 22:00:00
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -2111,9 +2128,10 @@ Module: DisplayStandardsPolicy
 Purpose: Governs presentation standards, CSS design system tokens, application topbars, control toolbars, status rails, Lucide iconography, WPF/WinForms desktop GUIs, print-to-PDF paged media, theme persistence, and interactive desktop dispatching across all LCM-generated UI presentations and dashboards.  
 Path: .agents/rules/DisplayStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.1  
+Version: 10.8.2  
+Content-Since: 10.8.1  
 Status: Authoritative Policy  
-Date: 2026-12-19 19:44:05
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -2283,9 +2301,10 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.5  
+Version: 10.8.7  
+Content-Since: 10.8.6  
 Status: Authoritative Policy  
-Date: 2026-12-15 12:22:07
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -2335,6 +2354,9 @@ Every LCM-governed repository `MUST` maintain three distinct core specifications
      ---
      ```
    - **Immediately below frontmatter**: The standardized DOX metadata header block per Section 1.
+3. **Content-Since (rule files)**: Every governance rule file (`.agents/rules/*.md`) and every host adapter projection of it (e.g. `.claude/rules/**/*.md`) `MUST` carry the header line `Content-Since: <MAJOR.MINOR.PATCH>` directly after `Version:`. It names the version since which the rule text (the file without frontmatter and header) is unchanged; `Version:` keeps its meaning (`RULE-REV-007`).
+   - The value is maintained by the rule drift check (`LCM_Inventory/tools/lcm_rule_drift.py`), never by hand: a change of the rule text sets it to the file's `Version`; a header-only change (Date, Version at a release) keeps it.
+   - A rule text unchanged back to the first revision recorded in `LCM_AI` states that the earlier history is not traced: `Content-Since: <= <version> (history before the move not traced)`; a version is never guessed.
 
 ### RULE-DOC-003.1: Goal-First Proposal Contract Governance
 Proposal and specification contracts are governed authoritatively by `GoalFirstDesignPolicy.md` (`RULE-GOAL-001` through `RULE-GOAL-005`). Tripartite documentation and proposal specifications MUST maintain complete traceability to the accepted Gate 0 target state. Ordinary evidently scoped work inherits the binding core invariant: **Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity.** This requirement complements, and does not replace, tripartite documentation or lifecycle review gates.
@@ -2492,9 +2514,10 @@ Module: SubsystemGovernancePolicy
 Purpose: Governs disjunct Subsystem repositories (e.g. Home Assistant OS), dedicated subsystem inventories, JIT ephemeral write authentication, host hardware interlocks, and log segregation.  
 Path: .agents/rules/SubsystemGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.0  
+Version: 10.8.1  
+Content-Since: 10.2.0  
 Status: Authoritative Policy  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-19 20:30:54
 
 ---
 
@@ -2577,9 +2600,10 @@ Module: macro-definitions
 Purpose: Defines operator and agent command macros, bare-word syntax standards, execution routing, and parameter mappings across the workspace.  
 Path: .agents/rules/macro-definitions.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.6  
+Version: 10.8.8  
+Content-Since: 10.8.6  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-19 19:45:35  
+Date: 2026-12-19 20:30:54  
 
 ---
 
@@ -3050,7 +3074,7 @@ All 21 canonical governance policies are organized into three functional tiers u
 |:---|:---|:---|:---|:---|
 | **[InvariantRules.md](file:///.agents/rules/InvariantRules.md)** | `INVARIANT-RULES` | **Core Formatting & Output** | Workspace-wide | Question Response Invariant, Boundary Ambiguity & Alternatives Invariant, determinism, reproducibility, ASCII default, 2-space indentation, LF newlines (CRLF only for cmd/bat/reg/VBA), UTF-8 without BOM, zero-assumption testing, mandatory pre-handoff syntax/AST validation, Comment & Documentation Preservation Invariant, Universal Header Modification Timestamp Invariant, Single-Commit Version Increment Invariant, and Language Deference Hierarchy (generic formatting yields to language rules). |
 | **[LanguagePolicy.md](file:///.agents/rules/LanguagePolicy.md)** | `LANGUAGE-POLICY`, `RULE-LANG-001` - `005` | **Localization & Naming** | Global Workspace | English-always invariant for code, comments, documentation, filenames, and commit messages. |
-| **[DocumentationStandardsPolicy.md](file:///.agents/rules/DocumentationStandardsPolicy.md)** | `RULE-DOC-001` - `013` | **Documentation Standards** | All `*.md`, `docs/`, `install/` | Tripartite specifications (`Architecture.md`, `Requirements.md`, `Implementation.md`), universal `install/Installation.md` runbook, DOX metadata headers, `M.Y.Z` major parity, $M-2$ retention horizon, App-Centric Modular Architecture (`App: #`) with Constituent Manifests & Contract Governance, Comment & Documentation Preservation Invariant (`RULE-DOC-009`), Mandatory Modification Timestamp Update Invariant (`RULE-DOC-010`), Implementation Choices, Rationale & Caveats Synchronization Invariant, main documentation follows every commit with a COMPLETE gate (`RULE-DOC-011`, BUG-403), Data Design Specification Standard (`RULE-DOC-012`), and Repository Version and LCM Baseline Reference (`RULE-DOC-013`: own repository version, e.g. `1.0.0`; main docs reference `(LCM Baseline: x.y.z)`). |
+| **[DocumentationStandardsPolicy.md](file:///.agents/rules/DocumentationStandardsPolicy.md)** | `RULE-DOC-001` - `013` | **Documentation Standards** | All `*.md`, `docs/`, `install/` | Tripartite specifications (`Architecture.md`, `Requirements.md`, `Implementation.md`), universal `install/Installation.md` runbook, DOX metadata headers (rule files: `Content-Since`), `M.Y.Z` major parity, $M-2$ retention horizon, App-Centric Modular Architecture (`App: #`) with Constituent Manifests & Contract Governance, Comment & Documentation Preservation Invariant (`RULE-DOC-009`), Mandatory Modification Timestamp Update Invariant (`RULE-DOC-010`), Implementation Choices, Rationale & Caveats Synchronization Invariant, main documentation follows every commit with a COMPLETE gate (`RULE-DOC-011`, BUG-403), Data Design Specification Standard (`RULE-DOC-012`), and Repository Version and LCM Baseline Reference (`RULE-DOC-013`: own repository version, e.g. `1.0.0`; main docs reference `(LCM Baseline: x.y.z)`). |
 | **[MethodEfficiencyPolicy.md](file:///.agents/rules/MethodEfficiencyPolicy.md)** | `RULE-EFF-001` - `009`, `RULE-ENV-003` | **Method Efficiency** | CM Telemetry & Evidence | References inside the git root relative to it (`RULE-ENV-003`, CRP-371), auto-acceptance of mechanical evidence (incl. SQL ledger projections), zero-test cascade on telemetry, bookkeeping never aborts a commit or push and is committed with every commit (`RULE-EFF-002`), short-circuit on quality gate failures, DOIT autonomous execution velocity, search dispatch routing (`Search-Everything.ps1`/`rg.exe`), tool catalog discovery, zero speculative relative pathing, and Anti-Code-Reading & Direct Goal Execution Invariant (`RULE-EFF-009`). |
 
 ### 1.3 Language-Specific Standards & Presentation (`lang/` — Path-Scoped)

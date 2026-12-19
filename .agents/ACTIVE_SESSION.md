@@ -13,9 +13,9 @@ Date: 2026-12-15 15:12:26
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-18 20:58:44
-- **Status**: Quiescent (GoodNight completed at 2026-12-18 20:58:44)
+- **Status**: Active (resumed at 2026-12-19 13:23:46; last GoodNight 2026-12-18 20:58:44)
 - **GoodNight Timestamp**: 2026-12-18 20:58:44
-- **Resumption Timestamp**: 2026-12-18 19:10:19
+- **Resumption Timestamp**: 2026-12-19 13:23:46
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -42,12 +42,12 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-18 20:56:30)
-- **Session ID**: chat of 2026-12-18 (GoodMorning 2026-12-18 19:10:19, closed 2026-12-18 20:56:30); previous: chat of 2026-12-15 (closed 2026-12-15 17:57:25)
-- **Last Activity**: 2026-12-18 20:56:30
+- **Status**: Active
+- **Session ID**: chat of 2026-12-19 (GoodMorning 2026-12-19 13:23:46); previous: chat of 2026-12-18 (closed 2026-12-18 20:56:30)
+- **Last Activity**: 2026-12-19 13:33:01
 - **Current Task**: CRP-410 live-test corrections O1-O13 done on the operator's GO (Spec T6; common layer lcm-display-nav.js: Refresh, uniform header group, keyboard focus, more-columns arrow; ShowHome frozen top; window reuse; intent call statistics via daemon intentcalls.go + /intent_call; Tool Explorer subsystem text, Rules header, Dates dialog, HaSSD06 scrolling, Supervision error counts); daemon 10.2.14 rebuilt; scope now LCM_Inventory, HaSSD06_Inventory, LCM_Supervision. Round 2 observations O14, O15 noted (collect mode).
 - **Next Step**: operator continues the live test (collect mode: note observations into the CRP-410 plan, round 2); on GO process O14 (Tool Explorer light-mode colors / contrast) and O15 (Execution Output ANSI sequences); live test of O1-O13 (list in Walkthrough CRP-410, O6 window reuse needs the real desktop, O5 not reproducible) and of CRP-363; then accept 363 410 together and publish; then D-44 order (CRP-382, CRP-390 + CRP-381, rule set, CRP-372, CRP-373).
-- **Open Operator Decisions**: SR-SUP-2026-12-16-01 report (untracked in the CRP-339 bundle, from 2026-12-17): (a) leave, (b) read-only review, (c) carry into CRP-339. Q5 decided 2026-12-15 (CRP-411).
+- **Open Operator Decisions**: None. (SR-SUP-2026-12-16-01 report, untracked in the CRP-339 bundle: operator 2026-12-19 decided (b) read-only review, held for now; start only on the operator's word.)
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
   - (2026-12-18) CRP-410 scope widened by the live-test corrections (Spec T6): HaSSD06_Inventory (Show-HaInventoryApp.ps1 12.0.2, docs) and LCM_Supervision (SUPERVISION_HUB.html, docs) also change; LCM_Inventory DoT/do.exe rebuilt. Window reuse (O6) cannot find a display in a background browser tab.

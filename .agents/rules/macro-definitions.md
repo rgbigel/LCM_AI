@@ -9,9 +9,9 @@ Module: macro-definitions
 Purpose: Defines operator and agent command macros, bare-word syntax standards, execution routing, and parameter mappings across the workspace.  
 Path: .agents/rules/macro-definitions.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.5  
+Version: 10.8.6  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-15 17:42:58  
+Date: 2026-12-19 19:45:35  
 
 ---
 
@@ -301,6 +301,15 @@ MACRO: ShowHome
   - does not automatically launch an external browser when IDE display is unavailable; reports local display URL
   - external browser launch requires explicit operator action
 
+MACRO: ShowLiveReview
+- description: Guided operator live review: steps of an item's Live Test table, answered on the page and recorded in proposals.db (CRP-419).
+- syntax: ShowLiveReview [switches] | @ShowLiveReview [switches]
+- primary target: LCM_Inventory/tools/Show-LiveReview.py
+- rules:
+  - IDE-hosted display by default when supported by the host environment
+  - does not automatically launch an external browser when IDE display is unavailable; reports local display URL
+  - external browser launch requires explicit operator action
+
 MACRO: ShowActions
 - description: Fast lightweight terminal reader displaying recent operational actions and tool execution step summaries.
 - syntax: ShowActions [switches] | @ShowActions [switches]
@@ -432,6 +441,7 @@ MACRO: ar
   - 'ar -TranscriptPath <file> -From <quoted text>' -> analyzes an explicit offline JSON or JSONL export.
   - Legacy numeric offsets require an explicit transcript path and remain a fallback only.
   - generates a structured report in LCM_Inventory/data/logs/ containing Execution Trace, Error Triage & Avoidance Matrix, and Decision Rationale
+
 
 
 

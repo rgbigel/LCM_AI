@@ -9,9 +9,9 @@ Module: DisplayStandardsPolicy
 Purpose: Governs presentation standards, CSS design system tokens, application topbars, control toolbars, status rails, Lucide iconography, WPF/WinForms desktop GUIs, print-to-PDF paged media, theme persistence, and interactive desktop dispatching across all LCM-generated UI presentations and dashboards.  
 Path: .agents/rules/DisplayStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Authoritative Policy  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-19 19:44:05
 
 ---
 
@@ -31,8 +31,8 @@ The architectural pattern established in `LCM_Inventory/assets/CM_CONTROL_HUB_IM
 1. **Typography Standard**:
    - **Technical Content**: Code blocks, file paths, IDs (`CRP-###`, `BUG-###`), hashes, parameters, and numerical metrics `MUST` use `IBM Plex Mono` (weights 400, 500, 600), Consolas, monospace.
    - **General Interface**: UI labels, headers, buttons, navigation, and body prose `MUST` use `IBM Plex Sans` (weights 400, 500, 600, 700), "Segoe UI", sans-serif.
-2. **Canonical Antigravity-IDE-like Light Mode Color Palette (Default)**:
-   All web presentations `MUST` import or embed the canonical design system variables derived from the `CM_CONTROL_HUB_IMPLEMENTATION_0.html` prototype. This color model represents the **Antigravity-IDE-like Light Mode**, which is the **authoritative default for all LCM tools and displays in the future** (crisp light canvas, clean card surfaces, and soft semantic fills contrasted with an authoritative deep-slate topbar and gold accent):
+2. **Canonical Light Mode Color Palette (Default)**:
+   All web presentations `MUST` import or embed the canonical design system variables derived from the `CM_CONTROL_HUB_IMPLEMENTATION_0.html` prototype. This color model represents the **canonical LCM Light Mode**, which is the **authoritative default for all LCM tools and displays in the future** (crisp light canvas, clean card surfaces, and soft semantic fills contrasted with an authoritative deep-slate topbar and gold accent):
    - **Canvas & Surface Tokens**: `--canvas: #edf1ef`, `--surface: #ffffff`, `--surface-soft: #f6f8f7`, Topbar Deep Slate: `#132b33`, Gold Accent Line: `#d8a840`.
    - **Text & Line Tokens**: Primary Text (`--ink: #172127`), Muted Secondary (`--muted: #5d6b72`), Subtle Line (`--line: #ccd5d1`), Strong Border (`--line-strong: #aab8b2`).
    - **Semantic Status Tokens**:
@@ -43,9 +43,9 @@ The architectural pattern established in `LCM_Inventory/assets/CM_CONTROL_HUB_IM
      - Held / Specialized: `--violet: #6b4c8d` (Soft: `--violet-soft: #eee8f5`)
 3. **Zero Hardcoded Colors**: Direct hardcoded styling colors (e.g. `color: #111`, `background: white`) `SHALL NOT` be used in tables, containers, or components; all elements `MUST` reference canonical CSS variables.
 
-### RULE-DSP-002: Antigravity-IDE Light Mode Default & Dynamic Theme Persistence
+### RULE-DSP-002: Light Mode Default & Dynamic Theme Persistence
 1. **Light Mode Authoritative Default**:
-   - The default, primary presentation of all future LCM dashboards, table viewers, and status displays `MUST` be the **Antigravity-IDE-like Light Mode**.
+   - The default, primary presentation of all future LCM dashboards, table viewers, and status displays `MUST` be the **canonical LCM Light Mode** (`RULE-DSP-001`).
    - In the absence of an explicit user override stored in `localStorage`, displays `SHALL` initialize in Light Mode.
 2. **Dynamic Light/Dark Theme Support**:
    - All interactive viewers `MUST` support dynamic Light (default) and Dark theme modes.
@@ -162,5 +162,11 @@ The architectural pattern established in `LCM_Inventory/assets/CM_CONTROL_HUB_IM
    - Any version pill, topbar badge, header label, or footer text that indicates tool version `MUST` be dynamically populated via the active runtime data contract (`.json`) or injected by the launcher script.
 4. **Traceability & Environment Context**:
    - Where applicable, displays `SHOULD` complement the dynamic tool version with the constructing tool name, active repository commit SHA, or runtime mode (e.g., `Tool: Show-LcmControl 10.0.0 | Template: 10.0.0 | Baseline: 43a2b1c`) to ensure unambiguous provenance and traceability during operator inspection and review audits.
+
+### RULE-DSP-017: Display State Invariant (Ledger Authority, Data Time & Source, Read-After-Write)
+1. **Ledger Authority**: A display `MUST NOT` show a lifecycle state that differs from the ledger (`LCM_Inventory/data/proposals/proposals.db`); the ledger, not a display, is the authority for planning and decisions.
+2. **Time and Source of the Data**: Every standard display `MUST` show the time and the source of the data it shows (e.g. the header badge `Current - <date time> · data: proposals.db`). Retained evidence pages (failure-analysis reports) show their creation time.
+3. **Read-After-Write**: After an action that writes the ledger or another store, a display `SHALL` reload its data only after the write has completed; where it cannot confirm the completion it `MUST` mark its data as stale.
+4. **Live Data Instead of Rendered Data**: A display whose data lives in a database (`proposals.db`, `tools.db`) `MUST` read it live through the DO daemon (`/displays/data/<id>`, `/data/<view>`, resident data service); a data change `SHALL NOT` require a render, only a format change (template or renderer) does. Displays whose data lives in files keep a renderer until their data moves into a database.
 
 

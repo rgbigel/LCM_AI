@@ -7,19 +7,19 @@ paths:
 # File: DisplayStandardsPolicy.md
 
 Module: .claude/rules/lang/DisplayStandardsPolicy.md  
-Purpose: Claude adapter projection of DisplayStandardsPolicy (RULE-DSP-001..016).  
+Purpose: Claude adapter projection of DisplayStandardsPolicy (RULE-DSP-001..017).  
 Path: LCM_AI/.claude/rules/lang/DisplayStandardsPolicy.md  
-Source: .agents/rules/DisplayStandardsPolicy.md v10.8.0 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted)  
+Source: .agents/rules/DisplayStandardsPolicy.md v10.8.1 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-419 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
+Version: 10.8.5  
 Status: Draft  
-Date: 2026-11-14 22:07:25
+Date: 2026-12-19 19:44:05
 
 ---
 
 - Reference standard: `LCM_Inventory/assets/CM_CONTROL_HUB_IMPLEMENTATION_0.html`.
 - **RULE-DSP-001** Fonts: IBM Plex Mono (technical), IBM Plex Sans (UI). Canonical light tokens: `--canvas #edf1ef`, `--surface #ffffff`, `--surface-soft #f6f8f7`, topbar `#132b33`, gold `#d8a840`, `--ink #172127`, `--muted #5d6b72`, `--line #ccd5d1`, `--line-strong #aab8b2`, blue/green/amber/red/violet with soft variants; no hardcoded colors.
-- **RULE-DSP-002** Light mode default; Light/Dark switch persisted in `localStorage('lcm_theme')`, instant toggle in the topbar.
+- **RULE-DSP-002** Light mode default (canonical LCM light palette, RULE-DSP-001); Light/Dark switch persisted in `localStorage('lcm_theme')`, instant toggle in the topbar.
 - **RULE-DSP-003** Topbar (slate, gold border, app switcher, live version pill, centered search, sync dot, theme/refresh/help/back); single control row; status rail `suggested -> in_progress -> verified -> in_review -> completed -> pushed` plus filter toggles for `held`, `withdrawn`, `rejected`, `superseded`.
 - **RULE-DSP-004** Sticky headers; selected rows soft fill + 3px left indicator; optional two-row header (titles+sort / filters).
 - **RULE-DSP-005** Lucide SVG icons with local bundle/fallback; 32px targets.
@@ -34,4 +34,5 @@ Date: 2026-11-14 22:07:25
 - **RULE-DSP-014** Per-Monitor DPI V2 for native GUIs; web min-width 1440px.
 - **RULE-DSP-015** Static templates separate from JSON data; no large embedded blobs.
 - **RULE-DSP-016** Show dual provenance `(LCM-Show: vX.Y.Z Template: vA.B.C)`; `v<M>.<m>.<p>` without `vv`; no static versions in templates; optional tool/SHA/mode context.
+- **RULE-DSP-017** Display state invariant: no lifecycle state that differs from the ledger (`proposals.db` is the authority); every standard display shows time and source of its data (retained evidence: creation time); after a writing action reload data only after the write completed, else mark it stale; database data read live through the DO daemon (`/displays/data/<id>`, `/data/<view>`, data service), no render on a data change, only on a format change; file data keeps a renderer until it moves into a database.
 - [Claude] Claude does not publish LCM displays as claude.ai artifacts; displays are served via `127.0.0.1:9876`.

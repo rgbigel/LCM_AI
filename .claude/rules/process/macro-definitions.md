@@ -3,11 +3,12 @@
 Module: .claude/rules/process/macro-definitions.md  
 Purpose: Claude adapter projection of macro-definitions (operator command words and their governed targets).  
 Path: LCM_AI/.claude/rules/process/macro-definitions.md  
-Source: .agents/rules/macro-definitions.md v10.8.7 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-350 + CRP-346 + CRP-397 + CRP-406r4 + CRP-363 + CRP-410 + CRP-419 + BUG-420 (uncommitted)  
+Source: .agents/rules/macro-definitions.md v10.8.8 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-350 + CRP-346 + CRP-397 + CRP-406r4 + CRP-363 + CRP-410 + CRP-419 + BUG-420 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.10  
+Version: 10.8.11  
+Content-Since: 10.8.9  
 Status: Draft  
-Date: 2026-12-19 20:20:33
+Date: 2026-12-19 20:30:54
 
 ---
 

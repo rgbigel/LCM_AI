@@ -9,9 +9,10 @@ Module: ReviewCommitGovernancePolicy
 Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session link reviews with relative workspace links.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.7  
+Version: 10.8.8  
+Content-Since: 10.8.7  
 Status: Authoritative Policy  
-Date: 2026-12-15 12:22:07
+Date: 2026-12-19 20:30:54
 
 ---
 

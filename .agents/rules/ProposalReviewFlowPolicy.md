@@ -9,9 +9,10 @@ Module: ProposalReviewFlowPolicy
 Purpose: Enforces ticket-first proposals, batch commands, Beyond Compare 5 review gates, granularity controls, and LCM_Inventory dual-commit synchronization.  
 Path: .agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.9  
+Version: 10.8.10  
+Content-Since: 10.8.9  
 Status: Authoritative Policy  
-Date: 2026-12-15 15:06:11
+Date: 2026-12-19 20:30:54
 
 ---
 

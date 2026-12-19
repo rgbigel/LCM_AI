@@ -9,9 +9,10 @@ Module: SubsystemGovernancePolicy
 Purpose: Governs disjunct Subsystem repositories (e.g. Home Assistant OS), dedicated subsystem inventories, JIT ephemeral write authentication, host hardware interlocks, and log segregation.  
 Path: .agents/rules/SubsystemGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.0  
+Version: 10.8.1  
+Content-Since: 10.2.0  
 Status: Authoritative Policy  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-19 20:30:54
 
 ---
 

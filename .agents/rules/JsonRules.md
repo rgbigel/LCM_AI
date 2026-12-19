@@ -9,9 +9,10 @@ Module: JsonRules
 Purpose: Authoritative rules for JSON normalization, schema referencing, encoding, and indentation.  
 Path: .agents/rules/JsonRules.md  
 Authors: Rolf  
-Version: 10.8.1  
+Version: 10.8.2  
+Content-Since: 10.2.1  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-19 11:44:09
+Date: 2026-12-19 20:30:54
 
 ---
 

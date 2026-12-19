@@ -9,11 +9,12 @@ paths:
 Module: .claude/rules/lang/PowerShellRules.md  
 Purpose: Claude adapter projection of POWERSHELL-RULES (compact key list complementing PowerShellStandardsPolicy).  
 Path: LCM_AI/.claude/rules/lang/PowerShellRules.md  
-Source: .agents/rules/PowerShellRules.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-365 (uncommitted)  
+Source: .agents/rules/PowerShellRules.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-365 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.6.5  
 Status: Draft  
-Date: 2026-11-19 11:44:09
+Date: 2026-12-19 20:30:54
 
 ---
 

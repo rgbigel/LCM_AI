@@ -9,9 +9,10 @@ Module: RepositoryContextPolicy
 Purpose: Defines automatic active-document repository detection, fast-tier context priming, candidate fallback, and scan optimization invariants.  
 Path: .agents/rules/RepositoryContextPolicy.md  
 Authors: Rolf, LCM_AI  
-Version: 10.8.3  
+Version: 10.8.4  
+Content-Since: 10.8.3  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-19 20:30:54
 
 ---
 

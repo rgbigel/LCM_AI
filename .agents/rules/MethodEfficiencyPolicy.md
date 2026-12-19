@@ -9,9 +9,10 @@ Module: MethodEfficiencyPolicy
 Purpose: Defines auto-acceptance, zero-test-trigger invariants, and method efficiency rules for generated inventory telemetry, logs, DOIT mode execution velocity, and tool discovery.  
 Path: .agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.8.5  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-19 20:30:54
 
 ---
 

@@ -3,11 +3,12 @@
 Module: .claude/rules/process/DecisionCascadeGovernancePolicy.md  
 Purpose: Claude adapter projection of DecisionCascadeGovernancePolicy (System-1/System-2 cascade, low-confidence triage, Gate 2A, pre-push clean state).  
 Path: LCM_AI/.claude/rules/process/DecisionCascadeGovernancePolicy.md  
-Source: .agents/rules/DecisionCascadeGovernancePolicy.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 (uncommitted)  
+Source: .agents/rules/DecisionCascadeGovernancePolicy.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.8.5  
 Status: Draft  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-19 20:30:54
 
 ---
 

@@ -9,10 +9,10 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.6  
+Version: 10.8.7  
 Content-Since: 10.8.6  
 Status: Authoritative Policy  
-Date: 2026-12-19 20:28:59
+Date: 2026-12-19 20:30:54
 
 ---
 

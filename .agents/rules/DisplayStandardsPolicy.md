@@ -9,9 +9,10 @@ Module: DisplayStandardsPolicy
 Purpose: Governs presentation standards, CSS design system tokens, application topbars, control toolbars, status rails, Lucide iconography, WPF/WinForms desktop GUIs, print-to-PDF paged media, theme persistence, and interactive desktop dispatching across all LCM-generated UI presentations and dashboards.  
 Path: .agents/rules/DisplayStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.1  
+Version: 10.8.2  
+Content-Since: 10.8.1  
 Status: Authoritative Policy  
-Date: 2026-12-19 19:44:05
+Date: 2026-12-19 20:30:54
 
 ---
 

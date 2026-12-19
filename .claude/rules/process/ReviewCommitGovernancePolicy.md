@@ -3,11 +3,12 @@
 Module: .claude/rules/process/ReviewCommitGovernancePolicy.md  
 Purpose: Claude adapter projection of ReviewCommitGovernancePolicy (review-gated commits, dispositions, overrides, audit, versioning, link review and relative workspace links, BCR exclusivity).  
 Path: LCM_AI/.claude/rules/process/ReviewCommitGovernancePolicy.md  
-Source: .agents/rules/ReviewCommitGovernancePolicy.md v10.8.7 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-346 + CRP-397 + CRP-405 + BUG-407 + CRP-371 + CRP-406r1 (uncommitted)  
+Source: .agents/rules/ReviewCommitGovernancePolicy.md v10.8.8 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-346 + CRP-397 + CRP-405 + BUG-407 + CRP-371 + CRP-406r1 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.10  
+Version: 10.8.11  
+Content-Since: 10.8.10  
 Status: Draft  
-Date: 2026-12-15 12:22:41
+Date: 2026-12-19 20:30:54
 
 ---
 

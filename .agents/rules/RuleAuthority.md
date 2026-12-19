@@ -9,9 +9,10 @@ Module: RuleAuthority
 Purpose: Defines canonical rule authority, governance hierarchy, multi-host adapter standards, and mandatory cross-reference synchronization across the workspace.  
 Path: .agents/rules/RuleAuthority.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.8.2  
 Status: Authoritative Policy  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-19 20:30:54
 
 ---
 

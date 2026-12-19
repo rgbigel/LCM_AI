@@ -3,11 +3,12 @@
 Module: .claude/rules/process/RuleAuthority.md  
 Purpose: Claude adapter projection of RuleAuthority (single source of truth, multi-host adapters, matrix sync, Goal-First alignment, tri-tier architecture).  
 Path: LCM_AI/.claude/rules/process/RuleAuthority.md  
-Source: .agents/rules/RuleAuthority.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 + CRP-371 (uncommitted)  
+Source: .agents/rules/RuleAuthority.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 + CRP-371 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.7  
+Version: 10.8.8  
+Content-Since: 10.8.6  
 Status: Draft  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-19 20:30:54
 
 ---
 

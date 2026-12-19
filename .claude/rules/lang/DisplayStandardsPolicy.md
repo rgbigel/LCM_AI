@@ -9,11 +9,12 @@ paths:
 Module: .claude/rules/lang/DisplayStandardsPolicy.md  
 Purpose: Claude adapter projection of DisplayStandardsPolicy (RULE-DSP-001..017).  
 Path: LCM_AI/.claude/rules/lang/DisplayStandardsPolicy.md  
-Source: .agents/rules/DisplayStandardsPolicy.md v10.8.1 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-419 (uncommitted)  
+Source: .agents/rules/DisplayStandardsPolicy.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-419 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.8.5  
 Status: Draft  
-Date: 2026-12-19 19:44:05
+Date: 2026-12-19 20:30:54
 
 ---
 

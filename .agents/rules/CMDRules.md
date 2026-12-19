@@ -9,9 +9,10 @@ Module: CMDRules
 Purpose: Authoritative rules for CMD batch generation, echo control, error levels, and normalization.  
 Path: .agents/rules/CMDRules.md  
 Authors: Rolf  
-Version: 10.8.0  
+Version: 10.8.1  
+Content-Since: 7.0.0  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-14 21:40:00
+Date: 2026-12-19 20:30:54
 
 ---
 

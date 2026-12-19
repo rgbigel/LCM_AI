@@ -14,9 +14,10 @@ Module: PowerShellRules
 Purpose: Authoritative rules for PowerShell script generation and normalization.  
 Path: .agents/rules/PowerShellRules.md  
 Authors: Rolf  
-Version: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.2.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-11-19 11:44:09  
+Date: 2026-12-19 20:30:54  
 Changelog:  
 - 2026-11-06: Added prohibition of implicit confirmation & SupportsShouldProcess over-engineering (RULE-PS-024) mandating bare [CmdletBinding()] and explicit in-code confirmation.  
 - 2026-11-06: Added null-on-left-in-comparisons invariant (RULE-PS-023) enforcing $null on the left side of equality comparisons ($null -eq / $null -ne) per PSScriptAnalyzer PSPossibleIncorrectComparisonWithNull.  

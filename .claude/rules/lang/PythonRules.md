@@ -7,11 +7,12 @@ paths:
 Module: .claude/rules/lang/PythonRules.md  
 Purpose: Claude adapter projection of PYTHON-RULES (RULE-PY-001..010, linter gates).  
 Path: LCM_AI/.claude/rules/lang/PythonRules.md  
-Source: .agents/rules/PythonRules.md v10.8.1 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-366 (uncommitted)  
+Source: .agents/rules/PythonRules.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-366 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.6.5  
 Status: Draft  
-Date: 2026-11-19 12:01:29
+Date: 2026-12-19 20:30:54
 
 ---
 

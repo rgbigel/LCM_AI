@@ -3,11 +3,12 @@
 Module: .claude/rules/process/AnalysisGovernancePolicy.md  
 Purpose: Claude adapter projection of AnalysisGovernancePolicy (Check 0, read-only analysis mode, provenance, search fencing, implementation transition, circuit breaker, analysis artifacts).  
 Path: LCM_AI/.claude/rules/process/AnalysisGovernancePolicy.md  
-Source: .agents/rules/AnalysisGovernancePolicy.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 (uncommitted)  
+Source: .agents/rules/AnalysisGovernancePolicy.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-407 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.8.5  
 Status: Draft  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-19 20:30:54
 
 ---
 

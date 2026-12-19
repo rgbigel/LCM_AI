@@ -6,7 +6,7 @@ Path: LCM_AI/.claude/translation/CANONICAL_HASHES.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.8.6  
 Status: Draft  
-Date: 2026-12-19 20:30:01
+Date: 2026-12-19 20:31:25
 
 ---
 
@@ -27,24 +27,24 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 
 | File | SHA-256 (16) |
 |:---|:---|
-| AnalysisGovernancePolicy.md | 8906378F7BCEEDF5 |
-| CMDRules.md | CB1D400510BA8424 |
-| DecisionCascadeGovernancePolicy.md | 854C6367D66C9BA7 |
-| DisplayStandardsPolicy.md | 2E62025D508C31DD |
-| DocumentationStandardsPolicy.md | 1F553F91B5D14B97 |
-| ElevationPolicy.md | 7259B6E4B7C3596C |
-| GoalFirstDesignPolicy.md | 01A3122D94E28F34 |
-| GoRules.md | CBFCA44FBAA4586E |
-| InvariantRules.md | 42966E929695E117 |
-| JsonRules.md | B482EE3D0369CBCC |
-| LanguagePolicy.md | 0C16A1EF3E42997E |
-| macro-definitions.md | 2D17C4E3844844A9 |
-| MethodEfficiencyPolicy.md | D830FE394958A4E8 |
-| PowerShellRules.md | 18C2A8984B1636D3 |
-| PowerShellStandardsPolicy.md | 4A53B2F0E9395F4B |
-| ProposalReviewFlowPolicy.md | 0689631AB01811FF |
-| PythonRules.md | DE8ECBE5BB8977B0 |
-| RepositoryContextPolicy.md | 7BC58F67C5A8AC19 |
-| ReviewCommitGovernancePolicy.md | BBF1006F1B4BC01D |
-| RuleAuthority.md | 8DFB371F9348C4E0 |
-| SubsystemGovernancePolicy.md | 1CD20B1BBA647336 |
+| AnalysisGovernancePolicy.md | 672C516D51D77103 |
+| CMDRules.md | 0BB45D3DD045CF01 |
+| DecisionCascadeGovernancePolicy.md | 0DF828CA5446985E |
+| DisplayStandardsPolicy.md | 5CED37BC5CD247BF |
+| DocumentationStandardsPolicy.md | E54E7A28BCDDE43B |
+| ElevationPolicy.md | EAD1A5B7ED28521B |
+| GoalFirstDesignPolicy.md | B1EDB84137615038 |
+| GoRules.md | 785BFC385DFDC961 |
+| InvariantRules.md | D27761D85AB320C6 |
+| JsonRules.md | E461F16A31576734 |
+| LanguagePolicy.md | 98A6EEE2A518CAEA |
+| macro-definitions.md | 4CE4D554CCAF6C88 |
+| MethodEfficiencyPolicy.md | F3B816150DD9FC81 |
+| PowerShellRules.md | 4CC0F74CEAC821EB |
+| PowerShellStandardsPolicy.md | 86876CAF29291E3D |
+| ProposalReviewFlowPolicy.md | 5D21CE4F79A09A64 |
+| PythonRules.md | A6E1202BE4339304 |
+| RepositoryContextPolicy.md | 8A24124011B2188B |
+| ReviewCommitGovernancePolicy.md | EBBEA9F0743CA61E |
+| RuleAuthority.md | 6E2A0DFE0F84199B |
+| SubsystemGovernancePolicy.md | 12473DB7C0F6F7FC |

@@ -9,9 +9,10 @@ Module: InvariantRules
 Purpose: Authoritative invariant rules for workspace behavior, encoding, determinism, language deference, and generation.  
 Path: .agents/rules/InvariantRules.md  
 Authors: Rolf  
-Version: 10.8.4  
+Version: 10.8.5  
+Content-Since: 10.8.4  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-15 12:22:07
+Date: 2026-12-19 20:30:54
 
 ---
 

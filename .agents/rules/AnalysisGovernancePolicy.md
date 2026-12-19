@@ -9,9 +9,10 @@ Module: AnalysisGovernancePolicy
 Purpose: Defines modal separation between Read-Only Analysis and Governed Implementation, intent wake words, provenance tagging, search fencing, circuit breaker protocol, and Control Hub runtime state transparency.  
 Path: .agents/rules/AnalysisGovernancePolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.8.2  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-14 17:44:09
+Date: 2026-12-19 20:30:54
 
 ---
 

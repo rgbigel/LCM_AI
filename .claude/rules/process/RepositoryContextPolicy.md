@@ -3,11 +3,12 @@
 Module: .claude/rules/process/RepositoryContextPolicy.md  
 Purpose: Claude adapter projection of RepositoryContextPolicy (scope resolution, context priming, scan limits, learned advice, GoodMorning operator exclusivity).  
 Path: LCM_AI/.claude/rules/process/RepositoryContextPolicy.md  
-Source: .agents/rules/RepositoryContextPolicy.md v10.8.3 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-350 + BUG-383 + CRP-371 (uncommitted)  
+Source: .agents/rules/RepositoryContextPolicy.md v10.8.4 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-350 + BUG-383 + CRP-371 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.6.4  
 Status: Draft  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-19 20:30:54
 
 ---
 

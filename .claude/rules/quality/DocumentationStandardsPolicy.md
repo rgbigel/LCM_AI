@@ -3,17 +3,18 @@
 Module: .claude/rules/quality/DocumentationStandardsPolicy.md  
 Purpose: Claude adapter projection of DocumentationStandardsPolicy (tripartite docs, audience scoping, DOX headers, install runbooks, versioning, retention, App slicing, preservation, timestamps, rationale, data design).  
 Path: LCM_AI/.claude/rules/quality/DocumentationStandardsPolicy.md  
-Source: .agents/rules/DocumentationStandardsPolicy.md v10.8.5 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-400 + BUG-403 + CRP-405 + CRP-398 + CRP-406r1 (uncommitted)  
+Source: .agents/rules/DocumentationStandardsPolicy.md v10.8.6 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-400 + BUG-403 + CRP-405 + CRP-398 + CRP-406r1 + CRP-412 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.9  
+Version: 10.8.10  
+Content-Since: 10.8.10  
 Status: Draft  
-Date: 2026-12-15 12:22:52
+Date: 2026-12-19 20:28:59
 
 ---
 
 - **RULE-DOC-001** Every governed repo has `docs/Architecture.md` (end-user view, topology, Mermaid, entrypoints), `docs/Requirements.md` (normative constraints, prerequisites, MUST/MUST NOT), `docs/Implementation.md` (modules, cmdlets, signatures, schemas, test traceability).
 - **RULE-DOC-002** No conceptual bleed: code paths and signatures only in Implementation; Requirements = what, Implementation = how; top-level `README.md` is the executive summary and index.
-- **RULE-DOC-003** General docs begin with the DOX header (`# Title`, Module, Purpose, Path, Authors, Version `M.Y.Z`, Status, Date). Rule files: lines 1-5 YAML frontmatter (`name`, `description`, `globs`), then the DOX header. [Claude] Every file Claude produces carries a DOX header (WORKPLAN D-03). (Rule files deviating: FINDINGS F-33.)
+- **RULE-DOC-003** General docs begin with the DOX header (`# Title`, Module, Purpose, Path, Authors, Version `M.Y.Z`, Status, Date). Rule files: lines 1-5 YAML frontmatter (`name`, `description`, `globs`), then the DOX header. Rule files and their adapter projections carry `Content-Since: <M.m.p>` after `Version:` (version since which the rule text is unchanged; set by `lcm_rule_drift.py`: text change -> Version, header-only change -> kept; untraced history `<= <version> (history before the move not traced)`). [Claude] Every file Claude produces carries a DOX header (WORKPLAN D-03). (Rule files deviating: FINDINGS F-33.)
 - **RULE-DOC-003.1** Proposal/specification contracts follow GoalFirstDesignPolicy; docs keep traceability to the accepted Gate 0 target; the binding core invariant "Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity" applies.
 - **RULE-DOC-004** Repos that deploy payloads keep `install/Installation.md` (7 phases: prerequisites, layout, preflight, deployment, verification, servicing, rollback/uninstall); complex installs may use numbered sub-documents; no `README.md` in `install/`; foreign repos only as prerequisite assertions.
 - **RULE-DOC-005** A new major version (`+1.0.0`) resets minor and patch to 0 for all modules, specs, scripts and manifests (`NewVersion = M.0.0`, e.g. 10.2.5 -> 11.0.0; per RULE-REV-007); release `+0.1.0` moves every LCM core component to `M.m+1.0` (patch reset); review-acceptance commit `+0.0.1` only for changed components (never checkpoint commits), never a change of the method version `M.m` (CRP-405, RULE-REV-007). Global baseline references (`.vscode/settings.json`, `.github/agents/Config.json`, agent profiles, DOX headers) point to the active baseline (outside the LCM core in the form of RULE-DOC-013); common governance lives in `.agents/rules/`, subsystem specifics in repository `docs/`.

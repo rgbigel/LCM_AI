@@ -6,7 +6,7 @@ Path: LCM_AI/.claude/translation/CANONICAL_HASHES.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.8.6  
 Status: Draft  
-Date: 2026-12-19 20:15:01
+Date: 2026-12-19 20:30:01
 
 ---
 
@@ -31,14 +31,14 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 | CMDRules.md | CB1D400510BA8424 |
 | DecisionCascadeGovernancePolicy.md | 854C6367D66C9BA7 |
 | DisplayStandardsPolicy.md | 2E62025D508C31DD |
-| DocumentationStandardsPolicy.md | 744EF0517A571481 |
+| DocumentationStandardsPolicy.md | 1F553F91B5D14B97 |
 | ElevationPolicy.md | 7259B6E4B7C3596C |
 | GoalFirstDesignPolicy.md | 01A3122D94E28F34 |
 | GoRules.md | CBFCA44FBAA4586E |
 | InvariantRules.md | 42966E929695E117 |
 | JsonRules.md | B482EE3D0369CBCC |
 | LanguagePolicy.md | 0C16A1EF3E42997E |
-| macro-definitions.md | A68B448826A7B4DF |
+| macro-definitions.md | 2D17C4E3844844A9 |
 | MethodEfficiencyPolicy.md | D830FE394958A4E8 |
 | PowerShellRules.md | 18C2A8984B1636D3 |
 | PowerShellStandardsPolicy.md | 4A53B2F0E9395F4B |

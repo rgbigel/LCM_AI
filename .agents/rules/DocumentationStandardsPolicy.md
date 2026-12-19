@@ -9,9 +9,10 @@ Module: DocumentationStandardsPolicy
 Purpose: Defines mandatory tripartite repository documentation standards, audience scoping, and DOX metadata invariants across all governed repositories.  
 Path: .agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.8.6  
 Status: Authoritative Policy  
-Date: 2026-12-15 12:22:07
+Date: 2026-12-19 20:28:59
 
 ---
 
@@ -61,6 +62,9 @@ Every LCM-governed repository `MUST` maintain three distinct core specifications
      ---
      ```
    - **Immediately below frontmatter**: The standardized DOX metadata header block per Section 1.
+3. **Content-Since (rule files)**: Every governance rule file (`.agents/rules/*.md`) and every host adapter projection of it (e.g. `.claude/rules/**/*.md`) `MUST` carry the header line `Content-Since: <MAJOR.MINOR.PATCH>` directly after `Version:`. It names the version since which the rule text (the file without frontmatter and header) is unchanged; `Version:` keeps its meaning (`RULE-REV-007`).
+   - The value is maintained by the rule drift check (`LCM_Inventory/tools/lcm_rule_drift.py`), never by hand: a change of the rule text sets it to the file's `Version`; a header-only change (Date, Version at a release) keeps it.
+   - A rule text unchanged back to the first revision recorded in `LCM_AI` states that the earlier history is not traced: `Content-Since: <= <version> (history before the move not traced)`; a version is never guessed.
 
 ### RULE-DOC-003.1: Goal-First Proposal Contract Governance
 Proposal and specification contracts are governed authoritatively by `GoalFirstDesignPolicy.md` (`RULE-GOAL-001` through `RULE-GOAL-005`). Tripartite documentation and proposal specifications MUST maintain complete traceability to the accepted Gate 0 target state. Ordinary evidently scoped work inherits the binding core invariant: **Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity.** This requirement complements, and does not replace, tripartite documentation or lifecycle review gates.

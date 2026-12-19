@@ -9,9 +9,9 @@ Module: macro-definitions
 Purpose: Defines operator and agent command macros, bare-word syntax standards, execution routing, and parameter mappings across the workspace.  
 Path: .agents/rules/macro-definitions.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.6  
+Version: 10.8.7  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-19 19:45:35  
+Date: 2026-12-19 20:20:33  
 
 ---
 
@@ -441,10 +441,3 @@ MACRO: ar
   - 'ar -TranscriptPath <file> -From <quoted text>' -> analyzes an explicit offline JSON or JSONL export.
   - Legacy numeric offsets require an explicit transcript path and remain a fallback only.
   - generates a structured report in LCM_Inventory/data/logs/ containing Execution Trace, Error Triage & Avoidance Matrix, and Decision Rationale
-
-
-
-
-
-
-

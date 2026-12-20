@@ -2,9 +2,9 @@
 
 ModulePath: docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.9
+Version: 10.8.10
 Status: Authoritative Implementation  
-Date: 2026-12-14 18:17:27  
+Date: 2026-12-20 15:23:34  
 
 ---
 
@@ -14,7 +14,7 @@ Under LCM 10.0.1, the governance and execution tooling is organized into functio
 
 At governed commit time, `Submit-ReviewResult.ps1` and `Test-ReviewCommitGate.ps1`
 validate the Git index of every LCM core repository (`LCM_AI`, `LCM_Inventory`,
-`LCM_Shared`, `LCM_Supervision`, `LCM_Tools`) with `LcmPackageVersion.psm1`
+`LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`) with `LcmPackageVersion.psm1`
 (CRP-405): every component metadata line must declare `M.m.p` with the LCM method
 version `M.m` from `.agents/version.json` (now `10.8`); the patch digit is the
 component's own. The scan excludes historical logs, proposals, retained analysis,

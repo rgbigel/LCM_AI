@@ -9,10 +9,10 @@ Module: SubsystemGovernancePolicy
 Purpose: Governs disjunct Subsystem repositories (e.g. Home Assistant OS), dedicated subsystem inventories, JIT ephemeral write authentication, host hardware interlocks, and log segregation.  
 Path: .agents/rules/SubsystemGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.1  
-Content-Since: 10.2.0  
+Version: 10.8.2  
+Content-Since: 10.8.2  
 Status: Authoritative Policy  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-20 15:23:34
 
 ---
 
@@ -78,7 +78,7 @@ While Subsystems inherit standard LCM **documentation and quality gate rules**, 
 ---
 
 ### RULE-SUB-008: LCM Inventory Exclusivity & Proposal Directory Invariant
-1. **Primary LCM Domain Centralization**: All proposals (CRPs, BUGs) regarding governed `LCM_*` repositories in the `Git_Repositories` workspace (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Tools`) `MUST` reside exclusively within `LCM_Inventory` (`LCM_Inventory/docs/Proposals/` and `LCM_Inventory/data/proposals/`).
+1. **Primary LCM Domain Centralization**: All proposals (CRPs, BUGs) regarding governed `LCM_*` repositories in the `Git_Repositories` workspace (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`) `MUST` reside exclusively within `LCM_Inventory` (`LCM_Inventory/docs/Proposals/` and `LCM_Inventory/data/proposals/`).
 2. **Child Proposal Directory Prohibition**: No `LCM_*` repository other than `LCM_Inventory` `SHALL` maintain a `docs/Proposals/` or `Proposals/` directory. Normal repository documentation (`docs/Architecture.md`, `docs/Requirements.md`, `docs/Implementation.md`, `README.md`, or component runbooks) remains in the respective child repository; proposal bundles `MUST NEVER` be placed in child `LCM_*` repositories.
 3. **DoT and Scratch Directory Prohibition**: Governed `LCM_*` repositories other than `LCM_Inventory` `MUST NOT` contain `DoT/` or `scratch/` directories. All workspace DoT runtime engines and scratch staging spaces are strictly centralized in `LCM_Inventory`.
 4. **Disjunct Subsystem Exemption**: Subsystems outside the core `LCM_*` governance domain (e.g. `HaSSD06` with `HaSSD06_Inventory`, or `SystemConfiguration`) represent autonomous runtime domains and `MAY` maintain their own private inventory and proposal stores per `RULE-SUB-002`.

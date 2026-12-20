@@ -9,10 +9,10 @@ Module: ReviewCommitGovernancePolicy
 Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session link reviews with relative workspace links.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.8  
-Content-Since: 10.8.7  
+Version: 10.8.9  
+Content-Since: 10.8.9  
 Status: Authoritative Policy  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-20 15:23:34
 
 ---
 
@@ -69,7 +69,7 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
    - Enforces the Push Auto-Reset Invariant: both `LCM Mode` and `Testing Mode` unconditionally revert to `ON`.
 
 ### RULE-REV-007: Mandatory Automatic Semantic Version Increment per Change Invariant
-1. **LCM Method Version Invariant** (CRP-405, operator 2026-12-13): The LCM method version is `M.m` (major.minor; authority `LCM_AI/.agents/version.json`, currently `10.8`); there are no sub-versions of the methodology. Every versioned component of the LCM core repositories (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Tools`: documents, rules, tools, modules, scripts, tests, configuration) `MUST` declare `M.m.p` with the current `M.m`; the patch digit `p` is the component's own and may differ between components. Version arithmetic:
+1. **LCM Method Version Invariant** (CRP-405, operator 2026-12-13): The LCM method version is `M.m` (major.minor; authority `LCM_AI/.agents/version.json`, currently `10.8`); there are no sub-versions of the methodology. Every versioned component of the LCM core repositories (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`: documents, rules, tools, modules, scripts, tests, configuration) `MUST` declare `M.m.p` with the current `M.m`; the patch digit `p` is the component's own and may differ between components. Version arithmetic:
    - **Major (`+1.0.0`)**: global platform transition governed by `RULE-DOC-005`; every component becomes `M+1.0.0` (e.g. `10.8.5` → `11.0.0`).
    - **Release (Minor `+0.1.0`)**: formal release boundary; every component becomes `M.m+1.0` - the release resets every patch digit to `0` (e.g. `10.8.7` → `10.9.0`).
    - **Commit (Patch `+0.0.1`)**: on the review-acceptance commit (`COMPLETE`), once per commit cycle, strictly for components that physically changed - tools included; unchanged components keep their patch digit; checkpoint commits (`RULE-REV-001` item 7) never increment. Individual changes never change `M.m`.

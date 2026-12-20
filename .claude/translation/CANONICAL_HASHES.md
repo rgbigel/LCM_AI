@@ -6,7 +6,7 @@ Path: LCM_AI/.claude/translation/CANONICAL_HASHES.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.8.6  
 Status: Draft  
-Date: 2026-12-19 20:31:25
+Date: 2026-12-20 15:23:52
 
 ---
 
@@ -31,7 +31,7 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 | CMDRules.md | 0BB45D3DD045CF01 |
 | DecisionCascadeGovernancePolicy.md | 0DF828CA5446985E |
 | DisplayStandardsPolicy.md | 5CED37BC5CD247BF |
-| DocumentationStandardsPolicy.md | E54E7A28BCDDE43B |
+| DocumentationStandardsPolicy.md | 3B5196B145DA9B5E |
 | ElevationPolicy.md | EAD1A5B7ED28521B |
 | GoalFirstDesignPolicy.md | B1EDB84137615038 |
 | GoRules.md | 785BFC385DFDC961 |
@@ -42,9 +42,9 @@ Baseline: LCM_AI 2bebbaa + CRP-331 Batch 1-3 (uncommitted working tree); content
 | MethodEfficiencyPolicy.md | F3B816150DD9FC81 |
 | PowerShellRules.md | 4CC0F74CEAC821EB |
 | PowerShellStandardsPolicy.md | 86876CAF29291E3D |
-| ProposalReviewFlowPolicy.md | 5D21CE4F79A09A64 |
+| ProposalReviewFlowPolicy.md | 82DD0981996AFE30 |
 | PythonRules.md | A6E1202BE4339304 |
 | RepositoryContextPolicy.md | 8A24124011B2188B |
-| ReviewCommitGovernancePolicy.md | EBBEA9F0743CA61E |
+| ReviewCommitGovernancePolicy.md | DF74A65683549A36 |
 | RuleAuthority.md | 6E2A0DFE0F84199B |
-| SubsystemGovernancePolicy.md | 12473DB7C0F6F7FC |
+| SubsystemGovernancePolicy.md | 2B97117145AD80FE |

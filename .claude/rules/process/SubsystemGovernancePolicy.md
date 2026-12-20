@@ -3,12 +3,12 @@
 Module: .claude/rules/process/SubsystemGovernancePolicy.md  
 Purpose: Claude adapter projection of SubsystemGovernancePolicy (subsystem classification, subsystem inventories, hardware interlocks, JIT authentication, log segregation, update gate, registry non-mutation, LCM_Inventory exclusivity).  
 Path: LCM_AI/.claude/rules/process/SubsystemGovernancePolicy.md  
-Source: .agents/rules/SubsystemGovernancePolicy.md v10.8.1 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-412 (uncommitted)  
+Source: .agents/rules/SubsystemGovernancePolicy.md v10.8.2 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-412 + CRP-416 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
-Content-Since: <= 10.6.4 (history before the move not traced)  
+Version: 10.8.6  
+Content-Since: 10.8.6  
 Status: Draft  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-20 15:23:34
 
 ---
 
@@ -19,4 +19,4 @@ Date: 2026-12-19 20:30:54
 - **RULE-SUB-005** `cm_activity.log` gets macro milestones only; granular events in `<Subsystem>/logs/subsystem_activity.log` and `api_traffic.log`; regex-redact auth headers, tokens, passwords.
 - **RULE-SUB-006** Update engine extracts breaking changes and creates risk-ordered CRPs in `data/proposals/`; accepted CRPs form `data/bundles/BUNDLE-YYYYMMDD.json`; mandatory pre-update backup (abort on failure); execute under JIT auth with tiered polling and rollback.
 - **RULE-SUB-007** Subsystem internal registries (e.g. HA `.storage/`) are never mutated from outside; CM tools are read-only observers; corrections only by the operator in the subsystem UI. [Claude] Home Assistant MCP access is read-only and stays so.
-- **RULE-SUB-008** Proposals about governed `LCM_*` repos live only in `LCM_Inventory`; no `Proposals/`, `DoT/`, `scratch/` in other `LCM_*` repos; governed list `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Tools`; disjunct subsystems (e.g. `HaSSD06` with `HaSSD06_Inventory`, `SystemConfiguration`) may keep their own stores.
+- **RULE-SUB-008** Proposals about governed `LCM_*` repos live only in `LCM_Inventory`; no `Proposals/`, `DoT/`, `scratch/` in other `LCM_*` repos; governed list `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`; disjunct subsystems (e.g. `HaSSD06` with `HaSSD06_Inventory`, `SystemConfiguration`) may keep their own stores.

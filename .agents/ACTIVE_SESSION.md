@@ -44,12 +44,15 @@ Date: 2026-12-15 15:12:26
 ### Host: Claude Code
 - **Status**: Active
 - **Session ID**: chat of 2026-12-20 (GoodMorning 2026-12-20 13:39:32); previous: chat of 2026-12-19 (closed 2026-12-19 20:37:32)
-- **Last Activity**: 2026-12-20 14:20:50
-- **Current Task**: CRP-390 (display contract: one theme state, one label set, canonical light palette, frozen headers, Inventory Explorer layout and column filters, hub output drawer, tools/lcm_display_contract_check.py) and CRP-381 (item views with own URL/title: hub ?Item=, inventory ?repo=/&doc=, rules ?Rule=; Home Open in a new tab) verified 2026-12-20; Gate 2 BCR launched for both (implied cohort). Registered and open: CRP-414, CRP-416, BUG-413.
-- **Next Step**: Operator: BCR review of CRP-390 + CRP-381 and live tests (list in chat 2026-12-20); then accept -> COMPLETE. Afterwards from D-44: rule set, CRP-372, CRP-373.
+- **Last Activity**: 2026-12-20 15:25:11
+- **Current Task**: CRP-414 (browser extension: daemon 10.2.18 deployed, Zen policy written, Edge variant + integration test) and CRP-416 (new core repository LCM_Supervision_Inventory: SQLite tasks/runs, supervision tools on the store, live Supervision Hub with real actions, governed list in rules/adapters/code) verified 2026-12-20; Gate 2 BCR launched (implied cohort). CRP-390, CRP-381 completed (not pushed). BUG-413 held.
+- **Next Step**: Operator: restart Zen (installs the extension), BCR review and live tests of CRP-414 / CRP-416 (list in chat 2026-12-20); then accept -> COMPLETE (LCM_Supervision_Inventory gets its first commit there). Afterwards PUBLISH or D-44 order (rule set, CRP-372, CRP-373).
 - **Open Operator Decisions**: None. (SR-SUP-2026-12-16-01 report: read-only review, held; start only on the operator's word.)
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-20) The LCM core repository list is hard-coded in ten places of LCM_Inventory (CRP-416 added LCM_Supervision_Inventory to each); candidate for one shared source.
+  - (2026-12-20) Mount-MacriumLatestBaseline.ps1 -ConfirmMount -NoLaunchReview fails before doing anything ("A parameter cannot be found that matches parameter name WhatIf"); the BCR route (Invoke-MacriumBcrReview.ps1 -NoLaunch) mounts fine. Dismount-MacriumCurrentBaseline.ps1 through DO -elevated -sync answered a timeout although the dismount succeeded. The Beyond Compare review window still points to the dismounted F:.
+  - (2026-12-20) A bundle Affected-Repos line does not reach the completion: a repository outside the LCM core (here HaSSD06_Inventory) needs Register-LcmCrossRepositoryReviewObligation before COMPLETE.
   - (2026-12-20) Update-ToolCatalog.ps1 writes LCM_Inventory/docs/README.md with CRLF (normalized by Repair-LcmLineEndings.py; same class as the CRLF-writing PowerShell tools, CRP-387). The scan registered lcm_doc_check.py and lcm_display_contract_check.py in tools.db.
   - (2026-12-20) Operator "unpin and unmount": `bcr -Unpin` cleared the pin but also opened a new _LCM review window on F: (unpin should not launch a review). F: dismounted with -Force (only change on F: was logs/cm_activity.log). Without -Force, Dismount-MacriumCurrentBaseline.ps1 under DO crashes in PromptForChoice instead of failing closed cleanly. No baseline is mounted now; the G: pin from 2026-12-13 is gone.
   - (2026-12-19) CRP-419 completed with -Force by operator choice: no live review run recorded (Live Test table in its Specification); the ShowLiveReview page has not recorded a real answer yet.

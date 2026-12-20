@@ -3,12 +3,12 @@
 Module: .claude/rules/quality/DocumentationStandardsPolicy.md  
 Purpose: Claude adapter projection of DocumentationStandardsPolicy (tripartite docs, audience scoping, DOX headers, install runbooks, versioning, retention, App slicing, preservation, timestamps, rationale, data design).  
 Path: LCM_AI/.claude/rules/quality/DocumentationStandardsPolicy.md  
-Source: .agents/rules/DocumentationStandardsPolicy.md v10.8.7 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-400 + BUG-403 + CRP-405 + CRP-398 + CRP-406r1 + CRP-412 (uncommitted)  
+Source: .agents/rules/DocumentationStandardsPolicy.md v10.8.8 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + CRP-400 + BUG-403 + CRP-405 + CRP-398 + CRP-406r1 + CRP-412 + CRP-416 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.11  
+Version: 10.8.12  
 Content-Since: 10.8.10  
 Status: Draft  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-20 15:23:44
 
 ---
 

@@ -3,12 +3,12 @@
 Module: .claude/rules/process/ProposalReviewFlowPolicy.md  
 Purpose: Claude adapter projection of ProposalReviewFlowPolicy (proposal-first intake, lifecycle, gates, switches, bundles, commands, scope fences, session protocol).  
 Path: LCM_AI/.claude/rules/process/ProposalReviewFlowPolicy.md  
-Source: .agents/rules/ProposalReviewFlowPolicy.md v10.8.10 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-350 + CRP-346 + CRP-359 + BUG-365 + BUG-407 + CRP-371 + CRP-406r4 + CRP-412 (uncommitted)  
+Source: .agents/rules/ProposalReviewFlowPolicy.md v10.8.11 @ LCM_AI 2bebbaa + CRP-331 Batch 1-3 + BUG-342 + CRP-350 + CRP-346 + CRP-359 + BUG-365 + BUG-407 + CRP-371 + CRP-406r4 + CRP-412 + CRP-416 (uncommitted)  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.11  
-Content-Since: 10.8.10  
+Version: 10.8.12  
+Content-Since: 10.8.12  
 Status: Draft  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-20 15:23:34
 
 ---
 
@@ -64,4 +64,4 @@ Date: 2026-12-19 20:30:54
 - **RULE-LCM-031** Absorbed items: the CRP owns them; quote original text in `## Absorbed Operator Remarks` / `## Recognized Learned Advice`, pre-check contradictions; remove absorbed remarks from `ACTIVE_CONTEXT.md` immediately; learned advice: Stage 1 `[RECOGNIZED: CRP-XXX]` stays binding, Stage 2 delete only when guaranteed by a test/gate/rule; (4) information in continuity files (`ACTIVE_CONTEXT.md`, `LEARNED_ADVICE.md`, `ACTIVE_SESSION.md`) is removed only by explicit operator deletion or automatically on verified acceptance of a CRP/BUG.
 - **RULE-LCM-032** Never report FIXED without (a) code parsed/compiled, (b) tests 100 %, (c) rules/index/matrix synced, (d) UI/CLI/macro parity; repair the governing policy in the same change set; disclose every incomplete dimension.
 - **RULE-LCM-033** UI-to-daemon/transport/lifecycle errors: follow the 5-stage triage of RULE-EFF-010; stop after attempt 2 with telemetry.
-- **RULE-LCM-034** All proposals about governed `LCM_*` repos live only in `LCM_Inventory` (`docs/Proposals/`, `data/proposals/`); child `LCM_*` repos have no `Proposals/`, `DoT/` or `scratch/`; normal docs stay in the child repo. Governed list: `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Tools`; per RULE-SUB-008.
+- **RULE-LCM-034** All proposals about governed `LCM_*` repos live only in `LCM_Inventory` (`docs/Proposals/`, `data/proposals/`); child `LCM_*` repos have no `Proposals/`, `DoT/` or `scratch/`; normal docs stay in the child repo. Governed list: `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`; per RULE-SUB-008.

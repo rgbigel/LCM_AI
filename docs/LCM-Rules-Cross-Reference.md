@@ -4,9 +4,9 @@ Module: docs/LCM-Rules-Cross-Reference.md
 Purpose: Authoritative cross-reference matrix cataloging all 21 LCM governance rules, invariants, and enforcement gates.  
 Path: LCM_AI/docs/LCM-Rules-Cross-Reference.md  
 Authors: Rolf & Antigravity AI Assistant  
-Version: 10.8.13  
+Version: 10.8.14  
 Status: Authoritative Policy Matrix  
-Date: 2026-12-19 20:28:59
+Date: 2026-12-20 15:49:37
 
 **Governance Authority**: `LCM_AI`  
 **LCM Governance Baseline**: `10.8`  
@@ -31,10 +31,10 @@ graph TD
     Hub -->|relative symlink| J5["BackgroundModifier/.agents"]
     Hub -->|relative symlink| J6["DiskAssignmentStatus/.agents"]
     Hub -->|relative symlink| J7["(All Other Governed Repos...)"]
-    Hub -.->|Host Projection| H1["Claude Code (.claude/ & CLAUDE.md)"]
-    Hub -.->|Host Projection| H2["Gemini (GEMINI.md)"]
-    Hub -.->|Host Projection| H3["Antigravity (AGENTS.md)"]
-    Hub -.->|Host Projection| H4["VS Code & Cursor"]
+    Hub -->|"Reads directly (.claude/rules link)"| H1["Claude Code (CLAUDE.md + hosts/Claude.md)"]
+    Hub -->|"Reads directly"| H2["Gemini (GEMINI.md)"]
+    Hub -->|"Reads directly (.agents)"| H3["Antigravity (AGENTS.md + hosts/Antigravity.md)"]
+    Hub -->|"Reads directly"| H4["VS Code & Cursor"]
 ```
 
 ---
@@ -157,5 +157,5 @@ flowchart LR
 4. **Governance Synchronization (`RULE-AUTH-001` - `RULE-AUTH-004`)**:
    * Single source of truth with mandatory synchronization of top-level `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and this cross-reference matrix upon any rule modification.
 5. **Multi-Host Adapter & Language Deference Standard (`RULE-AUTH-001`, `RULE-AUTH-004`)**:
-   * Recognized host adapters (Claude Code, Antigravity, Gemini, VS Code, Cursor) operate on identical governance rules via read-only projections.
+   * Every AI host (Claude Code, Antigravity, Gemini, VS Code, Cursor) reads the one compact canonical rule set directly; host mechanics are confined to one binding file per host (`LCM_AI/.agents/hosts/<Host>.md`, keyed by rule ID); rationale is non-normative in `LCM_AI/docs/Rules/` (CRP-339; before: read-only host projections).
    * Concrete language policies (`lang/`) defer to language idioms and take precedence over generic solution quality defaults (`quality/`).

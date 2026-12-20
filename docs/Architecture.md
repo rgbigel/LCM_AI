@@ -4,9 +4,9 @@ Module: docs/Architecture.md
 Purpose: Authoritative architectural specification for the Lifecycle Model (LCM) multi-repository governance framework.  
 Path: LCM_AI/docs/Architecture.md  
 Authors: Rolf, LCM_AI Engine, Claude  
-Version: 10.8.7
+Version: 10.8.8
 Status: Authoritative Architecture  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-20 15:50:42
 
 ---
 
@@ -51,6 +51,15 @@ graph TB
 ---
 
 ## 2. Hub-and-Spoke Rule Discovery Architecture
+
+**One rule set for every AI host (CRP-339, 2026-12-20).** `.agents/rules/` holds the compact canonical rules (one
+normative line per rule ID, 2-3 sentences for the few dense rules); every host reads them directly: Antigravity
+through `.agents`, Claude Code through the relative symlink `.claude/rules` -> `../.agents/rules`. Always-active
+files carry `globs: "*"` and no `paths:`; language files carry the same workspace-relative patterns in `globs:`
+and `paths:`. Host mechanics live in one binding file per host (`.agents/hosts/Claude.md`,
+`.agents/hosts/Antigravity.md`, keyed by rule ID; referenced from `CLAUDE.md` / `AGENTS.md`). The former full
+rule texts, with their rationale, history and examples, are kept non-normative in `docs/Rules/<Policy>.md`. The
+Claude projection, its hash table and coverage table are retired.
 
 To eliminate rule divergence across multi-repository workspaces, LCM employs a **Hub-and-Spoke Link Projection** model (relative directory symlinks since BUG-407; formerly NTFS junctions, whose absolute targets made a mounted baseline show the live files):
 

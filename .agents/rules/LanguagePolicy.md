@@ -1,28 +1,22 @@
 ---
 name: LanguagePolicy
-description: Mandatory rule to enforce English language for all documentation, file names, code, and comments across all repositories.
+description: English for everything written to disk.
 globs: "*"
 ---
 # File: LanguagePolicy.md
 
 Module: LanguagePolicy  
-Purpose: Authoritative rule enforcing English language usage across all workspace documentation, file names, and code.  
-Path: .agents/rules/LanguagePolicy.md  
-Authors: Rolf, LCM_AI Governance  
-Version: 10.8.1  
-Content-Since: 10.3.0  
-Status: Authoritative Invariant Rule  
-Date: 2026-12-19 20:30:54  
+Purpose: Compact canonical rules; rationale in docs/Rules/.  
+Path: LCM_AI/.agents/rules/LanguagePolicy.md  
+Authors: Rolf, Claude (Anthropic)  
+Version: 10.8.2  
+Content-Since: 10.8.2  
+Status: Authoritative  
+Date: 2026-12-20 15:45:06
 
 ---
-
-## 1. Core Language Rules
-
-### LANGUAGE-POLICY-RULES
-- **english-always** (`RULE-LANG-001`): Use English language always for all documentation, file names, code, comments, change proposals, and commit messages.
-- **foreign-language-exception** (`RULE-LANG-002`): Non-English languages are permitted only when explicitly working on targeted foreign language localization or translation tasks.
-- **english-filenames** (`RULE-LANG-003`): All file and directory names must use English, ASCII-only naming.
-- **documentation-language** (`RULE-LANG-004`): All markdown (`.md`) documents, headers, and specifications must be written in English.
-- **code-comments** (`RULE-LANG-005`): All source code comments and docstrings must be written in English.
-
-
+- **RULE-LANG-001** (english-always) English for all documentation, file names, code, comments, change proposals and commit messages.
+- **RULE-LANG-002** (foreign-language-exception) Other languages only for explicit localization or translation tasks.
+- **RULE-LANG-003** (english-filenames) File and directory names English and ASCII-only.
+- **RULE-LANG-004** (documentation-language) All Markdown documents, headers and specifications in English.
+- **RULE-LANG-005** (code-comments) All code comments and docstrings in English.

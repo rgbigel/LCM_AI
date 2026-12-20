@@ -6,7 +6,7 @@ Path: LCM_AI/.claude/translation/FINDINGS.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.8.5  
 Status: Draft  
-Date: 2026-12-14 18:33:24
+Date: 2026-12-20 15:48:43
 
 ---
 
@@ -138,3 +138,17 @@ All CRP-331 findings are resolved, planned, or withdrawn. Remaining work: operat
 | Q-02 | ANSWERED 2026-11-14: external tools via DO (`do.exe "<cmd>" -sync`); built-in search only as escape hatch. | RULE-EFF-007 |
 | Q-04 | ANSWERED 2026-11-14: Claude may and should write learned advice. | RULE-CTX-005 |
 | Q-05 | ANSWERED 2026-11-14: no per-repository LCM configuration; rules (common) and `docs/` (specific). | F-22 |
+
+## Enforcement Candidates (carried from COVERAGE.md, retired by CRP-339, 2026-12-20 15:48:43)
+
+Hooks and skills that would turn rules into mechanical checks; none built yet (level 2 = rule text only, target after the arrow).
+
+| Rules | Mechanism | Level | Note |
+|:---|:---|:---|:---|
+No hooks or skills exist yet; every `hook*` row is level 2 today, target after the arrow. Baseline `LCM_AI 2bebbaa`.
+| LCM-013, REV-001, REV-006 (no direct push/commit; stop at Gate 2) | always, hook* (PreToolUse) | 2 -> 1 | Block `git push` / `git commit` outside governed tools |
+| LCM-024, REV-010, PS-021, INV syntax gate | always, hook* (PostToolUse) | 2 -> 1 | Parse after every Edit/Write (pwsh AST, py_compile, go vet, ConvertFrom-Json) |
+| REV-014 (BCR exclusivity) | always, hook* (PreToolUse on `BCompare.exe`) | 2 -> 1 | |
+| CTX-001..006 | always, hook* (SessionStart) | 2 | Inject ACTIVE_SESSION/CONTEXT/LEARNED_ADVICE; CTX-005 writes pending Q-04 |
+| macros | always, skill* | 2 | Bare words as chat instructions; skills candidate |
+| INV encoding (UTF-8 no BOM, CRLF, ASCII, no backticks, header date) | always, hook* (PostToolUse) | 2 -> 1 | Write emits LF; normalize and verify |

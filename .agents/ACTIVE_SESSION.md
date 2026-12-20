@@ -12,9 +12,9 @@ Date: 2026-12-15 15:12:26
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-19 20:38:41
-- **Status**: Active (resumed at 2026-12-20 13:39:32; last GoodNight 2026-12-19 20:38:41)
-- **GoodNight Timestamp**: 2026-12-19 20:38:41
+- **Last Updated**: 2026-12-20 16:00:58
+- **Status**: Quiescent (GoodNight completed at 2026-12-20 16:00:58)
+- **GoodNight Timestamp**: 2026-12-20 16:00:58
 - **Resumption Timestamp**: 2026-12-20 13:39:32
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,14 +42,15 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-20 (GoodMorning 2026-12-20 13:39:32); previous: chat of 2026-12-19 (closed 2026-12-19 20:37:32)
-- **Last Activity**: 2026-12-20 15:25:11
-- **Current Task**: CRP-414 (browser extension: daemon 10.2.18 deployed, Zen policy written, Edge variant + integration test) and CRP-416 (new core repository LCM_Supervision_Inventory: SQLite tasks/runs, supervision tools on the store, live Supervision Hub with real actions, governed list in rules/adapters/code) verified 2026-12-20; Gate 2 BCR launched (implied cohort). CRP-390, CRP-381 completed (not pushed). BUG-413 held.
-- **Next Step**: Operator: restart Zen (installs the extension), BCR review and live tests of CRP-414 / CRP-416 (list in chat 2026-12-20); then accept -> COMPLETE (LCM_Supervision_Inventory gets its first commit there). Afterwards PUBLISH or D-44 order (rule set, CRP-372, CRP-373).
-- **Open Operator Decisions**: None. (SR-SUP-2026-12-16-01 report: read-only review, held; start only on the operator's word.)
+- **Status**: Closed (2026-12-20 16:00:40)
+- **Session ID**: chat of 2026-12-20 (GoodMorning 2026-12-20 13:39:32, closed 2026-12-20 16:00:40); previous: chat of 2026-12-19 (closed 2026-12-19 20:37:32)
+- **Last Activity**: 2026-12-20 16:00:40
+- **Current Task**: Finished 2026-12-20: CRP-390 + CRP-381 (display contract, item URLs), CRP-414 (browser tab extension, daemon 10.2.18, Edge variant), CRP-416 (LCM_Supervision_Inventory) completed; CRP-339 verified and in BCR (one compact rule set 60.00 KB, host bindings, docs/Rules, .claude/rules symlink, Claude memory agreements moved to LEARNED_ADVICE). Baseline: today's image on G:. Open: CRP-343 in_progress (untouched), CRP-372/373/374/385/387/411/379 suggested, BUG-413 held.
+- **Next Step**: Operator: BCR review of CRP-339 and Antigravity live test (loads .agents/rules, ignores paths:, no .agents/hosts as rules, follows the new LEARNED_ADVICE entries); then accept -> COMPLETE. Afterwards D-44 order: CRP-372, CRP-373.
+- **Open Operator Decisions**: CRP-339 acceptance after the Antigravity live test. (SR-SUP-2026-12-16-01 report: read-only review, held; start only on the operator's word.)
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-20) Completion skipped data paths: LCM_Supervision data/supervision_catalog.json + supervision_history.jsonl deletions and LCM_Supervision_Inventory/data/supervision.sql are uncommitted (next GoodNight / PUBLISH checkpoint commits them; BUG-395 says administrative data rides with every commit).
   - (2026-12-20) The LCM core repository list is hard-coded in ten places of LCM_Inventory (CRP-416 added LCM_Supervision_Inventory to each); candidate for one shared source.
   - (2026-12-20) Mount-MacriumLatestBaseline.ps1 -ConfirmMount -NoLaunchReview fails before doing anything ("A parameter cannot be found that matches parameter name WhatIf"); the BCR route (Invoke-MacriumBcrReview.ps1 -NoLaunch) mounts fine. Dismount-MacriumCurrentBaseline.ps1 through DO -elevated -sync answered a timeout although the dismount succeeded. The Beyond Compare review window still points to the dismounted F:.
   - (2026-12-20) A bundle Affected-Repos line does not reach the completion: a repository outside the LCM core (here HaSSD06_Inventory) needs Register-LcmCrossRepositoryReviewObligation before COMPLETE.

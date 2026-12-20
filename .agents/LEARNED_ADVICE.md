@@ -21,6 +21,40 @@ How it works:
 - **2026-11-09** (Caller Admin Dependency Disclosure & Anti-Staleness): Whenever a caller tool invokes or relies upon an admin-mode tool, it `MUST` declare that dependency in its `-h` / `-Help` usage reference and header block. Conversely, when no longer needed, the caller `MUST` purge that dependency immediately to avoid stale elevation assumptions (`RULE-ELEV-007`, `RULE-PS-010.3`).
 
 ### Working agreement
+- Author lines (DOX headers, CRP YAML, learned advice): the operator is always named first; an AI host adds its name only if it changed something, ahead of other AI hosts (operator 2026-11-14). (2026-12-20, Claude)
+- A repository "ahead" only because LCM tooling made its own administrative commit (ledger SQL projection, bookkeeping, GoodNight checkpoint) is by design: never report it, never list it as attention item (operator 2026-12-15). (2026-12-20, Claude)
+- Problems that block progress and need no critical design change are BUG level: combine them into one BUG and fix in DOIT without an options round (operator 2026-11-15). (2026-12-20, Claude)
+- Chat output = actions, short reasoning, results and questions; diffs, full texts, long tables and step evidence belong in logs and files, not in chat (operator 2026-11-15). (2026-12-20, Claude)
+- Vocabulary: "commit" = only the Git action (checkpoint, no acceptance); "accept" = the operator accepts the review, which fulfils the precondition of the review-acceptance commit (COMPLETE); "publish" = push with the full rule checks (operator 2026-12-15). (2026-12-20, Claude)
+- Line endings are fixed quietly (Repair-LcmLineEndings.py), never reported as a finding or question (operator 2026-11-16). (2026-12-20, Claude)
+- Flow and call-graph diagrams (Mermaid) belong in the repository's docs/Implementation.md, use-case diagrams in docs/Requirements.md, not only in proposal bundles (operator 2026-11-17). (2026-12-20, Claude)
+- Do mechanical steps yourself (test sessions, dry runs, CLI checks); never give the operator copy-and-paste chores; bring only real decisions (operator 2026-11-13). (2026-12-20, Claude)
+- Durable wording: documents and comments name the lasting dependency or target, never a transitional mechanism already decided to go away (operator 2026-11-19). (2026-12-20, Claude)
+- Efficiency: agreed instructions run straight through; no repeated tests without reason; no new tickets unless unavoidable; the number of open items must go down (operator 2026-11-20). (2026-12-20, Claude)
+- In chat, never refer to live-test observations or open items by bare codes (O14, Q2); write what they are in plain words, a code may follow in brackets (operator 2026-12-19). (2026-12-20, Claude)
+- Git trouble during a completion (index leftovers, staged manifests, link writes) is fixed inside the running item, never registered as a new CRP or BUG (operator 2026-12-13). (2026-12-20, Claude)
+- IMMEDIATELY and FORCE are orders: carry out the change without conditions; when the tool path fails, fix the tool inside the same item; never downgrade to options (operator 2026-12-13). (2026-12-20, Claude)
+- JSON files that mirror SQLite tables (proposals.json, tool_catalog.json) are never used again and are deleted physically; the tables win any dispute (operator 2026-11-19). (2026-12-20, Claude)
+- Language direction: Python is the default for new tools; PowerShell tools are rewritten in Python when touched, never big-bang; Go for daemon-class and performance-critical code; PowerShell only where unavoidable (elevation, registry, CIM, launchers, thin trampolines) (operator 2026-11-19). (2026-12-20, Claude)
+- LCM has four parts by responsibility: LCM_AI (methodology, rules), LCM_Inventory (CM engine, ledger), LCM_Shared (shared atoms), LCM_Tools (governed bucket of simple tools); LCM_Supervision is the home of use cases, with its inventory LCM_Supervision_Inventory (operator 2026-11-15, 2026-12-20). (2026-12-20, Claude)
+- Work stepwise; ask at most 1-3 questions per turn, each with lettered alternatives; end every session-closing reply with a "Next step" line (operator 2026-11-13). (2026-12-20, Claude)
+- LEV (System-1 model, /v1/systemone): hands off for now; never for rule checking; possibly useful for documentation (operator 2026-11-16). (2026-12-20, Claude)
+- Operator live tests are offered as a confirmable list of choices, each naming action and expected result, with catalog trampoline names (never script paths); mechanical tests are the AI's (operator 2026-11-19). (2026-12-20, Claude)
+- Never remove columns from rows of the ledger or any table, not even to compact archived items; archive by marking the full row (operator 2026-11-18). (2026-12-20, Claude)
+- The closing "Next step" line restates every open question with its lettered choices in short form, so the operator never has to scroll back (operator 2026-11-20). (2026-12-20, Claude)
+- Launch BCR once when items reach Gate 2; while the review window is open, corrections show up in Beyond Compare by themselves; never refresh or relaunch per change (operator 2026-11-19). (2026-12-20, Claude)
+- A failing test without a requirement behind it is no defect: never register a BUG from such a test; bugs come from live scenario tests (operator 2026-11-19). (2026-12-20, Claude)
+- Never ask trivial questions, questions about lifecycle states (hold, reset, leave) or facts already in the data (GoodMorning output, ledger, ACTIVE_SESSION); decide, act, report in one line; take the cheapest route to close an item (operator 2026-11-20). (2026-12-20, Claude)
+- Old checks are no authority: never use old readiness gates or tests as the yardstick for new rules; derive checks from the rule IDs, question or rebuild old gates instead of only making them pass (operator 2026-11-19). (2026-12-20, Claude)
+- Operator review practice: BCR (live D: against the mounted Macrium baseline) with priority filtering; Gate 0 reviews the Specification only, Gate 2 the implementation; the operator's live tests find the real errors, automatic checks are pre-tests (operator 2026-11-19). (2026-12-20, Claude)
+- No background agents for LCM work: they cannot be watched or steered and their changes land in the open review; work in the main session or in a separate visible session (operator 2026-11-19). (2026-12-20, Claude)
+- Presentation of work steps: outcome first, details grouped by purpose, evidence as numbers, unchecked items named, own decisions in one line; canonical description LCM_Supervision/docs/LCM-Use-Case-Overview.md section 4 (operator 2026-11-20). (2026-12-20, Claude)
+- When an item is pushed or accepted, remove every ACTIVE_CONTEXT / ACTIVE_SESSION remark or attention item that only waited on it, without asking (operator 2026-12-01, RULE-LCM-031 (4)). (2026-12-20, Claude)
+- Register pending work in the same turn: every decision or finding goes into the ledger or the bundle open items at once; chat is not durable, the operator forgets pending work, the AI must never (operator 2026-11-19). (2026-12-20, Claude)
+- Rules are ideals: read a rule by its evident intent; no clarification questions about literal edge cases when the sensible reading is obvious (operator 2026-11-14). (2026-12-20, Claude)
+- Search before asking: before any question about existing behaviour, look in the owning module, the tool catalog and the tests for an existing function (operator 2026-11-19). (2026-12-20, Claude)
+- The operator's IDE is VS Code Insiders: open files for the operator with code-insiders, never code; document review runs in BC through BCR at any time, not only at Gate 2 (operator 2026-12-10). (2026-12-20, Claude)
+- Wording: say "column(s)" for the entries of a record or table, never "field(s)"; in table designs the column holding a column's name is column_name (operator 2026-11-20). (2026-12-20, Claude)
 - Do not repeat the core invariant ("Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity") as a "Default Non-Goal" line in new specifications: RULE-GOAL-002 makes it apply without separate prose. Explicit Non-Goals list only item-specific exclusions. Existing bundles stay unchanged (operator 2026-12-15). (2026-12-15, Claude)
 - A commit is a checkpoint of the disk state, not a review statement (operator 2026-12-15). GoodNight commits everything so the state is not forgotten; unverified work stays unverified after such a commit. Review dispositions (BCR, Gate 2) and quality gates are separate matters and are never implied or bypassed by a checkpoint commit. (2026-12-15, Claude)
 - Never hide the output of a governed lifecycle action (no Out-Null): a completion that ran unintended must be visible at once. (Kept from the -StagedOnly completion entry, which was removed by CRP-406: -StagedOnly retired, completion commits what the disk holds.) (2026-12-09, Claude; revised 2026-12-15, Claude)
@@ -87,6 +121,7 @@ How it works:
 - A reset to 10.0.0 is a major release and WILL set all constituent versions (every LCM component) to 10.0.0 at once. During a major release run the normal versioning rules (parity, version lead by LCM_AI, no hand edits) stay in place; they are not suspended by the reset. (2026-10-13, operator)
 
 ## Candidates (pending review)
+
 
 
 

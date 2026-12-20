@@ -13,9 +13,9 @@ Date: 2026-12-15 15:12:26
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-19 20:38:41
-- **Status**: Quiescent (GoodNight completed at 2026-12-19 20:38:41)
+- **Status**: Active (resumed at 2026-12-20 13:39:32; last GoodNight 2026-12-19 20:38:41)
 - **GoodNight Timestamp**: 2026-12-19 20:38:41
-- **Resumption Timestamp**: 2026-12-19 13:23:46
+- **Resumption Timestamp**: 2026-12-20 13:39:32
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -42,14 +42,16 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-19 20:37:32)
-- **Session ID**: chat of 2026-12-19 (GoodMorning 2026-12-19 13:23:46, closed 2026-12-19 20:37:32); previous: chat of 2026-12-18 (closed 2026-12-18 20:56:30)
-- **Last Activity**: 2026-12-19 20:37:32
-- **Current Task**: Finished and pushed 2026-12-19: CRP-363, CRP-410, BUG-415, BUG-417, BUG-418, CRP-382 (live data for the standard displays, segments 1-4: resident data service lcm_data_service.py on 9877, daemon 10.2.17 /data route, hub, dates, tools, tool_intents, atoms, home, strategies live), CRP-419 (RULE-DSP-017 display state invariant, RULE-DSP-002 wording, time and source badge on every display, query action, guided live review page ShowLiveReview), BUG-420 (macro sync writes LF), CRP-412 (Content-Since in all 42 rule files, maintained by lcm_rule_drift.py). Registered and open: CRP-414, CRP-416, BUG-413.
-- **Next Step**: Operator chooses: (a) D-44 order CRP-390 + CRP-381, rule set, CRP-372, CRP-373; (b) CRP-414 browser extension for tab reuse (+ deferred HaSSD06 keyboard test); (c) CRP-416 supervision inventory (impact report first); (d) BUG-413 BootIdentity LoggingTools.psm1. Live test still open: CRP-382 segment 4 displays (accepted without a live test report) and a real answer on the ShowLiveReview page.
+- **Status**: Active
+- **Session ID**: chat of 2026-12-20 (GoodMorning 2026-12-20 13:39:32); previous: chat of 2026-12-19 (closed 2026-12-19 20:37:32)
+- **Last Activity**: 2026-12-20 14:20:50
+- **Current Task**: CRP-390 (display contract: one theme state, one label set, canonical light palette, frozen headers, Inventory Explorer layout and column filters, hub output drawer, tools/lcm_display_contract_check.py) and CRP-381 (item views with own URL/title: hub ?Item=, inventory ?repo=/&doc=, rules ?Rule=; Home Open in a new tab) verified 2026-12-20; Gate 2 BCR launched for both (implied cohort). Registered and open: CRP-414, CRP-416, BUG-413.
+- **Next Step**: Operator: BCR review of CRP-390 + CRP-381 and live tests (list in chat 2026-12-20); then accept -> COMPLETE. Afterwards from D-44: rule set, CRP-372, CRP-373.
 - **Open Operator Decisions**: None. (SR-SUP-2026-12-16-01 report: read-only review, held; start only on the operator's word.)
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-20) Update-ToolCatalog.ps1 writes LCM_Inventory/docs/README.md with CRLF (normalized by Repair-LcmLineEndings.py; same class as the CRLF-writing PowerShell tools, CRP-387). The scan registered lcm_doc_check.py and lcm_display_contract_check.py in tools.db.
+  - (2026-12-20) Operator "unpin and unmount": `bcr -Unpin` cleared the pin but also opened a new _LCM review window on F: (unpin should not launch a review). F: dismounted with -Force (only change on F: was logs/cm_activity.log). Without -Force, Dismount-MacriumCurrentBaseline.ps1 under DO crashes in PromptForChoice instead of failing closed cleanly. No baseline is mounted now; the G: pin from 2026-12-13 is gone.
   - (2026-12-19) CRP-419 completed with -Force by operator choice: no live review run recorded (Live Test table in its Specification); the ShowLiveReview page has not recorded a real answer yet.
   - (2026-12-19) tests/LcmStandardDisplay.Tests.ps1: 2 failures since CRP-410 (the module reads the page title `$page.Content`, the mocked web response has none); not part of CRP-382.
   - (2026-12-19) Test-LcmGitRootPaths: one finding outside the items of the day, LCM_Inventory/docs/INVENTORY_DASHBOARD.md:13 (generated audit artifact, unchanged).

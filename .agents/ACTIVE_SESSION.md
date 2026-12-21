@@ -13,9 +13,9 @@ Date: 2026-12-15 15:12:26
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-20 16:02:07
-- **Status**: Quiescent (GoodNight completed at 2026-12-20 16:02:07)
+- **Status**: Active (resumed at 2026-12-21 14:13:13; last GoodNight 2026-12-20 16:02:07)
 - **GoodNight Timestamp**: 2026-12-20 16:02:07
-- **Resumption Timestamp**: 2026-12-20 13:39:32
+- **Resumption Timestamp**: 2026-12-21 14:13:13
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -42,9 +42,9 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-20 16:00:40)
-- **Session ID**: chat of 2026-12-20 (GoodMorning 2026-12-20 13:39:32, closed 2026-12-20 16:00:40); previous: chat of 2026-12-19 (closed 2026-12-19 20:37:32)
-- **Last Activity**: 2026-12-20 16:00:40
+- **Status**: Active
+- **Session ID**: chat of 2026-12-21 (GoodMorning 2026-12-21 14:13:36); previous: chat of 2026-12-20 (closed 2026-12-20 16:00:40)
+- **Last Activity**: 2026-12-21 14:13:36
 - **Current Task**: Finished 2026-12-20: CRP-390 + CRP-381 (display contract, item URLs), CRP-414 (browser tab extension, daemon 10.2.18, Edge variant), CRP-416 (LCM_Supervision_Inventory) completed; CRP-339 verified and in BCR (one compact rule set 60.00 KB, host bindings, docs/Rules, .claude/rules symlink, Claude memory agreements moved to LEARNED_ADVICE). Baseline: today's image on G:. Open: CRP-343 in_progress (untouched), CRP-372/373/374/385/387/411/379 suggested, BUG-413 held.
 - **Next Step**: First: fix the push order (create the missing remote of LCM_Supervision_Inventory before the lockstep preflight) and PUBLISH. Operator: BCR review of CRP-339 and Antigravity live test (loads .agents/rules, ignores paths:, no .agents/hosts as rules, follows the new LEARNED_ADVICE entries); then accept -> COMPLETE. Afterwards D-44 order: CRP-372, CRP-373.
 - **Open Operator Decisions**: CRP-339 acceptance after the Antigravity live test. (SR-SUP-2026-12-16-01 report: read-only review, held; start only on the operator's word.)

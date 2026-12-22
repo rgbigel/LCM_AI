@@ -12,9 +12,9 @@ Date: 2026-12-15 15:12:26
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-22 13:58:43
-- **Status**: Active (resumed at 2026-12-21 14:13:13; last GoodNight 2026-12-20 16:02:07)
-- **GoodNight Timestamp**: 2026-12-20 16:02:07
+- **Last Updated**: 2026-12-22 17:21:04
+- **Status**: Quiescent (GoodNight completed at 2026-12-22 17:21:04)
+- **GoodNight Timestamp**: 2026-12-22 17:21:04
 - **Resumption Timestamp**: 2026-12-21 14:13:13
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,15 +42,20 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-21 (GoodMorning 2026-12-21 14:13:36); previous: chat of 2026-12-20 (closed 2026-12-20 16:00:40)
-- **Last Activity**: 2026-12-21 14:13:36
-- **Current Task**: Finished 2026-12-20: CRP-390 + CRP-381 (display contract, item URLs), CRP-414 (browser tab extension, daemon 10.2.18, Edge variant), CRP-416 (LCM_Supervision_Inventory) completed; CRP-339 verified and in BCR (one compact rule set 60.00 KB, host bindings, docs/Rules, .claude/rules symlink, Claude memory agreements moved to LEARNED_ADVICE). Baseline: today's image on G:. Open: CRP-343 in_progress (untouched), CRP-372/373/374/385/387/411/379 suggested, BUG-413 held.
-- **Next Step**: First: fix the push order (create the missing remote of LCM_Supervision_Inventory before the lockstep preflight) and PUBLISH. Operator: BCR review of CRP-339 and Antigravity live test (loads .agents/rules, ignores paths:, no .agents/hosts as rules, follows the new LEARNED_ADVICE entries); then accept -> COMPLETE. Afterwards D-44 order: CRP-372, CRP-373.
-- **Open Operator Decisions**: CRP-339 acceptance after the Antigravity live test. (SR-SUP-2026-12-16-01 report: read-only review, held; start only on the operator's word.)
+- **Status**: Closed (2026-12-22 17:20:22)
+- **Session ID**: chat of 2026-12-21/22 (GoodMorning 2026-12-21 14:13:36), closed 2026-12-22 17:20:22; previous: chat of 2026-12-20 (closed 2026-12-20 16:00:40)
+- **Last Activity**: 2026-12-22 17:20:22
+- **Current Task**: Finished 2026-12-22 (pushed): BUG-429 (Tool Explorer edits saved, policy export, details dialog), BUG-433 (page key renewal after daemon restart), CRP-422 Part 1 (documentation of tool catalog and elevation: Implementation 3.19, DataDesign-Tools, Architecture 7, Requirements WINV-019), CRP-434 (SystemConfiguration scripts RepairNodeNpm / InstallMermaidCli / RepairExternalToolPaths; Set-GitRoot stale PATH entries; completion gates find subsystem bundles; Complete-Review commits origin repositories), BUG-437 (missing remote created first), BUG-438 (item stays completed while commits are on no remote), CRP-439 (no held repositories; readiness repair; not-governed repositories not pushed), CRP-436 (Claude temp folder off C:), CRP-440. PUBLISH 2026-12-22 17:1x: 10 repositories incl. the formerly held ones and the new remote of SystemConfiguration. Mermaid CLI installed and registered. Registered: CRP-423..428, CRP-430, CRP-431, CRP-435.
+- **Next Step**: Operator: review BUG-432 (COMPLETE 432). Then the agreed sequence: wave 1 rest (CRP-430; CRP-343 superseded by CRP-427; decision on CRP-339 in_review), wave 2 the 13 open questions of CRP-253, wave 3 CRP-427 (admin model, operator Q3) / CRP-431 / CRP-428, wave 4 documentation CRP-423..426. Release LCM 11.0.0 (operator wish) after a clean state: release CRP with Gate 0, read-only audits Sync-LcmModuleVersions -AuditOnly and Invoke-LcmMajorCleanup -Report first.
+- **Open Operator Decisions**: COMPLETE 432; CRP-339 acceptance (in_review since 2026-12-20); CRP-343 supersede by CRP-427; CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered); Bash as standard shell (asked, unanswered; recommendation: no).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
-  - (2026-12-20 16:03) GoodNight -Push: checkpoint commits done (root, LCM_AI, LCM_Inventory, LCM_Supervision, LCM_Supervision_Inventory; includes the data files the completion had skipped); requalification and readiness passed; the push stopped: "PUSH lockstep preflight requires LCM_Supervision_Inventory to have a Git remote" - the lockstep check runs before the PUBLISH step that creates missing remotes private (RULE-LCM-013 (4), CRP-406). Nothing was pushed.
+  - (2026-12-22) BUG-432 (BCR: no adoption of foreign review windows, stale marker) is verified at Gate 2, not reviewed; the GoodNight checkpoint commits its code, the item stays verified. Live test 2 needs a newer backup image.
+  - (2026-12-22) COMPLETE commits the full disk state of every changed repository: unreviewed work of other items rides along (CRP-422 docs in CRP-434 7bc161a; BUG-438 / CRP-439 code in CRP-440 55e6dda). Complete items one at a time only when no other item has changes in the same repository.
+  - (2026-12-22) CRP-439: no held repositories; 11 repositories that are not governed (HaSSD06, HaSSD06_Inventory, InstallFonts, MacriumTemplateUpdater, MSG_file_conversion, NextBootTray, OneDriveMaintenance, OutlookVBAConversion, ReEnableRadeonRx580, RollingCalendar, TimeStamper) are no longer pushed; PUBLISH lists their onboarding steps. Each onboarding is an operator decision.
+  - (2026-12-22) Claude Code temp folder is D:\Git_Repositories\LCM_Inventory\scratch\claude (CLAUDE_CODE_TMPDIR, CRP-440); the old C: content is in scratch\claude\from-C-20261222 (3.4 GB, deletable when no longer needed). Everything indexes it (operator: excluded in BC only).
+  - (2026-12-22) Claude Opus 5.6 / Sonnet 5.6 exist (claude-opus-5-6, claude-sonnet-5-6); user settings carry their 1M auto-compact window; "model": "opus" picks Opus 5.6 once the Claude Code version knows it (check /model).
+  - (2026-12-22) npm of D:\tools\nodejs was a mixed tree; replaced from the verified Node 26.15.1 archive, old folder kept as node_modules\npm.broken-20261222 (deletable); RepairNodeNpm checks it.
   - (2026-12-20) Completion skipped data paths: LCM_Supervision data/supervision_catalog.json + supervision_history.jsonl deletions and LCM_Supervision_Inventory/data/supervision.sql are uncommitted (next GoodNight / PUBLISH checkpoint commits them; BUG-395 says administrative data rides with every commit).
   - (2026-12-20) The LCM core repository list is hard-coded in ten places of LCM_Inventory (CRP-416 added LCM_Supervision_Inventory to each); candidate for one shared source.
   - (2026-12-20) Mount-MacriumLatestBaseline.ps1 -ConfirmMount -NoLaunchReview fails before doing anything ("A parameter cannot be found that matches parameter name WhatIf"); the BCR route (Invoke-MacriumBcrReview.ps1 -NoLaunch) mounts fine. Dismount-MacriumCurrentBaseline.ps1 through DO -elevated -sync answered a timeout although the dismount succeeded. The Beyond Compare review window still points to the dismounted F:.
@@ -62,17 +67,14 @@ Date: 2026-12-15 15:12:26
   - (2026-12-19) Test-LcmGitRootPaths: one finding outside the items of the day, LCM_Inventory/docs/INVENTORY_DASHBOARD.md:13 (generated audit artifact, unchanged).
   - (2026-12-19) Beyond Compare review window still open: the publishes skipped the BC_Review scratch cleanup.
   - (2026-12-15) OutlookVBAConversion stays unpublished (operator decision): its 58 `scripts/*.py` are converted VBA and fail the publish readiness check (RULE-LCM-013 item 4) until they are real Python.
-  - (2026-12-15) CRP-406, CRP-371, CRP-398, BUG-407, BUG-409 pushed (root, LCM_AI, LCM_Inventory, LCM_Shared, LCM_Supervision, LCM_Tools, HaSSD06, HaSSD06_Inventory, OneDriveMaintenance, RollingCalendar); six repositories stay local until LCM convergence.
   - (2026-12-14) Uncommitted leftovers: `MSG_file_conversion/.gitignore` (folder renamed from `MSG file conversion` 2026-12-15, operator; next GoodNight checkpoints it) (`apps.json` deletion committed by GoodNight a162a1e, checked 2026-12-15); administration data in LCM_Inventory and LCM_Supervision (rides with the next commit).
   - (2026-12-14) Documented exceptions of the git-root check: LCM_AI/.claude/settings.json (hook commands) and LCM_AI/.agents/mcp_config.json (Antigravity); root .mcp.json now uses ${Git_Root} - verify the Home Assistant MCP server at the next Claude start.
   - (2026-12-14) DO daemon: commands that are not a PATH .exe (e.g. .cmd trampolines) still run through cmd.exe /c (operator: trampolines stay for now).
-  - (2026-12-14) Test-ExternalTools: registered rg.exe path missing (D:\Tools\rg\ripgrep-15.2.0-...), rg works from PATH.
   - (2026-12-14) Tests failing without CRP-398 (found in the full run): ControlHubSafety `{{REPO_NAME}}` in the rendered hub comes from LCM_Shared/docs/Implementation.md (committed 2026-12-13); TrampolineBanner 2 (Cmd/ShowTools.cmd no longer exists); tests/LcmDisplayFreshness.test.cjs 10 of 11 fail; ControlHubLaunchFilters.test.cjs restore-state test fails (`document is not defined`).
   - (2026-12-14) tests/AnalysisGovernance.Tests.ps1 writes the live data/session_state/active_session.json (Set-LcmOperatingMode), not isolated.
   - (2026-12-13) BCR pin on G: stays until `bcr -Unpin`; the push skipped the BCR scratch cleanup because the review window was open.
   - (2026-12-13) ShowFailureAnalysis test expects template v10.0.1 (failed before at v10.2.1, now v10.8.1): stale expectation like FailureModeAnalysis 2.
   - (2026-12-13) The root repository tracks LCM_Tools/docs/{Architecture,Implementation,Requirements}.md and LCM_Tools/tools/Sync-LCMResearchSnapshot.ps1 (changed in both repositories); Submit-ReviewResult.ps1 declares its version at line 61, outside the 30-line window of the version gate.
-  - (2026-12-13) BUG-404 commits in BackgroundModifier, BGMSAMVInv, BootEntryManager, OutlookVBAConversion are local only (non-core repositories held by default, BUG-389).
   - (2026-12-12) ProposalCompletion test "commits only the remaining repositories of a completed item" (CRP-346 R1) fails, identically with the committed Complete-Review.ps1 (pre-existing; no requirement checked yet).
   - (2026-12-12) `LCM_Tools/tools/Test-PowerShellHklmState.ps1` carries the header of `Set-MachineWideExecutionPolicy.ps1` (documented as found in LCM_Tools Implementation, not fixed).
   - (2026-12-12) Every COMPLETE now runs the documentation gate (BUG-403): code without a main-documentation change is refused unless the bundle states "Documentation impact: none (<reason>)".

@@ -21,6 +21,7 @@ How it works:
 - **2026-11-09** (Caller Admin Dependency Disclosure & Anti-Staleness): Whenever a caller tool invokes or relies upon an admin-mode tool, it `MUST` declare that dependency in its `-h` / `-Help` usage reference and header block. Conversely, when no longer needed, the caller `MUST` purge that dependency immediately to avoid stale elevation assumptions (`RULE-ELEV-007`, `RULE-PS-010.3`).
 
 ### Working agreement
+- Module headers, comment-based help, -h help blocks and code comments are documentation like docs/: every source code change checks them in each changed file and corrects every statement that no longer applies (help sections, feature lists, stale comments) in the same change; a change is not complete while one of them is stale (operator 2026-12-22). (2026-12-22, Claude)
 - Author lines (DOX headers, CRP YAML, learned advice): the operator is always named first; an AI host adds its name only if it changed something, ahead of other AI hosts (operator 2026-11-14). (2026-12-20, Claude)
 - A repository "ahead" only because LCM tooling made its own administrative commit (ledger SQL projection, bookkeeping, GoodNight checkpoint) is by design: never report it, never list it as attention item (operator 2026-12-15). (2026-12-20, Claude)
 - Problems that block progress and need no critical design change are BUG level: combine them into one BUG and fix in DOIT without an options round (operator 2026-11-15). (2026-12-20, Claude)
@@ -121,6 +122,7 @@ How it works:
 - A reset to 10.0.0 is a major release and WILL set all constituent versions (every LCM component) to 10.0.0 at once. During a major release run the normal versioning rules (parity, version lead by LCM_AI, no hand edits) stay in place; they are not suspended by the reset. (2026-10-13, operator)
 
 ## Candidates (pending review)
+
 
 
 

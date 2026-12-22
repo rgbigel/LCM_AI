@@ -21,7 +21,7 @@
     {
       "name": "ripgrep",
       "role": "Mandatory content search",
-      "dir": "D:\\Tools\\rg\\ripgrep-15.2.0-x86_64-pc-windows-msvc",
+      "dir": "D:\\Tools\\rg\\ripgrep-16.0.0-x86_64-pc-windows-msvc",
       "probe": "rg.exe",
       "addToPath": true,
       "rule": "RULE-EFF-007"
@@ -33,6 +33,14 @@
       "probe": "pwsh.exe",
       "addToPath": false,
       "rule": "PowerShellStandardsPolicy"
+    },
+    {
+      "name": "MermaidCLI",
+      "role": "Mermaid syntax check and rendering of Markdown charts (mmdc; npm package @mermaid-js/mermaid-cli 12.2.0; browser: installed Edge via D:\\Tools\\mermaid-cli\\puppeteer-config.json, call: mmdc -p <that file> -i <chart>.mmd -o <chart>.svg)",
+      "dir": "D:\\Tools\\mermaid-cli\\node_modules\\.bin",
+      "probe": "mmdc.cmd",
+      "addToPath": true,
+      "rule": "InvariantRules mandatory-pre-handoff-syntax-gate (*.md structure)"
     }
   ],
   "everythingIni": {

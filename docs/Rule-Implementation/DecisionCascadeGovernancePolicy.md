@@ -14,7 +14,7 @@ Rule file: [DecisionCascadeGovernancePolicy.md](../../.agents/rules/DecisionCasc
 
 | Rule | Goal | What it asks | Enforced by |
 |:---|:---|:---|:---|
-| [`RULE-DEC-001`](../../.agents/rules/DecisionCascadeGovernancePolicy.md) | Cheap deterministic checks run first and there is always a fallback (inferred). | Evaluate through `Invoke-LcmDecisionGate.ps1` in stages 0, 1 and 2. | Tool: `Invoke-LcmDecisionGate.ps1`. |
+| [`RULE-DEC-001`](../../.agents/rules/DecisionCascadeGovernancePolicy.md) | Cheap deterministic checks run first and there is always a fallback. | Evaluate through `Invoke-LcmDecisionGate.ps1` in stages 0, 1 and 2. | Tool: `Invoke-LcmDecisionGate.ps1`. |
 | [`RULE-DEC-002`](../../.agents/rules/DecisionCascadeGovernancePolicy.md) | Model doubt is never hidden from the operator. | Below 0.85 confidence show the reasoning and offer accept, override or fallback. | Tool: `Invoke-LcmDecisionGate.ps1` (not verified). |
 | [`RULE-DEC-003`](../../.agents/rules/DecisionCascadeGovernancePolicy.md) | Documentation is complete and consistent before the change is committed. | Check proposal documents, real test output, caveats and header dates before the visual review. | Discipline; the main-documentation part is checked at `COMPLETE` (RULE-DOC-011). |
 | [`RULE-DEC-004`](../../.agents/rules/DecisionCascadeGovernancePolicy.md) | No friction over irrelevant documentation during mechanical or minimal-test work. | Skip or defer the documentation checkpoint in two named cases. | Discipline. |

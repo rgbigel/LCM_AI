@@ -14,8 +14,8 @@ Rule file: [CMDRules.md](../../.agents/rules/CMDRules.md) · History and example
 
 | Rule | Goal | What it asks | Enforced by |
 |:---|:---|:---|:---|
-| [`echo-control`](../../.agents/rules/CMDRules.md) | Quiet, readable output (inferred). | `@echo off`. | Structural check by the assistant. |
+| [`echo-control`](../../.agents/rules/CMDRules.md) | Quiet, readable output . | `@echo off`. | Structural check by the assistant. |
 | [`errorlevel-handling`](../../.agents/rules/CMDRules.md) | Failures are noticed. | Check `errorlevel`. | No check known. |
-| [`ascii-default`](../../.agents/rules/CMDRules.md) | The console code page cannot corrupt the file (inferred). | ASCII only. | Structural check by the assistant. |
+| [`ascii-default`](../../.agents/rules/CMDRules.md) | The console code page cannot corrupt the file. | ASCII only. | Structural check by the assistant. |
 | [`newline-crlf`](../../.agents/rules/CMDRules.md) | `cmd.exe` mis-parses LF files. | CRLF. | `Repair-LcmLineEndings.py`. |
-| [`indent-2, deterministic-output`](../../.agents/rules/CMDRules.md) | Consistency (inferred). | 2-space blocks; repeatable output. | No check known. |
+| [`indent-2, deterministic-output`](../../.agents/rules/CMDRules.md) | Consistency. | 2-space blocks; repeatable output. | No check known. |

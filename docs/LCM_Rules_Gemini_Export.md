@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-24 14:38:46 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
+> *Exported on: 2026-12-24 15:37:55 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
 
 ---
 
@@ -292,10 +292,10 @@ Module: ReviewCommitGovernancePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.10  
-Content-Since: 10.8.10  
+Version: 10.8.11  
+Content-Since: 10.8.11  
 Status: Authoritative  
-Date: 2026-12-24 14:37:43
+Date: 2026-12-24 14:53:24
 
 ---
 - **RULE-REV-001** Every review-acceptance commit (`COMPLETE` / `Submit-ReviewResult.ps1`) of code, config, tools, modules, structural assets or docs in a governed repo needs a prior validated review disposition (`completed` / `completed_with_edits`) from the BC5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`, FollowSymLinks); BUGs in DOIT halt before `completed`. Gate 2 is non-circumventable by default, also for BUGs in DOIT. Two exceptions: (1) explicit operator `IMMEDIATELY` / `FORCE`; (2) critical flow-impeding BUG/loop, `-MinimalTests`, at most 2 attempts. Both MUST be logged in the bundle and CM ledger. An exception waives only visual inspection, never syntax, language rules or `Test-RepoReadiness.ps1`. RULE-EFF-001 artifacts are exempt (peek advisory). BCompare decides materiality; left pane read-only baseline; live-pane edits = "accepted with changes"; raw-byte/Git/EOL/whitespace diffs never create review candidates. Headless fallback: unified console diff + `Walkthrough.md` evidence for terminal disposition. (7) A commit is a checkpoint of the disk state, not a review statement: checkpoint commits (`Invoke-LCM_GoodNight.ps1`, push bookkeeping, administrative data) need no disposition, change no lifecycle state or version, run neither review nor version gate (`LCM_COMMIT_KIND=checkpoint`, no `--no-verify`); unverified work stays unverified; quality gates bind state transitions, not checkpoints.

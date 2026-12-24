@@ -6,7 +6,7 @@ Path: LCM_AI/.agents/hosts/Antigravity.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.8.0  
 Status: Authoritative  
-Date: 2026-12-20 15:47:23
+Date: 2026-12-24 12:57:21
 
 ---
 
@@ -21,4 +21,5 @@ Date: 2026-12-20 15:47:23
 ## Rule Bindings
 
 - **RULE-LCM-021** Antigravity bare-word macro syntax is primary; `@` is an alias.
+- **RULE-CTX-005** / **RULE-CTX-006** / **RULE-LCM-030** Session continuity (RULE-CTX-005, RULE-CTX-006, RULE-LCM-030): at session start read `.agents/ACTIVE_SESSION.md` (all host blocks), `.agents/ACTIVE_CONTEXT.md` and `.agents/LEARNED_ADVICE.md`; Accepted learned advice is binding for every host, an entry that is not followed is named with its reason; `/learn <text>` -> `Save-AllSessionMemory.ps1 -Learn "<text>" -Author <Host>`, accepted by the contributing host (`Invoke-LearnedAdviceReview.ps1 -Accept`); host-native memory holds pointers only; at session end the host updates only its own block of `ACTIVE_SESSION.md`. Learned advice: `-Author Antigravity`. Antigravity knowledge items and memories hold pointers to these files only (operator 2026-12-24).
 - No further Antigravity-specific mechanics are recorded yet; entries are added here keyed by rule ID.

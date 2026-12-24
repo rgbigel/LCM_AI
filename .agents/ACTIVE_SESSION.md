@@ -12,7 +12,7 @@ Date: 2026-12-15 15:12:26
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-22 17:22:01
+- **Last Updated**: 2026-12-24 12:56:45
 - **Status**: Active (resumed at 2026-12-24 12:38:20; last GoodNight 2026-12-22 17:22:01)
 - **GoodNight Timestamp**: 2026-12-22 17:22:01
 - **Resumption Timestamp**: 2026-12-24 12:38:20
@@ -44,13 +44,12 @@ Date: 2026-12-15 15:12:26
 ### Host: Claude Code
 - **Status**: Active
 - **Session ID**: chat of 2026-12-24 (GoodMorning 2026-12-24 12:39:10); previous: chat of 2026-12-21/22 (closed 2026-12-22 17:20:22)
-- **Last Activity**: 2026-12-24 12:39:10
+- **Last Activity**: 2026-12-24 12:47:58
 - **Current Task**: Finished 2026-12-22 (pushed): BUG-429 (Tool Explorer edits saved, policy export, details dialog), BUG-433 (page key renewal after daemon restart), CRP-422 Part 1 (documentation of tool catalog and elevation: Implementation 3.19, DataDesign-Tools, Architecture 7, Requirements WINV-019), CRP-434 (SystemConfiguration scripts RepairNodeNpm / InstallMermaidCli / RepairExternalToolPaths; Set-GitRoot stale PATH entries; completion gates find subsystem bundles; Complete-Review commits origin repositories), BUG-437 (missing remote created first), BUG-438 (item stays completed while commits are on no remote), CRP-439 (no held repositories; readiness repair; not-governed repositories not pushed), CRP-436 (Claude temp folder off C:), CRP-440. PUBLISH 2026-12-22 17:1x: 10 repositories incl. the formerly held ones and the new remote of SystemConfiguration. Mermaid CLI installed and registered. Registered: CRP-423..428, CRP-430, CRP-431, CRP-435.
 - **Next Step**: Operator: review BUG-432 (COMPLETE 432). Then the agreed sequence: wave 1 rest (CRP-430; CRP-343 superseded by CRP-427; decision on CRP-339 in_review), wave 2 the 13 open questions of CRP-253, wave 3 CRP-427 (admin model, operator Q3) / CRP-431 / CRP-428, wave 4 documentation CRP-423..426. Release LCM 11.0.0 (operator wish) after a clean state: release CRP with Gate 0, read-only audits Sync-LcmModuleVersions -AuditOnly and Invoke-LcmMajorCleanup -Report first.
-- **Open Operator Decisions**: COMPLETE 432; CRP-339 acceptance (in_review since 2026-12-20); CRP-343 supersede by CRP-427; CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered); Bash as standard shell (asked, unanswered; recommendation: no).
+- **Open Operator Decisions**: CRP-339 acceptance (in_review since 2026-12-20); CRP-343 supersede by CRP-427; CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
-  - (2026-12-22) BUG-432 (BCR: no adoption of foreign review windows, stale marker) is verified at Gate 2, not reviewed; the GoodNight checkpoint commits its code, the item stays verified. Live test 2 needs a newer backup image.
   - (2026-12-22) COMPLETE commits the full disk state of every changed repository: unreviewed work of other items rides along (CRP-422 docs in CRP-434 7bc161a; BUG-438 / CRP-439 code in CRP-440 55e6dda). Complete items one at a time only when no other item has changes in the same repository.
   - (2026-12-22) CRP-439: no held repositories; 11 repositories that are not governed (HaSSD06, HaSSD06_Inventory, InstallFonts, MacriumTemplateUpdater, MSG_file_conversion, NextBootTray, OneDriveMaintenance, OutlookVBAConversion, ReEnableRadeonRx580, RollingCalendar, TimeStamper) are no longer pushed; PUBLISH lists their onboarding steps. Each onboarding is an operator decision.
   - (2026-12-22) Claude Code temp folder is D:\Git_Repositories\LCM_Inventory\scratch\claude (CLAUDE_CODE_TMPDIR, CRP-440); the old C: content is in scratch\claude\from-C-20261222 (3.4 GB, deletable when no longer needed). Everything indexes it (operator: excluded in BC only).

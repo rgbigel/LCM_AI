@@ -21,6 +21,8 @@ How it works:
 - **2026-11-09** (Caller Admin Dependency Disclosure & Anti-Staleness): Whenever a caller tool invokes or relies upon an admin-mode tool, it `MUST` declare that dependency in its `-h` / `-Help` usage reference and header block. Conversely, when no longer needed, the caller `MUST` purge that dependency immediately to avoid stale elevation assumptions (`RULE-ELEV-007`, `RULE-PS-010.3`).
 
 ### Working agreement
+- DO gateway: LCM_Inventory\DoT\do.exe (do.cmd) posts /execute to the daemon on 127.0.0.1:9876 (Session 1) and works from an AI host shell; check reachability with "do.exe status" and "do.exe whoami -sync"; telemetry with "do log", "do stats" and data/logs/do/last_do.json; admin tools with -elevated per tools.admin in tools.db (RULE-ELEV-006, RULE-EFF-007) (operator 2026-11-13, moved from Claude memory 2026-12-24). (2026-12-24, Claude)
+- When proposing an input for the chat inbox (Next step line with lettered options), name the option being proposed, normally the recommendation (e.g. "A (recommended)"), so the operator can answer with that letter (operator 2026-12-24). (2026-12-24, Claude)
 - Module headers, comment-based help, -h help blocks and code comments are documentation like docs/: every source code change checks them in each changed file and corrects every statement that no longer applies (help sections, feature lists, stale comments) in the same change; a change is not complete while one of them is stale (operator 2026-12-22). (2026-12-22, Claude)
 - Author lines (DOX headers, CRP YAML, learned advice): the operator is always named first; an AI host adds its name only if it changed something, ahead of other AI hosts (operator 2026-11-14). (2026-12-20, Claude)
 - A repository "ahead" only because LCM tooling made its own administrative commit (ledger SQL projection, bookkeeping, GoodNight checkpoint) is by design: never report it, never list it as attention item (operator 2026-12-15). (2026-12-20, Claude)
@@ -73,7 +75,6 @@ How it works:
 - Consider a tool mode that establishes and produces the "calls directly" xref entries (confirmation or creation) for the tool it runs, so the tool-call xref table is built and verified from the tools themselves. (2026-11-17, Rolf, Claude)
 - Atomizing: an atom is an external, separately started unit (script or, where practical, a Go executable) registered as an intent with its own elevated flag; only minimal-size helpers stay internal functions. Atomizing also allows shared module use: atoms and tools import the same shared modules instead of duplicating internal functions (CRP-343). (2026-11-17, Rolf, Claude)
 - Tool call cross-reference: replace the outdated tool-call xref by an xref table (first "calls directly", later its counterpart "directly called by") and use it consistently when determining design and security issues (e.g. elevation consistency, CRP-343). (2026-11-17, Rolf, Claude)
-- I am all in favor of using git bash iff it simplifies evading the many problems we have with PowerShell. We can install it and it will become a part of the external tools list (as should all other AI extensions we use). (2026-11-17, Claude)
 - Proposal bundle documents each have their own job: Specification = what and why (Gate 0); Implementation_Plan = the concrete planned changes per file/function, only when they go beyond the Specification; Walkthrough = the path actually taken (deviations, decisions made without the operator, issues on the way) plus test evidence. Never repeat the Specification text in the other two. The Specification Executive Summary states briefly whether, and why, the Plan or Walkthrough needs review; without such a mention the operator reviews only the Specification. [->rule RULE-LCM-009] (operator 2026-11-18) (2026-11-18, Claude)
 - A CRP being processed is at least as true as the documentation and rules it changes; the temporary inconsistency is never a deadlock. Lift blocking hooks temporarily to get there. (2026-11-16, Claude)
 - Gate 2 Pre-Review Live Testability Invariant: At the time of Gate 2 review (BCR), the implementation must be fully working and testable by the operator in a live test. A visual review is completely meaningless unless the target state is functioning and verifiable in runtime; never transition to review or assert completion on untestable or incomplete deliverables. (2026-11-13, Operator)
@@ -122,6 +123,8 @@ How it works:
 - A reset to 10.0.0 is a major release and WILL set all constituent versions (every LCM component) to 10.0.0 at once. During a major release run the normal versioning rules (parity, version lead by LCM_AI, no hand edits) stay in place; they are not suspended by the reset. (2026-10-13, operator)
 
 ## Candidates (pending review)
+
+
 
 
 

@@ -13,9 +13,9 @@ Date: 2026-12-15 15:12:26
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-22 17:22:01
-- **Status**: Quiescent (GoodNight completed at 2026-12-22 17:22:01)
+- **Status**: Active (resumed at 2026-12-24 12:38:20; last GoodNight 2026-12-22 17:22:01)
 - **GoodNight Timestamp**: 2026-12-22 17:22:01
-- **Resumption Timestamp**: 2026-12-21 14:13:13
+- **Resumption Timestamp**: 2026-12-24 12:38:20
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -42,9 +42,9 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-22 17:20:22)
-- **Session ID**: chat of 2026-12-21/22 (GoodMorning 2026-12-21 14:13:36), closed 2026-12-22 17:20:22; previous: chat of 2026-12-20 (closed 2026-12-20 16:00:40)
-- **Last Activity**: 2026-12-22 17:20:22
+- **Status**: Active
+- **Session ID**: chat of 2026-12-24 (GoodMorning 2026-12-24 12:39:10); previous: chat of 2026-12-21/22 (closed 2026-12-22 17:20:22)
+- **Last Activity**: 2026-12-24 12:39:10
 - **Current Task**: Finished 2026-12-22 (pushed): BUG-429 (Tool Explorer edits saved, policy export, details dialog), BUG-433 (page key renewal after daemon restart), CRP-422 Part 1 (documentation of tool catalog and elevation: Implementation 3.19, DataDesign-Tools, Architecture 7, Requirements WINV-019), CRP-434 (SystemConfiguration scripts RepairNodeNpm / InstallMermaidCli / RepairExternalToolPaths; Set-GitRoot stale PATH entries; completion gates find subsystem bundles; Complete-Review commits origin repositories), BUG-437 (missing remote created first), BUG-438 (item stays completed while commits are on no remote), CRP-439 (no held repositories; readiness repair; not-governed repositories not pushed), CRP-436 (Claude temp folder off C:), CRP-440. PUBLISH 2026-12-22 17:1x: 10 repositories incl. the formerly held ones and the new remote of SystemConfiguration. Mermaid CLI installed and registered. Registered: CRP-423..428, CRP-430, CRP-431, CRP-435.
 - **Next Step**: Operator: review BUG-432 (COMPLETE 432). Then the agreed sequence: wave 1 rest (CRP-430; CRP-343 superseded by CRP-427; decision on CRP-339 in_review), wave 2 the 13 open questions of CRP-253, wave 3 CRP-427 (admin model, operator Q3) / CRP-431 / CRP-428, wave 4 documentation CRP-423..426. Release LCM 11.0.0 (operator wish) after a clean state: release CRP with Gate 0, read-only audits Sync-LcmModuleVersions -AuditOnly and Invoke-LcmMajorCleanup -Report first.
 - **Open Operator Decisions**: COMPLETE 432; CRP-339 acceptance (in_review since 2026-12-20); CRP-343 supersede by CRP-427; CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered); Bash as standard shell (asked, unanswered; recommendation: no).

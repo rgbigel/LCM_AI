@@ -6,9 +6,9 @@ Module: README.md
 Purpose: Executive summary and index of LCM_AI, the authoritative LCM governance baseline.  
 Path: LCM_AI/README.md  
 Authors: Rolf, LCM_AI Engine, Claude  
-Version: 10.8.8  
+Version: 10.8.9  
 Status: Authoritative Reference Baseline  
-Date: 2026-12-14
+Date: 2026-12-24 14:22:59
 
 - **LCM Governance Baseline**: `10.8` (LCM method version, CRP-405)
 
@@ -53,6 +53,8 @@ The authoritative Lifecycle Model documentation is structured into three foundat
 ---
 
 ## 3. Configuration Management & Extended Guides
+
+* **[Rule Implementation (`docs/Rule-Implementation/`)](docs/Rule-Implementation/README.md)**: Readable explanation of every rule (interim, not normative).
 
 * **[Configuration Management Architecture (`docs/LCM-Configuration-Management.md`)](docs/LCM-Configuration-Management.md)**: Details `LCM_Inventory` operational CM, link CR mirroring, visual review tooling, and drift detection.
 * **[Automated Regression CRP Lifecycle (`CRP-135`)](../LCM_Inventory/docs/Proposals/CRP-135-LCM-10.0.0-Determining-And-Enforcing-Regression-CRPs.md)**: Normative specification for `RegressionNeeded` property detection, active CRP collision checks, `MaxRegressionDepth = 2` bounding, DAG cycle detection, and `Blocked_Cycle` remediation workflows.

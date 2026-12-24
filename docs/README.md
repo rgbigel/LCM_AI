@@ -4,9 +4,9 @@ Module: docs/README.md
 Purpose: Master documentation catalog for the Lifecycle Model (LCM) framework.  
 Path: LCM_AI/docs/README.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.1
+Version: 10.8.2
 Status: Authoritative Standard  
-Date: 2026-12-14
+Date: 2026-12-24 14:22:59
 
 ---
 
@@ -35,6 +35,7 @@ The authoritative Lifecycle Model (LCM) documentation is codified across three c
 
 ## 3. Specialized Architecture & Governance References
 
+- **[Rule-Implementation/](Rule-Implementation/README.md)** — Readable explanation of every rule: goal, demand, enforcement (interim, not normative).
 - **[LCM-Rules-Cross-Reference.md](LCM-Rules-Cross-Reference.md)** — Master matrix of all 14 governance policies, formal rule codes (`RULE-*`), and enforcing tools.
 - **[LCM-Configuration-Management.md](LCM-Configuration-Management.md)** — Configuration Management (CM) operational engine, link CR mirroring, and drift detection.
 - **[LCM-Onboarding-Architecture.md](LCM-Onboarding-Architecture.md)** — 4-Phase repository onboarding and update pipeline.

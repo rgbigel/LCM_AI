@@ -4,9 +4,9 @@ Module: docs/Architecture.md
 Purpose: Authoritative architectural specification for the Lifecycle Model (LCM) multi-repository governance framework.  
 Path: LCM_AI/docs/Architecture.md  
 Authors: Rolf, LCM_AI Engine, Claude  
-Version: 10.8.8
+Version: 10.8.9
 Status: Authoritative Architecture  
-Date: 2026-12-20 15:50:42
+Date: 2026-12-24 14:22:59
 
 ---
 
@@ -59,7 +59,8 @@ files carry `globs: "*"` and no `paths:`; language files carry the same workspac
 and `paths:`. Host mechanics live in one binding file per host (`.agents/hosts/Claude.md`,
 `.agents/hosts/Antigravity.md`, keyed by rule ID; referenced from `CLAUDE.md` / `AGENTS.md`). The former full
 rule texts, with their rationale, history and examples, are kept non-normative in `docs/Rules/<Policy>.md`. The
-Claude projection, its hash table and coverage table are retired.
+Claude projection, its hash table and coverage table are retired. A readable explanation of every rule (goal, demand,
+enforcement) is in [`docs/Rule-Implementation/`](Rule-Implementation/README.md) (CRP-443; explanatory, not normative).
 
 To eliminate rule divergence across multi-repository workspaces, LCM employs a **Hub-and-Spoke Link Projection** model (relative directory symlinks since BUG-407; formerly NTFS junctions, whose absolute targets made a mounted baseline show the live files):
 

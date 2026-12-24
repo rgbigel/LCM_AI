@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-22 17:22:21 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
+> *Exported on: 2026-12-24 13:22:16 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
 
 ---
 
@@ -787,6 +787,7 @@ All 21 canonical governance policies are organized into three functional tiers u
 - **Logitech Suppression Status**: Audited against `KillLogitechUpdateFull.ps1` (54/54 items 100% enforced, 0 reversions).
 - **Authoritative System Restore Tool**: [`tools/Restore-SystemSettings.ps1`](LCM_Inventory/tools/Restore-SystemSettings.ps1).
 - **Active Session State File**: [`.agents/ACTIVE_SESSION.md`](.agents/ACTIVE_SESSION.md).
+- **Session continuity (RULE-CTX-005, RULE-CTX-006, RULE-LCM-030)**: at session start read `.agents/ACTIVE_SESSION.md` (all host blocks), `.agents/ACTIVE_CONTEXT.md` and `.agents/LEARNED_ADVICE.md`; Accepted learned advice is binding for every host, an entry that is not followed is named with its reason; `/learn <text>` -> `Save-AllSessionMemory.ps1 -Learn "<text>" -Author <Host>`, accepted by the contributing host (`Invoke-LearnedAdviceReview.ps1 -Accept`); host-native memory holds pointers only; at session end the host updates only its own block of `ACTIVE_SESSION.md`. Host mechanics: [`LCM_AI/.agents/hosts/Antigravity.md`](file:///LCM_AI/.agents/hosts/Antigravity.md).
 
 ---
 

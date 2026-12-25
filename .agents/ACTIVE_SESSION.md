@@ -42,12 +42,12 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-25 15:25:10)
+- **Status**: Active (resumed after GoodNight 2026-12-25 15:26:34)
 - **Session ID**: chat of 2026-12-24 (GoodMorning 2026-12-24 12:38:20), closed 2026-12-25 15:25:10; previous: chat of 2026-12-21/22 (closed 2026-12-22 17:20:22)
-- **Last Activity**: 2026-12-25 15:25:10
+- **Last Activity**: 2026-12-25 15:34:52
 - **Current Task**: Finished 2026-12-24 (pushed): BUG-432, CRP-339 (one rule set; Antigravity entry points), CRP-441, CRP-445 (RULE-REV-015: disk is the source of truth, Git never a gate), BUG-446 (rule drift reference), CRP-430 (do.exe version resource, build_do.py, go and go-winres runtimes). Completed, not pushed: BUG-447 (readiness check lists once, skips scratch). Completed 2026-12-25, not pushed: CRP-448 (scratch cleanup at GoodNight). Registered: CRP-449 (General_Tools draft, suggested).
-- **Next Step**: Operator: publish (BUG-447, CRP-448). Then the agreed sequence: decide whether CRP-427 supersedes CRP-343; wave 2 the 13 open questions of CRP-253; wave 3 CRP-427 / CRP-431 / CRP-428; wave 4 documentation CRP-423..426. Release LCM 11.0.0 (operator wish) after a clean state.
-- **Open Operator Decisions**: CRP-343 supersede by CRP-427; CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered).
+- **Next Step**: CRP-427 (in progress; BUG-447 and CRP-448 pushed, CRP-343 superseded by CRP-427): operator chooses the target admin model, then Gate 0 contract and implementation. Then wave 2 (13 open questions of CRP-253), CRP-431 / CRP-428, documentation CRP-423..426; release LCM 11.0.0 after a clean state.
+- **Open Operator Decisions**: CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
   - (2026-12-24) LCM_AI link guard alarm at every push: sparse-checkout pattern !/.claude/rules/ missing (information only, RULE-REV-015); the link guard has no stated requirement.

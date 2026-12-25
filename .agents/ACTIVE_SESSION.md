@@ -12,9 +12,9 @@ Date: 2026-12-15 15:12:26
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-25 15:26:23
-- **Status**: Active (resumed at 2026-12-25 16:48:24; last GoodNight 2026-12-25 15:26:23)
-- **GoodNight Timestamp**: 2026-12-25 15:26:23
+- **Last Updated**: 2026-12-25 17:21:04
+- **Status**: Quiescent (GoodNight completed at 2026-12-25 17:21:04)
+- **GoodNight Timestamp**: 2026-12-25 17:21:04
 - **Resumption Timestamp**: 2026-12-25 16:48:24
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,14 +42,16 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-25 (GoodMorning 2026-12-25 16:48:24); previous: chat of 2026-12-24 (GoodMorning 2026-12-24 12:38:20), closed 2026-12-25 15:25:10; previous: chat of 2026-12-21/22 (closed 2026-12-22 17:20:22)
-- **Last Activity**: 2026-12-25 17:04:02
-- **Current Task**: CRP-427 verified, at Gate 2 (BCR) 2026-12-25; operator live test open (Walkthrough). CRP-447, CRP-448, CRP-450 completed, not pushed; CRP-449 suggested.
-- **Next Step**: Operator review and live test of CRP-427. Later: the ProposalManager.psm1 split question; wave 2 (CRP-253), CRP-431 / CRP-428, CRP-423..426.
-- **Open Operator Decisions**: ProposalManager.psm1 split into CRP-387 after CRP-423 (operator 2026-12-25: later).
+- **Status**: Closed (2026-12-25 17:21:00)
+- **Session ID**: chat of 2026-12-25 (GoodMorning 2026-12-25 16:48:24), closed 2026-12-25 17:21:00
+- **Last Activity**: 2026-12-25 17:21:00
+- **Current Task**: CRP-427 completed 2026-12-25 (yes/no plus permitted elevated actions; daemon 10.2.22); its two live tests were not recorded. CRP-447, CRP-448, CRP-450 completed; publish through this GoodNight -Push. CRP-449 suggested.
+- **Next Step**: Operator live tests of CRP-427 (bundle Walkthrough); parked questions; then wave 2 (CRP-253), CRP-431 / CRP-428, CRP-423..426; release LCM 11.0.0 after a clean state.
+- **Open Operator Decisions**: BCR baseline selection (parked: A pin a drive / B no automatic mount / C accept drive S:); ProposalManager.psm1 split into CRP-387 after CRP-423 (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-25) BCR mounts the newest image on a further free drive and marks the former window STALE; drive S: is outside its candidates F..I. Operator: confusing, do not change anything; parked.
+  - (2026-12-25) BUG-391 went from Held to Suggested by a reopen dispatch logged 16:57-16:58, not sent by Claude; unexplained.
   - (2026-12-24) LCM_AI link guard alarm at every push: sparse-checkout pattern !/.claude/rules/ missing (information only, RULE-REV-015); the link guard has no stated requirement.
   - (2026-12-24) Scheduled task HaSSD06_BLE_Supervision points to HaSSD06\scratch\verify_ble_stability.py, which does not exist (last result 2); not changed.
   - (2026-12-24) CRP-339 exit criterion 6 (Antigravity ignores paths:, loads path rules by globs:) has no recorded live test.

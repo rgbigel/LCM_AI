@@ -12,7 +12,7 @@ Date: 2026-12-15 15:12:26
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-24 12:56:45
+- **Last Updated**: 2026-12-24 17:04:06
 - **Status**: Active (resumed at 2026-12-24 12:38:20; last GoodNight 2026-12-22 17:22:01)
 - **GoodNight Timestamp**: 2026-12-22 17:22:01
 - **Resumption Timestamp**: 2026-12-24 12:38:20
@@ -42,19 +42,23 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-24 (GoodMorning 2026-12-24 12:39:10); previous: chat of 2026-12-21/22 (closed 2026-12-22 17:20:22)
-- **Last Activity**: 2026-12-24 13:02:42
-- **Current Task**: Finished 2026-12-22 (pushed): BUG-429 (Tool Explorer edits saved, policy export, details dialog), BUG-433 (page key renewal after daemon restart), CRP-422 Part 1 (documentation of tool catalog and elevation: Implementation 3.19, DataDesign-Tools, Architecture 7, Requirements WINV-019), CRP-434 (SystemConfiguration scripts RepairNodeNpm / InstallMermaidCli / RepairExternalToolPaths; Set-GitRoot stale PATH entries; completion gates find subsystem bundles; Complete-Review commits origin repositories), BUG-437 (missing remote created first), BUG-438 (item stays completed while commits are on no remote), CRP-439 (no held repositories; readiness repair; not-governed repositories not pushed), CRP-436 (Claude temp folder off C:), CRP-440. PUBLISH 2026-12-22 17:1x: 10 repositories incl. the formerly held ones and the new remote of SystemConfiguration. Mermaid CLI installed and registered. Registered: CRP-423..428, CRP-430, CRP-431, CRP-435.
-- **Next Step**: Operator: review BUG-432 (COMPLETE 432). Then the agreed sequence: wave 1 rest (CRP-430; CRP-343 superseded by CRP-427; decision on CRP-339 in_review), wave 2 the 13 open questions of CRP-253, wave 3 CRP-427 (admin model, operator Q3) / CRP-431 / CRP-428, wave 4 documentation CRP-423..426. Release LCM 11.0.0 (operator wish) after a clean state: release CRP with Gate 0, read-only audits Sync-LcmModuleVersions -AuditOnly and Invoke-LcmMajorCleanup -Report first.
-- **Open Operator Decisions**: CRP-343 supersede by CRP-427; CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered).
+- **Status**: Closed (2026-12-24 17:17:24)
+- **Session ID**: chat of 2026-12-24 (GoodMorning 2026-12-24 12:38:20), closed 2026-12-24 17:17:24; previous: chat of 2026-12-21/22 (closed 2026-12-22 17:20:22)
+- **Last Activity**: 2026-12-24 17:17:24
+- **Current Task**: Finished 2026-12-24 (pushed): BUG-432, CRP-339 (one rule set; Antigravity entry points), CRP-441, CRP-445 (RULE-REV-015: disk is the source of truth, Git never a gate), BUG-446 (rule drift reference), CRP-430 (do.exe version resource, build_do.py, go and go-winres runtimes). Completed, not pushed: BUG-447 (readiness check lists once, skips scratch). At Gate 2, review open: CRP-448 (scratch cleanup at GoodNight). Registered: CRP-449 (General_Tools draft, suggested).
+- **Next Step**: Operator: review CRP-448 (COMPLETE 448), then publish (BUG-447, CRP-448). Then the agreed sequence: decide whether CRP-427 supersedes CRP-343; wave 2 the 13 open questions of CRP-253; wave 3 CRP-427 / CRP-431 / CRP-428; wave 4 documentation CRP-423..426. Release LCM 11.0.0 (operator wish) after a clean state.
+- **Open Operator Decisions**: COMPLETE 448; CRP-343 supersede by CRP-427; CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-24) CRP-448 is verified, not reviewed: the next workspace GoodNight already runs its cleanup from disk and removes the listed scratch items (preview: lcm_scratch_cleanup.py without --apply).
+  - (2026-12-24) LCM_AI link guard alarm at every push: sparse-checkout pattern !/.claude/rules/ missing (information only, RULE-REV-015); the link guard has no stated requirement.
+  - (2026-12-24) Scheduled task HaSSD06_BLE_Supervision points to HaSSD06\scratch\verify_ble_stability.py, which does not exist (last result 2); not changed.
+  - (2026-12-24) CRP-339 exit criterion 6 (Antigravity ignores paths:, loads path rules by globs:) has no recorded live test.
+  - (2026-12-24) The LCM Display Tabs extension policy for Zen is written; restart Zen once (not confirmed).
   - (2026-12-24) The pre-push sync (Update-Gemini.ps1 in PUBLISH) commits the whole LCM_AI disk state: unreviewed rule text of CRP-445 was pushed in da59f08 before its Gate 2. Not part of BUG-446 (operator: drift check only).
   - (2026-12-22) COMPLETE commits the full disk state of every changed repository: unreviewed work of other items rides along (CRP-422 docs in CRP-434 7bc161a; BUG-438 / CRP-439 code in CRP-440 55e6dda). Complete items one at a time only when no other item has changes in the same repository.
   - (2026-12-22) CRP-439: no held repositories; 11 repositories that are not governed (HaSSD06, HaSSD06_Inventory, InstallFonts, MacriumTemplateUpdater, MSG_file_conversion, NextBootTray, OneDriveMaintenance, OutlookVBAConversion, ReEnableRadeonRx580, RollingCalendar, TimeStamper) are no longer pushed; PUBLISH lists their onboarding steps. Each onboarding is an operator decision.
   - (2026-12-22) Claude Code temp folder is D:\Git_Repositories\LCM_Inventory\scratch\claude (CLAUDE_CODE_TMPDIR, CRP-440); the old C: content (from-C-20261222, 3.4 GB) was deleted 2026-12-24 (operator).
-  - (2026-12-22) Claude Opus 5.6 / Sonnet 5.6 exist (claude-opus-5-6, claude-sonnet-5-6); user settings carry their 1M auto-compact window; "model": "opus" picks Opus 5.6 once the Claude Code version knows it (check /model).
   - (2026-12-22) npm of D:\tools\nodejs was a mixed tree; replaced from the verified Node 26.15.1 archive, old folder kept as node_modules\npm.broken-20261222 (deletable); RepairNodeNpm checks it.
   - (2026-12-20) Completion skipped data paths: LCM_Supervision data/supervision_catalog.json + supervision_history.jsonl deletions and LCM_Supervision_Inventory/data/supervision.sql are uncommitted (next GoodNight / PUBLISH checkpoint commits them; BUG-395 says administrative data rides with every commit).
   - (2026-12-20) The LCM core repository list is hard-coded in ten places of LCM_Inventory (CRP-416 added LCM_Supervision_Inventory to each); candidate for one shared source.

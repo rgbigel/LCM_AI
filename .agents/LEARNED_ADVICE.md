@@ -21,6 +21,7 @@ How it works:
 - **2026-11-09** (Caller Admin Dependency Disclosure & Anti-Staleness): Whenever a caller tool invokes or relies upon an admin-mode tool, it `MUST` declare that dependency in its `-h` / `-Help` usage reference and header block. Conversely, when no longer needed, the caller `MUST` purge that dependency immediately to avoid stale elevation assumptions (`RULE-ELEV-007`, `RULE-PS-010.3`).
 
 ### Working agreement
+- Every proposal is registered in the ledger at once, as suggested at least; there is never an unregistered proposal or a CRP draft outside its bundle (scratch copies and drafts included) (operator 2026-12-24). (2026-12-24, Claude)
 - DO gateway: LCM_Inventory\DoT\do.exe (do.cmd) posts /execute to the daemon on 127.0.0.1:9876 (Session 1) and works from an AI host shell; check reachability with "do.exe status" and "do.exe whoami -sync"; telemetry with "do log", "do stats" and data/logs/do/last_do.json; admin tools with -elevated per tools.admin in tools.db (RULE-ELEV-006, RULE-EFF-007) (operator 2026-11-13, moved from Claude memory 2026-12-24). (2026-12-24, Claude)
 - When proposing an input for the chat inbox (Next step line with lettered options), name the option being proposed, normally the recommendation (e.g. "A (recommended)"), so the operator can answer with that letter (operator 2026-12-24). (2026-12-24, Claude)
 - Module headers, comment-based help, -h help blocks and code comments are documentation like docs/: every source code change checks them in each changed file and corrects every statement that no longer applies (help sections, feature lists, stale comments) in the same change; a change is not complete while one of them is stale (operator 2026-12-22). (2026-12-22, Claude)
@@ -122,6 +123,7 @@ How it works:
 - A reset to 10.0.0 is a major release and WILL set all constituent versions (every LCM component) to 10.0.0 at once. During a major release run the normal versioning rules (parity, version lead by LCM_AI, no hand edits) stay in place; they are not suspended by the reset. (2026-10-13, operator)
 
 ## Candidates (pending review)
+
 
 
 

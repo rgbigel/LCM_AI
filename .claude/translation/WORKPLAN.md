@@ -6,7 +6,7 @@ Path: LCM_AI/.claude/translation/WORKPLAN.md
 Authors: Rolf, Claude (Anthropic)  
 Version: 10.8.7  
 Status: Draft  
-Date: 2026-12-24 17:17:24
+Date: 2026-12-25 17:10:00
 
 ---
 
@@ -54,7 +54,7 @@ Check the quality of the LCM_* repositories against the rule set they contain NO
 | D-11 | Session continuity: this WORKPLAN plus `translation/SESSION_HANDOFF.md` (Claude-side analogue of GoodNight/GoodMorning, separate from `.agents` state). |
 | D-12 | Finding types `HOST-CONTEXT` and `OPEN-END`: the methodology evolves; open ends are expected. |
 | D-13 | Plan-mode trigger is context-based: BUG and `DOIT` -> no Gate 0 pause; CRP in standard flow with non-evident target -> plan mode with Gate 0 Contract. |
-| D-14 | Versions: major +1.0.0 resets minor and patch for all parts; release +0.1.0 does not reset patch; patch +0.0.1 on commit only for changed components; clean only at release. (Canonical in REV-007/INV since 2bebbaa.) |
+| D-14 | Versions: major +1.0.0 resets minor and patch for all parts; release +0.1.0 resets the patch digit (corrected 2026-12-25, operator: RULE-DOC-005 holds); patch +0.0.1 on commit only for changed components; clean only at release. (Canonical in REV-007/INV since 2bebbaa.) |
 | D-15 | Never write to `D:\GDrive\LCM\INBOX`. Correction requests go into operator-registered CRPs (CRP-326), not while Antigravity pushes or runs GoodNight. |
 | D-16 | Adapter layout follows RULE-AUTH-004 1:1 by canonical file name (operator CRP-326 decision 6.1.4). |
 | D-17 | (2026-11-14) All repairs are done in Antigravity until sync. Claude's findings and recommendations for the re-ingestion go into a NEW CRP's `Specification.md` under `LCM_Inventory\docs\Proposals\` (never GDrive); Antigravity analyzes, outcome designed jointly, operator mediates. Discussion order: contradictions first (F-18, F-19, F-20, F-21, F-22, F-42). Phase 2 starts only after agreement. CRP: **CRP-331** (`LCM_Inventory/docs/Proposals/331_CRP-Claude-Reingestion-Rule-Harmonization-Findings/Specification.md`), created by Claude (operator option B, 2026-11-14); ledger registration by Antigravity; operator reviews before instructing Antigravity. Amended 2026-11-15 by D-29 as part of CRP-332 (operator): the host writing a bundle registers it; the operator may assign implementation to either host (CRP-332: Claude). |

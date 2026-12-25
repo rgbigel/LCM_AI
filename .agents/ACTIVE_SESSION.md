@@ -12,9 +12,9 @@ Date: 2026-12-15 15:12:26
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-24 17:04:06
-- **Status**: Active (resumed at 2026-12-24 12:38:20; last GoodNight 2026-12-22 17:22:01)
-- **GoodNight Timestamp**: 2026-12-22 17:22:01
+- **Last Updated**: 2026-12-25 15:25:14
+- **Status**: Quiescent (GoodNight completed at 2026-12-25 15:25:14)
+- **GoodNight Timestamp**: 2026-12-25 15:25:14
 - **Resumption Timestamp**: 2026-12-24 12:38:20
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
@@ -42,15 +42,14 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-24 17:17:24)
-- **Session ID**: chat of 2026-12-24 (GoodMorning 2026-12-24 12:38:20), closed 2026-12-24 17:17:24; previous: chat of 2026-12-21/22 (closed 2026-12-22 17:20:22)
-- **Last Activity**: 2026-12-24 17:17:24
-- **Current Task**: Finished 2026-12-24 (pushed): BUG-432, CRP-339 (one rule set; Antigravity entry points), CRP-441, CRP-445 (RULE-REV-015: disk is the source of truth, Git never a gate), BUG-446 (rule drift reference), CRP-430 (do.exe version resource, build_do.py, go and go-winres runtimes). Completed, not pushed: BUG-447 (readiness check lists once, skips scratch). At Gate 2, review open: CRP-448 (scratch cleanup at GoodNight). Registered: CRP-449 (General_Tools draft, suggested).
-- **Next Step**: Operator: review CRP-448 (COMPLETE 448), then publish (BUG-447, CRP-448). Then the agreed sequence: decide whether CRP-427 supersedes CRP-343; wave 2 the 13 open questions of CRP-253; wave 3 CRP-427 / CRP-431 / CRP-428; wave 4 documentation CRP-423..426. Release LCM 11.0.0 (operator wish) after a clean state.
-- **Open Operator Decisions**: COMPLETE 448; CRP-343 supersede by CRP-427; CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered).
+- **Status**: Closed (2026-12-25 15:25:10)
+- **Session ID**: chat of 2026-12-24 (GoodMorning 2026-12-24 12:38:20), closed 2026-12-25 15:25:10; previous: chat of 2026-12-21/22 (closed 2026-12-22 17:20:22)
+- **Last Activity**: 2026-12-25 15:25:10
+- **Current Task**: Finished 2026-12-24 (pushed): BUG-432, CRP-339 (one rule set; Antigravity entry points), CRP-441, CRP-445 (RULE-REV-015: disk is the source of truth, Git never a gate), BUG-446 (rule drift reference), CRP-430 (do.exe version resource, build_do.py, go and go-winres runtimes). Completed, not pushed: BUG-447 (readiness check lists once, skips scratch). Completed 2026-12-25, not pushed: CRP-448 (scratch cleanup at GoodNight). Registered: CRP-449 (General_Tools draft, suggested).
+- **Next Step**: Operator: publish (BUG-447, CRP-448). Then the agreed sequence: decide whether CRP-427 supersedes CRP-343; wave 2 the 13 open questions of CRP-253; wave 3 CRP-427 / CRP-431 / CRP-428; wave 4 documentation CRP-423..426. Release LCM 11.0.0 (operator wish) after a clean state.
+- **Open Operator Decisions**: CRP-343 supersede by CRP-427; CRP-427 target admin model (binary column, or binary plus permitted callees); ProposalManager.psm1 split into CRP-387 after CRP-423 (A / B / C, unanswered).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
-  - (2026-12-24) CRP-448 is verified, not reviewed: the next workspace GoodNight already runs its cleanup from disk and removes the listed scratch items (preview: lcm_scratch_cleanup.py without --apply).
   - (2026-12-24) LCM_AI link guard alarm at every push: sparse-checkout pattern !/.claude/rules/ missing (information only, RULE-REV-015); the link guard has no stated requirement.
   - (2026-12-24) Scheduled task HaSSD06_BLE_Supervision points to HaSSD06\scratch\verify_ble_stability.py, which does not exist (last result 2); not changed.
   - (2026-12-24) CRP-339 exit criterion 6 (Antigravity ignores paths:, loads path rules by globs:) has no recorded live test.

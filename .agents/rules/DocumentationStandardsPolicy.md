@@ -9,10 +9,10 @@ Module: DocumentationStandardsPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.9  
-Content-Since: 10.8.9  
+Version: 10.8.10  
+Content-Since: 10.8.10  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-26 16:01:11
 
 ---
 - **RULE-DOC-001** Every governed repo has `docs/Architecture.md` (end-user view, topology, Mermaid, entrypoints), `docs/Requirements.md` (normative constraints, prerequisites, MUST/MUST NOT), `docs/Implementation.md` (modules, cmdlets, signatures, schemas, test traceability).
@@ -26,6 +26,6 @@ Date: 2026-12-20 15:45:06
 - **RULE-DOC-008** No spec/architecture document may be replaced, condensed or lose sections without operator approval; outdated content is updated in place with a status line; removals of more than a few lines are proposed first and named in the commit message; superseded content stays reachable.
 - **RULE-DOC-009** Zero comment destruction across all file types incl. `*.go`; in-place correction allowed; JSON comment keys preserved; gates (`Test-LCMIncrementalGovernance.ps1`, `LCM_QualityGates.psm1`, `Test-ReviewCommitGate.ps1`) fail on deleted comment lines.
 - **RULE-DOC-010** Any create/modify of a governed doc (`*.md`, `*.json`) updates its header `Date:` to the exact current `YYYY-MM-DD HH:mm:ss`; one version increment per commit cycle.
-- **RULE-DOC-011** Components changed under a CRP/BUG/FIX record `Implementation Choices (<CRP-ID>):` or `Rationale:` in the header; system/elevation/IPC code documents caveats in `.NOTES`/`Caveats:`; comment-based help stays in sync with signatures; spec decisions are absorbed into the tripartite docs before `COMPLETE`; (5) every review-acceptance commit (`COMPLETE`; not checkpoint commits, RULE-REV-001 (7)) that changes functional code carries the matching main-documentation change (Architecture, Requirements, Implementation, README, Installation, DataDesign; bundle = history; runtime such as `DoT/` and administration data are no documentation subjects; section-level detail); `COMPLETE` refuses otherwise unless a bundle states `Documentation impact: none (<reason>)` (`lcm_doc_check.py gate`); `lcm_doc_check.py audit` locates every documentation-code discrepancy.
+- **RULE-DOC-011** Components changed under a CRP/BUG/FIX record `Implementation Choices (<CRP-ID>):` or `Rationale:` in the header; system/elevation/IPC code documents caveats in `.NOTES`/`Caveats:`; comment-based help stays in sync with signatures; spec decisions are absorbed into the tripartite docs before `COMPLETE`; (5) every review-acceptance commit (`COMPLETE`; not checkpoint commits, RULE-REV-001 (7)) that changes functional code carries the matching main-documentation change (Architecture, Requirements, Implementation, README, Installation, DataDesign; bundle = history; runtime such as `DoT/` and administration data are no documentation subjects; section-level detail); `COMPLETE` refuses otherwise unless a bundle states `Documentation impact: none (<reason>)` (`lcm_doc_check.py gate`); it also refuses while an Implementation Plan or Walkthrough of an item is still the scaffold placeholder, with or without `IMMEDIATELY`; `lcm_doc_check.py audit` locates every documentation-code discrepancy.
 - **RULE-DOC-012** Repos with structured persistent databases keep `docs/DataDesign-<Domain>.md` (or `DataDesign.md`): full DDL, types, keys, CHECK/unique/referential constraints, dual-state projection (`*.db` git-ignored, `*.sql` committed), indexes, views, tooling inventory.
 - **RULE-DOC-013** Governed repositories outside the LCM core carry their own version for all components (a new repo `1.0.0`; never the LCM version); only the main docs (README, Architecture, Requirements, Implementation) reference the baseline: `Version: 1.0.0 (LCM Baseline: 10.8.4)`; a new LCM baseline changes only that reference; RULE-DOC-005 arithmetic applies to the LCM core.

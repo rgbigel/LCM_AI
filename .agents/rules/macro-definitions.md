@@ -9,8 +9,8 @@ Module: macro-definitions
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/macro-definitions.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.9  
-Content-Since: 10.8.9  
+Version: 10.8.10  
+Content-Since: 10.8.10  
 Status: Authoritative  
 Date: 2026-12-20 15:45:06
 
@@ -28,8 +28,9 @@ Date: 2026-12-20 15:45:06
 | `user` | output mode | brief explanations, minimal formatting, concise |
 | `S` | system-aligned mode | follow workspace rules, copilot profile, durable memory |
 | `profile status` | report | durable memory, test suite, version alignment |
-| `GoodMorning` | `LCM_Inventory/tools/Invoke-LCM_GoodMorning.ps1 -Force` | operator, or an AI host on operator instruction (RULE-CTX-006); AI's first reply references the GoodNight timestamp; report attention items; changes only per RULE-LCM-030 (5) |
-| `GoodNight [-Push]` (`goodnight`, `SaveAll`) | `LCM_Inventory/tools/Invoke-LCM_GoodNight.ps1 [-Push]` | operator, or an AI host on operator instruction; ends Quiescent (RULE-LCM-030 (6)) |
+| `SwitchHost <host>` | `LCM_Inventory/tools/lcm_resume_host.py set <claude\|copilot\|antigravity>` | operator, or an AI host on operator instruction (RULE-LCM-030 (7)) |
+| `GoodMorning` | `LCM_Inventory/tools/Invoke-LCM_GoodMorning.ps1 -Force [-AiHost <host>]` | operator, or an AI host on operator instruction (RULE-CTX-006); AI's first reply references the GoodNight timestamp; report attention items; changes only per RULE-LCM-030 (5) |
+| `GoodNight [-Push]` (`goodnight`, `SaveAll`) | `LCM_Inventory/tools/Invoke-LCM_GoodNight.ps1 [-Push] [-AiHost <host>]` | operator, or an AI host on operator instruction; ends Quiescent (RULE-LCM-030 (6)) |
 | `learn <text>` (`/learn`) | `Save-AllSessionMemory.ps1 -Learn "<text>" -Author <AI>` | nothing else; review before push |
 | `ToolExplorer` (`tools`, `ToolsExplorer`, `ShowTools`) | `LCM_Inventory/tools/Show-ToolsExplorer.ps1` | served only via `http://127.0.0.1:9876`; params `-Audience -Group -Subsystem -HaSSD06 -Role -Tool -Env -Filter -NoBrowser -NoLaunch -h` |
 | `AnalyzeFailures` | `LCM_Inventory/tools/Invoke-FailureModeAnalysis.ps1` | missing anchor is an error; viewer via port 9876 |

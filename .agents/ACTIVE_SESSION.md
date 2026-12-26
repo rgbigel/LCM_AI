@@ -3,19 +3,20 @@
 Module: .agents/ACTIVE_SESSION.md  
 Purpose: Authoritative multi-host session continuity, handoff state, and attention ledger (RULE-LCM-030).  
 Path: .agents/ACTIVE_SESSION.md  
-Authors: Rolf, Antigravity, Claude  
+Authors: Rolf, Copilot, Antigravity, Claude  
 Version: 10.8.5  
 Status: Authoritative Invariant State  
-Date: 2026-12-15 15:12:26  
+Date: 2026-12-26 12:05:06  
 
 ---
 
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-25 17:22:10
-- **Status**: Quiescent (GoodNight completed at 2026-12-25 17:22:10)
+- **Status**: Active (resumed at 2026-12-26 12:13:17; last GoodNight 2026-12-25 17:22:10)
 - **GoodNight Timestamp**: 2026-12-25 17:22:10
-- **Resumption Timestamp**: 2026-12-25 16:48:24
+- **Resume Host**: Claude Code
+- **Resumption Timestamp**: 2026-12-26 12:13:17
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -32,6 +33,15 @@ Date: 2026-12-15 15:12:26
 
 ## 2. Multi-Host Session Registry
 
+### Host: Copilot (VS Code)
+- **Status**: Active
+- **Session ID**: `12248c12-d81c-4f65-836d-2e5bda4671cb`
+- **Last Activity**: 2026-12-26 12:05:06
+- **Current Task**: Resumed workspace via `/goodmorning` (2026-12-26 12:02:47); awaiting operator direction.
+- **Next Step**: Operator live tests of CRP-427, parked decisions, or next item per operator direction.
+- **Open Operator Decisions**: None (parked workspace decisions tracked in Claude Code block).
+- **Attention Items**: None.
+
 ### Host: Antigravity (Gemini)
 - **Status**: Closed (2026-11-14 22:37:21)
 - **Conversation ID**: `777d3833-90fc-46ed-abe9-3ede0d9320a1`
@@ -42,11 +52,11 @@ Date: 2026-12-15 15:12:26
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-25 17:21:00)
-- **Session ID**: chat of 2026-12-25 (GoodMorning 2026-12-25 16:48:24), closed 2026-12-25 17:21:00
-- **Last Activity**: 2026-12-25 17:21:00
-- **Current Task**: CRP-427 completed 2026-12-25 (yes/no plus permitted elevated actions; daemon 10.2.22); its two live tests were not recorded. CRP-447, CRP-448, CRP-450 completed; publish through this GoodNight -Push. CRP-449 suggested.
-- **Next Step**: Operator live tests of CRP-427 (bundle Walkthrough); parked questions; then wave 2 (CRP-253), CRP-431 / CRP-428, CRP-423..426; release LCM 11.0.0 after a clean state.
+- **Status**: Active
+- **Session ID**: chat of 2026-12-26 (GoodMorning 2026-12-26 12:13:17)
+- **Last Activity**: 2026-12-26 12:13:17
+- **Current Task**: CRP-451 (GoodMorning resumes in the GoodNight host) implemented 2026-12-26, awaiting operator review; CRP-427 live tests still not recorded.
+- **Next Step**: Operator review of CRP-451; live tests of CRP-427; check the deleted .claude/translation/FINDINGS.md (uncommitted); parked questions.
 - **Open Operator Decisions**: BCR baseline selection (parked: A pin a drive / B no automatic mount / C accept drive S:); ProposalManager.psm1 split into CRP-387 after CRP-423 (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:

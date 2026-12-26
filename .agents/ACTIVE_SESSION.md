@@ -12,9 +12,9 @@ Date: 2026-12-26 12:05:06
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-25 17:22:10
-- **Status**: Active (resumed at 2026-12-26 12:13:17; last GoodNight 2026-12-25 17:22:10)
-- **GoodNight Timestamp**: 2026-12-25 17:22:10
+- **Last Updated**: 2026-12-26 12:49:44
+- **Status**: Quiescent (GoodNight completed at 2026-12-26 12:49:44)
+- **GoodNight Timestamp**: 2026-12-26 12:49:44
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2026-12-26 12:13:17
 - **LCM Version**: 10.8 (`.agents/version.json`)
@@ -52,14 +52,16 @@ Date: 2026-12-26 12:05:06
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
-- **Session ID**: chat of 2026-12-26 (GoodMorning 2026-12-26 12:13:17)
-- **Last Activity**: 2026-12-26 12:13:17
-- **Current Task**: CRP-451 (GoodMorning resumes in the GoodNight host) implemented 2026-12-26, awaiting operator review; CRP-427 live tests still not recorded.
-- **Next Step**: Operator review of CRP-451; live tests of CRP-427; check the deleted .claude/translation/FINDINGS.md (uncommitted); parked questions.
+- **Status**: Closed (2026-12-26 12:49:40)
+- **Session ID**: chat of 2026-12-26 (GoodMorning 2026-12-26 12:13:17), closed 2026-12-26 12:49:40
+- **Last Activity**: 2026-12-26 12:49:40
+- **Current Task**: CRP-451 (GoodMorning resumes in the GoodNight host) completed and pushed 2026-12-26; both CRP-427 live tests passed 2026-12-26. Closed with the workspace GoodNight -Push.
+- **Next Step**: Operator live test of /switch-host (CRP-451); FINDINGS.md (restore from b4ee335 or keep deleted); parked questions; then wave 2 (CRP-253), CRP-431 / CRP-428, CRP-423..426; release LCM 11.0.0 after a clean state.
 - **Open Operator Decisions**: BCR baseline selection (parked: A pin a drive / B no automatic mount / C accept drive S:); ProposalManager.psm1 split into CRP-387 after CRP-423 (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-26) .claude/translation/FINDINGS.md (Claude's findings register, named in CLAUDE.md) was found deleted at GoodMorning, origin unknown; the deletion was committed and pushed with the CRP-451 completion (recoverable from b4ee335).
+  - (2026-12-26) CRP-451 not tested live: GoodNight recording the host, a host switch, Copilot and Antigravity with -AiHost; its Implementation Plan is a placeholder.
   - (2026-12-25) BCR mounts the newest image on a further free drive and marks the former window STALE; drive S: is outside its candidates F..I. Operator: confusing, do not change anything; parked.
   - (2026-12-25) BUG-391 went from Held to Suggested by a reopen dispatch logged 16:57-16:58, not sent by Claude; unexplained.
   - (2026-12-24) LCM_AI link guard alarm at every push: sparse-checkout pattern !/.claude/rules/ missing (information only, RULE-REV-015); the link guard has no stated requirement.

@@ -12,9 +12,9 @@ Date: 2026-12-26 14:00:15
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-26 13:04:41
-- **Status**: Active (resumed at 2026-12-26 13:10:22; last GoodNight 2026-12-26 13:04:41)
-- **GoodNight Timestamp**: 2026-12-26 13:04:41
+- **Last Updated**: 2026-12-26 21:18:19
+- **Status**: Quiescent (GoodNight completed at 2026-12-26 21:18:19)
+- **GoodNight Timestamp**: 2026-12-26 21:18:19
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2026-12-26 13:10:22
 - **LCM Version**: 10.8 (`.agents/version.json`)
@@ -52,14 +52,16 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
+- **Status**: Closed (2026-12-26 21:18:02)
 - **Session ID**: chat of 2026-12-26 (GoodMorning 2026-12-26 13:10:22)
-- **Last Activity**: 2026-12-26 13:10:22
-- **Current Task**: CRP-451 completed and pushed; both CRP-427 live tests passed; /goodnight now always runs the workspace GoodNight, push only with -Push (D-26, 2026-12-26).
-- **Next Step**: Operator live test of /switch-host (CRP-451); parked questions; then wave 2 (CRP-253), CRP-431 / CRP-428, CRP-423..426; release LCM 11.0.0 after a clean state.
+- **Last Activity**: 2026-12-26 21:18:02
+- **Current Task**: Completed: CRP-453 / 454 (IMMEDIATELY), CRP-411 (data design drill-down, home numbers <group>-<position>), CRP-442 (CapsOff.ahk catalogued), BUG-455 (completion with only excluded changes). Publish ordered.
+- **Next Step**: CRP-423 (documentation, part 2) in a fresh session, then the rest of "all open above #400" in number order: 424..426, 428, 431, 444; 435 (no specification), 449 (needs disposition list), 452 (needs design), BUG-413 (held).
 - **Open Operator Decisions**: BCR baseline selection (parked: A pin a drive / B no automatic mount / C accept drive S:); ProposalManager.psm1 split into CRP-387 after CRP-423 (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-26) Operator: the source of truth is the disk, never git status.
+  - (2026-12-26) CRP-411 drill-down, Tables / Documents links, Refresh button and home numbers: not checked in a browser by Claude. 5 database backups remain in scratch/db-backups (completion purged none).
   - (2026-12-26) CRP-451 not tested live: GoodNight recording the host, a host switch, Copilot and Antigravity with -AiHost; its Implementation Plan is a placeholder.
   - (2026-12-25) BCR mounts the newest image on a further free drive and marks the former window STALE; drive S: is outside its candidates F..I. Operator: confusing, do not change anything; parked.
   - (2026-12-25) BUG-391 went from Held to Suggested by a reopen dispatch logged 16:57-16:58, not sent by Claude; unexplained.

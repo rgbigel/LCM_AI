@@ -9,10 +9,10 @@ Module: ProposalReviewFlowPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.15  
-Content-Since: 10.8.15  
+Version: 10.8.16  
+Content-Since: 10.8.16  
 Status: Authoritative  
-Date: 2026-12-26 15:25:23
+Date: 2026-12-26 15:28:59
 
 ---
 ## Lifecycle (authoritative flat state table, CRP-261)
@@ -59,7 +59,7 @@ Date: 2026-12-26 15:25:23
 - **RULE-LCM-023** `-MinimalTests` = single cycle of fast hygiene checks (AST, py_compile, UTF-8/line endings, English), auto-resets to full; record `state: completed` with `test_scope: minimal` in `proposals.db`, log in `cm_activity.log` and the review receipt.
 - **RULE-LCM-024** Before `verified`, AR or handoff: validate every changed file per INVARIANT-RULES mandatory-pre-handoff-syntax-gate and run relevant unit tests; no readiness claim from visual inspection.
 - **RULE-LCM-025** Bundles are temporary specifications absorbed into baseline docs on push; further work reopens the same ID at `suggested`; a semantic spec change restarts affected CRPs at `suggested`, review/testing only the delta; ShowCM exposes state-appropriate actions.
-- **RULE-LCM-026** Control Hub actions target exactly one explicit `CRP`, `COH` or `workspace`; cohort actions evaluate all members before mutation, all-or-nothing; one open cohort; no Force or Immediately action: `IMMEDIATELY` is an operator instruction, shown on the item as a recorded fact (RULE-REV-001); UI parity incl. `Complete ITEM`.
+- **RULE-LCM-026** Control Hub actions target exactly one explicit `CRP`, `COH` or `workspace`; cohort actions evaluate all members before mutation, all-or-nothing; one open cohort; FIX group offers one Force / Immediately item action, the alias of `IMMEDIATELY`; the instruction is shown on the item as a recorded fact, never as a switch (RULE-REV-001); UI parity incl. `Complete ITEM`.
 - **RULE-LCM-027** Confine changes to the accepted Gate 0 clauses; no incidental refactoring of adjacent mechanisms; deficient neighbours -> use as-is or propose separately; no speculative test cascades.
 - **RULE-LCM-028** A question is only answered; no implicit action (same as INVARIANT-RULES/question-response).
 - **RULE-LCM-029** Ambiguous boundary -> halt, present alternatives with trade-offs, wait (same as INVARIANT-RULES/boundary-ambiguity-alternatives).

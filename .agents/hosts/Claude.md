@@ -4,7 +4,7 @@ Module: .agents/hosts/Claude.md
 Purpose: Host mechanics of Claude Code for the canonical rules in `.agents/rules`, keyed by rule ID (CRP-339 target 4). Loaded by Claude Code through `CLAUDE.md` only; never a rule file for another host.  
 Path: LCM_AI/.agents/hosts/Claude.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.1  
+Version: 10.8.2  
 Status: Authoritative  
 Date: 2026-12-20 15:46:22
 
@@ -35,7 +35,7 @@ Date: 2026-12-20 15:46:22
 - **RULE-LCM-022** (operator 2026-11-15) Claude changes existing files with scripted exact-match replacements, not with its Edit tool (whose inline diffs clutter the operator's chat).
 - **memory** Claude's memory holds pointers only (RULE-AUTH-001); its working agreements are Accepted entries of `.agents/LEARNED_ADVICE.md` (migrated 2026-12-20, CRP-339 target 6).
 - **RULE-LCM-030 (7)** Claude Code is detected (`CLAUDECODE`); switching hosts is the skill `switch-host`.
-- **RULE-LCM-030** `/goodmorning` runs `Invoke-LCM_GoodMorning.ps1 -Force -NoBaseline`; `/goodnight` closes Claude's block and runs `Invoke-LCM_GoodNight.ps1 [-Push]` only when the operator asks for the workspace GoodNight (CRP-350).
+- **RULE-LCM-030** `/goodmorning` runs `Invoke-LCM_GoodMorning.ps1 -Force -NoBaseline`; `/goodnight [-Push]` closes Claude's block and always runs `Invoke-LCM_GoodNight.ps1`, publishing only with `-Push` (operator 2026-12-26).
 - **RULE-CTX-001** Item (1) = `ide_opened_file` / `ide_selection` when attached.
 - **RULE-CTX-005** Learned advice: `-Author Claude`.
 - **RULE-CTX-006** At session start Claude also reads `LCM_AI/.claude/translation/WORKPLAN.md`.

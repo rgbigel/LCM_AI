@@ -12,9 +12,9 @@ Date: 2026-12-26 12:05:06
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-26 12:50:41
-- **Status**: Quiescent (GoodNight completed at 2026-12-26 12:50:41)
-- **GoodNight Timestamp**: 2026-12-26 12:50:41
+- **Last Updated**: 2026-12-26 13:03:46
+- **Status**: Quiescent (GoodNight completed at 2026-12-26 13:03:46)
+- **GoodNight Timestamp**: 2026-12-26 13:03:46
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2026-12-26 12:13:17
 - **LCM Version**: 10.8 (`.agents/version.json`)
@@ -52,10 +52,10 @@ Date: 2026-12-26 12:05:06
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-26 12:49:40)
-- **Session ID**: chat of 2026-12-26 (GoodMorning 2026-12-26 12:13:17), closed 2026-12-26 12:49:40
-- **Last Activity**: 2026-12-26 12:49:40
-- **Current Task**: CRP-451 (GoodMorning resumes in the GoodNight host) completed and pushed 2026-12-26; both CRP-427 live tests passed 2026-12-26. Closed with the workspace GoodNight -Push.
+- **Status**: Closed (2026-12-26 13:03:42)
+- **Session ID**: chat of 2026-12-26 (GoodMorning 2026-12-26 12:13:17), closed 2026-12-26 13:03:42
+- **Last Activity**: 2026-12-26 13:03:42
+- **Current Task**: CRP-451 completed and pushed; both CRP-427 live tests passed; /goodnight now always runs the workspace GoodNight, push only with -Push (D-26, 2026-12-26).
 - **Next Step**: Operator live test of /switch-host (CRP-451); FINDINGS.md (restore from b4ee335 or keep deleted); parked questions; then wave 2 (CRP-253), CRP-431 / CRP-428, CRP-423..426; release LCM 11.0.0 after a clean state.
 - **Open Operator Decisions**: BCR baseline selection (parked: A pin a drive / B no automatic mount / C accept drive S:); ProposalManager.psm1 split into CRP-387 after CRP-423 (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.

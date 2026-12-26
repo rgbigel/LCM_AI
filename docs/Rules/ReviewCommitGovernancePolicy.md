@@ -4,9 +4,9 @@ Module: docs/Rules/ReviewCommitGovernancePolicy.md
 Purpose: Rationale, history and examples of ReviewCommitGovernancePolicy (non-normative; the normative text is `.agents/rules/ReviewCommitGovernancePolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-26 15:06:19
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/ReviewCommitGovernancePolicy.md`, the rule file decides.
 
@@ -32,22 +32,22 @@ Date: 2026-12-20 15:23:34
 
 ## 1. Governance Rules
 
-### RULE-REV-001: Mandatory Review-Gated Commits & Gate 2 Non-Circumvention Invariant
-1. **Mandatory Visual Review Gate (Gate 2)**: Every review-acceptance commit (`COMPLETE` / `Submit-ReviewResult.ps1`) of source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent link traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
-2. **Strict Gate 2 Non-Circumvention Baseline**: Beyond Compare visual diff review is non-circumventable for code/tools/specs across all items by default. Even critical, urgent, or internally generated BUGs normally execute in `DOIT` mode (`always-proceed = $true`) without a Gate 1 planning pause, but halt at Gate 2 for operator review before reaching `completed`.
+### RULE-REV-001: Mandatory Review-Gated Commits & AR Non-Circumvention Invariant
+1. **Mandatory Visual Review Gate (AR)**: Every review-acceptance commit (`COMPLETE` / `Submit-ReviewResult.ps1`) of source code, configuration, tools, modules, or structural assets (`*.ps1`, `*.psm1`, `.vscode/settings.json`, `LCM_Inventory/*`, `docs/*`) in any LCM-governed repository requires a prior validated review disposition (`completed` or `completed_with_edits`) produced via the formal Beyond Compare 5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), with transparent link traversal via `FollowSymLinks` (`RULE-REV-008`). The gate may resolve an exact CRP/BUG, a repository, or a declared cohort; it must reject only unresolved or ambiguous scope.
+2. **Strict AR Non-Circumvention Baseline**: Beyond Compare visual diff review is non-circumventable for code/tools/specs across all items by default. Even critical, urgent, or internally generated BUGs normally execute in `DOIT` mode (`always-proceed = $true`) without a CDR planning pause, but halt at AR-BC for operator review before reaching `completed`.
 3. **Authorized Exceptions to Gating**:
    There are two (2) authorized exceptions to this rule:
-   1. **Explicit Operator Directive (`IMMEDIATELY`, `FORCE`)**: The user can explicitly INSTRUCT (`IMMEDIATELY`, `FORCE`) to bypass review confirmation and advance directly into the Implementation Phase / review commit without confirming the visual review.
+   1. **Explicit Operator Directive `IMMEDIATELY`** (`FORCE` is an alias): the operator accepts the named target implicitly, so it advances without the visual review.
    2. **Critical Flow-Impeding BUG & Loop Breaker**: The system has detected a BUG that impedes the intended flow in a critical manner, especially when the task would lead to an unavoidable loop or recursion that the user cannot circumvent or fix. In this scenario, the system may proceed autonomously, engaging `-MinimalTests` to prevent cascading test recursions, but there `MUST BE NO MORE THAN TWO (2) ATTEMPTS` to resolve the issue before halting.
    - **Mandatory Audit Logging Invariant**: In either exception case, the fact, rationale, and specific trigger `MUST` be explicitly documented in the accompanying `BUG` or `CRP` proposal bundle and recorded in the Configuration Management ledger.
-   - **Quality Gate, Syntax & Language Non-Bypass Invariant**: Taking an authorized exception to bypass manual visual review strictly waives only the interactive visual diff inspection step. It `MUST NEVER` bypass, waive, or relax syntax validation (PowerShell AST parser checks, Python compilation), language rules ([`LanguagePolicy.md`](LanguagePolicy.md) English invariant), or baseline repository readiness quality gates (`Test-RepoReadiness.ps1`). All modified files `MUST` compile cleanly with zero syntax errors and satisfy all language and formatting invariants prior to commit.
+   - **Quality Gate, Syntax & Language Non-Bypass Invariant**: Taking an authorized exception to bypass manual visual review strictly waives only the interactive visual diff inspection step. It `MUST NEVER` bypass, waive, or relax syntax validation (PowerShell AST parser checks, Python compilation), language rules ([`LanguagePolicy.md`](LanguagePolicy.md) English invariant), baseline repository readiness quality gates (`Test-RepoReadiness.ps1`), documentation updates or correct administrative data. All modified files `MUST` compile cleanly with zero syntax errors and satisfy all language and formatting invariants prior to commit.
 4. **Exemption Scope**: Generated artifacts, scratch content, data, logs, and routine test output
    defined in `RULE-EFF-001` are exempt from mandatory visual review gating. BCR may inspect
    them unfiltered on request and may emit helpful advisory findings, but those findings do not
    create a review gate.
 5. **BCompare Materiality Authority**: Beyond Compare is the sole authority for whether a difference is material. The review launcher MUST enable its insignificant-difference controls. The left pane is a read-only baseline; the operator accepts or rejects the live right-pane worktree on review exit, and any live-pane edits are recorded as "accepted with changes". Raw-byte, Git-diff, line-ending, or whitespace comparisons MUST NOT create review candidates or obstruct review disposition.
 6. **Non-Interactive / Headless Environment Fallback**: If Beyond Compare 5 or Session 1 interactive GUI execution is physically unavailable (e.g. running inside a headless CI/CD runner, container, or non-GUI remote SSH terminal), the agent `SHALL` present unified console diffs alongside the proposal's `Walkthrough.md` verification evidence for explicit terminal disposition before committing.
-7. **Checkpoint Commits** (CRP-406 revision 1, operator 2026-12-15): A commit is a checkpoint of the disk state, not a review statement. A **checkpoint commit** (`Invoke-LCM_GoodNight.ps1`, the bookkeeping commit of `Invoke-LCM_Push.ps1`, administrative data per `RULE-EFF-002`) records the disk state of a repository so that nothing is forgotten; it needs no review disposition, makes no review statement, changes no lifecycle state and no version, and runs neither the review gate nor the version gate (declared to the hook by `LCM_COMMIT_KIND=checkpoint`; all other hook checks keep running, `--no-verify` is not used). Work that was unverified before a checkpoint commit stays unverified: review status lives in the ledger (`proposals.db`, review receipts), never in the commit history. Quality gates (syntax, readiness, tests) bind state transitions (`verified`, Gate 2, `COMPLETE`, `PUSH`), not checkpoint commits. Only the tools named here make checkpoint commits.
+7. **Checkpoint Commits** (CRP-406 revision 1, operator 2026-12-15): A commit is a checkpoint of the disk state, not a review statement. A **checkpoint commit** (`Invoke-LCM_GoodNight.ps1`, the bookkeeping commit of `Invoke-LCM_Push.ps1`, administrative data per `RULE-EFF-002`) records the disk state of a repository so that nothing is forgotten; it needs no review disposition, makes no review statement, changes no lifecycle state and no version, and runs neither the review gate nor the version gate (declared to the hook by `LCM_COMMIT_KIND=checkpoint`; all other hook checks keep running, `--no-verify` is not used). Work that was unverified before a checkpoint commit stays unverified: review status lives in the ledger (`proposals.db`, review receipts), never in the commit history. Quality gates (syntax, readiness, tests) bind state transitions (`verified`, AR, `COMPLETE`, `PUSH`), not checkpoint commits. Only the tools named here make checkpoint commits.
 
 ### RULE-REV-002: Completed with Edits Qualification
 When a review outcome is recorded as `Completed with Edits` (or `Completed with Change`):
@@ -72,8 +72,8 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
 4. The accepted Gate 0 Contract and the verification evidence for its exit criteria when the change is structural.
 
 ### RULE-REV-006: Mandatory Review Stop & Lifecycle Step Invariant
-1. **Mandatory Review Stop**: Whenever an agent carries out a CRP or code modification reaching the visual review stage (Gate 2), the agent `MUST` launch `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` and **immediately terminate the current response turn without making additional tool calls**.
-2. **`Proceed` at Gate 2**: Upon operator submission of **`Proceed`** (or `Proceed <ID>`) after review inspection:
+1. **Mandatory Review Stop**: Whenever an agent carries out a CRP or code modification reaching the visual review stage (AR), the agent `MUST` launch `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` and **immediately terminate the current response turn without making additional tool calls**.
+2. **`Proceed` at AR**: Upon operator submission of **`Proceed`** (or `Proceed <ID>`) after review inspection:
    - The proposal advances by exactly one status pulse: `in_review` $\rightarrow$ **`completed`**.
    - The local Git commit is created with the required SemVer increment per `RULE-REV-007`.
 3. **`PUSH` (Publication Trigger)**:
@@ -97,7 +97,7 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
      - `LCM_Inventory/data/inventory.json` repository record.
    - Commit messages and review receipts `MUST` record the resulting semantic version (e.g. `feat(cm): ... [10.0.0]`).
 3. **LCM_Inventory Operational Data Exemption**:
-   - Routine data accounting mutations within `LCM_Inventory` (specifically `data/inventory.json`, `data/proposals/proposals.db`, `data/proposals/proposals.json`, `logs/cm_activity.log`, `docs/INVENTORY_DASHBOARD.md`, and `data/reviews/*`) occurring as a standard byproduct of reviews, audits, proposal lifecycle transitions, or push recording `SHALL NOT` increment `LCM_Inventory`'s semantic version.
+   - Routine data accounting mutations within `LCM_Inventory` (specifically `data/inventory.json`, `data/proposals/proposals.db`, `logs/cm_activity.log`, `docs/INVENTORY_DASHBOARD.md`, and `data/reviews/*`) occurring as a standard byproduct of reviews, audits, proposal lifecycle transitions, or push recording `SHALL NOT` increment `LCM_Inventory`'s semantic version.
    - Semantic version increments for `LCM_Inventory` apply strictly when source code (`tools/*.ps1`, `modules/*.psm1`), specifications (`docs/*.md`), or governance policies are modified.
 4. **Version Alignment Exemption** (operator, 2026-11-17, BUG-342):
    - Corrections that only align declared versions (DOX `Version:` headers, tripartite specifications, `README.md` baseline lines, manifests) with the version that the CM consistency mechanism mandates (this rule, `RULE-DOC-005`, `Assert-LcmPackageVersion`) `MUST NOT` be registered as a CRP or BUG: the consistency mechanism already mandates them.
@@ -124,7 +124,7 @@ Every review disposition (`completed`, `completed_with_edits`, `rejected`, `held
 ---
 
 ### RULE-REV-010: Zero-Assumption Pre-Review Gate Verification Invariant
-1. **Mandatory Mechanical Verification Before Review**: Before any proposal or change set is presented for Gate 2 visual review or commit gating, all modified or created files `MUST` have undergone mandatory mechanical syntax parsing per the `mandatory-pre-handoff-syntax-gate` in `InvariantRules.md` (PowerShell AST parser, Python compile, Go vet/build, JSON validation) and unit test execution (Pester).
+1. **Mandatory Mechanical Verification Before Review**: Before any proposal or change set is presented for AR visual review or commit gating, all modified or created files `MUST` have undergone mandatory mechanical syntax parsing per the `mandatory-pre-handoff-syntax-gate` in `InvariantRules.md` (PowerShell AST parser, Python compile, Go vet/build, JSON validation) and unit test execution (Pester).
 2. **Prohibition of Unverified Readiness Claims**: An AI agent or developer `MUST NEVER` launch a Beyond Compare review session, claim review readiness, or solicit operator review disposition based on visual inspection alone without prior execution evidence recorded in `Walkthrough.md`.
 
 ### RULE-REV-011: ADMINMODE Rule-Change Authorization Invariant

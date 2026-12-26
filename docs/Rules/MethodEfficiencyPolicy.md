@@ -4,9 +4,9 @@ Module: docs/Rules/MethodEfficiencyPolicy.md
 Purpose: Rationale, history and examples of MethodEfficiencyPolicy (non-normative; the normative text is `.agents/rules/MethodEfficiencyPolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-26 14:00:15
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/MethodEfficiencyPolicy.md`, the rule file decides.
 
@@ -62,7 +62,7 @@ Human operators and AI assistants `MUST NOT` hand-edit `inventory.json`, `INVENT
 
 ### RULE-EFF-004 (DOIT Mode & Autonomous Execution Velocity Standard)
 1. **DOIT Mode Execution**: When a proposal is in **`DOIT` Mode** (`always-proceed = $true`) — which occurs automatically upon `BUG` birth or when explicitly triggered on a `CRP` via the `do` command — AI pair-programming agents `SHALL` execute tool operations, script commands, and file edits directly under `always-proceed` and `allow` policies without introducing interactive chat planning pauses or per-tool confirmation prompts.
-2. **Universal Gate 2 Review Boundary**: Execution velocity under `DOIT` mode proceeds continuously until the downstream Gate 2 Review stage (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`) is reached per `RULE-REV-001` and `RULE-REV-014`. Even critical, urgent, or internally generated BUGs `MUST NOT` circumvent Gate 2 review.
+2. **Universal AR Review Boundary**: Execution velocity under `DOIT` mode proceeds continuously until the downstream AR Review stage (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`) is reached per `RULE-REV-001` and `RULE-REV-014`. Even critical, urgent, or internally generated BUGs `MUST NOT` circumvent AR review.
 3. **Normal Cycle Alignment**: For CRPs progressing under the Normal Review Cycle via `Proceed`, agents implement approved changes with interactive checkpoints whenever open questions, architectural alternatives, or user choices are encountered.
 4. **Goal-First Efficiency**: Direct execution starts only after the active work has a Gate 0 Contract. This prevents repeated symptom-level loops; it does not add redundant tests or waive any existing gate.
 
@@ -112,7 +112,7 @@ Reserved for future use. See RULE-EFF-004 for current agent execution policy.
    - **Stage 1 — Context Whodunit**: Resolve active repository scope, target item classification (`CRP` vs `COH`), caller identity, and administrative elevation state. Verify that the command is executing in the correct repository context.
    - **Stage 2 — Dispatch & Transport**: Inspect Port 9876 REST daemon socket connectivity, HTTP status codes, timeout thresholds, and payload serialization before investigating tool code.
    - **Stage 3 — Handler Execution**: Inspect process invocation, parameter validation, exit codes, and distinguish standard error (`stderr`) streams from business warnings or diagnostic output.
-   - **Stage 4 — Procedural & Lifecycle Correctness**: Cross-check whether the attempted action is legally admissible under current state machine transition rules (`Test-LcmProposalLifecycleTransition`, Gate 1/Gate 2 requirements).
+   - **Stage 4 — Procedural & Lifecycle Correctness**: Cross-check whether the attempted action is legally admissible under current state machine transition rules (`Test-LcmProposalLifecycleTransition`, CDR/AR requirements).
    - **Stage 5 — Architectural Escalation**: If the error stems from an architectural mismatch, policy contradiction, or invalid lifecycle state, the agent **MUST NOT** attempt speculative code repairs or enter loop states. The agent **MUST** stop, surface the structured 5-stage diagnostic receipt to the operator, and request architectural clarification.
 2. **Prohibition of Speculative Looping**: In accordance with `RULE-LCM-017` (2-attempt loop breaker), entering recursive trial-and-error edits when a daemon action fails is strictly prohibited. The agent must yield control immediately after Attempt 2 with full diagnostic telemetry.
 
@@ -125,7 +125,7 @@ Reserved for future use. See RULE-EFF-004 for current agent execution policy.
 - **Optional BCR Peek**: Exempt artifacts may be shown in an explicitly unfiltered BCR session on
   request. Any observation is advisory only and does not convert the exempt artifact into a
   mandatory review candidate.
-- **Agent Execution Policy**: Under `DOIT` mode, agents must operate in direct execution mode; outside `DOIT`, Gate 1 planning pauses (`RULE-LCM-014`) and Gate 0 target-state pauses (`RULE-GOAL-002`) remain binding until operator direction is received.
+- **Agent Execution Policy**: Under `DOIT` mode, agents must operate in direct execution mode; outside `DOIT`, CDR planning pauses (`RULE-LCM-014`) and Gate 0 target-state pauses (`RULE-GOAL-002`) remain binding until operator direction is received.
 - **Search Enforcement (RULE-EFF-007)**: All agents and tooling must use `es.exe` (directly or through `Search-Everything.ps1`) for file-system searches; `rg.exe` is the fallback content-search tool when the Everything content index is unavailable.
 - **Tool Discovery Enforcement (RULE-EFF-008)**: The authoritative SQLite tool catalog (`data/tools/tools.db`, via discovery tools such as `Show-ToolIntents.ps1`; `config/tool_catalog.json` serves strictly as transitional fallback) is the first-query target for all tool and command discovery; broad unindexed filesystem scans are prohibited.
 - **Path Safety Enforcement (RULE-ENV-003)**: All path constructions must be grounded via `$PSScriptRoot`, registered trampolines, or explicit pre-flight resolution; speculative traversal is prohibited.

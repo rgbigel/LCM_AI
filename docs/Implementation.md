@@ -2,9 +2,9 @@
 
 ModulePath: docs/Implementation.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.10
+Version: 10.8.11
 Status: Authoritative Implementation  
-Date: 2026-12-20 15:23:34  
+Date: 2026-12-26 14:00:15  
 
 ---
 
@@ -94,12 +94,12 @@ fallback. The only selector-free case is add-member to exactly one open COH.
 Mutation-capable implementations must stage a complete prospective change,
 validate identity/head/member integrity and the one-open limit, then persist
 the result atomically. The open operation stages close-current/open-selected
-together. Cohort Gate 2 dispatch first checks every member's required gate and
+together. Cohort AR dispatch first checks every member's required gate and
 evidence; any failure returns the member-specific result without BCR or state
 advance. Alignment results in one exact cohort BCR whose receipt includes all
 member dispositions. UI result/audit payloads must expose resolution,
 validation, synchronization/no-op, BCR, and refusal data. `DOIT` remains a
-flow switch bounded by Gate 2, not a review override.
+flow switch bounded by AR, not a review override.
 
 ---
 

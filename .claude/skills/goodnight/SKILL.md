@@ -5,12 +5,12 @@ description: 'GoodNight in Claude Code: closes the "Host: Claude Code" block of 
 # File: SKILL.md
 
 Module: .claude/skills/goodnight/SKILL.md  
-Purpose: Claude host close and workspace GoodNight per RULE-LCM-030 (1), (5), (6) and WORKPLAN D-26 / D-37.  
+Purpose: Claude host close and workspace GoodNight per RULE-LCM-030 (1), (5), (6).  
 Path: LCM_AI/.claude/skills/goodnight/SKILL.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.7  
+Version: 10.8.8  
 Status: Draft  
-Date: 2026-12-26 13:00:00
+Date: 2026-12-26 13:43:09
 
 ---
 
@@ -27,6 +27,6 @@ Steps (in this order):
    - `Open Operator Decisions`, `Attention Items`
    - Keep the file's line endings and UTF-8 without BOM; do not touch section 1 or another host's block.
    - Then run `python -I LCM_Inventory/tools/lcm_resume_host.py set claude` (RULE-LCM-030 (7): the next GoodMorning resumes in Claude Code). If the operator closes in order to continue in another host, set that host instead.
-3. Update `LCM_AI/.claude/translation/WORKPLAN.md` if decisions were taken in this session (new `D-nn` rows, answered questions).
+3. Keep no decision log: a decision goes into a rule, the ledger / bundle or learned advice. `LCM_AI/.claude/translation/WORKPLAN.md` lists only items still pending; remove each one once it is placed.
 4. Always run `pwsh -NoProfile -File LCM_Inventory\tools\Invoke-LCM_GoodNight.ps1` (add `-Push` only if asked). It records the workspace GoodNight in section 1; its review, commit and push gates apply unchanged. Never raw `git commit` / `git push`.
 5. Reply with: the timestamp, the files written, the GoodNight result (its final line `Good Night completed at <ts>. Session is Quiescent.`), and a final line `Next step: ...`. Afterwards the workspace is Quiescent (RULE-LCM-030 (2)): no unprompted messages.

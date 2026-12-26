@@ -4,9 +4,9 @@ Module: docs/Rules/AnalysisGovernancePolicy.md
 Purpose: Rationale, history and examples of AnalysisGovernancePolicy (non-normative; the normative text is `.agents/rules/AnalysisGovernancePolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/AnalysisGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-26 14:00:15
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/AnalysisGovernancePolicy.md`, the rule file decides.
 
@@ -63,7 +63,7 @@ Goal-First design is the required analytical starting point. Analysts establish 
    - Allowed actions and state transitions
    - Constraints, assumptions, and boundary conditions
 4. **No Premature Solutions**: The agent `MUST NOT` produce concrete code diffs or commit proposals during this phase.
-5. **Operational Scope (Review Gates & Suggested State)**: Operating in `READ_ONLY_ANALYSIS` mode is explicitly expected during the initial `suggested` proposal state and whenever execution is paused at lifecycle review gates (Gate 1 Planning Gate per `RULE-LCM-014` and Gate 2 Visual Review Gate per `RULE-REV-001`). During these checkpoints, analysis and structured reasoning precede code mutation.
+5. **Operational Scope (Review Gates & Suggested State)**: Operating in `READ_ONLY_ANALYSIS` mode is explicitly expected during the initial `suggested` proposal state and whenever execution is paused at lifecycle review gates (CDR Planning Gate per `RULE-LCM-014` and AR Visual Review Gate per `RULE-REV-001`). During these checkpoints, analysis and structured reasoning precede code mutation.
 
 ---
 

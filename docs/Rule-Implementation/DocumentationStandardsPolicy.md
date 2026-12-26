@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/DocumentationStandardsPolicy.md
 Purpose: Readable explanation of DocumentationStandardsPolicy.  
 Path: LCM_AI/docs/Rule-Implementation/DocumentationStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-26 14:00:15
 
 Every repository explains itself to the right reader, and the explanation keeps up with the code.
 
@@ -14,7 +14,7 @@ Rule file: [DocumentationStandardsPolicy.md](../../.agents/rules/DocumentationSt
 
 | Rule | Goal | What it asks | Enforced by |
 |:---|:---|:---|:---|
-| [`RULE-DOC-001`](../../.agents/rules/DocumentationStandardsPolicy.md) | Three readers: operator, designer, maintainer. | Architecture, Requirements and Implementation documents. | `Assert-TripartiteDocumentationCompliance` (repository readiness gate 2). |
+| [`RULE-DOC-001`](../../.agents/rules/DocumentationStandardsPolicy.md) | Three readers: operator, designer, maintainer. | Architecture, Requirements and Implementation documents. | `Assert-TripartiteDocumentationCompliance` (repository readiness AR). |
 | [`RULE-DOC-002`](../../.agents/rules/DocumentationStandardsPolicy.md) | No mixing of concept and code detail. | What in Requirements, how in Implementation, README as index. | No check known for content bleed. |
 | [`RULE-DOC-003`](../../.agents/rules/DocumentationStandardsPolicy.md) | Documents and rules are identifiable; unchanged rule text is visible. | DOX header; rule frontmatter and `Content-Since`. | `lcm_rule_drift.py`; `Test-LCMIncrementalGovernance.ps1` (on demand). |
 | [`RULE-DOC-003.1`](../../.agents/rules/DocumentationStandardsPolicy.md) | Proposals stay tied to their goal. | GoalFirstDesignPolicy governs contracts. | Discipline. |

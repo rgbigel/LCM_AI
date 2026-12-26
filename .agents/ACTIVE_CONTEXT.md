@@ -83,7 +83,7 @@ All rules in [.agents/rules/](rules) are authoritative:
 2. **[MethodEfficiencyPolicy.md](rules/MethodEfficiencyPolicy.md):**
    * `RULE-EFF-001`: Mechanical telemetry, baseline snapshots, and logs are automatically accepted without review gates.
    * `RULE-EFF-002`: Zero-test cascade on log/evidence mutations.
-   * `RULE-EFF-004`: Direct execution only under `DOIT`, up to Gate 2 (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), never past it; outside `DOIT` the Gate 0 / Gate 1 pauses stay binding.
+   * `RULE-EFF-004`: Direct execution only under `DOIT`, up to AR-BC (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`), never past it; outside `DOIT` the Gate 0 / CDR pauses stay binding.
 3. **[ElevationPolicy.md](rules/ElevationPolicy.md):**
    * `RULE-ELEV-001` through `RULE-ELEV-003`: Explicit `ElevationRequired` declared in `AGENTS.md` and audited in `LCM_Inventory/data/inventory.json`; `-NoElevation` support for automated runners.
 4. **[LanguagePolicy.md](rules/LanguagePolicy.md):**
@@ -110,7 +110,7 @@ All rules in [.agents/rules/](rules) are authoritative:
 ### Stream B: Workspace AI & Antigravity Setup
 * Shared `.venv` installed and verified (Python 3.14 + `google-antigravity` SDK).
 * Antigravity settings configured to `always-proceed` + `allow` across all `.vscode/settings.json`.
-* Rule `RULE-EFF-004` (direct execution under `DOIT` up to Gate 2 / BCR) active and enforced.
+* Rule `RULE-EFF-004` (direct execution under `DOIT` up to AR-BC / BCR) active and enforced.
 
 ### Stream C: CI Stabilization & Pester v5 Modernization
 * **Completed Repositories:**
@@ -133,7 +133,7 @@ Checked 2026-12-15 by Claude against code and data (operator: "check (not only a
 2. **Date-only doc headers** (2026-10-13): 31 governed `*.md` files in the five LCM repositories carry `Date: YYYY-MM-DD` without time (RULE-DOC-010 wants seconds), e.g. `LCM_AI/README.md`, `LCM_AI/docs/LCM_Subsystem_Architecture.md`. Suggestion: a one-time alignment that rides with the next documentation commit (version alignment class, no ticket, RULE-REV-007 (4)).
 3. **`LCM_AI/docs/LCM_Subsystem_Architecture.md`** (2026-10-13): operator 2026-12-15: still unfinished (planned architecture, `Status: Draft`), contradictions with the implementation removed (tool catalog, GoodNight checkpoint commits, whitelist closed as original design, section 7 = CRP-405 version model, proposals.db, section 9 obsolete plans). Open: the remaining planned parts until the operator accepts the document.
 4. **Operator checks** (2026-10-13), not decidable from disk: RULE-EFF-007 search dispatch review; does Copilot follow the `.agents` rules (root `AGENTS.md` exists, no `copilot-instructions.md`); ShowTools / ShowCM under Copilot and Antigravity (live test).
-5. **Pre-review goal check** (2026-10-13): covered by rule (Gate 0 exit criteria RULE-GOAL-002, Gate 2A RULE-DEC-003, live testability advice); no mechanical check of exit criteria before BCR exists. Open as an idea.
+5. **Pre-review goal check** (2026-10-13): covered by rule (Gate 0 exit criteria RULE-GOAL-002, AR-A RULE-DEC-003, live testability advice); no mechanical check of exit criteria before BCR exists. Open as an idea.
 6. **`LCM_Inventory/data` content** (2026-10-13): BCR filtering is settled (RULE-LCM-004: `data/` exempt, peek only). Sizes 2026-12-15: artifacts 36.1 MB (32 files, incl. `CM_CONTROL_HUB.html` 4.8 MB), archives 19.0 MB (161), proposals 4.6 MB, dependencies 4.5 MB, tools 2.9 MB, logs 1.4 MB (664), reviews 0.2 MB (316), tokens 128 files. Open: what in `archives/` and `artifacts/` can go.
 7. **Vocabulary "commit" versus "accept"** (2026-12-15): "commit" = only the Git action (checkpoint of the disk state, no acceptance implied); "accept" = the operator accepts the review, which fulfils the precondition for the review-acceptance commit (`COMPLETE`). "publish" = push, where the LCM rules are checked completely; those checks are not required for a commit (operator 2026-12-15). Accept also requires the rule checks and correct documentation; the documentation is updated before the review starts (BCR), since a review of incorrect documentation makes no sense; publish checks again in full. Applied by memory for now; rule wording later (RULE-REV-001, RULE-LCM-016, macro-definitions `COMPLETE` / `PUBLISH`, RULE-DEC-005).
 

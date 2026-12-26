@@ -2,7 +2,7 @@
 # Purpose: Authoritative specification for Google Gemini Cloud & Gem inbox message formatting and intake security.
 # Path: LCM_AI/docs/GEMINI_INBOX_SPECIFICATION.md
 # Authors: Rolf, LCM_AI Engine
-Version: 10.8.0
+Version: 10.8.1
 # Date: 2026-10-13
 
 # Gemini Cloud to LCM Inbox Specification
@@ -14,7 +14,7 @@ This document defines the authoritative protocol, timestamping invariant, and me
 ## 1. Security & Lifecycle Governance Invariant
 
 1. **Controlled Ingestion Only**: Any file dropped into `D:\GDrive\LCM\INBOX/` is treated as **untrusted suggested input**. It is **NEVER** executed immediately or allowed to mutate source files without operator authorization.
-2. **Proposal & BUG Queue Routing**: The automated intake watcher (`Sync-GeminiInbox.ps1`) ingests each file into the standard LCM Proposal Ledger (`LCM_Inventory/data/proposals/proposals.json`).
+2. **Proposal & BUG Queue Routing**: The automated intake watcher (`Sync-GeminiInbox.ps1`) ingests each file into the standard LCM Proposal Ledger (`LCM_Inventory/data/proposals/proposals.db`).
 3. **Operator Control**: The user reviews all ingested items via standard tools (`GetOpenProposals.cmd`, `ProposalAction.cmd do <id>`, `defer <id>`, `delete <id>`).
 4. **Clean Inbox Invariant**: Once absorbed, the intake watcher safely archives the raw item into `D:\GDrive\LCM\INBOX/archive/` and clears the active inbox.
 5. **Mandatory Timestamping**: Every item submitted by Gemini `MUST` contain an explicit timestamp in ISO 8601 or standard local datetime format. Items lacking a timestamp will be flagged during intake audit logging.
@@ -91,7 +91,7 @@ When configuring a Gemini Gem or prompting Gemini to output to Google Drive, use
 
 1. **Detection**: Scans `D:\GDrive\LCM\INBOX/` for pending `*.md`, `*.txt`, and `*.json` files.
 2. **Validation**: Validates presence of valid timestamp and parses title/classification.
-3. **Queue Creation**: Invokes `New-WorkspaceProposal` to register a `suggested` proposal in `proposals.json`.
+3. **Queue Creation**: Invokes `New-WorkspaceProposal` to register a `suggested` proposal in `proposals.db`.
 4. **Plan Preservation**: Copies full detailed analysis into `LCM_Inventory/data/proposals/plans/`.
 5. **Inbox Archiving**: Moves the processed input to `INBOX/archive/` and deletes the active inbox copy.
 6. **Telemetry**: Records intake event in `LCM_Inventory/data/logs/lcm/Sync-GeminiInbox-*.log`.

@@ -4,9 +4,9 @@ Module: docs/Rules/macro-definitions.md
 Purpose: Rationale, history and examples of macro-definitions (non-normative; the normative text is `.agents/rules/macro-definitions.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/macro-definitions.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-26 14:44:54
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/macro-definitions.md`, the rule file decides.
 
@@ -174,7 +174,7 @@ MACRO: BCR
   - the dispatcher executes `BCR.cmd` (`Invoke-MacriumBcrReview.ps1`) against the resolved baseline and preserves the configured coarse or tight review granularity.
   - an optional baseline commit is accepted only when it matches the resolved review scope.
   - generated artifacts, scratch, data, logs, and routine test output require no review, but `BCR` may peek at them unfiltered and report non-blocking advice.
-  - BCR runs at any time, with or without an item; a bare number (`bcr 402`) is accepted like `BUG-402` / `CRP-402`; items outside `verified` / `in_review` are not refused, lifecycle bookkeeping applies only where a Gate 2 disposition is recorded (CRP-397).
+  - BCR runs at any time, with or without an item; a bare number (`bcr 402`) is accepted like `BUG-402` / `CRP-402`; items outside `verified` / `in_review` are not refused, lifecycle bookkeeping applies only where an AR disposition is recorded (CRP-397).
   - baseline choice (RULE-REV-012 (3), CRP-397): `-Drive <X:>` or `-Image <file|yyyy-MM-dd>` pins a baseline until `-Unpin` (or until it is no longer mounted); without a pin the newest completed image is used and mounted on a free drive when needed; `-ListBaselines` shows the mounted baselines and the pin; BCR never dismounts.
 
 MACRO: cohort

@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/ProposalReviewFlowPolicy.md
 Purpose: Readable explanation of ProposalReviewFlowPolicy.  
 Path: LCM_AI/docs/Rule-Implementation/ProposalReviewFlowPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-26 14:44:54
 
 Nothing changes without a registered proposal, a plan stop and a visual review; the operator stays in control.
 
@@ -22,14 +22,14 @@ Rule file: [ProposalReviewFlowPolicy.md](../../.agents/rules/ProposalReviewFlowP
 | [`RULE-LCM-005`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Code and configuration-management record never diverge. | Commit `LCM_Inventory` with the target; preflight the cohort before push. | `LCM_PushEligibility.psm1`. |
 | [`RULE-LCM-006`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Emergency and speed switches exist but cannot stay on unnoticed. | `LCM OFF`, `Testing OFF`; push resets both. | Tool: `Invoke-LCM_Push.ps1`. |
 | [`RULE-LCM-007`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Status is one value, so tools and people agree on it. | Flat states; `BUG`, `held`, `approved` are markers; flow switches modify velocity; archive plans. | `lcm_lifecycle_tables.py`. |
-| [`RULE-LCM-008`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Defects are fixed fast but still reviewed. | `BUG` runs to Gate 2 without a plan stop; bypass only as listed and logged. | Review commit gate. |
+| [`RULE-LCM-008`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Defects are fixed fast but still reviewed. | `BUG` runs to AR-BC without a plan stop; bypass only as listed and logged. | Review commit gate. |
 | [`RULE-LCM-009`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Proposals are found and sorted by number and kind. | Bundle folder naming, documents and metadata. | `ProposalManager.psm1`. |
 | [`RULE-LCM-010`](../../.agents/rules/ProposalReviewFlowPolicy.md) | No silent hotfixes; every found defect is traceable. | Register self-discovered bugs; version alignments are exempt. | Discipline. |
 | [`RULE-LCM-011`](../../.agents/rules/ProposalReviewFlowPolicy.md) | The same traceability for bug reports. | Bug bundle naming and frontmatter fields. | `ProposalManager.psm1`. |
 | [`RULE-LCM-012`](../../.agents/rules/ProposalReviewFlowPolicy.md) | No feature without a written, accepted specification. | Standalone specification with YAML block; missing blocks are synthesized. | `ProposalSpecificationState.psm1`. |
 | [`RULE-LCM-013`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Published state is complete, checked and mirrored. | Publish only via `Invoke-LCM_Push.ps1`: rules export, readiness per repository. | `Invoke-LCM_Push.ps1` (runs general readiness). |
-| [`RULE-LCM-014`](../../.agents/rules/ProposalReviewFlowPolicy.md) | The operator approves the plan before code changes (historical title: dual-gate, anti-auto-proceed). | Register, present, halt at Gate 1; Gate 2 mandatory. | `Assert-LcmProposalImplementationEligibility` (`ProposalManager.psm1`); the halt itself is discipline. |
-| [`RULE-LCM-015`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Every request is classified the same way. | `CRP:` halts at Gate 1; `BUG:` runs to Gate 2; priority only orders. | `ProposalManager.psm1`. |
+| [`RULE-LCM-014`](../../.agents/rules/ProposalReviewFlowPolicy.md) | The operator approves the plan before code changes (historical title: dual-gate, anti-auto-proceed). | Register, present, halt at CDR; AR mandatory. | `Assert-LcmProposalImplementationEligibility` (`ProposalManager.psm1`); the halt itself is discipline. |
+| [`RULE-LCM-015`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Every request is classified the same way. | `CRP:` halts at CDR; `BUG:` runs to AR-BC; priority only orders. | `ProposalManager.psm1`. |
 | [`RULE-LCM-016`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Each command word has exactly one effect. | Definitions of `Proceed`, `do`, `COMPLETE`, `PUSH`. | `Invoke-ProposalAction.ps1`, `Invoke-LCM_Push.ps1`. |
 | [`RULE-LCM-017`](../../.agents/rules/ProposalReviewFlowPolicy.md) | No endless retry loops; a narrow self-repair exception. | Stop after two failed attempts and report. | Discipline. |
 | [`RULE-LCM-018`](../../.agents/rules/ProposalReviewFlowPolicy.md) | A batch does not die half-done from exhausted credit or context. | Segment batches; each item ends stable. | Discipline. |
@@ -41,7 +41,7 @@ Rule file: [ProposalReviewFlowPolicy.md](../../.agents/rules/ProposalReviewFlowP
 | [`RULE-LCM-024`](../../.agents/rules/ProposalReviewFlowPolicy.md) | No readiness claim from looking at code. | Parse and test before `verified` or handoff. | Gates: preflight, general readiness 3 and 4. |
 | [`RULE-LCM-025`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Specifications end up in the baseline docs; changes restart only the delta. | Reopen the same ID at `suggested`. | `Invoke-ProposalAction.ps1` (`reinstate`, `reopen`). |
 | [`RULE-LCM-026`](../../.agents/rules/ProposalReviewFlowPolicy.md) | A button or command never acts on a guessed target. | Exactly one explicit target; cohort actions all-or-nothing; UI parity. | Control Hub and `Invoke-ProposalAction.ps1`. |
-| [`RULE-LCM-027`](../../.agents/rules/ProposalReviewFlowPolicy.md) | No scope creep or incidental refactoring. | Change only what Gate 0 covers; propose neighbours separately. | Discipline; reviewed at Gate 2. |
+| [`RULE-LCM-027`](../../.agents/rules/ProposalReviewFlowPolicy.md) | No scope creep or incidental refactoring. | Change only what Gate 0 covers; propose neighbours separately. | Discipline; reviewed at AR. |
 | [`RULE-LCM-028`](../../.agents/rules/ProposalReviewFlowPolicy.md) | A question is not an order. | Answer only. | Discipline. |
 | [`RULE-LCM-029`](../../.agents/rules/ProposalReviewFlowPolicy.md) | The assistant does not decide unclear boundaries itself. | Present alternatives and wait. | Discipline. |
 | [`RULE-LCM-030`](../../.agents/rules/ProposalReviewFlowPolicy.md) | Sessions hand over across days and hosts without losing or inventing state. | Continuity files, quiescence, GoodNight / GoodMorning schema and messages. | `Invoke-LCM_GoodNight.ps1`, `Invoke-LCM_GoodMorning.ps1`, `LcmSessionStateAtoms.psm1`. |

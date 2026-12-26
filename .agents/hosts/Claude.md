@@ -4,9 +4,9 @@ Module: .agents/hosts/Claude.md
 Purpose: Host mechanics of Claude Code for the canonical rules in `.agents/rules`, keyed by rule ID (CRP-339 target 4). Loaded by Claude Code through `CLAUDE.md` only; never a rule file for another host.  
 Path: LCM_AI/.agents/hosts/Claude.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.2  
+Version: 10.8.3  
 Status: Authoritative  
-Date: 2026-12-20 15:46:22
+Date: 2026-12-26 14:00:15
 
 ---
 
@@ -15,7 +15,7 @@ Date: 2026-12-20 15:46:22
 - Claude Code reads the canonical rules through the relative symlink `LCM_AI/.claude/rules` -> `../.agents/rules`
   (root `.claude` -> `LCM_AI/.claude`); files without `paths:` load always, path-scoped files by `paths:`.
 - This file is imported by the root `CLAUDE.md`. Claude's host workplan (decisions D-xx) is
-  `LCM_AI/.claude/translation/WORKPLAN.md`, its findings register `LCM_AI/.claude/translation/FINDINGS.md`.
+  `LCM_AI/.claude/translation/WORKPLAN.md`.
 
 ## Process
 
@@ -23,13 +23,12 @@ Date: 2026-12-20 15:46:22
 - **RULE-ANA-003** Grep/Glob with `path` = component root and `head_limit` 3.
 - **RULE-ANA-006** Claude does not write the JSON register.
 - **RULE-ANA-007** The session scratchpad is ephemeral; durable artifacts go to `LCM_Inventory/data/analysis/` (RULE-ANA-009).
-- **RULE-DEC-001** Quality audit runs without LEV (WORKPLAN D-06).
 - **RULE-ELEV-006** Claude's shell is un-elevated: always DO for admin tools.
 - **RULE-GOAL-002** Planning boundary = Claude plan mode: enter it for the `CRP` case, present the Gate 0 Contract, implement only after approval; the operator may request plan mode any time.
-- **RULE-GOAL-003** Discrepancies found by Claude go to `FINDINGS.md` (host register) or, when they concern open work, into the ledger / bundle open items.
+- **RULE-GOAL-003** Discrepancies found by Claude go into the ledger / bundle open items.
 - **RULE-LCM-001** `proposals.sql` is dumped at push, not synchronous; Claude never edits the ledger by hand.
 - **RULE-LCM-013** / **RULE-REV-001** Claude commits and pushes only through the governed tools (`COMPLETE` / `Submit-ReviewResult.ps1`, `PUBLISH` / `Invoke-LCM_Push.ps1`), never raw `git commit` / `git push`.
-- **RULE-LCM-014** Gate 1 halt = remain in plan mode / end the turn.
+- **RULE-LCM-014** CDR halt = remain in plan mode / end the turn.
 - **RULE-LCM-021** Macro words are typed as chat text: a macro is an operator instruction to run its primary target exactly as listed (through `LCM_Inventory\DoT\do.exe` when `Admin: true`), nothing else; GoodMorning / GoodNight only on explicit operator instruction (CRP-350). Macro `S`: Claude has no Copilot profile. `learn`: `-Author Claude`. `ar`: no transcript provider for Claude.
 - **RULE-LCM-022** One `Edit` / `Write` per file per turn where possible; Claude cannot see the editor's review state.
 - **RULE-LCM-022** (operator 2026-11-15) Claude changes existing files with scripted exact-match replacements, not with its Edit tool (whose inline diffs clutter the operator's chat).
@@ -47,10 +46,10 @@ Date: 2026-12-20 15:46:22
 
 ## Quality
 
-- **timestamp-header-rule** Claude Code is exempt from the response header by operator waiver (2026-11-13). Lettered options in chat, at most 1-3 per turn (WORKPLAN D-08).
+- **timestamp-header-rule** Claude Code is exempt from the response header by operator waiver (2026-11-13). Lettered options in chat, at most 1-3 per turn.
 - **newline-lf** The PostToolUse hook `.claude/hooks/invoke_claude_eol_hook.py` applies it after every Write / Edit.
 - **universal-header-modification-timestamp-invariant** Claude gets the time from a tool call.
-- **RULE-DOC-003** Every file Claude produces carries a DOX header (WORKPLAN D-03).
+- **RULE-DOC-003** Every file Claude produces carries a DOX header.
 - **RULE-EFF-004** Per-tool prompts are governed by Claude permission settings.
 - **RULE-EFF-007** Where Claude's built-in tools are not suited, run `es.exe` (and every other named external tool) through DO: `LCM_Inventory\DoT\do.exe "<command>" -sync`; built-in Glob / Grep only as escape hatch, with the reason stated (operator 2026-11-14).
 - **RULE-EFF-009** Use the catalog and `-h`; reading source is allowed only when the source itself is the subject (BUG, analysis).

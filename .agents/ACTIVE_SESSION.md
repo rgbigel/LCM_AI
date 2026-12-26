@@ -4,19 +4,19 @@ Module: .agents/ACTIVE_SESSION.md
 Purpose: Authoritative multi-host session continuity, handoff state, and attention ledger (RULE-LCM-030).  
 Path: .agents/ACTIVE_SESSION.md  
 Authors: Rolf, Copilot, Antigravity, Claude  
-Version: 10.8.5  
+Version: 10.8.6  
 Status: Authoritative Invariant State  
-Date: 2026-12-26 12:05:06  
+Date: 2026-12-26 14:00:15  
 
 ---
 
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-26 13:04:41
-- **Status**: Quiescent (GoodNight completed at 2026-12-26 13:04:41)
+- **Status**: Active (resumed at 2026-12-26 13:10:22; last GoodNight 2026-12-26 13:04:41)
 - **GoodNight Timestamp**: 2026-12-26 13:04:41
 - **Resume Host**: Claude Code
-- **Resumption Timestamp**: 2026-12-26 12:13:17
+- **Resumption Timestamp**: 2026-12-26 13:10:22
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -52,15 +52,14 @@ Date: 2026-12-26 12:05:06
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-26 13:03:42)
-- **Session ID**: chat of 2026-12-26 (GoodMorning 2026-12-26 12:13:17), closed 2026-12-26 13:03:42
-- **Last Activity**: 2026-12-26 13:03:42
+- **Status**: Active
+- **Session ID**: chat of 2026-12-26 (GoodMorning 2026-12-26 13:10:22)
+- **Last Activity**: 2026-12-26 13:10:22
 - **Current Task**: CRP-451 completed and pushed; both CRP-427 live tests passed; /goodnight now always runs the workspace GoodNight, push only with -Push (D-26, 2026-12-26).
-- **Next Step**: Operator live test of /switch-host (CRP-451); FINDINGS.md (restore from b4ee335 or keep deleted); parked questions; then wave 2 (CRP-253), CRP-431 / CRP-428, CRP-423..426; release LCM 11.0.0 after a clean state.
+- **Next Step**: Operator live test of /switch-host (CRP-451); parked questions; then wave 2 (CRP-253), CRP-431 / CRP-428, CRP-423..426; release LCM 11.0.0 after a clean state.
 - **Open Operator Decisions**: BCR baseline selection (parked: A pin a drive / B no automatic mount / C accept drive S:); ProposalManager.psm1 split into CRP-387 after CRP-423 (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
-  - (2026-12-26) .claude/translation/FINDINGS.md (Claude's findings register, named in CLAUDE.md) was found deleted at GoodMorning, origin unknown; the deletion was committed and pushed with the CRP-451 completion (recoverable from b4ee335).
   - (2026-12-26) CRP-451 not tested live: GoodNight recording the host, a host switch, Copilot and Antigravity with -AiHost; its Implementation Plan is a placeholder.
   - (2026-12-25) BCR mounts the newest image on a further free drive and marks the former window STALE; drive S: is outside its candidates F..I. Operator: confusing, do not change anything; parked.
   - (2026-12-25) BUG-391 went from Held to Suggested by a reopen dispatch logged 16:57-16:58, not sent by Claude; unexplained.
@@ -68,7 +67,7 @@ Date: 2026-12-26 12:05:06
   - (2026-12-24) Scheduled task HaSSD06_BLE_Supervision points to HaSSD06\scratch\verify_ble_stability.py, which does not exist (last result 2); not changed.
   - (2026-12-24) CRP-339 exit criterion 6 (Antigravity ignores paths:, loads path rules by globs:) has no recorded live test.
   - (2026-12-24) The LCM Display Tabs extension policy for Zen is written; restart Zen once (not confirmed).
-  - (2026-12-24) The pre-push sync (Update-Gemini.ps1 in PUBLISH) commits the whole LCM_AI disk state: unreviewed rule text of CRP-445 was pushed in da59f08 before its Gate 2. Not part of BUG-446 (operator: drift check only).
+  - (2026-12-24) The pre-push sync (Update-Gemini.ps1 in PUBLISH) commits the whole LCM_AI disk state: unreviewed rule text of CRP-445 was pushed in da59f08 before its AR. Not part of BUG-446 (operator: drift check only).
   - (2026-12-22) COMPLETE commits the full disk state of every changed repository: unreviewed work of other items rides along (CRP-422 docs in CRP-434 7bc161a; BUG-438 / CRP-439 code in CRP-440 55e6dda). Complete items one at a time only when no other item has changes in the same repository.
   - (2026-12-22) CRP-439: no held repositories; 11 repositories that are not governed (HaSSD06, HaSSD06_Inventory, InstallFonts, MacriumTemplateUpdater, MSG_file_conversion, NextBootTray, OneDriveMaintenance, OutlookVBAConversion, ReEnableRadeonRx580, RollingCalendar, TimeStamper) are no longer pushed; PUBLISH lists their onboarding steps. Each onboarding is an operator decision.
   - (2026-12-22) Claude Code temp folder is D:\Git_Repositories\LCM_Inventory\scratch\claude (CLAUDE_CODE_TMPDIR, CRP-440); the old C: content (from-C-20261222, 3.4 GB) was deleted 2026-12-24 (operator).
@@ -100,7 +99,6 @@ Date: 2026-12-26 12:05:06
   - (2026-12-09) lcm_rule_drift.py is not yet in tools.db (next Update-ToolCatalog.ps1 scan); same for tools/lcm_doc_check.py (2026-12-12).
   - (2026-12-10) VS Code Insiders still shows the update flag after the restart with update (operator 13:30); operator updates before the next session. Claude opens files with code-insiders, never code.
   - (2026-12-09) Link guard residual gap: a whole-tree restore from an old commit still writes through a link (carried into CRP-253).
-  - Use Case Overview (LCM_Supervision/docs, draft 2026-11-20): when finished, rename Gate 1 -> CDR, Gate 2 -> AR in rules, adapters, ledger texts and displays.
   - Efficiency (operator 2026-11-20): agreed instructions run straight through; no repeated tests; no new tickets unless unavoidable; no trivial questions; open items must go down.
   - Known test failures, not caused by CRP-358: FailureModeAnalysis 2 (expects tool version 10.0.1), ControlHubSafety 1 (CRP-382).
   - Push banner still reads the stale HKLM MRPushTimeStamp (registry write denied at push).
@@ -108,7 +106,6 @@ Date: 2026-12-26 12:05:06
   - 76 PowerShell tools still write CRLF in the working tree (Git stores LF); carried into CRP-387.
   - Root commit d49cb27 carries the CRP-355 rollup under the CRP-346 message; BUG-360 visual review pending.
   - Fix-Documentation.ps1 -h fails on its mandatory -CrpScope (help unusable), found 2026-12-01.
-  - Never write to LCM INBOX (D-15).
 ---
 
 ## 3. Active Proposal & Cohort Status

@@ -4,9 +4,9 @@ Module: docs/Architecture.md
 Purpose: Authoritative architectural specification for the Lifecycle Model (LCM) multi-repository governance framework.  
 Path: LCM_AI/docs/Architecture.md  
 Authors: Rolf, LCM_AI Engine, Claude  
-Version: 10.8.9
+Version: 10.8.10
 Status: Authoritative Architecture  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-26 14:00:31
 
 ---
 
@@ -252,12 +252,12 @@ selected transition and cannot create a second open cohort. An unqualified
 add-member command uses the sole open COH only when exactly one exists. Every
 other ambiguous request fails closed.
 
-Before Gate 2, the system synchronizes every declared member to the same
+Before AR, the system synchronizes every declared member to the same
 required gate and checks the evidence that makes that gate equivalent. One
 failed member stops the whole operation before BCR and produces no partial
 advance. When alignment succeeds, exactly one BCR is launched for the exact
-cohort and records a disposition for each member. Gate 1 remains CRP
-planning/activation; Gate 2 is the BCR decision. `DOIT` can carry work to Gate
+cohort and records a disposition for each member. CDR remains CRP
+planning/activation; AR is the BCR decision. `DOIT` can carry work to Gate
 2, never through it. Result and audit views disclose the resolved Item,
 membership/head, alignment result, BCR result, and member dispositions.
 
@@ -654,7 +654,7 @@ flowchart LR
 
     subgraph GLUE["🏛️ CONTRACT REGISTRY (table app_contracts)"]
         C1["REST Contract (/execute, /proposals)"]
-        C2["Schema Contract (proposals.json)"]
+        C2["Schema Contract (inventory.json)"]
         C3["Cmdlet Contract (Invoke-ProposalAction)"]
     end
 
@@ -668,7 +668,7 @@ flowchart LR
 
 #### The Four Contract Archetypes:
 1. **Cmdlet Export Contracts (`Type: Cmdlet`)**: Formally exported public cmdlets using approved verbs, typed parameters, strict `ValidateSet` bounds, and structured pipeline output.
-2. **Schema Contracts (`Type: Schema`)**: Versioned JSON schemas governing shared serialized state (e.g. `proposals.json`, `active_session.json`).
+2. **Schema Contracts (`Type: Schema`)**: Versioned JSON schemas governing shared serialized state (e.g. `inventory.json`, `active_session.json`).
 3. **REST JSON-RPC Contracts (`Type: REST`)**: Route paths, HTTP verbs, request/response DTOs, and CORS/Private Network Access (PNA) security invariants.
 4. **Broadcast Event Contracts (`Type: Broadcast`)**: IPC broadcast channels (e.g. `BroadcastChannel`) and typed event payload definitions.
 
@@ -778,7 +778,7 @@ To eliminate speculative code changes and unconstrained hallucinations during pa
 
 > [!NOTE]
 > **Operational Expectation: Mode `ANALYZE` at Review Gates & Suggested State**:  
-> Operating in `READ_ONLY_ANALYSIS` mode is explicitly expected during the initial `suggested` proposal state and whenever paused at lifecycle review gates (Gate 1 Planning Gate per `RULE-LCM-014` and Gate 2 Visual Review Gate per `RULE-REV-001`). During these checkpoints, the assistant and operator evaluate specifications, audit gaps, and formulate models without speculative file mutations or premature commits.
+> Operating in `READ_ONLY_ANALYSIS` mode is explicitly expected during the initial `suggested` proposal state and whenever paused at lifecycle review gates (CDR Planning Gate per `RULE-LCM-014` and AR Visual Review Gate per `RULE-REV-001`). During these checkpoints, the assistant and operator evaluate specifications, audit gaps, and formulate models without speculative file mutations or premature commits.
 
 ### 11.2 The Circuit Breaker Protocol
 

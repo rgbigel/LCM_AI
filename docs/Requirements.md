@@ -2,9 +2,9 @@
 
 ModulePath: docs/Requirements.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.8
+Version: 10.8.9
 Status: Authoritative Requirements  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-26 14:00:15
 
 ---
 
@@ -211,7 +211,7 @@ contract. Eligible discovery `MUST` prefer `es.exe`; it `MUST` fall back to
 `rg` when indexed content, query semantics, or availability is insufficient.
 Direct NTFS records `MUST` remain authoritative.
 
-### LCM-REQ-046 - Cohort Identity, Atomicity, and Gate 2 Contract (CRP-259)
+### LCM-REQ-046 - Cohort Identity, Atomicity, and AR Contract (CRP-259)
 1. A lifecycle action MUST resolve one explicit Item target: a CRP/BUG or a
    COH. It MUST NOT infer target scope from UI selection, repository, action
    history, or an active cohort when explicit selection is required.
@@ -227,14 +227,14 @@ Direct NTFS records `MUST` remain authoritative.
    prospective state and commit atomically. Any invalid member, duplicate,
    invalid head, unresolved target, write failure, or gate failure MUST leave
    no partial state.
-5. Before Gate 2, a cohort MUST automatically synchronize all declared members
+5. Before AR, a cohort MUST automatically synchronize all declared members
    to the required gate state and validate gate-state equivalence with required
    evidence. Synchronization MUST fail closed: a member failure prevents BCR
    and all advancement. After alignment, exactly one BCR MUST be associated
    with the exact COH and MUST record every member disposition.
-6. Gate 1 is the CRP planning/activation decision; Gate 2 is the aligned BCR
-   review decision. `DOIT` MAY remove Gate 1 flow pauses but MUST NOT bypass
-   Gate 2. Row actions and result/audit UI MUST show the resolved Item,
+6. CDR is the CRP planning/activation decision; AR is the aligned BCR
+   review decision. `DOIT` MAY remove CDR flow pauses but MUST NOT bypass
+   AR. Row actions and result/audit UI MUST show the resolved Item,
    synchronization result, BCR result, member dispositions, and refusal reason.
 
 <!-- FixDocumentation: CRP-196 Requirements -->

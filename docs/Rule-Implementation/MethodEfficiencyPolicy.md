@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/MethodEfficiencyPolicy.md
 Purpose: Readable explanation of MethodEfficiencyPolicy.  
 Path: LCM_AI/docs/Rule-Implementation/MethodEfficiencyPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-26 14:44:54
 
 Mechanical work never blocks, and effort is not wasted.
 
@@ -17,7 +17,7 @@ Rule file: [MethodEfficiencyPolicy.md](../../.agents/rules/MethodEfficiencyPolic
 | [`RULE-EFF-001`](../../.agents/rules/MethodEfficiencyPolicy.md) | Tool-made evidence needs no human review. | Listed artifacts are auto-accepted. | `LcmReviewCompletionAtoms.psm1`, review commit gate. |
 | [`RULE-EFF-002`](../../.agents/rules/MethodEfficiencyPolicy.md) | Bookkeeping never aborts real work. | No tests for it; warn and correct; commit it always. | Review commit gate and push tools. |
 | [`RULE-EFF-003`](../../.agents/rules/MethodEfficiencyPolicy.md) | Generated records stay trustworthy. | Only CM tools write them. | Discipline. |
-| [`RULE-EFF-004`](../../.agents/rules/MethodEfficiencyPolicy.md) | `DOIT` runs without chat pauses but not past review. | Execute directly up to Gate 2. | Discipline. |
+| [`RULE-EFF-004`](../../.agents/rules/MethodEfficiencyPolicy.md) | `DOIT` runs without chat pauses but not past review. | Execute directly up to AR-BC. | Discipline. |
 | [`RULE-EFF-005`](../../.agents/rules/MethodEfficiencyPolicy.md) | No pointless or doomed test runs. | Ordered gates, abort early, check prerequisites. | Readiness scripts. |
 | [`RULE-EFF-006`](../../.agents/rules/MethodEfficiencyPolicy.md) | Placeholder. | Reserved. | - |
 | [`RULE-EFF-007`](../../.agents/rules/MethodEfficiencyPolicy.md) | Fast search with one method. | `es.exe` for names; fallbacks as listed. | `Search-Everything.ps1`. |

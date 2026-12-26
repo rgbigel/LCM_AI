@@ -5,12 +5,12 @@ description: 'Claude''s own session resumption (host good-morning per RULE-LCM-0
 # File: SKILL.md
 
 Module: .claude/skills/goodmorning/SKILL.md  
-Purpose: Claude host good-morning (session resumption) per RULE-LCM-030 (4)-(6), RULE-CTX-006 and WORKPLAN D-27 / D-37.  
+Purpose: Claude host good-morning (session resumption) per RULE-LCM-030 (4)-(6), RULE-CTX-006.  
 Path: LCM_AI/.claude/skills/goodmorning/SKILL.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.7  
+Version: 10.8.8  
 Status: Draft  
-Date: 2026-12-26 12:22:00
+Date: 2026-12-26 13:43:09
 
 ---
 

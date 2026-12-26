@@ -4,9 +4,9 @@ Module: docs/Rules/GoalFirstDesignPolicy.md
 Purpose: Rationale, history and examples of GoalFirstDesignPolicy (non-normative; the normative text is `.agents/rules/GoalFirstDesignPolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/GoalFirstDesignPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-26 14:44:54
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/GoalFirstDesignPolicy.md`, the rule file decides.
 
@@ -49,7 +49,7 @@ For an ordinary, evidently scoped BUG or CRP, the title, stated defect, or state
 
 An explicit, written Gate 0 Contract is triggered by operational context:
 - **`BUG` Disposition**: Diagnoses and resolves a reported defect; target state is inherent in correcting the defect, so no Gate 0 pause occurs.
-- **`DOIT` Mode**: Target state is authorized by operator directive (`do`); execution advances continuously to Gate 2.
+- **`DOIT` Mode**: Target state is authorized by operator directive (`do`); execution advances continuously to AR-BC.
 - **`CRP` in Standard Flow**: Requires an explicit written Gate 0 Contract only for structural, cross-cutting, materially ambiguous, or scope-expanding work where the target state is not evident from the request. If missing, execution MUST pause at the planning boundary until accepted. This is a planning requirement, not a waiver of any later review gate.
 
 ### RULE-GOAL-003 (Discrepancy-Led Design Refinement)
@@ -59,7 +59,7 @@ Documentation gaps, rule tensions, lifecycle inconsistencies, and failed assumpt
 Every design step, source change, verification, and review disposition MUST identify the Gate 0 target-state clause it serves. Work that cannot be traced to a target-state clause MUST be removed from the active scope or explicitly added through a revised Gate 0 Contract.
 
 ### RULE-GOAL-005 (Safeguard Preservation)
-Goal-First execution does not bypass proposal-first intake, lifecycle state controls, verification, Gate 2 BCR, commit review, or publication safeguards. Goal-First refines why and what work is performed; existing governance controls determine when it may advance.
+Goal-First execution does not bypass proposal-first intake, lifecycle state controls, verification, AR BCR, commit review, or publication safeguards. Goal-First refines why and what work is performed; existing governance controls determine when it may advance.
 
 ## 3. Required Design Cycle
 

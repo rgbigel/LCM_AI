@@ -9,14 +9,14 @@ Module: AnalysisGovernancePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/AnalysisGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
-Content-Since: 10.8.4  
+Version: 10.8.5  
+Content-Since: 10.8.5  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-26 14:00:15
 
 ---
 - **RULE-ANA-000** Step 0 before any analysis level: compare the active rule source with `LCM_AI/.agents/rules/`; every host reads it through relative symlinks (RULE-REV-008 (7), RULE-AUTH-001): verify link resolution and content integrity. Record exactly `Check 0: OK` / `not found` / `mismatch`; not OK halts downstream comparisons; artifacts record paths, linkage, counts, marker.
-- **RULE-ANA-001** `ANALYZE` locks `READ_ONLY_ANALYSIS`: no file modification tools, destructive shell or Git mutation; model first (entities, state, actions/transitions, constraints); no code diffs or commit proposals. Expected in `suggested` and at Gate 1 / Gate 2 pauses.
+- **RULE-ANA-001** `ANALYZE` locks `READ_ONLY_ANALYSIS`: no file modification tools, destructive shell or Git mutation; model first (entities, state, actions/transitions, constraints); no code diffs or commit proposals. Expected in `suggested` and at CDR / AR pauses.
 - **RULE-ANA-002** Analysis output contract: (1) structured model; (2) evidence with tags `[VERIFIED: <file#line>]`, `[INFERRED]`, `[GAP: <missing>]`; (3) settled facts / retired hypotheses; (4) end with 2-3 options (A/B/C) and pause.
 - **RULE-ANA-003** Search depth <= 2 levels from the target component root; at most 3 primary matches per query; never traverse unrelated sibling repos.
 - **RULE-ANA-004** Only `IMPLEMENT` (or `do <ID>`) moves to `GOVERNED_IMPLEMENTATION`, bound to the settled path and an accepted Gate 0 Contract; no implementation CRPs during analysis.

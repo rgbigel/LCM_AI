@@ -4,9 +4,9 @@ Module: docs/Rules/ProposalReviewFlowPolicy.md
 Purpose: Rationale, history and examples of ProposalReviewFlowPolicy (non-normative; the normative text is `.agents/rules/ProposalReviewFlowPolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 10.8.1  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-26 15:06:19
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/ProposalReviewFlowPolicy.md`, the rule file decides.
 
@@ -35,7 +35,7 @@ Date: 2026-12-20 15:23:34
 ### RULE-LCM-001: Proposal-First Intent Invariant
 When working in LCM mode (`active`), all user ideas, questions, and exploratory discussions `MUST` be treated as **Proposals only** (State = `suggested`).
 - The AI agent `MUST NOT` execute file modifications, code rewrites, or commits immediately upon receiving an initial idea or question.
-- When discussion yields a conclusive path of action, register the Change Request / Proposal with State `suggested` in the authoritative proposals ledger (`LCM_Inventory\data\proposals\proposals.db`) via governed tools (`Update-Proposal.ps1`, `Invoke-ProposalAction.ps1`, `Sync-LcmProposalsDb.ps1`; `proposals.json` serves strictly as a transitional fallback).
+- When discussion yields a conclusive path of action, register the Change Request / Proposal with State `suggested` in the authoritative proposals ledger (`LCM_Inventory\data\proposals\proposals.db`) via governed tools (`Update-Proposal.ps1`, `Invoke-ProposalAction.ps1`, `Sync-LcmProposalsDb.ps1`; `proposals.db` serves strictly as a transitional fallback).
 - Every structural proposal or BUG MUST include the Gate 0 Contract required by `RULE-GOAL-002` before it crosses the planning boundary. A reported symptom supplies intake evidence; it does not replace target-state definition.
 
 ### RULE-LCM-002: Batch Execution, Control Commands & Flow Switch Activation
@@ -51,8 +51,7 @@ At every CRP or COH review gate, the governing action surface and backend MUST a
 initiate BCR for the exact resolved target before permitting review-gate continuation. A CRP
 may not complete, commit, or otherwise pass the review gate until a matching BCR disposition
 is recorded; a COH may not continue until every member has one. The only exception is an
-explicit authorized BCR bypass recorded in the proposal ledger. `-Force` and `-Immediately`
-remain separate governed mechanisms and MUST NOT be treated as BCR bypasses.
+explicit authorized BCR bypass recorded in the proposal ledger. The operator instruction `IMMEDIATELY` (alias `FORCE`, `-Force`) is implicit acceptance, so the BCR review may be skipped (RULE-REV-001).
 An implied review scope (scope omitted, or a repository) forms a temporary cohort only from items whose state allows review acceptance (`verified`, `in_review`); their cross-repository review obligations are registered before the item completes. This implied cohort is the sanctioned form of the bare `bcr`; it does not fall back to rows or selections. An `in_progress` item whose changes lie inside the reviewed area is not a member and never blocks: the operator is asked to `do <ID>` (finish to `verified`, then include), to let its changes ride as WIP, or to `hold <ID>`; before asking, the agent checks whether the item's intent blocks the target at all. A `DOIT` item joins an implied cohort only once it is `verified` (CRP-346).
 
 #### Canonical Cohort Gate Synchronization Invariant
@@ -80,13 +79,13 @@ would have two open COHs. The only selector-free convenience is add-member to
 the sole open COH. Membership, head integrity, lifecycle, and open/close
 validation MUST be all-or-nothing; a failure leaves no partial change.
 
-For a COH Gate 2 operation, automatic synchronization MUST validate every
+For a COH AR operation, automatic synchronization MUST validate every
 declared member's required gate and evidence before BCR. Gate equivalence means
 the same required gate with valid evidence, not a superficially similar state.
 Any failure stops all advancement and BCR launch. Once aligned, exactly one BCR
-MUST cover the resolved COH and record every member disposition. Gate 1 is the
-CRP plan/activation boundary; Gate 2 is the BCR decision. `DOIT` is a flow
-switch that may cross Gate 1 execution pauses but NEVER bypasses Gate 2.
+MUST cover the resolved COH and record every member disposition. CDR is the
+CRP plan/activation boundary; AR is the BCR decision. `DOIT` is a flow
+switch that may cross CDR execution pauses but NEVER bypasses AR.
 Action results and audit evidence MUST show the resolved Item, head/members,
 synchronization outcome, BCR disposition, and refusal reason.
 
@@ -106,14 +105,14 @@ synchronization outcome, BCR disposition, and refusal reason.
 and `disposition` may be retained only as derived compatibility fields. Existing history is
 immutable; new events append forward-only records and may add richer transition, revision,
 cohort, review, and test metadata. `BCR` enters the Review Gate for an exact CRP/BUG, a resolved
-repository, or a declared cohort; Gate 2 begins only when the review launcher has succeeded and
+repository, or a declared cohort; AR begins only when the review launcher has succeeded and
 the resolved scope is in `in_review`. `COMPLETE` accepts the same resolved forms and can
 transition only `in_review` work to `completed`. Unresolved or ambiguous scope MUST fail closed.
 
 #### Held State Resume Fallback Invariant
-When an operator or tool executes `resume`, `reopen`, or `continue` on a `held` proposal that lacks prior recorded state history in `state_history` (e.g. freshly registered items held immediately upon intake), `Get-LcmProposalResumeState` MUST fall back to `suggested` (Gate 1). Tooling and engines MUST NOT return an empty resume state or fail closed with invalid blank transitions.
+When an operator or tool executes `resume`, `reopen`, or `continue` on a `held` proposal that lacks prior recorded state history in `state_history` (e.g. freshly registered items held immediately upon intake), `Get-LcmProposalResumeState` MUST fall back to `suggested` (CDR). Tooling and engines MUST NOT return an empty resume state or fail closed with invalid blank transitions.
 
-#### Gate 2 Direct Acceptance Auto-Promotion Guardrail
+#### AR Direct Acceptance Auto-Promotion Guardrail
 When an operator directly invokes review acceptance (`accept`, `complete`, or review receipt filing via `Submit-ReviewResult.ps1` / `Invoke-ProposalAction.ps1 -Action accept`) on a proposal currently residing in `in_progress` or `verified`, tooling MUST automatically promote the proposal through necessary intermediate lifecycle states (`in_progress` $\rightarrow$ `verified` $\rightarrow$ `in_review`) before final review commit and receipt generation. This eliminates artificial transition rejection during interactive operator acceptance.
 
 ### Reinstating Delivered CRPs
@@ -124,7 +123,7 @@ reinstatement revision event; prior completion, push, receipt, and commit
 evidence remain immutable.
 
 1. **No concrete correction requests:** when `reinstate` has no `-Changes`
-   value, the CRP MUST return to `suggested`. It remains at Gate 1 awaiting
+   value, the CRP MUST return to `suggested`. It remains at CDR awaiting
    revised intent, plan, and explicit authorization; it MUST NOT start
    implementation or BCR.
 2. **Concrete correction requests:** when `reinstate` includes a non-empty
@@ -138,13 +137,13 @@ evidence remain immutable.
 
 Proposals transition through the defined lifecycle via deterministic operator commands:
 - **`Proceed` / `Proceed <ID>`**: **Single-step status increment**. Deterministically advances matching proposal(s) forward by exactly one discrete state along the flat lifecycle continuum (`suggested` $\rightarrow$ `in_progress` $\rightarrow$ `verified` $\rightarrow$ `in_review` $\rightarrow$ `completed` $\rightarrow$ `pushed`).
-- **`do <all, #n, #n-#m> Proposals`**: **Sets flow switches!** Specifically activates the **`-DOIT` switch** (`always-proceed = $true`), bypassing Gate 1 planning pauses and executing continuously through `in_progress` and verification until the downstream Review Decision checkpoint (Gate 2) is reached per `RULE-EFF-004`.
+- **`do <all, #n, #n-#m> Proposals`**: **Sets flow switches!** Specifically activates the **`-DOIT` switch** (`always-proceed = $true`), bypassing CDR planning pauses and executing continuously through `in_progress` and verification until the downstream Review Decision checkpoint (AR) is reached per `RULE-EFF-004`.
 - **`hold <all, #n, #n-#m> Proposals`**: Sets the **`held` disposition** with a mandatory reason, suspending active work at its current state. Pauses all active flow switches. (Supersedes legacy `defer`).
 - **`continue <all, #n, #n-#m> Proposals`**: **Reactivation action** that clears the `held` disposition and restores the proposal to active flow at its suspended state (`resume` remains supported as an alias). Continue is an operator action, NOT a milestone or status.
 - **`COMPLETE` / `COMPLETE ALL`**: Records a completed visual review, creates local commits, and advances the reviewed proposal to `completed`. It never pushes to a remote.
 - **`PUBLISH`**: Publishes only a preflighted cohort of `completed` proposals and `LCM_Inventory` to their remotes in lockstep (`completed` $\rightarrow$ `pushed`). `PUSH` remains a backward-compatible command alias. Suggested, in-progress, verified, and uncommitted items are strictly excluded.
-- **`withdraw <all, #n, #n-#m>`**: **Administrative ticket withdrawal at Gate 1**. Indicates the proposal is dropped, infeasible, or superseded during intake, scoping, or planning ratification. Zero working-tree modifications, zero code reverts, and zero rule modifications occur. The proposal transitions to terminal disposition `withdrawn` (`cancelled` supported as legacy alias) and all active flow switches are unconditionally turned **OFF**.
-- **`reject <all, #n, #n-#m>`**: **Implementation rejection at Gate 2**. Indicates the physical implementation or review failed visual inspection, automated verification, or operator acceptance during the `verified` / `in_review` checkpoint. Actively rolls back and undoes working-tree modifications introduced by the proposal (for batches/cohorts, reverts all proposals in the cohort back to the clean pre-CRP baseline). The proposal transitions to terminal disposition `rejected` and all active flow switches are unconditionally turned **OFF**.
+- **`withdraw <all, #n, #n-#m>`**: **Administrative ticket withdrawal at CDR**. Indicates the proposal is dropped, infeasible, or superseded during intake, scoping, or planning ratification. Zero working-tree modifications, zero code reverts, and zero rule modifications occur. The proposal transitions to terminal disposition `withdrawn` (`cancelled` supported as legacy alias) and all active flow switches are unconditionally turned **OFF**.
+- **`reject <all, #n, #n-#m>`**: **Implementation rejection at AR**. Indicates the physical implementation or review failed visual inspection, automated verification, or operator acceptance during the `verified` / `in_review` checkpoint. Actively rolls back and undoes working-tree modifications introduced by the proposal (for batches/cohorts, reverts all proposals in the cohort back to the clean pre-CRP baseline). The proposal transitions to terminal disposition `rejected` and all active flow switches are unconditionally turned **OFF**.
 - **`give open Proposals`**: Returns numbered list of active proposals (`#n`).
 - **`give repos under review`**: Displays repositories with uncommitted changes, their BC5 review status, and commit readiness.
 
@@ -187,25 +186,25 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
      `suggested` $\rightarrow$ `in_progress` $\rightarrow$ `verified` $\rightarrow$ `in_review` $\rightarrow$ `completed` $\rightarrow$ `pushed` (with exceptional and terminal states `held`, `withdrawn`, `rejected`, `superseded`).
    - The 7 legacy Sync Points (`Suggested` $\rightarrow$ `Scoped` $\rightarrow$ `Decided` $\rightarrow$ `In_Progress` $\rightarrow$ `Verified` $\rightarrow$ `Committed` $\rightarrow$ `Published`) are retained strictly as a historical lineage mapping.
 2. **Authoritative Flat Lifecycle States**:
-   - **`suggested`**: Initial proposal registration / intake. Proposal bundle scaffolded in `docs/Proposals/`; Gate 1 planning pause.
+   - **`suggested`**: Initial proposal registration / intake. Proposal bundle scaffolded in `docs/Proposals/`; CDR planning pause.
    - **`in_progress`**: Active implementation underway; continuous code modifications and unit tests executing.
-   - **`verified`**: Implementation complete; minimal / automated tests passed; Gate 2 visual diff review stop ready.
-   - **`in_review`**: Gate 2 visual diff review stop dispatched via BCR; awaiting operator review inspection.
-   - **`completed`**: Gate 2 visual review accepted; review receipt filed in `reviews/`; local Git commit created.
+   - **`verified`**: Implementation complete; minimal / automated tests passed; AR visual diff review stop ready.
+   - **`in_review`**: AR visual diff review stop dispatched via BCR; awaiting operator review inspection.
+   - **`completed`**: AR visual review accepted; review receipt filed in `reviews/`; local Git commit created.
    - **`pushed`**: Walkthrough archived in CM; lockstep preflight verified; remotes synchronized (`pushed` / `published`).
 3. **Dispositions vs. Status**:
    Dispositions and Plan State are not part of any CM-flow rule as separate dimensions, but are conditions or markers resulting from status and actions:
-   - **`BUG`**: A disposition (not a substitute term for CRP). When assigned to a proposal, it sets flow switches to force flow exceptions—specifically activating the **`-DOIT` switch** (`always-proceed = $true`), bypassing Gate 1 planning pauses, while halting at Gate 2 visual review (`RULE-LCM-008`).
+   - **`BUG`**: A disposition (not a substitute term for CRP). When assigned to a proposal, it sets flow switches to force flow exceptions—specifically activating the **`-DOIT` switch** (`always-proceed = $true`), bypassing CDR planning pauses, while halting at AR-BC visual review (`RULE-LCM-008`).
    - **`held`**: An exceptional disposition suspending a proposal at its current state. There is NO `defer` action or status anymore—it is simply `held`. When `held`, active flow switches are paused. Cleared by the `continue` action (with `resume` as alias).
-   - **`approved`**: A disposition recorded at milestones (specifically at Gate 1 plan approval, and Gate 2 review acceptance).
+   - **`approved`**: A disposition recorded at milestones (specifically at CDR plan approval, and AR review acceptance).
    - **`completed`**: Disposition indicating completed review and commit prior to or at `pushed`.
-   - **`withdrawn`**: Terminal administrative disposition at Gate 1 indicating ticket withdrawal (proposal dropped, infeasible, or superseded during intake, scoping, or planning ratification). Involves **zero code reverts**, zero working-tree modifications, and zero rule modifications. Reaching `withdrawn` unconditionally turns **OFF** all active flow switches (`cancelled` supported as legacy alias).
-   - **`rejected`**: Terminal implementation disposition at Gate 2 indicating rejection of physical modifications during visual diff review (`verified` / `in_review` checkpoint). Actively triggers **rollback and removal of uncommitted working-tree modifications** introduced by the proposal back to the clean pre-CRP baseline (or full cohort rollback for batches). Reaching `rejected` unconditionally turns **OFF** all active flow switches.
+   - **`withdrawn`**: Terminal administrative disposition at CDR indicating ticket withdrawal (proposal dropped, infeasible, or superseded during intake, scoping, or planning ratification). Involves **zero code reverts**, zero working-tree modifications, and zero rule modifications. Reaching `withdrawn` unconditionally turns **OFF** all active flow switches (`cancelled` supported as legacy alias).
+   - **`rejected`**: Terminal implementation disposition at AR indicating rejection of physical modifications during visual diff review (`verified` / `in_review` checkpoint). Actively triggers **rollback and removal of uncommitted working-tree modifications** introduced by the proposal back to the clean pre-CRP baseline (or full cohort rollback for batches). Reaching `rejected` unconditionally turns **OFF** all active flow switches.
 4. **Governed Flow Switches**:
    Flow switches modify execution behavior and velocity across lifecycle states:
-   - **`-DOIT`** (`always-proceed = $true`): Activated by `do` command or `BUG` disposition. Bypasses Gate 1 planning pause and executes continuously through `in_progress` to `verified`.
-   - **`-Force`**: Authorizes only the Gate 2 visual-review exception under strict emergency criteria (`RULE-REV-001`).
-   - **`-Immediately`**: A distinct, temporary quality-check deferral for an exact recovery cohort containing at least one `BUG-<id>`. It requires an operator-recorded reason describing a severity condition, repair deadlock, loop, race condition, or inability to self-remedy. It does not waive exact identity or Gate 2 review, and ends at the BCR/Gate 2 handoff.
+   - **`-DOIT`** (`always-proceed = $true`): Activated by `do` command or `BUG` disposition. Bypasses CDR planning pause and executes continuously through `in_progress` to `verified`.
+   - **`-Force`**: Authorizes only the AR visual-review exception under strict emergency criteria (`RULE-REV-001`).
+   - **`IMMEDIATELY`** (alias `FORCE`, `-Force`): the operator order, for example `IMMEDIATELY COMPLETE`. It is implicit acceptance of the named target, so AR-BC may be skipped. Code rules, documentation updates and correct administrative data are never skipped. Scope and lifetime: RULE-REV-001.
    - **`-MinimalTests`**: Single-cycle execution switch restricting test DAG to fast regression checks (`RULE-LCM-023`).
    - **`-Coarse` / `-Tight`**: Granularity switch controlling single combined review stop per batch (`-Coarse`) vs. stop per proposal (`-Tight`) (`RULE-LCM-003`).
    - **`LCM OFF`**: Emergency escape switch suspending governance scaffolding and gating (`RULE-LCM-006`).
@@ -215,22 +214,22 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
    - All Markdown implementation plans and execution walkthroughs `MUST` be persistently archived in the proposal bundle directory under:
      - `LCM_Inventory/docs/Proposals/CRP-{ID:03d}-[Slug]/Implementation_Plan.md`
      - `LCM_Inventory/docs/Proposals/CRP-{ID:03d}-[Slug]/Walkthrough.md`
-   - Explicit relative links `plan_path` and `walkthrough_path` `MUST` be recorded in the authoritative proposal ledger (`proposals.db`; transitional fallback `proposals.json`).
+   - Explicit relative links `plan_path` and `walkthrough_path` `MUST` be recorded in the authoritative proposal ledger (`proposals.db`).
 6. **Authoritative Flat Lifecycle Matrix & State Diagram**:
 
    #### A. Canonical Flat Lifecycle Matrix
 
    | Canonical State | Operator Action | Dispositions at State | Active Flow Switches | CM Side Effect & Invariant |
    |:---|:---|:---|:---|:---|
-   | **suggested** | `suggest` | `BUG` (sets `-DOIT`) | Default | Bundle scaffolded in `docs/Proposals/`; Gate 1 pause. |
+   | **suggested** | `suggest` | `BUG` (sets `-DOIT`) | Default | Bundle scaffolded in `docs/Proposals/`; CDR pause. |
    | **in_progress** | `start` / `do` (sets `-DOIT`) | — | `-DOIT` (if `do`/`BUG`) | Active code modification; unit tests executing. |
-   | **verified** | `verify` / `bcr` | — | `-MinimalTests` (optional) | Implementation complete; tests pass; Gate 2 BC5 review ready. |
-   | **in_review** | `bcr` / review open | — | Default | Gate 2 BC5 review active in Beyond Compare; awaiting operator disposition. |
+   | **verified** | `verify` / `bcr` | — | `-MinimalTests` (optional) | Implementation complete; tests pass; AR BC5 review ready. |
+   | **in_review** | `bcr` / review open | — | Default | AR BC5 review active in Beyond Compare; awaiting operator disposition. |
    | **completed** | `reviewed` / `commit` / `COMPLETE` | `approved`, `completed` | `-Force` (if authorized) | Review accepted; receipt in `reviews/`; local Git commit created. |
    | **pushed** | `publish` / `push` | `completed` | Auto-Reset (`ON`) | Walkthrough archived; lockstep preflight passed; remotes pushed. |
    | **[Condition] held** | `hold` | `held` | Paused | Work suspended; reason recorded in CM ledger. Cleared by `continue` (`resume`). |
-   | **[Terminal] withdrawn** | `withdraw` (`cancel`) | `withdrawn` | Turned OFF | Administrative withdrawal at Gate 1; zero working-tree modifications; zero code reverts. |
-   | **[Terminal] rejected** | `reject` | `rejected` | Turned OFF | Implementation rejection at Gate 2; working-tree modifications actively rolled back to pre-CRP baseline. |
+   | **[Terminal] withdrawn** | `withdraw` (`cancel`) | `withdrawn` | Turned OFF | Administrative withdrawal at CDR; zero working-tree modifications; zero code reverts. |
+   | **[Terminal] rejected** | `reject` | `rejected` | Turned OFF | Implementation rejection at AR; working-tree modifications actively rolled back to pre-CRP baseline. |
    | **[Terminal] superseded** | `supersede` | `superseded` | Turned OFF | Replaced by a successor proposal; historical link preserved. |
 
    #### B. Canonical Flat Lifecycle State Diagram
@@ -241,17 +240,17 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 
        [*] --> Suggested: Intake (suggest / CRP / BUG)
 
-       %% Gate 1: Intent & Specification Acceptance
-       Suggested --> In_Progress: Advance / Proceed / DO / Accept (Gate 1)
+       %% CDR: Intent & Specification Acceptance
+       Suggested --> In_Progress: Advance / Proceed / DO / Accept (CDR)
 
        %% Implementation & Verification
        In_Progress --> Verified: Advance / Proceed / Verify Tests Pass
 
-       %% Gate 2: Beyond Compare Visual Review
+       %% AR: Beyond Compare Visual Review
        Verified --> In_Review: Advance / Proceed / Open Review (BCR)
 
-       %% Gate 2 Acceptance & Completion
-       In_Review --> Completed: Advance / Proceed / Accept Review (Gate 2)
+       %% AR Acceptance & Completion
+       In_Review --> Completed: Advance / Proceed / Accept Review (AR)
        Verified --> Completed: Accept Review / Fast Complete (Authorized)
 
        %% Publication
@@ -264,10 +263,10 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
        In_Review --> Held: hold / pause
        Held --> In_Progress: Advance / resume / reopen
 
-       %% Exception Flow: Gate 1 Administrative Withdrawal (Zero Reverts)
+       %% Exception Flow: CDR Administrative Withdrawal (Zero Reverts)
        Suggested --> Withdrawn: withdraw / cancel (Zero Reverts)
 
-       %% Exception Flow: Gate 2 Implementation Rejection (Rollback to Baseline)
+       %% Exception Flow: AR Implementation Rejection (Rollback to Baseline)
        In_Progress --> Rejected: reject (Rollback to Baseline)
        Verified --> Rejected: reject (Rollback to Baseline)
        In_Review --> Rejected: reject (Rollback to Baseline)
@@ -282,9 +281,9 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 
 ### RULE-LCM-008: BUG Disposition, DOIT Mode & Review Decision Non-Circumvention Baseline
 1. **Flow Exception via `BUG` Disposition**: When a proposal is assigned the `BUG` disposition (whether reported by the operator or self-discovered during test execution), it sets flow switches to force flow exceptions. Specifically, it automatically activates the **`-DOIT` switch** (`always-proceed = $true`).
-   - The agent scaffolds the proposal bundle (`docs/Proposals/BUG-<nnn>-[Slug]/`) and immediately executes code modifications, script adjustments, and unit verification tests continuously without pausing for a Gate 1 planning approval.
+   - The agent scaffolds the proposal bundle (`docs/Proposals/BUG-<nnn>-[Slug]/`) and immediately executes code modifications, script adjustments, and unit verification tests continuously without pausing for a CDR planning approval.
 2. **Review Decision Non-Circumvention Baseline & Authorized Exceptions**:
-   - By default, even a critical or urgent proposal with disposition `BUG` halts at the Review Decision checkpoint (Gate 2) upon reaching state `verified`.
+   - By default, even a critical or urgent proposal with disposition `BUG` halts at the Review Decision checkpoint (AR) upon reaching state `verified`.
    - Once the fix is verified in the working tree and logged in `Walkthrough.md`, the agent dispatches the visual review session (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`) and awaits operator review disposition.
    - **Authorized Gating Exceptions (`RULE-REV-001`)**: Review gate confirmation may be bypassed only if:
      1. The user explicitly instructs (`IMMEDIATELY`, `FORCE`) to advance directly into implementation or commit.
@@ -309,7 +308,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 3. **Legacy Flat File Fallback**: Historical CRPs (e.g. `CRP-001` through `CRP-017`) authored as flat `.md` files remain valid and governed under `RULE-LCM-020` Mode 3 (Legacy Fallback).
 
 ### RULE-LCM-010: Mandatory Self-Discovered Bug Registration Invariant
-1. **Mandatory Self-Discovery Reporting**: Whenever the AI agent discovers a bug, syntax defect, unhandled runtime exception, parser failure, or regression in a permanent tool, platform script, shared module, or web UI during development, testing, or tool execution (including deferred deep testing failures per `RULE-LCM-006`), the AI agent `MUST` formally register a Bug Report in `LCM_Inventory/data/proposals/proposals.db` (via governed tools; `proposals.json` serves as transitional fallback) and scaffold the accompanying proposal bundle.
+1. **Mandatory Self-Discovery Reporting**: Whenever the AI agent discovers a bug, syntax defect, unhandled runtime exception, parser failure, or regression in a permanent tool, platform script, shared module, or web UI during development, testing, or tool execution (including deferred deep testing failures per `RULE-LCM-006`), the AI agent `MUST` formally register a Bug Report in `LCM_Inventory/data/proposals/proposals.db` (via governed tools; `proposals.db` serves as transitional fallback) and scaffold the accompanying proposal bundle.
 2. **Immediate Remediation in `DOIT` Mode**: The self-discovered bug transitions directly into `DOIT` mode to diagnose and resolve the failure, but remains bound by the Review Decision Non-Circumvention Invariant (`RULE-LCM-008`).
 3. **Prohibition of Silent In-Place Hotfixing**: The AI agent `MUST NOT` silently patch defects in permanent tools without registering a formal BUG entry in the Configuration Management ledger.
 4. **Version Alignment Exception**: A declared version that deviates from the CM-mandated version is not a bug in the sense of this rule; its alignment is never registered as a BUG or CRP (`RULE-REV-007` item 4).
@@ -345,28 +344,28 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 
 ### RULE-LCM-014: Dual-Gate Architecture & CRP Planning Gate Invariant
 1. **CRP Birth in SUGGESTED State**: For any non-bug Change Request Proposal (`CRP`), the proposal `MUST` birth in the **`SUGGESTED`** state under the Normal Review Cycle.
-2. **Gate 1 Planning Halt**: The AI agent `MUST` scaffold the Proposal Bundle directory, register the entry in `proposals.db` (with transitional fallback `proposals.json`), present the plan, and `UNCONDITIONALLY HALT`. No source code, permanent script, configuration, or test file may be modified, created, or deleted while at Gate 1, unless explicitly instructed (`IMMEDIATELY`, `FORCE`) by the operator per `RULE-REV-001`.
-3. **Gate 1 Activation Triggers**:
+2. **CDR Planning Halt**: The AI agent `MUST` scaffold the Proposal Bundle directory, register the entry in `proposals.db`, present the plan, and `UNCONDITIONALLY HALT`. No source code, permanent script, configuration, or test file may be modified, created, or deleted while at CDR, unless explicitly instructed (`IMMEDIATELY`, `FORCE`) by the operator per `RULE-REV-001`.
+3. **CDR Activation Triggers**:
    - **`Proceed`**: Advances state from `SUGGESTED` $\rightarrow$ `IN_PROGRESS` in the Normal Review Cycle (interactive checkpoints if open questions or design alternatives exist).
    - **`do` / `do <ID>`**: Advances state to `IN_PROGRESS` and activates **`DOIT` Mode** (`always-proceed = $true`), executing planned modifications continuously until the Review Decision checkpoint is reached per `RULE-EFF-004`.
 4. **Strict Dual-Gate Lifecycle**:
-   - **Gate 1 (Planning Gate)**: Propose solution / Register proposal bundle & plan $\rightarrow$ `STOP` and await explicit operator direction (`Proceed` or `do`). (BUGs bypass Gate 1 into `DOIT` mode).
-   - **Review Decision Checkpoint (BC5 Review / Gate 2)**: Implement approved changes $\rightarrow$ Present visual diffs / walkthrough / BC5 review $\rightarrow$ `STOP` and await operator review disposition. Mandatory for all proposals, subject strictly to the two authorized exceptions in `RULE-REV-001`.
-5. **Specification Acceptance Authority**: At Gate 1, `Specification.md` is the authoritative proposal contract and the only bundle document requiring formal operator acceptance. `Implementation_Plan.md` and `Walkthrough.md` are supplementary design and evidence records; they neither withhold nor replace Specification acceptance. The ledger MUST retain the accepting operator, timestamp, accepted Specification path, and any stated acceptance scope.
+   - **CDR (Planning Gate)**: Propose solution / Register proposal bundle & plan $\rightarrow$ `STOP` and await explicit operator direction (`Proceed` or `do`). (BUGs bypass CDR into `DOIT` mode).
+   - **Review Decision Checkpoint (BC5 Review / AR)**: Implement approved changes $\rightarrow$ Present visual diffs / walkthrough / BC5 review $\rightarrow$ `STOP` and await operator review disposition. Mandatory for all proposals, subject strictly to the two authorized exceptions in `RULE-REV-001`.
+5. **Specification Acceptance Authority**: At CDR, `Specification.md` is the authoritative proposal contract and the only bundle document requiring formal operator acceptance. `Implementation_Plan.md` and `Walkthrough.md` are supplementary design and evidence records; they neither withhold nor replace Specification acceptance. The ledger MUST retain the accepting operator, timestamp, accepted Specification path, and any stated acceptance scope.
 
 ### RULE-LCM-015: Strict Intake Classification Gate
 1. **Intake Signal Classification**:
-   - `CRP:` designator indicates a Change Request Proposal: enters `SUGGESTED` state and halts at Gate 1.
+   - `CRP:` designator indicates a Change Request Proposal: enters `SUGGESTED` state and halts at CDR.
    - `BUG:` designator indicates a Defect Report: enters `DOIT` mode immediately and executes directly to the Review Decision checkpoint.
 2. **Priority Ordering**: Numeric priority from $0$ through $10$ affects execution order in batch queues; equal-priority items may receive an advisory technical sequence. Priority never authorizes bypassing the Review Decision checkpoint.
 
 ### RULE-LCM-016: Deterministic Lifecycle Command Invariants
 1. **`Proceed` / `Proceed <ID>`**:
    - Deterministic single-status pulse: advances the target proposal forward by exactly **one discrete state**.
-   - Gate 1: `suggested` $\rightarrow$ `in_progress`.
+   - CDR: `suggested` $\rightarrow$ `in_progress`.
    - Review Decision: `in_review` $\rightarrow$ `completed` (satisfies review, records audit disposition, increments SemVer, and commits to local Git).
 2. **`do <ID>` / `do <batch>`**:
-   - Activates **`DOIT` Mode** (`always-proceed = $true`), running all planned tool operations continuously from Gate 1 to the Review Decision checkpoint.
+   - Activates **`DOIT` Mode** (`always-proceed = $true`), running all planned tool operations continuously from CDR to the Review Decision checkpoint.
 3. **`COMPLETE <CRP-ID|BUG-ID|repository|cohort>` / `COMPLETE ALL`**:
    - Records review completion, creates a local commit, and transitions the exact staged proposal,
      resolved repository scope, or declared cohort to `COMPLETED`.
@@ -400,7 +399,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 
 ### RULE-LCM-019: Active App Context Inheritance & Automated Tripartite Synthesis on COMPLETE
 1. **Active Context Inheritance (`Workon:`)**:
-   - When an active App context is set via `Workon: A<#>` (e.g. `Workon: A1`), all subsequent Change Request Proposals (`crp: ...`), Bug Reports (`bug: ...`), and tasks generated during this focus `MUST` automatically inherit the active `app_id` (e.g. `"App: 1"`) in the proposals ledger (`proposals.db`; transitional fallback `proposals.json`).
+   - When an active App context is set via `Workon: A<#>` (e.g. `Workon: A1`), all subsequent Change Request Proposals (`crp: ...`), Bug Reports (`bug: ...`), and tasks generated during this focus `MUST` automatically inherit the active `app_id` (e.g. `"App: 1"`) in the proposals ledger (`proposals.db`).
    - When set to `Workon: Architecture` or cleared (`Workon: Base`), proposals are recorded with `app_id: $null` (foundational system scope).
 2. **Automated Tripartite Synthesis upon `COMPLETE`**:
    - The `COMPLETE <id>` command serves as the authoritative local lifecycle trigger that concludes an App increment.
@@ -425,7 +424,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
    - During proposal authoring, implementation planning, active coding, and review gating, the proposal bundle directory lives in the local repository working tree and is directly queryable by developers, CLI tools, and the CM Control Hub.
 3. **Post-Push Working Tree Purge Invariant**:
    - Upon `Invoke-LCM_Push.ps1` (or push workflow execution):
-     - The target repository head commit SHA `MUST` be captured and recorded in the proposals ledger (`proposals.db`; transitional fallback `proposals.json`) (`commit_sha: "<SHA>"`).
+     - The target repository head commit SHA `MUST` be captured and recorded in the proposals ledger (`proposals.db`) (`commit_sha: "<SHA>"`).
      - The remote GitHub tree link `MUST` be generated and recorded (`github_url: "<URL>"`).
      - The completed local proposal bundle directory `MUST` be purged from the working tree, ensuring 0 dead or redundant proposal directories remain in the working tree.
 4. **Dual-Mode Document Retrieval Protocol (`Get-LcmProposalDocument`)**:
@@ -459,7 +458,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
    - Heavy test cascades (elevated integration suites, Session 0 harnesses, deep subsystem DAGs) are skipped during the single active proposal or declared batch execution.
    - Upon completion of the target item's readiness check, review submission, or turn conclusion, testing scope unconditionally auto-resets to standard full verification (`full`). Minimal testing `MUST NOT` persist as an ambient workspace state.
 2. **Authoritative State Field Representation**:
-   - When an item is verified and completed under `-MinimalTests`, its authoritative **`state`** (not status) attribute in `LCM_Inventory/data/proposals/proposals.db` `MUST` explicitly record `"state": "completed"`, with metadata attribute `"test_scope": "minimal"` (`proposals.json` transitional fallback).
+   - When an item is verified and completed under `-MinimalTests`, its authoritative **`state`** (not status) attribute in `LCM_Inventory/data/proposals/proposals.db` `MUST` explicitly record `"state": "completed"`, with metadata attribute `"test_scope": "minimal"` (`proposals.db` transitional fallback).
    - The CM Control Hub and status displays render this state with distinct indicator chips (`COMPLETED ⚠️ MINIMAL`) to provide transparent operator visibility into verification depth.
 3. **Audit Ledger & Review Evidence**:
    - Every activation of Minimal Tests `MUST` record an entry in `LCM_Inventory/logs/cm_activity.log` and capture `"test_scope": "minimal"` in the generated review receipt (`LCM_Inventory/data/reviews/review_*.json`).
@@ -467,7 +466,7 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 ---
 
 ### RULE-LCM-024: Mandatory Pre-Handoff Verification & Zero-Assumption Testing Invariant
-1. **Pre-Handoff Verification Gate**: Before advancing any proposal to `verified`, proposing Gate 2 visual review, or handing the turn back to the operator:
+1. **Pre-Handoff Verification Gate**: Before advancing any proposal to `verified`, proposing AR visual review, or handing the turn back to the operator:
    - The AI agent `MUST` validate every created or modified script, module, or configuration file using its language's native AST parser, compiler, or structural validator per the `mandatory-pre-handoff-syntax-gate` in `InvariantRules.md` (PowerShell `ParseInput`, Python `py_compile`, Go `go vet`/`go build`, JSON `ConvertFrom-Json`). Zero syntax errors or parse warnings are tolerated.
    - The AI agent `MUST` execute the relevant unit test suites (Pester, pytest, or readiness scripts).
 2. **Zero-Assumption Testing Invariant**:

@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-25 17:22:36 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
+> *Exported on: 2026-12-26 12:23:36 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
 
 ---
 
@@ -220,8 +220,8 @@ Module: ProposalReviewFlowPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.12  
-Content-Since: 10.8.12  
+Version: 10.8.13  
+Content-Since: 10.8.13  
 Status: Authoritative  
 Date: 2026-12-20 15:45:06
 
@@ -274,7 +274,7 @@ Date: 2026-12-20 15:45:06
 - **RULE-LCM-027** Confine changes to the accepted Gate 0 clauses; no incidental refactoring of adjacent mechanisms; deficient neighbours -> use as-is or propose separately; no speculative test cascades.
 - **RULE-LCM-028** A question is only answered; no implicit action (same as INVARIANT-RULES/question-response).
 - **RULE-LCM-029** Ambiguous boundary -> halt, present alternatives with trade-offs, wait (same as INVARIANT-RULES/boundary-ambiguity-alternatives).
-- **RULE-LCM-030** (1) Host-neutral session continuity in `.agents/`: charter/decisions `ACTIVE_CONTEXT.md` (and host workplans); per-session state and next step `ACTIVE_SESSION.md`; learned advice `LEARNED_ADVICE.md`; per-CRP evidence only in bundles. Host-native memory holds pointers only; disk is the authority. Each host writes only its own `ACTIVE_SESSION.md` block and its advice candidates; another host's adapter files only to carry out an accepted CRP/BUG, announced in its own block; while a host works, no open item may wait for one specific other host. No concurrent host work; the operator coordinates; disk wins. (2) After GoodNight the workspace is Quiescent; synthetic turns without an operator request stay silent. (3) GoodNight ends with `Good Night completed at <ts>. Session is Quiescent.` (`technical` mode: `[GOODNIGHT] ...`). (4) The first reply to GoodMorning states `Good Morning! Resuming from Good Night at <ts> (Gap: X.X h).` (`technical`: `[GOODMORNING] ...`), reflects per-host activity from `ACTIVE_SESSION.md` and names attention items. (5) Session state schema: workspace GoodNight = section 1 `GoodNight Timestamp` only (GoodNight tooling); a host close writes only its own block with status `Active` / `Closed (<ts>)`, never `Quiescent`; `Saved:` / `Last Updated` = save event only; workspace gap from the GoodNight, host gap from `Last Activity`; section 1 = workspace tooling (GoodMorning sets `Status: Active (...)` and `Resumption Timestamp`), section 2 = each host its own block, section 3 = from `proposals.db` or marked not live; the workspace GoodNight makes a checkpoint commit (RULE-REV-001 (7)) of every Git repository below the git root with changes on disk, changing no lifecycle state, review status or version; fixed host-block fields (Status, ID, Last Activity, Current Task, Next Step, Open Operator Decisions, Attention Items); every good-morning checks and starts the DO front-end. (6) GoodMorning / GoodNight [-Push] are run by the operator or, on explicit operator instruction, by an AI host; never on the AI's own initiative.
+- **RULE-LCM-030** (1) Host-neutral session continuity in `.agents/`: charter/decisions `ACTIVE_CONTEXT.md` (and host workplans); per-session state and next step `ACTIVE_SESSION.md`; learned advice `LEARNED_ADVICE.md`; per-CRP evidence only in bundles. Host-native memory holds pointers only; disk is the authority. Each host writes only its own `ACTIVE_SESSION.md` block and its advice candidates; another host's adapter files only to carry out an accepted CRP/BUG, announced in its own block; while a host works, no open item may wait for one specific other host. No concurrent host work; the operator coordinates; disk wins. (2) After GoodNight the workspace is Quiescent; synthetic turns without an operator request stay silent. (3) GoodNight ends with `Good Night completed at <ts>. Session is Quiescent.` (`technical` mode: `[GOODNIGHT] ...`). (4) The first reply to GoodMorning states `Good Morning! Resuming from Good Night at <ts> (Gap: X.X h).` (`technical`: `[GOODMORNING] ...`), reflects per-host activity from `ACTIVE_SESSION.md` and names attention items. (5) Session state schema: workspace GoodNight = section 1 `GoodNight Timestamp` only (GoodNight tooling); a host close writes only its own block with status `Active` / `Closed (<ts>)`, never `Quiescent`; `Saved:` / `Last Updated` = save event only; workspace gap from the GoodNight, host gap from `Last Activity`; section 1 = workspace tooling (GoodMorning sets `Status: Active (...)` and `Resumption Timestamp`), section 2 = each host its own block, section 3 = from `proposals.db` or marked not live; the workspace GoodNight makes a checkpoint commit (RULE-REV-001 (7)) of every Git repository below the git root with changes on disk, changing no lifecycle state, review status or version; fixed host-block fields (Status, ID, Last Activity, Current Task, Next Step, Open Operator Decisions, Attention Items); every good-morning checks and starts the DO front-end. (6) GoodMorning / GoodNight [-Push] are run by the operator or, on explicit operator instruction, by an AI host; never on the AI's own initiative. (7) GoodMorning resumes in the host of the last GoodNight: section 1 `Resume Host` is recorded by the workspace GoodNight and by every host close through `lcm_resume_host.py set <claude|copilot|antigravity>` (the one section 1 field a host close writes); an AI host names itself to GoodMorning / GoodNight with `-AiHost`; on exit code 4 the GoodMorning changes nothing, and the host reports the recorded host and stops. The host is changed only by the explicit operator instruction to switch (`lcm_resume_host.py set <host>`, from either host), never by a host on its own and never by editing the field.
 - **RULE-LCM-031** Absorbed items: the CRP owns them; quote original text in `## Absorbed Operator Remarks` / `## Recognized Learned Advice`, pre-check contradictions; remove absorbed remarks from `ACTIVE_CONTEXT.md` immediately; learned advice: Stage 1 `[RECOGNIZED: CRP-XXX]` stays binding, Stage 2 delete only when guaranteed by a test/gate/rule; (4) information in continuity files (`ACTIVE_CONTEXT.md`, `LEARNED_ADVICE.md`, `ACTIVE_SESSION.md`) is removed only by explicit operator deletion or automatically on verified acceptance of a CRP/BUG.
 - **RULE-LCM-032** Never report FIXED without (a) code parsed/compiled, (b) tests 100 %, (c) rules/index/matrix synced, (d) UI/CLI/macro parity; repair the governing policy in the same change set; disclose every incomplete dimension.
 - **RULE-LCM-033** UI-to-daemon/transport/lifecycle errors: follow the 5-stage triage of RULE-EFF-010; stop after attempt 2 with telemetry.
@@ -681,8 +681,8 @@ Module: macro-definitions
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/macro-definitions.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.9  
-Content-Since: 10.8.9  
+Version: 10.8.10  
+Content-Since: 10.8.10  
 Status: Authoritative  
 Date: 2026-12-20 15:45:06
 
@@ -700,8 +700,9 @@ Date: 2026-12-20 15:45:06
 | `user` | output mode | brief explanations, minimal formatting, concise |
 | `S` | system-aligned mode | follow workspace rules, copilot profile, durable memory |
 | `profile status` | report | durable memory, test suite, version alignment |
-| `GoodMorning` | `LCM_Inventory/tools/Invoke-LCM_GoodMorning.ps1 -Force` | operator, or an AI host on operator instruction (RULE-CTX-006); AI's first reply references the GoodNight timestamp; report attention items; changes only per RULE-LCM-030 (5) |
-| `GoodNight [-Push]` (`goodnight`, `SaveAll`) | `LCM_Inventory/tools/Invoke-LCM_GoodNight.ps1 [-Push]` | operator, or an AI host on operator instruction; ends Quiescent (RULE-LCM-030 (6)) |
+| `SwitchHost <host>` | `LCM_Inventory/tools/lcm_resume_host.py set <claude\|copilot\|antigravity>` | operator, or an AI host on operator instruction (RULE-LCM-030 (7)) |
+| `GoodMorning` | `LCM_Inventory/tools/Invoke-LCM_GoodMorning.ps1 -Force [-AiHost <host>]` | operator, or an AI host on operator instruction (RULE-CTX-006); AI's first reply references the GoodNight timestamp; report attention items; changes only per RULE-LCM-030 (5) |
+| `GoodNight [-Push]` (`goodnight`, `SaveAll`) | `LCM_Inventory/tools/Invoke-LCM_GoodNight.ps1 [-Push] [-AiHost <host>]` | operator, or an AI host on operator instruction; ends Quiescent (RULE-LCM-030 (6)) |
 | `learn <text>` (`/learn`) | `Save-AllSessionMemory.ps1 -Learn "<text>" -Author <AI>` | nothing else; review before push |
 | `ToolExplorer` (`tools`, `ToolsExplorer`, `ShowTools`) | `LCM_Inventory/tools/Show-ToolsExplorer.ps1` | served only via `http://127.0.0.1:9876`; params `-Audience -Group -Subsystem -HaSSD06 -Role -Tool -Env -Filter -NoBrowser -NoLaunch -h` |
 | `AnalyzeFailures` | `LCM_Inventory/tools/Invoke-FailureModeAnalysis.ps1` | missing anchor is an error; viewer via port 9876 |

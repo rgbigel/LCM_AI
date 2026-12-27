@@ -2,5 +2,5 @@
 # LCM shared hook (BUG-395): alarm, then SQLite hydration where present.
 . "$(dirname "$0")/lcm-hook-lib.sh"
 lcm_alarm post-checkout
-lcm_hydrate
+lcm_hydrate "$1" "$2" "$3"
 exit 0

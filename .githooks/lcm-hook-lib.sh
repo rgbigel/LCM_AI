@@ -4,7 +4,7 @@
 #          its .githooks junction (core.hooksPath=.githooks); repository-specific parts run only where their
 #          precondition exists (presence gates), all other repositories skip them.
 # Authors: Rolf, Claude
-# Version: 10.8.4
+# Version: 10.8.5
 # Date: 2026-12-09
 # Implementation Choices (BUG-395): one physical copy replaces 69 per-repository hook files; the former
 #          LCM_Inventory hooks (ledger hydration, SQL dump, Guardrail, review gate), the root review gate and the
@@ -29,17 +29,22 @@ lcm_alarm() {
     fi
 }
 
-# Presence gate: SQLite stores rebuilt from their .sql projection when the projection changed (pull/merge/checkout).
+# Presence gate: SQLite stores against their .sql projection when a pull, merge or branch switch changed it.
+# Arguments: commit before, commit after, 1 for a commit change (0 = file checkout). BUG-460: nothing is rebuilt
+# unasked; with a terminal lcm_db_store.py asks what to do, without one it keeps the database and names the choices.
 lcm_hydrate() {
-    changed=$(git diff-tree -r --name-only --no-commit-id HEAD@{1} HEAD 2>/dev/null)
-    if [ -f "$lcm_top/tools/sync_proposals_db.py" ] && echo "$changed" | grep -q 'data/proposals/proposals\.sql'; then
-        echo "[LCM] proposals.sql changed. Rebuilding proposals.db..."
-        "$LCM_PY" -I "$lcm_top/tools/sync_proposals_db.py" --action hydrate --silent < /dev/null
-    fi
-    if [ -f "$lcm_top/tools/sync_tool_catalog_db.py" ] && echo "$changed" | grep -q 'data/tools/tools\.sql'; then
-        echo "[LCM] tools.sql changed. Rebuilding tools.db..."
-        "$LCM_PY" -I "$lcm_top/tools/sync_tool_catalog_db.py" --action restore --silent < /dev/null
-    fi
+    [ "$3" = "1" ] && [ "$1" != "$2" ] || return 0
+    [ -f "$lcm_top/tools/lcm_db_store.py" ] || return 0
+    changed=$(git diff --name-only "$1" "$2" 2>/dev/null)
+    for store in proposals tools; do
+        if echo "$changed" | grep -q "data/$store/$store\.sql"; then
+            if [ -t 2 ] && (: < /dev/tty) 2>/dev/null; then
+                "$LCM_PY" -I "$lcm_top/tools/lcm_db_store.py" --action after-git --store "$store" --ask < /dev/tty
+            else
+                "$LCM_PY" -I "$lcm_top/tools/lcm_db_store.py" --action after-git --store "$store" < /dev/null
+            fi
+        fi
+    done
 }
 
 # Presence gate: the proposal ledger is exported to its .sql projection before a push; warnings only (RULE-EFF-002,

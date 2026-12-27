@@ -508,6 +508,8 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 ---
 
 ### RULE-LCM-028: Question Response & Anti-Overreaction Invariant
+
+Removed 2026-12-27 as a duplicate; the rule is RULE-INV-001 (InvariantRules). Rationale kept below.
 1. **Inquiry vs. Instruction Distinction**: When the operator poses a question, it `MUST NOT` cause the AI to do anything except answer.
 2. **Prohibition of Implicit Action on Query**: An inquiry—whether exploratory, technical, critical, explanatory (e.g. *"X does not justify Y"*), rhetorical, or phrased as a question (e.g. *"Can you fix X?"*, *"Should we scan Y first?"*)—is an inquiry for explanation, alignment, or clarification. It `MUST NEVER` be treated as an implicit command to alter code, revert changes, delete files, abandon ongoing tasks, or execute workspace mutations.
 3. **Requirement for Explicit Direction**: State mutations, code modifications, rollbacks, and file reversions `MUST ONLY` be executed when accompanied by an explicit, affirmative instruction per the `question-response-invariant` in `InvariantRules.md`.
@@ -515,6 +517,8 @@ The review frequency is governed by `review_granularity` in `LCM_Inventory`:
 ---
 
 ### RULE-LCM-029: Boundary Ambiguity & Alternatives Invariant
+
+Removed 2026-12-27 as a duplicate; the rule is RULE-INV-002 (InvariantRules). Rationale kept below.
 1. **Mandatory Pause on Ambiguous Boundaries**: Wherever the operational boundary, scope, or resolution path is not explicit or given by the goal contract, the AI agent `MUST` halt autonomous execution immediately per the `boundary-ambiguity-alternatives-invariant` in `InvariantRules.md`.
 2. **Presentation of Alternatives**: The AI agent `MUST` present clear, concrete alternatives (with their respective trade-offs) and **WAIT FOR CONFIRMATION** before modifying any workspace files or advancing lifecycle state.
 3. **Prohibition of Speculative Extrapolation**: The AI agent `MUST NOT` guess, speculate, or unilaterally assume a boundary (whether leaning toward sweeping maximalist execution or complete abandonment). The operational boundary remains frozen until explicitly confirmed by the operator.

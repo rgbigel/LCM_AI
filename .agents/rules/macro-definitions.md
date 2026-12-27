@@ -9,10 +9,10 @@ Module: macro-definitions
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/macro-definitions.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.10  
+Version: 10.8.11  
 Content-Since: 10.8.10  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
 ## Convention

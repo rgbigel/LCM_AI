@@ -9,8 +9,8 @@ Module: MethodEfficiencyPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.9  
-Content-Since: 10.8.9  
+Version: 10.8.10  
+Content-Since: 10.8.10  
 Status: Authoritative  
 Date: 2026-12-27 14:00:00
 
@@ -21,7 +21,7 @@ Date: 2026-12-27 14:00:00
 - **RULE-EFF-004** [judgement] In DOIT mode execute tool operations and edits directly, without chat planning pauses or per-tool confirmations, up to AR-BC (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`, RULE-REV-001/014; never past it); normal cycle via `Proceed` keeps interactive checkpoints; direct execution needs a Gate 0 Contract.
 - **RULE-EFF-005** [judgement] Gates run tiers in order (Structure -> Formatting -> GovernanceLinks -> ElevationConsistency -> DocumentationFabric -> PesterSuite) and abort on the first structural failure; never dispatch tests whose prerequisites (elevation, modules, workspace links) are known to be missing.
 - **RULE-EFF-006** [unchecked: reserved] Reserved.
-- **RULE-EFF-007** [unchecked: buildable] File-name search MUST use `es.exe` (preferably `LCM_Inventory/tools/Search-Everything.ps1`); direct `es.exe` allowed in interactive desktop sessions, not in Session 0 / scheduled tasks; wrapper fallback order `es.exe` -> Everything HTTP (8080) -> scoped `Get-ChildItem`; content search `es.exe content:` when the index is healthy, else `rg.exe`.
+- **RULE-EFF-007** [judgement] File-name search MUST use `es.exe` (preferably `LCM_Inventory/tools/Search-Everything.ps1`); direct `es.exe` allowed in interactive desktop sessions, not in Session 0 / scheduled tasks; wrapper fallback order `es.exe` -> Everything HTTP (8080) -> scoped `Get-ChildItem`; content search `es.exe content:` when the index is healthy, else `rg.exe`.
 - **RULE-EFF-008** [judgement] Tool discovery queries the authoritative catalog `LCM_Inventory/data/tools/tools.db` first (via `Show-ToolIntents.ps1`; `config/tool_catalog.json` transition fallback); no broad unindexed grep across `.ps1/.psm1/.cmd` for signatures. The enforcement section states the same.
 - **RULE-EFF-009** [judgement] Have an atomic goal before each tool call; resolve commands via `config/tool_intents.json`, the catalog or the database; never read tool source to discover how to run a tool; logs record name, arguments, outcome only.
 - **RULE-ENV-003** [enforced: Test-RepoReadiness gate 3] No speculative `..` paths; anchor to `$PSScriptRoot`, `LCM_Inventory/DoT/` trampolines, or an explicit `Resolve-Path`/`Test-Path` preflight. References inside the git root never contain its absolute path: code derives the root from its own location (`$PSScriptRoot` / `__file__`) or, for payloads running outside the tree, from the machine variable `Git_Root`; DO commands are root-relative; docs root-relative, links relative to the document (between real locations); paths outside the root stay absolute; exceptions only as documented in `Test-LcmGitRootPaths.py` (readiness gate 3 fails otherwise); `data/`, `logs/`, `scratch/`, `out/`, bundles, `.copilot/History/` excluded.

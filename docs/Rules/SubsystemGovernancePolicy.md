@@ -49,6 +49,10 @@ While Subsystems inherit standard LCM **documentation and quality gate rules**, 
 2. Dedicated audit tools (`tools/Update-<Subsystem>Inventory.ps1`) `SHALL` query domain-specific APIs or MCP services to reconcile active components without polluting the root host inventory.
 3. **Direct Carry-Over from LCM (`RULE-EFF-001`)**: Routine Subsystem telemetry collection, entity dumps, and dashboard rendering constitute mechanical evidence and are **automatically accepted**. Telemetry synchronization runs `SHALL NOT` force manual review gates or block workflows on interactive diff sessions.
 
+**Shared inventory (CRP-476, operator 2026-12-27).** A subsystem may share the inventory of `LCM_Inventory`, and only that one;
+it keeps no inventory of its own, and nothing is copied or moved into it. `General_Tools` does so and is never installed as a
+bundle, so it has no installation document either.
+
 ### RULE-SUB-003: Host-Side Hardware Safety Interlocks (Offline / Pre-Boot)
 1. Any host script performing physical disk operations (flashing images, disk cloning, partition restructuring) `MUST NEVER` target arbitrary disk indices (e.g., `Disk 2`) without validating explicit **Hardware Serial Numbers** and **Model Descriptors** declared in the subsystem's requirements specification (`docs/Requirements.md`).
 2. Host tools `MUST` execute `Assert-DiskTargetSafety` to guarantee that active Windows `Boot`, `System`, or `PageFile` volumes are **never** targeted.

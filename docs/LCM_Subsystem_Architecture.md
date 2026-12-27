@@ -234,7 +234,7 @@ Status: the live `.gitignore` is currently a blacklist of runtime state (`scratc
 
 ## 7. Version Model
 
-The LCM method version is `M.m` (authority `LCM_AI/.agents/version.json`, currently `10.8`). Every versioned component of the LCM core (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`) declares `M.m.p` with its own patch digit (`RULE-REV-007`, CRP-405):
+The LCM method version is `M.m` (authority `LCM_AI/.agents/version.json`, currently `10.8`). Every versioned component of the LCM core (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `General_Tools`) declares `M.m.p` with its own patch digit (`RULE-REV-007`, CRP-405):
 
 - Patch `+0.0.1` only for a physically changed component, on the review-acceptance commit (`COMPLETE`); checkpoint commits never increment.
 - Release `+0.1.0` moves every component to `M.m+1.0` (patch reset); major `+1.0.0` to `M+1.0.0` (`RULE-DOC-005`).

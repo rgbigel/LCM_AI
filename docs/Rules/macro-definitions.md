@@ -436,7 +436,7 @@ MACRO: ShowSupervision
 MACRO: ShowPathPS
 - description: ShowPathPS execution tool.
 - syntax: ShowPathPS [switches] | @ShowPathPS [switches]
-- primary target: LCM_Tools/tools/ShowPathPS.ps1
+- primary target: General_Tools/tools/ShowPathPS.ps1
 - rules:
   - IDE-hosted display by default when supported by the host environment
   - does not automatically launch an external browser when IDE display is unavailable; reports local display URL

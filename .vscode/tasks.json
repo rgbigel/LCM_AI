@@ -73,7 +73,7 @@
         "LCM_Inventory",
         "LCM_Shared",
         "LCM_Supervision",
-        "LCM_Tools",
+        "General_Tools",
         "VolumeInventory"
       ],
       "default": "LCM_Shared"

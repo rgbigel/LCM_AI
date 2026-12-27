@@ -9,8 +9,8 @@ Module: SubsystemGovernancePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/SubsystemGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
-Content-Since: 10.8.4  
+Version: 10.8.5  
+Content-Since: 10.8.5  
 Status: Authoritative  
 Date: 2026-12-27 14:00:00
 
@@ -22,4 +22,4 @@ Date: 2026-12-27 14:00:00
 - **RULE-SUB-005** [judgement] `cm_activity.log` gets macro milestones only; granular events in `<Subsystem>/logs/subsystem_activity.log` and `api_traffic.log`; regex-redact auth headers, tokens, passwords.
 - **RULE-SUB-006** [judgement] Update engine extracts breaking changes and creates risk-ordered CRPs in `data/proposals/`; accepted CRPs form `data/bundles/BUNDLE-YYYYMMDD.json`; mandatory pre-update backup (abort on failure); execute under JIT auth with tiered polling and rollback.
 - **RULE-SUB-007** [judgement] Subsystem internal registries (e.g. HA `.storage/`) are never mutated from outside; CM tools are read-only observers; corrections only by the operator in the subsystem UI.
-- **RULE-SUB-008** [enforced: publish gate 7] Proposals about governed `LCM_*` repos live only in `LCM_Inventory`; no `Proposals/`, `DoT/`, `scratch/` in other `LCM_*` repos; governed list `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`; disjunct subsystems (e.g. `HaSSD06` with `HaSSD06_Inventory`, `SystemConfiguration`) may keep their own stores.
+- **RULE-SUB-008** [enforced: publish gate 7] Proposals about governed `LCM_*` repos live only in `LCM_Inventory`; no `Proposals/`, `DoT/`, `scratch/` in other `LCM_*` repos; governed list `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`; the subsystem `General_Tools` (formerly `LCM_Tools`, not part of LCM) is governed by these rules and keeps its proposals in the same ledger, with no `Proposals/`, `DoT/`, `scratch/` of its own; disjunct subsystems (e.g. `HaSSD06` with `HaSSD06_Inventory`, `SystemConfiguration`) may keep their own stores.

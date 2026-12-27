@@ -212,7 +212,7 @@ For governed repositories that scale beyond single-purpose scripts into multi-ca
 
 ### RULE-DOC-013: Repository Version and LCM Baseline Reference
 1. **Own version line**: Every governed repository outside the LCM core (`LCM_AI`, `LCM_Inventory`, `LCM_Shared`,
-   `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`) carries its own `MAJOR.MINOR.PATCH` version for all its components (scripts,
+   `LCM_Supervision`, `LCM_Supervision_Inventory`, `General_Tools`) carries its own `MAJOR.MINOR.PATCH` version for all its components (scripts,
    modules, tests, trampolines, configuration samples, `AGENTS.md`, documents). A new repository starts at `1.0.0`. The
    LCM version `MUST NOT` be used as the version of such a repository or of its components.
 2. **Baseline reference in the main docs only**: The main documentation hierarchy (`README.md`, `docs/Architecture.md`,

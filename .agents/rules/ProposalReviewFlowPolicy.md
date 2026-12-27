@@ -9,8 +9,8 @@ Module: ProposalReviewFlowPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.19  
-Content-Since: 10.8.19  
+Version: 10.8.20  
+Content-Since: 10.8.20  
 Status: Authoritative  
 Date: 2026-12-27 14:00:00
 
@@ -65,4 +65,4 @@ Date: 2026-12-27 14:00:00
 - **RULE-LCM-031** [judgement] Absorbed items: the CRP owns them; quote original text in `## Absorbed Operator Remarks` / `## Recognized Learned Advice`, pre-check contradictions; remove absorbed remarks from `ACTIVE_CONTEXT.md` immediately; learned advice: Stage 1 `[RECOGNIZED: CRP-XXX]` stays binding, Stage 2 delete only when guaranteed by a test/gate/rule; (4) information in continuity files (`ACTIVE_CONTEXT.md`, `LEARNED_ADVICE.md`, `ACTIVE_SESSION.md`) is removed only by explicit operator deletion or automatically on verified acceptance of a CRP/BUG.
 - **RULE-LCM-032** [judgement] Never report FIXED without (a) code parsed/compiled, (b) tests 100 %, (c) rules/index/matrix synced, (d) UI/CLI/macro parity; repair the governing policy in the same change set; disclose every incomplete dimension.
 - **RULE-LCM-033** [judgement] UI-to-daemon/transport/lifecycle errors: follow the 5-stage triage of RULE-EFF-010; stop after attempt 2 with telemetry.
-- **RULE-LCM-034** [enforced: publish gate 7] All proposals about governed `LCM_*` repos live only in `LCM_Inventory` (`docs/Proposals/`, `data/proposals/`); child `LCM_*` repos have no `Proposals/`, `DoT/` or `scratch/`; normal docs stay in the child repo. Governed list: `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`; per RULE-SUB-008.
+- **RULE-LCM-034** [enforced: publish gate 7] All proposals about governed `LCM_*` repos live only in `LCM_Inventory` (`docs/Proposals/`, `data/proposals/`); child `LCM_*` repos have no `Proposals/`, `DoT/` or `scratch/`; normal docs stay in the child repo. Governed list: `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`; per RULE-SUB-008. Proposals of the subsystem `General_Tools` live in the same ledger.

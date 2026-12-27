@@ -47,7 +47,7 @@ The repair engine strictly conforms to the workspace's authoritative **`Authoriz
 ### `Diagnose-OneDriveSync.ps1` (10.0.0)
 Located at:
 - `D:\OneDrive\cmd\@Repair\Diagnose-OneDriveSync.ps1`
-- `LCM_Tools\Diagnose-OneDriveSync.ps1`
+- `General_Tools\Diagnose-OneDriveSync.ps1`
 
 #### A. Diagnostic Mode (Audit Only):
 Deep-inspects the SQLite database in `mode=ro` and scans target folders for ACL locks:

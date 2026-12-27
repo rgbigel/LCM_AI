@@ -346,15 +346,17 @@ Every governed repository conforms to the standard LCM directory layout:
 
 ---
 
-## 6. Governed Upgrade Workflow (`Invoke-LCMUpdate.ps1`)
+## 6. Governed Upgrade Workflow (`Invoke-LCMUpdate.ps1`) *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
 
 Automated upgrades enforce a **Proposal-First Permission Model**:
-1. **Default Mode (Proposal-Only)**: Calling `Invoke-LCMUpdate.ps1 -TargetRepository <Repo>` generates a proposal document in the target repo's `docs/Proposals/` and executes a read-only DryRun simulation.
+1. **Default Mode (Proposal-Only)**: Calling `Invoke-LCMUpdate.ps1 -TargetRepository <Repo>` generates a proposal document in the target repo's `docs/Proposals/` and executes a read-only DryRun simulation. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
 2. **Execute Mode (`-Execute`)**: Requires explicit operator instruction (`do #n Proposals`) to deploy links (relative symlinks), instantiate templates, execute quality gates, and stage the baseline commit.
 
 ---
 
 ## 7. Desktop REST Bridge Daemon & Command Hub Architecture
+
+⚠ **REVIEW** Current behaviour, under review (CRP-473): the diagram and names of this section predate the DO daemon (`DoT/do.exe`, `LCM_Inventory/src/do`); `LcmDesktopDaemon.ps1`, `TablePrintAtom.js`, `StrictDOXHeaderParser.ps1` and `Test-WorkspaceReadiness.ps1` do not exist.
 
 To bridge background agent workers, IDE processes, and interactive desktop GUI applications, the LCM container provides a dedicated **Desktop REST Bridge Daemon** and **Short-Name Command Hub**:
 
@@ -395,7 +397,7 @@ graph LR
 ### Invariants:
 1. **Session 1 Elevation & Focus Invariant**: UI tools launched from background agents execute via `http://127.0.0.1:9876` so they open with foreground focus in the operator's active Windows desktop session rather than hidden background workers.
 2. **Short-Name Command Trampoline**: All command scripts in `LCM_Inventory/Cmd/<ShortName>.cmd` use deterministic relative resolution (`%~dp0..\..\<Path>`) to ensure identical behavior in standalone shells and IDE terminals.
-3. **Creator Taxonomy Standard**: All tool creation utilities use the `Create-` verb (e.g. `Create-LcmTool.ps1` $\rightarrow$ `CreateTool`, `Create-WorkspaceBaseline.ps1` $\rightarrow$ `CreateWorkspaceBaseline`).
+3. **Creator Taxonomy Standard**: All tool creation utilities use the `Create-` verb (e.g. `Create-LcmTool.ps1` $\rightarrow$ `CreateTool`, `Create-WorkspaceBaseline.ps1` $\rightarrow$ `CreateWorkspaceBaseline`). *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
 4. **Authoritative Synchronization**: `tools/Update-ToolCatalog.ps1` acts as the single compiler reconciling script ASTs, short-name aliases, HTML dashboard indices, and `tools/tool_catalog.json`.
 
 ---

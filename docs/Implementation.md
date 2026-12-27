@@ -29,15 +29,15 @@ corrected before renewed review, never silently rewritten after acceptance.
 
 | Repository | Tool Path | Version | Purpose |
 | :--- | :--- | :---: | :--- |
-| **`LCM_AI`** | [`tools/Test-WorkspaceReadiness.ps1`](../../LCM_Inventory/tools/Test-WorkspaceReadiness.ps1) | `10.0.0` | Comprehensive readiness runner and quality gate validator for `LCM_AI`. |
+| **`LCM_AI`** | [`tools/Test-WorkspaceReadiness.ps1`](../../LCM_Inventory/tools/Test-WorkspaceReadiness.ps1) | `10.0.0` | Comprehensive readiness runner and quality gate validator for `LCM_AI`. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)* |
 | **`LCM_AI`** | [`tools/Invoke-LCMOnboardRepo.ps1`](../../LCM_Inventory/tools/Invoke-LCMOnboardRepo.ps1) | `10.0.0` | 4-phase onboarding and update engine for onboarding target repositories into LCM. |
-| **`LCM_Inventory`** | [`tools/Invoke-BeyondCompareReview.ps1`](../../LCM_Inventory/tools/Invoke-BeyondCompareReview.ps1) | `10.0.0` | Isolated visual comparison launcher comparing baseline commit snapshot against live repo. |
+| **`LCM_Inventory`** | [`tools/Invoke-BeyondCompareReview.ps1`](../../LCM_Inventory/tools/Invoke-BeyondCompareReview.ps1) | `10.0.0` | Isolated visual comparison launcher comparing baseline commit snapshot against live repo. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)* |
 | **`LCM_Inventory`** | [`tools/Submit-ReviewResult.ps1`](../../LCM_Inventory/tools/Submit-ReviewResult.ps1) | `10.0.0` | Interactive review outcome recorder (`Accepted`, `AcceptedWithEdits`, `Rejected`, `Deferred`). |
 | **`LCM_Inventory`** | [`tools/Invoke-WorkspaceAudit.ps1`](../../LCM_Inventory/tools/Invoke-WorkspaceAudit.ps1) | `10.0.0` | Multi-repository CM audit scanner; generates inventory JSON and dashboard markdown. |
-| **`LCM_Inventory`** | [`tools/Invoke-LCMUpdate.ps1`](../../LCM_Inventory/tools/Invoke-LCMUpdate.ps1) | `10.0.0` | Governed LCM update tool; enforces proposal-first dry-run before live execution. |
+| **`LCM_Inventory`** | [`tools/Invoke-LCMUpdate.ps1`](../../LCM_Inventory/tools/Invoke-LCMUpdate.ps1) | `10.0.0` | Governed LCM update tool; enforces proposal-first dry-run before live execution. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)* |
 | **`LCM_Inventory`** | [`tools/Find-ChangeRequest.ps1`](../../LCM_Inventory/tools/Find-ChangeRequest.ps1) | `10.0.0` | Query tool for searching Change Requests by text, repo, bundle, or status. |
 | **`LCM_Inventory`** | [`tools/Create-WorkspaceBaseline.ps1`](../../LCM_Inventory/tools/Create-WorkspaceBaseline.ps1) | `10.0.0` | Snapshot tool capturing full workspace state into versioned JSON baselines. |
-| **`LCM_Inventory`** | [`tools/Test-WorkspaceDrift.ps1`](../../LCM_Inventory/tools/Test-WorkspaceDrift.ps1) | `10.0.0` | Drift detection tool evaluating dirty copies, unpushed commits, and outdated LCM versions. |
+| **`LCM_Inventory`** | [`tools/Test-WorkspaceDrift.ps1`](../../LCM_Inventory/tools/Test-WorkspaceDrift.ps1) | `10.0.0` | Drift detection tool evaluating dirty copies, unpushed commits, and outdated LCM versions. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)* |
 | **`LCM_Inventory`** | [`tools/Clear-BCReviewTemp.ps1`](../../LCM_Inventory/tools/Clear-BCReviewTemp.ps1) | `10.0.0` | User command to inspect, list, and purge Beyond Compare temp review directories (`%TEMP%\BC_Review`). |
 | **`LCM_Inventory`** | [`tools/Sync-IgnoredRepositories.ps1`](../../LCM_Inventory/tools/Sync-IgnoredRepositories.ps1) | `10.0.0` | Reconciles `git.ignoredRepositories` in `.vscode/settings.json` against workspace non-git directories. |
 | **`LCM Hub (tools/)`** | [`tools/Create-LcmTool.ps1`](../../LCM_Inventory/tools/Create-LcmTool.ps1) | `10.0.0` | Scaffolding engine creating standard `.ps1` tools, short names, and `LCM_Inventory/Cmd/` trampolines. |
@@ -50,7 +50,7 @@ corrected before renewed review, never silently rewritten after acceptance.
 
 ### B. Beyond Compare Review Architecture & Session Metadata
 
-Each review session launched via `Invoke-BeyondCompareReview.ps1` produces an isolated, read-only baseline export in `%TEMP%\BC_Review\<RepoName>-<SHA>\` with a session metadata token (`.lcm_review.json`):
+Each review session launched via `Invoke-BeyondCompareReview.ps1` produces an isolated, read-only baseline export in `%TEMP%\BC_Review\<RepoName>-<SHA>\` with a session metadata token (`.lcm_review.json`): *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
 
 ```json
 {
@@ -64,7 +64,7 @@ Each review session launched via `Invoke-BeyondCompareReview.ps1` produces an is
 ```
 
 * **Session Folder Deletion as User Consent**: Deletion of `%TEMP%\BC_Review\<RepoName>-<SHA>\` by the operator signals review completion and consent.
-* **Right-Side Edit Detection**: Compares working tree status against pre-review state; if modified, classifies disposition as `AcceptedWithEdits` and runs `Test-WorkspaceReadiness.ps1` before committing.
+* **Right-Side Edit Detection**: Compares working tree status against pre-review state; if modified, classifies disposition as `AcceptedWithEdits` and runs `Test-WorkspaceReadiness.ps1` before committing. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
 * **Maintenance Purge**: `Clear-BCReviewTemp.ps1 -All` purges all temp session directories and is excluded from triggering review acceptance.
 
 ### C. Documentation and Operational Evidence
@@ -109,7 +109,7 @@ flow switch bounded by AR, not a review override.
 | :--- | :--- | :---: | :--- |
 | **`LCM_AI`** | [`tools/Onboarding/LCMOnboarding.psm1`](../../LCM_Inventory/tools/Onboarding/LCMOnboarding.psm1) | `10.0.0` | `Test-LCMPreFlight`, `New-LCMGovernanceLinks`, `Expand-LCMTemplate`, `Test-LCMIntegrity`, `Invoke-LCMOnboardRepo` |
 | **`LCM_AI`** | [`tools/QualityGates/WorkspaceQualityGates.psm1`](../../LCM_Inventory/tools/QualityGates/WorkspaceQualityGates.psm1) | `10.0.0` | `Test-WorkspaceQualityGates`, `Test-GovernanceRules`, `Test-DryRunEngine` |
-| **`LCM_Inventory`** | [`modules/WorkspaceCM.psm1`](../../LCM_Inventory/modules/WorkspaceCM.psm1) | `10.0.0` | `Get-WorkspaceRoot`, `Get-WorkspaceAIState`, `Get-RepoCMState`, `Update-WorkspaceInventory`, `Test-WorkspaceDrift`, `Create-WorkspaceBaseline`, `Write-CMLog` |
+| **`LCM_Inventory`** | [`modules/WorkspaceCM.psm1`](../../LCM_Inventory/modules/WorkspaceCM.psm1) | `10.0.0` | `Get-WorkspaceRoot`, `Get-WorkspaceAIState`, `Get-RepoCMState`, `Update-WorkspaceInventory`, `Test-WorkspaceDrift`, `Create-WorkspaceBaseline`, `Write-CMLog` *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)* |
 | **`LCM_Inventory`** | [`modules/ChangeRequestManager.psm1`](../../LCM_Inventory/modules/ChangeRequestManager.psm1) | `10.0.0` | `Sync-CRJunctions`, `Get-ChangeRequests`, `Find-ChangeRequest`, `New-ChangeRequest`, `Get-CRBundles`, `New-CRBundle`, `Add-CRToBundle`, `Export-ChangeRequestDashboard` |
 | **`LCM Hub (tools/)`** | [`tools/modules/LcmDaemonCore.psm1`](../../LCM_Inventory/tools/modules/LcmDaemonCore.psm1) | `10.0.0` | Strongly-typed OOP domain model: `DaemonEnvironment`, `DaemonActionController`, DTO classes, and `Send-DaemonJsonResponse`. |
 | **`LCM Hub (tools/)`** | [`tools/modules/LcmToolCatalog.psm1`](../../LCM_Inventory/tools/modules/LcmToolCatalog.psm1) | `10.0.0` | HTML compiler, catalog rendering engine, switched short-name table view, and 8-mode action dropdown router. |
@@ -301,13 +301,13 @@ Groups related CRs into single test sequence milestones (e.g., `BUNDLE-2026-01.j
 | **`LCM-REQ-001`** | Canonical Authority Root | `LCM_AI` authority defined; `.agents` links (relative symlinks) | **Active** |
 | **`LCM-REQ-002`** | Precedence Hierarchy | `Workspace-Rules.md` & `LanguagePolicy.md` invariants | **Active** |
 | **`LCM-REQ-004`** | Repository Local Overrides | `LCM_Inventory/overrides.json` parsed by `Expand-LCMTemplate` & `Test-RepoReadiness` | **Active** |
-| **`LCM-REQ-010`** | Explicit Classification | `Get-RepoCMState` classification in `WorkspaceCM.psm1` | **Active** |
-| **`LCM-REQ-011`** | Guarded State Transitions | `Invoke-LCMUpdate.ps1` default proposal mode with dry-run preview | **Active** |
+| **`LCM-REQ-010`** | Explicit Classification | `Get-RepoCMState` classification in `WorkspaceCM.psm1` | **Active** *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)* |
+| **`LCM-REQ-011`** | Guarded State Transitions | `Invoke-LCMUpdate.ps1` default proposal mode with dry-run preview | **Active** *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)* |
 | **`LCM-REQ-021`** | 1-File-Per-CR Standard | `New-ChangeRequest` single-file generation (`Docs/Methods/Proposals/`) | **Active** |
 | **`LCM-REQ-022`** | LCM Timestamp Naming | `CR-yyyyMMdd_HHmmss.md` format in `ChangeRequestManager.psm1` | **Active** |
 | **`LCM-REQ-023`** | Change Request Bundles | `data/bundles/*.json` batch test suites | **Active** |
-| **`LCM-REQ-030`** | Self-Readiness Quality Gate | `Test-WorkspaceReadiness.ps1` in `LCM_AI` | **Active** |
-| **`LCM-REQ-032`** | Drift Evaluation | `Test-WorkspaceDrift.ps1` in `LCM_Inventory` | **Active** |
+| **`LCM-REQ-030`** | Self-Readiness Quality Gate | `Test-WorkspaceReadiness.ps1` in `LCM_AI` | **Active** *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)* |
+| **`LCM-REQ-032`** | Drift Evaluation | `Test-WorkspaceDrift.ps1` in `LCM_Inventory` | **Active** *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)* |
 
 ---
 
@@ -336,3 +336,24 @@ repository. `LCM_Inventory/Cmd/FixDocumentation.cmd` exposes the bare-word comma
 | Component | What it does |
 |:---|:---|
 | `.githooks/lcm-preflight.ps1` | Standard pre-push preflight of every governed repository (one physical hook set in `LCM_AI/.githooks`, reached through links, BUG-395; relative symlinks since BUG-407): PowerShell parse and Pester v5 syntax check over the tracked files of the repository being pushed; a failure blocks the push. |
+
+---
+
+## Code Of This Repository (CRP-425)
+
+> ⚠ **REVIEW:** entries of this section were taken from file headers, file names and code tables and were not compared with what the code does. Rows marked ⚠ are doubtful: no caller found, no or a cut description, a retired name, or a route that only answers "not implemented".
+
+`LCM_AI` holds rules, documents and little code. Nearly all code files below it (3 122) are third-party packages of
+the virtual environment `.venv/`, not part of the product (list: LCM_Inventory `data/analysis/CRP-425/LcmAi-CodeFiles.md`). The version authority is
+`.agents/version.json`; the rule tooling (drift check, lifecycle tables, line-ending repair) is in
+`LCM_Inventory/tools`.
+
+| Unit | Purpose (from the file header) | Referenced by |
+|:---|:---|:---|
+| ⚠ `.claude/hooks/invoke_claude_eol_hook.py` | Claude Code PostToolUse hook (Write\|Edit): applies the LCM line-ending policy to the file just written. | no code caller found |
+| ⚠ `.claude/hooks/invoke_claude_session_title_hook.py` | SessionStart hook; names a newly started Claude Code session after its start timestamp. | no code caller found |
+| ⚠ `.claude/tools/ConvertTo-LcmTranscript.ps1` | Converts a Claude Code session transcript into the normalized event JSONL read by Invoke-FailureModeAnalysis.ps1. | no code caller found |
+| `.githooks/lcm-preflight.ps1` | LCM standard pre-push preflight: PowerShell parse and Pester v5 syntax over the tracked files of one repository. | `lcm_junction_guard.py` |
+| ⚠ `.vscode/Invoke-LcmTask.ps1` | Runs an LCM tool for a VS Code task; the one place where .vscode tasks resolve the git root and LCM_Inventory. | no code caller found |
+
+Template folders: `templates`.

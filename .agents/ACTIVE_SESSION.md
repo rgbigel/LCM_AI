@@ -12,9 +12,9 @@ Date: 2026-12-26 14:00:15
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-26 21:19:22
-- **Status**: Active (resumed at 2026-12-27 10:02:16; last GoodNight 2026-12-26 21:19:22)
-- **GoodNight Timestamp**: 2026-12-26 21:19:22
+- **Last Updated**: 2026-12-27 18:52:44
+- **Status**: Quiescent (GoodNight completed at 2026-12-27 18:52:44)
+- **GoodNight Timestamp**: 2026-12-27 18:52:44
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2026-12-27 10:02:16
 - **LCM Version**: 10.8 (`.agents/version.json`)
@@ -52,14 +52,20 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
+- **Status**: Closed (2026-12-27 18:52:24)
 - **Session ID**: chat of 2026-12-27 (GoodMorning 2026-12-27 10:02:16)
-- **Last Activity**: 2026-12-27 10:02:16
-- **Current Task**: Completed: CRP-453 / 454 (IMMEDIATELY), CRP-411 (data design drill-down, home numbers <group>-<position>), CRP-442 (CapsOff.ahk catalogued), BUG-455 (completion with only excluded changes). Publish ordered.
-- **Next Step**: CRP-423 (documentation, part 2) in a fresh session, then the rest of "all open above #400" in number order: 424..426, 428, 431, 444; 435 (no specification), 449 (needs disposition list), 452 (needs design), BUG-413 (held).
-- **Open Operator Decisions**: BCR baseline selection (parked: A pin a drive / B no automatic mount / C accept drive S:); ProposalManager.psm1 split into CRP-387 after CRP-423 (parked).
+- **Last Activity**: 2026-12-27 18:52:24
+- **Current Task**: Accepted 2026-12-27: CRP-266 (Status Control, Control Hub typed requests), CRP-423..426 (documentation parts 2-5, doubtful entries marked with a warning sign), CRP-431, 449 (LCM_Tools renamed General_Tools, also on GitHub), 458, 465, 468, 476 (a subsystem may share the LCM_Inventory inventory), BUG-460, 466, 467, 469..472. Withdrawn: CRP-372, 475, BUG-413.
+- **Next Step**: Sandbox (CRP-253, out of hold): the operator wants a mounted Macrium backup as the sandbox, not an F: prototype copy. In reach; first points: Git_Root variable wins over a tool's own location (LCM_Context reads only the registry), shared ports 9876/9877, DO key and logon task. Pause and tell the operator before building. Also open: CRP-474 (compare documentation with behaviour), CRP-473, BUG-391, CRP-385.
+- **Open Operator Decisions**: CRP-253: design for the Macrium-backup sandbox; LCM_AI/.venv delete or keep (operator discusses with Gemini, list in data/analysis/CRP-425); CRP-428 audience design; BCR baseline selection (parked); ProposalManager.psm1 split (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-27) Operator: staging and the git index are no input; the disk decides.
+  - (2026-12-27) General_Tools: the LCM_Inventory inventory is shared; no duplication, no moves, never installed as a bundle.
+  - (2026-12-27) General_Tools/tools/BootIdentity.ps1 fails at start (modules only in BackgroundModifier); BUG-413 is withdrawn.
+  - (2026-12-27) Non-governed repositories stay non-governed; on an explicit "push all" they are pushed without any check.
+  - (2026-12-27) The test run rewrites data/tools/standard_displays.json and data/session_state/active_session.json.
+  - (2026-12-27) HaSSD06_Inventory and SystemConfiguration hold changes of CRP-458 that no completion commits.
   - (2026-12-26) Operator: the source of truth is the disk, never git status.
   - (2026-12-26) CRP-411 drill-down, Tables / Documents links, Refresh button and home numbers: not checked in a browser by Claude. 5 database backups remain in scratch/db-backups (completion purged none).
   - (2026-12-26) CRP-451 not tested live: GoodNight recording the host, a host switch, Copilot and Antigravity with -AiHost; its Implementation Plan is a placeholder.

@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-27 12:41:54 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
+> *Exported on: 2026-12-27 18:52:58 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
 
 ---
 
@@ -49,16 +49,16 @@ Module: RuleAuthority
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/RuleAuthority.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
-Content-Since: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.8.6  
 Status: Authoritative  
-Date: 2026-12-26 13:43:09
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-AUTH-001** `LCM_AI\.agents\rules\` is the single rule text for every AI host; no fork, copy or projection without an approved CR. Hosts read it directly (Claude Code via the relative symlink `.claude/rules`, the others via `.agents`); host mechanics live only in one binding file per host, `LCM_AI/.agents/hosts/<Host>.md` (keyed by rule ID, never loaded as rules by another host); rationale is non-normative in `LCM_AI/docs/Rules/`. Every host follows the session continuity of RULE-LCM-030; host memory holds pointers only. Every dot-folder of `LCM_AI` that appears in another repository or at the workspace root is a link to it (RULE-REV-008 (7)), never a copy; `.git` and `.github` belong to their own repository and are exempt.
-- **RULE-AUTH-002** A rule change or new rule MUST, in the same change set, update: `AGENTS.md` quick reference; `LCM_AI/docs/LCM-Rules-Cross-Reference.md`; the host binding files (`.agents/hosts/<Host>.md`) and host entry points (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) where they name the rule; `Content-Since` of the changed file (`lcm_rule_drift.py --update-hashes`); and verify link visibility (`.agents` and `.claude/rules` relative symlinks, RULE-REV-008 (7)) with `LCM_Inventory/tools/Test-LCMRuleHealth.ps1`.
-- **RULE-AUTH-003** Gate 0 Contract and traceability are defined only by GoalFirstDesignPolicy; no other rule may redefine a conflicting target state or bypass.
-- **RULE-AUTH-004** Tri-tier rule architecture (logical tiers in the one folder `.agents/rules/`): process (always active: RuleAuthority, GoalFirstDesignPolicy, ProposalReviewFlowPolicy, ReviewCommitGovernancePolicy, AnalysisGovernancePolicy, DecisionCascadeGovernancePolicy, RepositoryContextPolicy, ElevationPolicy, SubsystemGovernancePolicy, macro-definitions); quality (always active: InvariantRules, LanguagePolicy, DocumentationStandardsPolicy, MethodEfficiencyPolicy); lang (path-scoped; language rules take precedence over generic quality defaults: PowerShellStandardsPolicy/PowerShellRules, PythonRules, GoRules, CMDRules, JsonRules, DisplayStandardsPolicy). Frontmatter: always active = `globs: "*"`, no `paths:`; path-scoped = the same workspace-relative `**/` patterns in `globs:` and `paths:` (no drive, absolute or repository prefix).
+- **RULE-AUTH-001** [judgement] `LCM_AI\.agents\rules\` is the single rule text for every AI host; no fork, copy or projection without an approved CR. Hosts read it directly (Claude Code via the relative symlink `.claude/rules`, the others via `.agents`); host mechanics live only in one binding file per host, `LCM_AI/.agents/hosts/<Host>.md` (keyed by rule ID, never loaded as rules by another host); rationale is non-normative in `LCM_AI/docs/Rules/`. Every host follows the session continuity of RULE-LCM-030; host memory holds pointers only. Every dot-folder of `LCM_AI` that appears in another repository or at the workspace root is a link to it (RULE-REV-008 (7)), never a copy; `.git` and `.github` belong to their own repository and are exempt.
+- **RULE-AUTH-002** [judgement] A rule change or new rule MUST, in the same change set, update: `AGENTS.md` quick reference; `LCM_AI/docs/LCM-Rules-Cross-Reference.md`; the host binding files (`.agents/hosts/<Host>.md`) and host entry points (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) where they name the rule; `Content-Since` of the changed file (`lcm_rule_drift.py --update-hashes`); and verify link visibility (`.agents` and `.claude/rules` relative symlinks, RULE-REV-008 (7)) with `LCM_Inventory/tools/Test-LCMRuleHealth.ps1`.
+- **RULE-AUTH-003** [judgement] Gate 0 Contract and traceability are defined only by GoalFirstDesignPolicy; no other rule may redefine a conflicting target state or bypass.
+- **RULE-AUTH-004** [enforced: lcm_rule_drift.py] Tri-tier rule architecture (logical tiers in the one folder `.agents/rules/`): process (always active: RuleAuthority, GoalFirstDesignPolicy, ProposalReviewFlowPolicy, ReviewCommitGovernancePolicy, AnalysisGovernancePolicy, DecisionCascadeGovernancePolicy, RepositoryContextPolicy, ElevationPolicy, SubsystemGovernancePolicy, macro-definitions); quality (always active: InvariantRules, LanguagePolicy, DocumentationStandardsPolicy, MethodEfficiencyPolicy); lang (path-scoped; language rules take precedence over generic quality defaults: PowerShellStandardsPolicy/PowerShellRules, PythonRules, GoRules, CMDRules, JsonRules, DisplayStandardsPolicy). Frontmatter: always active = `globs: "*"`, no `paths:`; path-scoped = the same workspace-relative `**/` patterns in `globs:` and `paths:` (no drive, absolute or repository prefix).
 - `@RULEAUTH` activates and validates this policy.
 
 ---
@@ -73,17 +73,17 @@ Module: GoalFirstDesignPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/GoalFirstDesignPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
-Content-Since: 10.8.4  
+Version: 10.8.5  
+Content-Since: 10.8.5  
 Status: Authoritative  
-Date: 2026-12-26 14:44:54
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-GOAL-001** Before structural change, architecture or implementation, the target state MUST be defined; a symptom MUST be traced to it before a correction is chosen.
-- **RULE-GOAL-002** Gate 0 Contract = Target State; Invariants and Exit Criteria; Explicit Non-Goals. Ordinary evidently scoped BUG/CRP: title or request supplies the target state, and the binding core invariant applies: "Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity." Explicit Non-Goals exclude work to prevent lateral scope expansion. The written Gate 0 Contract is triggered by context: `BUG` -> no Gate 0 pause (target inherent in the defect); `DOIT` -> target authorized by `do`, run continuously to AR-BC (never through it); `CRP` in standard flow -> written contract only for structural, cross-cutting, materially ambiguous or scope-expanding work whose target is not evident; if missing, pause at the planning boundary until accepted.
-- **RULE-GOAL-003** Doc gaps, rule tensions, lifecycle inconsistencies and failed assumptions MUST be recorded as discrepancies (cause, owner, next design cycle), never patched speculatively.
-- **RULE-GOAL-004** Every design step, change, verification and review disposition MUST name the Gate 0 clause it serves; untraceable work leaves scope or enters via a revised contract.
-- **RULE-GOAL-005** Goal-First never bypasses proposal intake, lifecycle controls, verification, AR BCR, commit review or publication safeguards.
+- **RULE-GOAL-001** [judgement] Before structural change, architecture or implementation, the target state MUST be defined; a symptom MUST be traced to it before a correction is chosen.
+- **RULE-GOAL-002** [judgement] Gate 0 Contract = Target State; Invariants and Exit Criteria; Explicit Non-Goals. Ordinary evidently scoped BUG/CRP: title or request supplies the target state, and the binding core invariant applies: "Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity." Explicit Non-Goals exclude work to prevent lateral scope expansion. The written Gate 0 Contract is triggered by context: `BUG` -> no Gate 0 pause (target inherent in the defect); `DOIT` -> target authorized by `do`, run continuously to AR-BC (never through it); `CRP` in standard flow -> written contract only for structural, cross-cutting, materially ambiguous or scope-expanding work whose target is not evident; if missing, pause at the planning boundary until accepted.
+- **RULE-GOAL-003** [judgement] Doc gaps, rule tensions, lifecycle inconsistencies and failed assumptions MUST be recorded as discrepancies (cause, owner, next design cycle), never patched speculatively.
+- **RULE-GOAL-004** [judgement] Every design step, change, verification and review disposition MUST name the Gate 0 clause it serves; untraceable work leaves scope or enters via a revised contract.
+- **RULE-GOAL-005** [judgement] Goal-First never bypasses proposal intake, lifecycle controls, verification, AR BCR, commit review or publication safeguards.
 - Design cycle: (1) establish/revise Gate 0; (2) identify discrepancy; (3) smallest traceable candidate; (4) implement and verify only the accepted candidate; (5) record exit-criteria result or start next cycle.
 
 ---
@@ -98,39 +98,39 @@ Module: InvariantRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/InvariantRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.6  
-Content-Since: 10.8.6  
+Version: 10.8.7  
+Content-Since: 10.8.7  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
 ## Interaction and Verification
 
-- **question-response-invariant** A question (exploratory, critical, explanatory, rhetorical, or a request phrased as a question such as "Can you fix X?") is only answered: present solution paths, explanations, recommendations; mutations, code changes and git actions only after explicit affirmative confirmation.
-- **boundary-ambiguity-alternatives-invariant** Unclear boundary -> present concrete alternatives and halt until confirmed; never guess.
-- **determinism**, **reproducibility** Identical input -> identical output; no randomness or speculative inference.
-- **no-assumptions** State unknown facts as unknown.
-- **zero-assumption-testing** Never claim validity or readiness without mechanical tests, compilation or parsing.
-- **mandatory-pre-handoff-syntax-gate** Every created/modified script, module or config passes, before ending a turn, proposing review or claiming completion (zero errors/warnings): `*.ps1`/`*.psm1` `Parser::ParseInput`; `*.psd1` `Import-PowerShellDataFile`; `*.py` `python -m py_compile`; `*.go` `go vet` or `go build`; `*.json` `ConvertFrom-Json`; `*.cmd`/`*.bat` structural encoding, `@echo off`, ASCII; `*.md`/`*.html`/`*.css`/`*.yaml` structure, UTF-8 no BOM, YAML frontmatter.
-- **no-verbosity-and-zero-padding** Minimal, direct, non-repetitive; no padding, greetings, pleasantries, preamble/postamble.
-- **explicit-reasoning** Clear technical rationale for actions, architecture, diagnostics.
-- **structure** Hierarchical sections, bullet lists, typed code blocks.
-- **timestamp-header-rule** `YYYYMMDD_HHMM "<task>"` header on every response. Host exceptions: host bindings.
+- **RULE-INV-001** (question-response-invariant) [judgement] A question (exploratory, critical, explanatory, rhetorical, or a request phrased as a question such as "Can you fix X?") is only answered: present solution paths, explanations, recommendations; mutations, code changes and git actions only after explicit affirmative confirmation.
+- **RULE-INV-002** (boundary-ambiguity-alternatives-invariant) [judgement] Unclear boundary -> present concrete alternatives and halt until confirmed; never guess.
+- **RULE-INV-003** (determinism, reproducibility) [judgement] Identical input -> identical output; no randomness or speculative inference.
+- **RULE-INV-004** (no-assumptions) [judgement] State unknown facts as unknown.
+- **RULE-INV-005** (zero-assumption-testing) [judgement] Never claim validity or readiness without mechanical tests, compilation or parsing.
+- **RULE-INV-006** (mandatory-pre-handoff-syntax-gate) [enforced: publish gates 3, 4] Every created/modified script, module or config passes, before ending a turn, proposing review or claiming completion (zero errors/warnings): `*.ps1`/`*.psm1` `Parser::ParseInput`; `*.psd1` `Import-PowerShellDataFile`; `*.py` `python -m py_compile`; `*.go` `go vet` or `go build`; `*.json` `ConvertFrom-Json`; `*.cmd`/`*.bat` structural encoding, `@echo off`, ASCII; `*.md`/`*.html`/`*.css`/`*.yaml` structure, UTF-8 no BOM, YAML frontmatter.
+- **RULE-INV-007** (no-verbosity-and-zero-padding) [judgement] Minimal, direct, non-repetitive; no padding, greetings, pleasantries, preamble/postamble.
+- **RULE-INV-008** (explicit-reasoning) [judgement] Clear technical rationale for actions, architecture, diagnostics.
+- **RULE-INV-009** (structure) [judgement] Hierarchical sections, bullet lists, typed code blocks.
+- **RULE-INV-010** (timestamp-header-rule) [judgement] `YYYYMMDD_HHMM "<task>"` header on every response. Host exceptions: host bindings.
 
 ## Files
 
-- **ascii-default** ASCII except: Markdown may use Unicode; PowerShell strings/comments may contain umlauts only for proper names, data literals or paths (prose stays English); HTML/CSS/JS may use Unicode glyphs and UI emojis per DisplayStandardsPolicy.
-- **no-non-ascii-identifiers** Identifiers, variables, functions, file names ASCII-only.
-- **constant-string-apostrophes** Constant strings in single ASCII apostrophes.
-- **indent-2** 2 spaces, no tabs, by default; language rule files take precedence (Go: tabs via `gofmt`, GO-2.5; Python: 4 spaces, RULE-PY-009).
-- **newline-lf** Text files end with LF; CRLF only for `*.cmd`, `*.bat`, ANSI `*.reg`, VBA exports (`*.bas`, `*.cls`, `*.frm`); excluded: binary/UTF-16 files, live logs, vendor-signed scripts; policy source `LCM_Inventory/tools/Repair-LcmLineEndings.py`.
-- **utf8-without-bom** All text and code files UTF-8 without BOM.
-- **comment-preservation** Comments and docs are first-class; never silently deleted by refactoring, formatting or repair; correcting is allowed; JSON comment properties survive serialization.
-- **no-backtick-line-continuations** Use splatting, pipelines or parentheses.
-- **english-default-language** English for code, comments, docs, commit messages; governed authoritatively by LanguagePolicy (`RULE-LANG-001..005`).
-- **tool-and-log-timestamp-precision** Tool and log timestamps at least to seconds; minute format only for the chat header.
-- **universal-header-modification-timestamp-invariant** Creating or modifying any governed file updates its header date field to the current timestamp: `YYYY-MM-DD HH:mm:ss` for specifications/policies, `YYYY-MM-DD` for code/script headers.
-- **single-commit-version-increment-invariant** One increment per component per commit cycle (bound to the review-acceptance commit `COMPLETE`, not to push and not to checkpoint commits, RULE-REV-001 (7)). Major `+1.0.0` resets minor and patch for all components (10.2.5 -> 11.0.0); release `+0.1.0` resets the patch digit (every LCM core component becomes `M.m+1.0`); patch `+0.0.1` on the review-acceptance commit only for changed components, never a change of the method version `M.m`; clean state required at release, not at GoodNight pushes.
+- **RULE-INV-011** (ascii-default) [judgement] ASCII except: Markdown may use Unicode; PowerShell strings/comments may contain umlauts only for proper names, data literals or paths (prose stays English); HTML/CSS/JS may use Unicode glyphs and UI emojis per DisplayStandardsPolicy.
+- **RULE-INV-012** (no-non-ascii-identifiers) [check: ascii-file-names] Identifiers, variables, functions, file names ASCII-only.
+- **RULE-INV-013** (constant-string-apostrophes) [judgement] Constant strings in single ASCII apostrophes.
+- **RULE-INV-014** (indent-2) [check: no-tabs] 2 spaces, no tabs, by default; language rule files take precedence (Go: tabs via `gofmt`, GO-2.5; Python: 4 spaces, RULE-PY-009).
+- **RULE-INV-015** (newline-lf) [enforced: repaired by publish gate 7] Text files end with LF; CRLF only for `*.cmd`, `*.bat`, ANSI `*.reg`, VBA exports (`*.bas`, `*.cls`, `*.frm`); excluded: binary/UTF-16 files, live logs, vendor-signed scripts; policy source `LCM_Inventory/tools/Repair-LcmLineEndings.py`.
+- **RULE-INV-016** (utf8-without-bom) [enforced: publish gate 2] All text and code files UTF-8 without BOM.
+- **RULE-INV-017** (comment-preservation) [judgement] Comments and docs are first-class; never silently deleted by refactoring, formatting or repair; correcting is allowed; JSON comment properties survive serialization.
+- **RULE-INV-018** (no-backtick-line-continuations) [check: no-backtick-continuation] Use splatting, pipelines or parentheses.
+- **RULE-INV-019** (english-default-language) [judgement] English for code, comments, docs, commit messages; governed authoritatively by LanguagePolicy (`RULE-LANG-001..005`).
+- **RULE-INV-020** (tool-and-log-timestamp-precision) [unchecked: history] Tool and log timestamps at least to seconds; minute format only for the chat header.
+- **RULE-INV-021** (universal-header-modification-timestamp-invariant) [unchecked: history] Creating or modifying any governed file updates its header date field to the current timestamp: `YYYY-MM-DD HH:mm:ss` for specifications/policies, `YYYY-MM-DD` for code/script headers.
+- **RULE-INV-022** (single-commit-version-increment-invariant) [enforced: version gate at commit] One increment per component per commit cycle (bound to the review-acceptance commit `COMPLETE`, not to push and not to checkpoint commits, RULE-REV-001 (7)). Major `+1.0.0` resets minor and patch for all components (10.2.5 -> 11.0.0); release `+0.1.0` resets the patch digit (every LCM core component becomes `M.m+1.0`); patch `+0.0.1` on the review-acceptance commit only for changed components, never a change of the method version `M.m`; clean state required at release, not at GoodNight pushes.
 - Legacy macros `@THR`, `@TRH`, `@IRA` superseded; `@ml` shows ordered visible messages.
 
 ---
@@ -145,19 +145,19 @@ Module: ElevationPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/ElevationPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.3  
-Content-Since: 10.8.3  
+Version: 10.8.4  
+Content-Since: 10.8.4  
 Status: Authoritative  
-Date: 2026-12-27 11:00:00
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-ELEV-001** Repository elevation is declared by an `Elevation: Administrator` or `Elevation: User` line in the repository's root `AGENTS.md` (or top-level manifest; absent = `User`); `Invoke-LCM_Audit.ps1` / `Create-LCM_Baseline.ps1` aggregate it into `LCM_Inventory/data/inventory.json` (`ElevationRequired`, `MinimumPrivilege`, `ElevationReason`). Tool-level elevation: `tools.admin` in `data/tools/tools.db` is yes (1) or no (0); yes = the tool is eligible for elevation and never elevates by itself, elevation happens only when the user is an administrator. Every eligible tool has a list of the elevated actions it may call (table `tool_atom_permissions`); an elevated call is granted only when the tool is yes, the action is in its list and the user is an administrator. The tool is the catalogued caller on the process chain, else the action itself. New tools start as no. `CheckElevation` (`Test-LcmElevationConsistency.py`) checks the sources against these lists on operator request or after a change of the elevation rules, never as part of a runtime procedure. Non-elevated: `false`, `"User"`, `"Standard user execution"`.
-- **RULE-ELEV-002** Self-elevation in `src/`/`Source/` MUST detect non-interactive environments, offer `-NoElevation`/`-ForceInProcess`, and never block CI/IDE/background runners on UAC.
-- **RULE-ELEV-003** Privileged commands (`bcdedit`, `fltmc`, `fsutil`, `Get-Partition`, `DiskPart`, `Add-BitLockerKeyProtector`, `Verb RunAs`) require `Elevation: Administrator` in the repository's `AGENTS.md` (reflected as `ElevationRequired: true` in `inventory.json`, `tools.admin: 1` and the permitted actions per tool); `Assert-RepoElevationConsistency` validates code against `AGENTS.md` and fails on undeclared privileged code.
-- **RULE-ELEV-004** Repos with `ElevationRequired: true` in `inventory.json` provide `tools/Invoke-ElevatedTest.ps1` (in-process when elevated, else elevated worker writing `out/test_results.json`); gates certify from that evidence.
-- **RULE-ELEV-005** Elevated consoles MUST stay open (`-NoExit` / `/k` / explicit prompt); the caller shows a pre-launch banner (timestamp, method, target and arguments, audit log path, window-mode notice); the worker prints a completion notice.
-- **RULE-ELEV-006** Never run an admin tool directly in an un-elevated or agent shell: look up `tools.admin` in `LCM_Inventory/data/tools/tools.db` (via `Show-ToolIntents.ps1`; JSON catalog transition fallback), check current elevation, run non-admin tools directly, route admin tools (`tools.admin` 1) via the DO gateway `LCM_Inventory\DoT\do.exe "<command>" -elevated -sync` (or `do.cmd`; daemon `127.0.0.1:9876/execute`, which grants only per RULE-ELEV-001 and answers `REFUSED` otherwise; if offline, direct elevated dispatch); elevated consoles keep `-NoExit`/`/k`. `Invoke-PrivilegedTool.ps1` and `Invoke-InteractiveDesktop.ps1` are retired.
-- **RULE-ELEV-007** A caller depending on an admin tool MUST declare it in `-h` (`PREREQUISITES:` / `ADMIN DEPENDENCIES:`) and its header (`.DEPENDENCIES`), and remove both when the dependency goes away; a caller of an elevated action must itself be eligible and list it (RULE-ELEV-001).
+- **RULE-ELEV-001** [check: CheckElevation] Repository elevation is declared by an `Elevation: Administrator` or `Elevation: User` line in the repository's root `AGENTS.md` (or top-level manifest; absent = `User`); `Invoke-LCM_Audit.ps1` / `Create-LCM_Baseline.ps1` aggregate it into `LCM_Inventory/data/inventory.json` (`ElevationRequired`, `MinimumPrivilege`, `ElevationReason`). Tool-level elevation: `tools.admin` in `data/tools/tools.db` is yes (1) or no (0); yes = the tool is eligible for elevation and never elevates by itself, elevation happens only when the user is an administrator. Every eligible tool has a list of the elevated actions it may call (table `tool_atom_permissions`); an elevated call is granted only when the tool is yes, the action is in its list and the user is an administrator. The tool is the catalogued caller on the process chain, else the action itself. New tools start as no. `CheckElevation` (`Test-LcmElevationConsistency.py`) checks the sources against these lists on operator request or after a change of the elevation rules, never as part of a runtime procedure. Non-elevated: `false`, `"User"`, `"Standard user execution"`.
+- **RULE-ELEV-002** [check: self-elevation] Self-elevation in `src/`/`Source/` MUST detect non-interactive environments, offer `-NoElevation`/`-ForceInProcess`, and never block CI/IDE/background runners on UAC.
+- **RULE-ELEV-003** [enforced: DO daemon; AGENTS.md audit] Privileged commands (`bcdedit`, `fltmc`, `fsutil`, `Get-Partition`, `DiskPart`, `Add-BitLockerKeyProtector`, `Verb RunAs`) require `Elevation: Administrator` in the repository's `AGENTS.md` (reflected as `ElevationRequired: true` in `inventory.json`, `tools.admin: 1` and the permitted actions per tool); `Assert-RepoElevationConsistency` validates code against `AGENTS.md` and fails on undeclared privileged code.
+- **RULE-ELEV-004** [unchecked: runtime state] Repos with `ElevationRequired: true` in `inventory.json` provide `tools/Invoke-ElevatedTest.ps1` (in-process when elevated, else elevated worker writing `out/test_results.json`); gates certify from that evidence.
+- **RULE-ELEV-005** [judgement] Elevated consoles MUST stay open (`-NoExit` / `/k` / explicit prompt); the caller shows a pre-launch banner (timestamp, method, target and arguments, audit log path, window-mode notice); the worker prints a completion notice.
+- **RULE-ELEV-006** [enforced: DO daemon] Never run an admin tool directly in an un-elevated or agent shell: look up `tools.admin` in `LCM_Inventory/data/tools/tools.db` (via `Show-ToolIntents.ps1`; JSON catalog transition fallback), check current elevation, run non-admin tools directly, route admin tools (`tools.admin` 1) via the DO gateway `LCM_Inventory\DoT\do.exe "<command>" -elevated -sync` (or `do.cmd`; daemon `127.0.0.1:9876/execute`, which grants only per RULE-ELEV-001 and answers `REFUSED` otherwise; if offline, direct elevated dispatch); elevated consoles keep `-NoExit`/`/k`. `Invoke-PrivilegedTool.ps1` and `Invoke-InteractiveDesktop.ps1` are retired.
+- **RULE-ELEV-007** [check: CheckElevation] A caller depending on an admin tool MUST declare it in `-h` (`PREREQUISITES:` / `ADMIN DEPENDENCIES:`) and its header (`.DEPENDENCIES`), and remove both when the dependency goes away; a caller of an elevated action must itself be eligible and list it (RULE-ELEV-001).
 
 ---
 
@@ -171,17 +171,17 @@ Module: LanguagePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/LanguagePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.2  
-Content-Since: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.8.3  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-LANG-001** (english-always) English for all documentation, file names, code, comments, change proposals and commit messages.
-- **RULE-LANG-002** (foreign-language-exception) Other languages only for explicit localization or translation tasks.
-- **RULE-LANG-003** (english-filenames) File and directory names English and ASCII-only.
-- **RULE-LANG-004** (documentation-language) All Markdown documents, headers and specifications in English.
-- **RULE-LANG-005** (code-comments) All code comments and docstrings in English.
+- **RULE-LANG-001** (english-always) [judgement] English for all documentation, file names, code, comments, change proposals and commit messages.
+- **RULE-LANG-002** (foreign-language-exception) [judgement] Other languages only for explicit localization or translation tasks.
+- **RULE-LANG-003** (english-filenames) [check: ascii-file-names] File and directory names English and ASCII-only.
+- **RULE-LANG-004** (documentation-language) [judgement] All Markdown documents, headers and specifications in English.
+- **RULE-LANG-005** (code-comments) [judgement] All code comments and docstrings in English.
 
 ---
 
@@ -195,18 +195,18 @@ Module: RepositoryContextPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/RepositoryContextPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
-Content-Since: 10.8.5  
+Version: 10.8.7  
+Content-Since: 10.8.7  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-CTX-001** At interaction start or focus switch, identify the target repository from (1) the active IDE document, (2) repository paths in the request, (3) headless/no-IDE fallback: active proposal context (`docs/Proposals/`) or workspace root guided by `.agents/ACTIVE_CONTEXT.md`.
-- **RULE-CTX-002** When work on a repository begins, prime context by reading `LCM_Inventory/data/inventory.json` (audited elevation, governance version, classification) and the canonical rules (common governance in `.agents/rules/`, subsystem specifics in the repository's `docs/`), `<Repo>/README.md`, and open proposals in `LCM_Inventory/docs/Proposals/` (RULE-SUB-008). Onboarding (`Invoke-LCMOnboardRepo.ps1`) is planned under CRP-298; unonboarded repos are candidates; no broad scans.
-- **RULE-CTX-003** Within an identified repository, no workspace-wide recursive discovery (broad Glob/Grep, recursive listing).
-- **RULE-CTX-004** Keep the triad in view: `LCM_AI` (baselines per `.agents/version.json`, templates, quality gates), `LCM_Inventory` (CM engine, audit ledger, CR index), `LCM_Shared` (atoms incl. Python helpers).
-- **RULE-CTX-005** Learned advice: read `.agents/ACTIVE_CONTEXT.md` and `.agents/LEARNED_ADVICE.md` at session start; **Accepted** binding, **Candidates** guidance; insert new entries on top; no removal without a cited CRP; name any ignored entry with reason; `/learn <text>` -> `Save-AllSessionMemory.ps1 -Learn "<text>" -Author <AI>` only; announce self-proposed candidates; the contributing host accepts its candidate (`Invoke-LearnedAdviceReview.ps1 -Accept`), no operator review, never a push blocker; accepted regime changes are reflected in `LEARNED_ADVICE.md` in the same change set; contradicting entries are marked `[CONTRADICTS: <source>]` and reported by GoodMorning; promote `[->rule]` entries. All sanctioned AI hosts MAY and SHOULD contribute; authors: operator always first, an AI host adds its name (ahead of another AI host) only if it creates or modifies the candidate.
-- **RULE-CTX-006** `Invoke-LCM_GoodMorning.ps1` is run by the operator or, on explicit operator instruction, by an AI host (RULE-LCM-030 (6), CRP-350); never on the AI's own initiative or as an envelope for baseline or multi-repo research. GoodMorning aggregates session status, gaps, drift and attention items of all registered AI hosts. At session start the AI changes nothing except what RULE-LCM-030 (5) allows: read `.agents/ACTIVE_SESSION.md`, `ACTIVE_CONTEXT.md`, `LEARNED_ADVICE.md`; follow `RULE-LCM-030`; state verification, list attention items or stale entries across all registered hosts, await operator direction.
+- **RULE-CTX-001** [judgement] At interaction start or focus switch, identify the target repository from (1) the active IDE document, (2) repository paths in the request, (3) headless/no-IDE fallback: active proposal context (`docs/Proposals/`) or workspace root guided by `.agents/ACTIVE_CONTEXT.md`.
+- **RULE-CTX-002** [judgement] When work on a repository begins, prime context by reading `LCM_Inventory/data/inventory.json` (audited elevation, governance version, classification) and the canonical rules (common governance in `.agents/rules/`, subsystem specifics in the repository's `docs/`), `<Repo>/README.md`, and open proposals in `LCM_Inventory/docs/Proposals/` (RULE-SUB-008). Onboarding (`Invoke-LCMOnboardRepo.ps1`) is planned under CRP-298; unonboarded repos are candidates; no broad scans.
+- **RULE-CTX-003** [judgement] Within an identified repository, no workspace-wide recursive discovery (broad Glob/Grep, recursive listing).
+- **RULE-CTX-004** [judgement] Keep the triad in view: `LCM_AI` (baselines per `.agents/version.json`, templates, quality gates), `LCM_Inventory` (CM engine, audit ledger, CR index), `LCM_Shared` (atoms incl. Python helpers).
+- **RULE-CTX-005** [unchecked: history] Learned advice: read `.agents/ACTIVE_CONTEXT.md` and `.agents/LEARNED_ADVICE.md` at session start; **Accepted** binding, **Candidates** guidance; insert new entries on top; no removal without a cited CRP; name any ignored entry with reason; `/learn <text>` -> `Save-AllSessionMemory.ps1 -Learn "<text>" -Author <AI>` only; announce self-proposed candidates; the contributing host accepts its candidate (`Invoke-LearnedAdviceReview.ps1 -Accept`), no operator review, never a push blocker; accepted regime changes are reflected in `LEARNED_ADVICE.md` in the same change set; contradicting entries are marked `[CONTRADICTS: <source>]` and reported by GoodMorning; promote `[->rule]` entries. All sanctioned AI hosts MAY and SHOULD contribute; authors: operator always first, an AI host adds its name (ahead of another AI host) only if it creates or modifies the candidate.
+- **RULE-CTX-006** [judgement] `Invoke-LCM_GoodMorning.ps1` is run by the operator or, on explicit operator instruction, by an AI host (RULE-LCM-030 (6), CRP-350); never on the AI's own initiative or as an envelope for baseline or multi-repo research. GoodMorning aggregates session status, gaps, drift and attention items of all registered AI hosts. At session start the AI changes nothing except what RULE-LCM-030 (5) allows: read `.agents/ACTIVE_SESSION.md`, `ACTIVE_CONTEXT.md`, `LEARNED_ADVICE.md`; follow `RULE-LCM-030`; state verification, list attention items or stale entries across all registered hosts, await operator direction.
 
 ---
 
@@ -220,10 +220,10 @@ Module: ProposalReviewFlowPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.16  
-Content-Since: 10.8.16  
+Version: 10.8.20  
+Content-Since: 10.8.20  
 Status: Authoritative  
-Date: 2026-12-26 15:28:59
+Date: 2026-12-27 14:00:00
 
 ---
 ## Lifecycle (authoritative flat state table, CRP-261)
@@ -245,40 +245,38 @@ Date: 2026-12-26 15:28:59
 
 ## Rules
 
-- **RULE-LCM-001** In LCM mode every idea/question is a proposal (`suggested`) only; no immediate file changes or commits. Register conclusive paths as `suggested` in the authoritative ledger `LCM_Inventory/data/proposals/proposals.db` via governed tools (`Update-Proposal.ps1`, `Invoke-ProposalAction.ps1`, `Sync-LcmProposalsDb.ps1`); `proposals.json` is retired and MUST NOT exist. Structural proposals/BUGs need the Gate 0 Contract before the planning boundary.
-- **RULE-LCM-002** Automatic BCR at every CRP/COH review gate for the exact resolved target; no completion without a matching BCR disposition (only exceptions: the operator instruction `IMMEDIATELY` / `FORCE` (RULE-REV-001) or a recorded authorized bypass). Cohort: sync all members to the gate state first, fail closed per member, one BCR for the whole COH. Target is one explicit Item (`CRP` incl. BUG, or `COH-<prime>`), no fallback to repo/row/selection. At most one open COH; open = atomic close-current/open-selected; all-or-nothing membership. `DOIT` may cross CDR, NEVER AR. Implied cohort (bare `bcr`, repository scope): only `verified` / `in_review` items; `in_progress` items never block, the operator is asked `do <ID>` / ride as WIP / `hold <ID>` after checking whether their intent blocks the target; DOIT items join once `verified`. Commands: `Proceed` (one state step), `do` (sets DOIT), `hold`, `continue` (alias `resume`), `COMPLETE` (-> `completed`, local commit, never push), `PUBLISH`/`PUSH` (`completed` -> `pushed`, lockstep), `withdraw` (alias `cancel`; CDR, -> `withdrawn`, zero reverts, switches OFF), `reject` (AR, -> `rejected`, rollback to pre-CRP baseline, switches OFF), `give open Proposals`, `give repos under review`.
-- **RULE-LCM-003** `review_granularity`: `tight` (default, stop per proposal; every push resets to `tight`, RULE-DEC-005.4) or `coarse` (one BC5 stop per batch); never open a duplicate review window, refresh in place.
-- **RULE-LCM-004** Every governed repo and the root container get visual diff review via `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` before commit (exceptions per RULE-REV-001). Single-session link review (`FollowSymLinks`; links are relative symlinks, RULE-REV-008 (7)). `LCM_Inventory` `data/`, `logs/`, `scratch/` evidence is exempt (peek allowed, advisory only); `tools/`, `modules/`, `docs/`, `tests/`, `Cmd/` require review.
-- **RULE-LCM-005** After an accepted target-repo commit, update and commit `LCM_Inventory` immediately; every PUSH runs a non-mutating lockstep preflight, failure blocks the cohort; cohort bundles coordinate but do not replace member histories.
-- **RULE-LCM-006** `LCM OFF` (emergency escape, back via `LCM ON`/`resume LCM`); `Testing OFF` (defer deep tests to pre-push; syntax and fast checks still run; deferred failure aborts push and spawns a BUG in DOIT); every push resets LCM Mode and Testing Mode to ON.
-- **RULE-LCM-007** Single-dimensional status bound to the flat states `suggested` -> `in_progress` -> `verified` -> `in_review` -> `completed` -> `pushed` (exceptional/terminal: `held`, `withdrawn`, `rejected`, `superseded`); dispositions are markers, not states: `BUG` (sets DOIT, halts at AR-BC), `held` (pauses switches, cleared by `continue`), `approved` (CDR / AR acceptance). Flow switches: `-DOIT`, `IMMEDIATELY` (alias `FORCE` / `-Force`, RULE-REV-001), `-MinimalTests`, `-Coarse`/`-Tight`, `LCM OFF`, `Testing OFF`, `ADMINMODE` (per-tool elevation design criterion). Plans/walkthroughs archived in the bundle (`LCM_Inventory/docs/Proposals/CRP-<nnn>-<Slug>/Implementation_Plan.md`, `Walkthrough.md`) and linked as `plan_path` / `walkthrough_path` in `proposals.db`.
-- **RULE-LCM-008** `BUG` -> DOIT: scaffold `BUG-<nnn>-<Slug>/`, implement and verify without CDR pause, halt at AR-BC on `verified` (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`, await disposition). AR bypass only by `IMMEDIATELY` (RULE-REV-001) or critical loop within the 2-attempt breaker; log justification in bundle and ledger.
-- **RULE-LCM-009** CRP bundle `docs/Proposals/<nnn>_CRP-<Slug>/` (`nnn` = ledger id, zero-padded >= 3; folders sort by number; displays show `<nnn>_<Kind>`, ledger IDs stay `CRP-<nnn>`) with `Specification <ID>.md`, `Implementation Plan <ID>.md`, `Walkthrough <ID>.md` (bundles closed before CRP-359: `Specification.md`, `Implementation_Plan.md`, `Walkthrough.md`; the resolver tries the new name first); metadata per RULE-LCM-012.3: `CRP-ID`, `Title`, `Scope`, `Version`, `Affected-Repos`, `Status`, `Priority` (0-10), `App-ID`; legacy flat files valid (LCM-020 Mode 3).
-- **RULE-LCM-010** A self-discovered bug in a permanent tool/script/module/UI MUST be registered as a BUG in `proposals.db` (governed tools) with bundle and fixed in DOIT (AR still binding); no silent hotfixes. Exception: version alignment corrections are never registered (RULE-REV-007 item 4).
-- **RULE-LCM-011** BUG bundle `docs/Proposals/<nnn>_BUG-<Slug>/` (shared counter); frontmatter Bug-ID, Scope, Version, Affected-Repos, Severity, Status, Root-Cause.
-- **RULE-LCM-012** Every non-bug feature/tool/workflow/policy proposal needs a standalone `Specification.md` in `LCM_Inventory/docs/Proposals/` linked by `bundle_id`. Missing spec or YAML fence MUST NOT fail transitions: `ProposalSpecificationState.psm1` scaffolds and injects/extends the YAML block (`CRP-ID`, `Title`, `Scope`, `Status`, `Plan-State`, `Progress-State`, `Priority`, `App-ID`); unresolvable conflicts halt for operator triage.
-- **RULE-LCM-013** Every PUBLISH runs `Update-Gemini.ps1` first (rules export, 21 files, `D:\GDrive\LCM` mirror), commits export changes, then pushes; direct `git push` bypassing `Invoke-LCM_Push.ps1` is prohibited. (4) Publish is not push (push = only the Git action): every PUBLISH runs `Test-GeneralReadiness.ps1` for every repository it publishes, before its remote is created or pushed; a failing repository is not published (LCM core failure blocks the cohort); own files only; no bypass.
-- **RULE-LCM-014** CRPs are born `suggested`; at CDR scaffold bundle, register, present plan, then UNCONDITIONALLY HALT: no source/script/config/test change unless `IMMEDIATELY` (RULE-REV-001). `Proceed` -> `in_progress` (interactive checkpoints); `do` -> `in_progress` + DOIT. AR (BC5) is mandatory except RULE-REV-001. `Specification.md` is the only document requiring formal acceptance; ledger records accepting operator, timestamp, path, scope.
-- **RULE-LCM-015** Intake: `CRP:` -> `suggested`, halt at CDR; `BUG:` -> DOIT to AR-BC. Priority 0..10 orders batches, never bypasses AR.
-- **RULE-LCM-016** `Proceed` = exactly one state step (CDR `suggested` -> `in_progress`; review decision `in_review` -> `completed` with disposition, SemVer increment, local commit); `do` = DOIT to AR-BC; `COMPLETE <CRP|BUG|repo|cohort>` / `COMPLETE ALL` = review completion + local commit, list changed files and scope amendments first, never push; commits every changed governed repository (others as obligations, origin last); on a `completed` item commits only the remaining repositories without a lifecycle change; `PUSH` = completed cohort with `LCM_Inventory`, any missing/remote-less/not-ahead member blocks all, resets modes to ON.
-- **RULE-LCM-017** Implicit PROCEED only for a critical system/transport BUG that is within capability, needs no redesign, and has net positive impact. 2-attempt loop breaker: after two failed attempts HALT, report raw evidence, mark the item, yield; no cascading speculative launch mechanisms.
-- **RULE-LCM-018** Segment batches to avoid credit/context exhaustion; each item reaches a stable verifiable state before the next.
-- **RULE-LCM-019** `Workon: A<#>` sets inherited `app_id`; `Workon: Architecture`/`Base` clears it. `COMPLETE` synthesizes decisions into `Architecture.md`/`Requirements.md`/`Implementation.md` under `## App: #`. Multi-App BUGs declare `primary_app`/`affected_apps`; completion needs all their tests green.
-- **RULE-LCM-020** Bundles live in the working tree until push; on push record `commit_sha` and `github_url`, then purge the bundle directory; retrieval: Mode 1 disk, Mode 2 `git show <sha>:<path>`, Mode 3 legacy flat paths.
-- **RULE-LCM-021** Any tool/trampoline/alias/parameter change MUST update `macro-definitions.md` in the same increment; no obsolete primaries. Antigravity bare-word syntax is primary there; `@` is an alias.
-- **RULE-LCM-022** One comprehensive edit per file per turn; no back-to-back edits to the same file without review; do not re-modify a file with an unreviewed pending diff; keep `files.autoSave` off.
-- **RULE-LCM-023** `-MinimalTests` = single cycle of fast hygiene checks (AST, py_compile, UTF-8/line endings, English), auto-resets to full; record `state: completed` with `test_scope: minimal` in `proposals.db`, log in `cm_activity.log` and the review receipt.
-- **RULE-LCM-024** Before `verified`, AR or handoff: validate every changed file per INVARIANT-RULES mandatory-pre-handoff-syntax-gate and run relevant unit tests; no readiness claim from visual inspection.
-- **RULE-LCM-025** Bundles are temporary specifications absorbed into baseline docs on push; further work reopens the same ID at `suggested`; a semantic spec change restarts affected CRPs at `suggested`, review/testing only the delta; ShowCM exposes state-appropriate actions.
-- **RULE-LCM-026** Control Hub actions target exactly one explicit `CRP`, `COH` or `workspace`; cohort actions evaluate all members before mutation, all-or-nothing; one open cohort; FIX group offers one Force / Immediately item action, the alias of `IMMEDIATELY`; the instruction is shown on the item as a recorded fact, never as a switch (RULE-REV-001); UI parity incl. `Complete ITEM`.
-- **RULE-LCM-027** Confine changes to the accepted Gate 0 clauses; no incidental refactoring of adjacent mechanisms; deficient neighbours -> use as-is or propose separately; no speculative test cascades.
-- **RULE-LCM-028** A question is only answered; no implicit action (same as INVARIANT-RULES/question-response).
-- **RULE-LCM-029** Ambiguous boundary -> halt, present alternatives with trade-offs, wait (same as INVARIANT-RULES/boundary-ambiguity-alternatives).
-- **RULE-LCM-030** (1) Host-neutral session continuity in `.agents/`: charter/decisions `ACTIVE_CONTEXT.md` (and host workplans); per-session state and next step `ACTIVE_SESSION.md`; learned advice `LEARNED_ADVICE.md`; per-CRP evidence only in bundles. Host-native memory holds pointers only; disk is the authority. Each host writes only its own `ACTIVE_SESSION.md` block and its advice candidates; another host's adapter files only to carry out an accepted CRP/BUG, announced in its own block; while a host works, no open item may wait for one specific other host. No concurrent host work; the operator coordinates; disk wins. (2) After GoodNight the workspace is Quiescent; synthetic turns without an operator request stay silent. (3) GoodNight ends with `Good Night completed at <ts>. Session is Quiescent.` (`technical` mode: `[GOODNIGHT] ...`). (4) The first reply to GoodMorning states `Good Morning! Resuming from Good Night at <ts> (Gap: X.X h).` (`technical`: `[GOODMORNING] ...`), reflects per-host activity from `ACTIVE_SESSION.md` and names attention items. (5) Session state schema: workspace GoodNight = section 1 `GoodNight Timestamp` only (GoodNight tooling); a host close writes only its own block with status `Active` / `Closed (<ts>)`, never `Quiescent`; `Saved:` / `Last Updated` = save event only; workspace gap from the GoodNight, host gap from `Last Activity`; section 1 = workspace tooling (GoodMorning sets `Status: Active (...)` and `Resumption Timestamp`), section 2 = each host its own block, section 3 = from `proposals.db` or marked not live; the workspace GoodNight makes a checkpoint commit (RULE-REV-001 (7)) of every Git repository below the git root with changes on disk, changing no lifecycle state, review status or version; fixed host-block fields (Status, ID, Last Activity, Current Task, Next Step, Open Operator Decisions, Attention Items); every good-morning checks and starts the DO front-end. (6) GoodMorning / GoodNight [-Push] are run by the operator or, on explicit operator instruction, by an AI host; never on the AI's own initiative. (7) GoodMorning resumes in the host of the last GoodNight: section 1 `Resume Host` is recorded by the workspace GoodNight and by every host close through `lcm_resume_host.py set <claude|copilot|antigravity>` (the one section 1 field a host close writes); an AI host names itself to GoodMorning / GoodNight with `-AiHost`; on exit code 4 the GoodMorning changes nothing, and the host reports the recorded host and stops. The host is changed only by the explicit operator instruction to switch (`lcm_resume_host.py set <host>`, from either host), never by a host on its own and never by editing the field.
-- **RULE-LCM-031** Absorbed items: the CRP owns them; quote original text in `## Absorbed Operator Remarks` / `## Recognized Learned Advice`, pre-check contradictions; remove absorbed remarks from `ACTIVE_CONTEXT.md` immediately; learned advice: Stage 1 `[RECOGNIZED: CRP-XXX]` stays binding, Stage 2 delete only when guaranteed by a test/gate/rule; (4) information in continuity files (`ACTIVE_CONTEXT.md`, `LEARNED_ADVICE.md`, `ACTIVE_SESSION.md`) is removed only by explicit operator deletion or automatically on verified acceptance of a CRP/BUG.
-- **RULE-LCM-032** Never report FIXED without (a) code parsed/compiled, (b) tests 100 %, (c) rules/index/matrix synced, (d) UI/CLI/macro parity; repair the governing policy in the same change set; disclose every incomplete dimension.
-- **RULE-LCM-033** UI-to-daemon/transport/lifecycle errors: follow the 5-stage triage of RULE-EFF-010; stop after attempt 2 with telemetry.
-- **RULE-LCM-034** All proposals about governed `LCM_*` repos live only in `LCM_Inventory` (`docs/Proposals/`, `data/proposals/`); child `LCM_*` repos have no `Proposals/`, `DoT/` or `scratch/`; normal docs stay in the child repo. Governed list: `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`; per RULE-SUB-008.
+- **RULE-LCM-001** [judgement] In LCM mode every idea/question is a proposal (`suggested`) only; no immediate file changes or commits. Register conclusive paths as `suggested` in the authoritative ledger `LCM_Inventory/data/proposals/proposals.db` via governed tools (`Update-Proposal.ps1`, `Invoke-ProposalAction.ps1`, `Sync-LcmProposalsDb.ps1`); `proposals.json` is retired and MUST NOT exist. Structural proposals/BUGs need the Gate 0 Contract before the planning boundary.
+- **RULE-LCM-002** [judgement] Automatic BCR at every CRP/COH review gate for the exact resolved target; no completion without a matching BCR disposition (only exceptions: the operator instruction `IMMEDIATELY` / `FORCE` (RULE-REV-001) or a recorded authorized bypass). Cohort: sync all members to the gate state first, fail closed per member, one BCR for the whole COH. Target is one explicit Item (`CRP` incl. BUG, or `COH-<prime>`), no fallback to repo/row/selection. At most one open COH; open = atomic close-current/open-selected; all-or-nothing membership. `DOIT` may cross CDR, NEVER AR. Implied cohort (bare `bcr`, repository scope): only `verified` / `in_review` items; `in_progress` items never block, the operator is asked `do <ID>` / ride as WIP / `hold <ID>` after checking whether their intent blocks the target; DOIT items join once `verified`. Commands: `Proceed` (one state step), `do` (sets DOIT), `hold`, `continue` (alias `resume`), `COMPLETE` (-> `completed`, local commit, never push), `PUBLISH`/`PUSH` (`completed` -> `pushed`, lockstep), `withdraw` (alias `cancel`; CDR, -> `withdrawn`, zero reverts, switches OFF), `reject` (AR, -> `rejected`, rollback to pre-CRP baseline, switches OFF), `give open Proposals`, `give repos under review`.
+- **RULE-LCM-003** [judgement] `review_granularity`: `tight` (default, stop per proposal; every push resets to `tight`, RULE-DEC-005.4) or `coarse` (one BC5 stop per batch); never open a duplicate review window, refresh in place.
+- **RULE-LCM-004** [judgement] Every governed repo and the root container get visual diff review via `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` before commit (exceptions per RULE-REV-001). Single-session link review (`FollowSymLinks`; links are relative symlinks, RULE-REV-008 (7)). `LCM_Inventory` `data/`, `logs/`, `scratch/` evidence is exempt (peek allowed, advisory only); `tools/`, `modules/`, `docs/`, `tests/`, `Cmd/` require review.
+- **RULE-LCM-005** [enforced: push preflight] After an accepted target-repo commit, update and commit `LCM_Inventory` immediately; every PUSH runs a non-mutating lockstep preflight, failure blocks the cohort; cohort bundles coordinate but do not replace member histories.
+- **RULE-LCM-006** [judgement] `LCM OFF` (emergency escape, back via `LCM ON`/`resume LCM`); `Testing OFF` (defer deep tests to pre-push; syntax and fast checks still run; deferred failure aborts push and spawns a BUG in DOIT); every push resets LCM Mode and Testing Mode to ON.
+- **RULE-LCM-007** [enforced: lifecycle tables] Single-dimensional status bound to the flat states `suggested` -> `in_progress` -> `verified` -> `in_review` -> `completed` -> `pushed` (exceptional/terminal: `held`, `withdrawn`, `rejected`, `superseded`); dispositions are markers, not states: `BUG` (sets DOIT, halts at AR-BC), `held` (pauses switches, cleared by `continue`), `approved` (CDR / AR acceptance). Flow switches: `-DOIT`, `IMMEDIATELY` (alias `FORCE` / `-Force`, RULE-REV-001), `-MinimalTests`, `-Coarse`/`-Tight`, `LCM OFF`, `Testing OFF`, `ADMINMODE` (per-tool elevation design criterion). Plans/walkthroughs archived in the bundle (`LCM_Inventory/docs/Proposals/CRP-<nnn>-<Slug>/Implementation_Plan.md`, `Walkthrough.md`) and linked as `plan_path` / `walkthrough_path` in `proposals.db`.
+- **RULE-LCM-008** [judgement] `BUG` -> DOIT: scaffold `BUG-<nnn>-<Slug>/`, implement and verify without CDR pause, halt at AR-BC on `verified` (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`, await disposition). AR bypass only by `IMMEDIATELY` (RULE-REV-001) or critical loop within the 2-attempt breaker; log justification in bundle and ledger.
+- **RULE-LCM-009** [check: bundle-layout] CRP bundle `docs/Proposals/<nnn>_CRP-<Slug>/` (`nnn` = ledger id, zero-padded >= 3; folders sort by number; displays show `<nnn>_<Kind>`, ledger IDs stay `CRP-<nnn>`) with `Specification <ID>.md`, `Implementation Plan <ID>.md`, `Walkthrough <ID>.md` (bundles closed before CRP-359: `Specification.md`, `Implementation_Plan.md`, `Walkthrough.md`; the resolver tries the new name first); metadata per RULE-LCM-012.3: `CRP-ID`, `Title`, `Scope`, `Version`, `Affected-Repos`, `Status`, `Priority` (0-10), `App-ID`; legacy flat files valid (LCM-020 Mode 3).
+- **RULE-LCM-010** [judgement] A self-discovered bug in a permanent tool/script/module/UI MUST be registered as a BUG in `proposals.db` (governed tools) with bundle and fixed in DOIT (AR still binding); no silent hotfixes. Exception: version alignment corrections are never registered (RULE-REV-007 item 4).
+- **RULE-LCM-011** [check: bug-frontmatter] BUG bundle `docs/Proposals/<nnn>_BUG-<Slug>/` (shared counter); frontmatter CRP-ID, Title, Scope, Baseline-Version, Author, Date, Status, Plan-State, Progress-State, Priority, App-ID.
+- **RULE-LCM-012** [check: bundle-layout] Every non-bug feature/tool/workflow/policy proposal needs a standalone `Specification.md` in `LCM_Inventory/docs/Proposals/` linked by `bundle_id`. Missing spec or YAML fence MUST NOT fail transitions: `ProposalSpecificationState.psm1` scaffolds and injects/extends the YAML block (`CRP-ID`, `Title`, `Scope`, `Status`, `Plan-State`, `Progress-State`, `Priority`, `App-ID`); unresolvable conflicts halt for operator triage.
+- **RULE-LCM-013** [enforced: Invoke-LCM_Push.ps1] Every PUBLISH runs `Update-Gemini.ps1` first (rules export, 21 files, `D:\GDrive\LCM` mirror), commits export changes, then pushes; direct `git push` bypassing `Invoke-LCM_Push.ps1` is prohibited. (4) Publish is not push (push = only the Git action): every PUBLISH runs `Test-GeneralReadiness.ps1` for every repository it publishes, before its remote is created or pushed; a failing repository is not published (LCM core failure blocks the cohort); own files only; no bypass.
+- **RULE-LCM-014** [judgement] CRPs are born `suggested`; at CDR scaffold bundle, register, present plan, then UNCONDITIONALLY HALT: no source/script/config/test change unless `IMMEDIATELY` (RULE-REV-001). `Proceed` -> `in_progress` (interactive checkpoints); `do` -> `in_progress` + DOIT. AR (BC5) is mandatory except RULE-REV-001. `Specification.md` is the only document requiring formal acceptance; ledger records accepting operator, timestamp, path, scope.
+- **RULE-LCM-015** [judgement] Intake: `CRP:` -> `suggested`, halt at CDR; `BUG:` -> DOIT to AR-BC. Priority 0..10 orders batches, never bypasses AR.
+- **RULE-LCM-016** [judgement] `Proceed` = exactly one state step (CDR `suggested` -> `in_progress`; review decision `in_review` -> `completed` with disposition, SemVer increment, local commit); `do` = DOIT to AR-BC; `COMPLETE <CRP|BUG|repo|cohort>` / `COMPLETE ALL` = review completion + local commit, list changed files and scope amendments first, never push; commits every changed governed repository (others as obligations, origin last); on a `completed` item commits only the remaining repositories without a lifecycle change; `PUSH` = completed cohort with `LCM_Inventory`, any missing/remote-less/not-ahead member blocks all, resets modes to ON.
+- **RULE-LCM-017** [judgement] Implicit PROCEED only for a critical system/transport BUG that is within capability, needs no redesign, and has net positive impact. 2-attempt loop breaker: after two failed attempts HALT, report raw evidence, mark the item, yield; no cascading speculative launch mechanisms.
+- **RULE-LCM-018** [judgement] Segment batches to avoid credit/context exhaustion; each item reaches a stable verifiable state before the next.
+- **RULE-LCM-019** [judgement] `Workon: A<#>` sets inherited `app_id`; `Workon: Architecture`/`Base` clears it. `COMPLETE` synthesizes decisions into `Architecture.md`/`Requirements.md`/`Implementation.md` under `## App: #`. Multi-App BUGs declare `primary_app`/`affected_apps`; completion needs all their tests green.
+- **RULE-LCM-020** [judgement] Bundles live in the working tree until push; on push record `commit_sha` and `github_url`, then purge the bundle directory; retrieval: Mode 1 disk, Mode 2 `git show <sha>:<path>`, Mode 3 legacy flat paths.
+- **RULE-LCM-021** [check: macro-scripts] Any tool/trampoline/alias/parameter change MUST update `macro-definitions.md` in the same increment; no obsolete primaries. Antigravity bare-word syntax is primary there; `@` is an alias.
+- **RULE-LCM-022** [judgement] One comprehensive edit per file per turn; no back-to-back edits to the same file without review; do not re-modify a file with an unreviewed pending diff; keep `files.autoSave` off.
+- **RULE-LCM-023** [judgement] `-MinimalTests` = single cycle of fast hygiene checks (AST, py_compile, UTF-8/line endings, English), auto-resets to full; record `state: completed` with `test_scope: minimal` in `proposals.db`, log in `cm_activity.log` and the review receipt.
+- **RULE-LCM-024** [judgement] Before `verified`, AR or handoff: validate every changed file per INVARIANT-RULES mandatory-pre-handoff-syntax-gate and run relevant unit tests; no readiness claim from visual inspection.
+- **RULE-LCM-025** [judgement] Bundles are temporary specifications absorbed into baseline docs on push; further work reopens the same ID at `suggested`; a semantic spec change restarts affected CRPs at `suggested`, review/testing only the delta; ShowCM exposes state-appropriate actions.
+- **RULE-LCM-026** [judgement] Control Hub actions target exactly one explicit `CRP`, `COH` or `workspace`; cohort actions evaluate all members before mutation, all-or-nothing; one open cohort; FIX group offers one Force / Immediately item action, the alias of `IMMEDIATELY`; the instruction is shown on the item as a recorded fact, never as a switch (RULE-REV-001); UI parity incl. `Complete ITEM`.
+- **RULE-LCM-027** [judgement] Confine changes to the accepted Gate 0 clauses; no incidental refactoring of adjacent mechanisms; deficient neighbours -> use as-is or propose separately; no speculative test cascades.
+- **RULE-LCM-030** (1) [judgement] Host-neutral session continuity in `.agents/`: charter/decisions `ACTIVE_CONTEXT.md` (and host workplans); per-session state and next step `ACTIVE_SESSION.md`; learned advice `LEARNED_ADVICE.md`; per-CRP evidence only in bundles. Host-native memory holds pointers only; disk is the authority. Each host writes only its own `ACTIVE_SESSION.md` block and its advice candidates; another host's adapter files only to carry out an accepted CRP/BUG, announced in its own block; while a host works, no open item may wait for one specific other host. No concurrent host work; the operator coordinates; disk wins. (2) After GoodNight the workspace is Quiescent; synthetic turns without an operator request stay silent. (3) GoodNight ends with `Good Night completed at <ts>. Session is Quiescent.` (`technical` mode: `[GOODNIGHT] ...`). (4) The first reply to GoodMorning states `Good Morning! Resuming from Good Night at <ts> (Gap: X.X h).` (`technical`: `[GOODMORNING] ...`), reflects per-host activity from `ACTIVE_SESSION.md` and names attention items. (5) Session state schema: workspace GoodNight = section 1 `GoodNight Timestamp` only (GoodNight tooling); a host close writes only its own block with status `Active` / `Closed (<ts>)`, never `Quiescent`; `Saved:` / `Last Updated` = save event only; workspace gap from the GoodNight, host gap from `Last Activity`; section 1 = workspace tooling (GoodMorning sets `Status: Active (...)` and `Resumption Timestamp`), section 2 = each host its own block, section 3 = from `proposals.db` or marked not live; the workspace GoodNight makes a checkpoint commit (RULE-REV-001 (7)) of every Git repository below the git root with changes on disk, changing no lifecycle state, review status or version; fixed host-block fields (Status, ID, Last Activity, Current Task, Next Step, Open Operator Decisions, Attention Items); every good-morning checks and starts the DO front-end. (6) GoodMorning / GoodNight [-Push] are run by the operator or, on explicit operator instruction, by an AI host; never on the AI's own initiative. (7) GoodMorning resumes in the host of the last GoodNight: section 1 `Resume Host` is recorded by the workspace GoodNight and by every host close through `lcm_resume_host.py set <claude|copilot|antigravity>` (the one section 1 field a host close writes); an AI host names itself to GoodMorning / GoodNight with `-AiHost`; on exit code 4 the GoodMorning changes nothing, and the host reports the recorded host and stops. The host is changed only by the explicit operator instruction to switch (`lcm_resume_host.py set <host>`, from either host), never by a host on its own and never by editing the field.
+- **RULE-LCM-031** [judgement] Absorbed items: the CRP owns them; quote original text in `## Absorbed Operator Remarks` / `## Recognized Learned Advice`, pre-check contradictions; remove absorbed remarks from `ACTIVE_CONTEXT.md` immediately; learned advice: Stage 1 `[RECOGNIZED: CRP-XXX]` stays binding, Stage 2 delete only when guaranteed by a test/gate/rule; (4) information in continuity files (`ACTIVE_CONTEXT.md`, `LEARNED_ADVICE.md`, `ACTIVE_SESSION.md`) is removed only by explicit operator deletion or automatically on verified acceptance of a CRP/BUG.
+- **RULE-LCM-032** [judgement] Never report FIXED without (a) code parsed/compiled, (b) tests 100 %, (c) rules/index/matrix synced, (d) UI/CLI/macro parity; repair the governing policy in the same change set; disclose every incomplete dimension.
+- **RULE-LCM-033** [judgement] UI-to-daemon/transport/lifecycle errors: follow the 5-stage triage of RULE-EFF-010; stop after attempt 2 with telemetry.
+- **RULE-LCM-034** [enforced: publish gate 7] All proposals about governed `LCM_*` repos live only in `LCM_Inventory` (`docs/Proposals/`, `data/proposals/`); child `LCM_*` repos have no `Proposals/`, `DoT/` or `scratch/`; normal docs stay in the child repo. Governed list: `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`; per RULE-SUB-008. Proposals of the subsystem `General_Tools` live in the same ledger.
 
 ---
 
@@ -292,27 +290,27 @@ Module: ReviewCommitGovernancePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.15  
-Content-Since: 10.8.15  
+Version: 10.8.17  
+Content-Since: 10.8.17  
 Status: Authoritative  
-Date: 2026-12-27 13:00:00
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-REV-001** Every review-acceptance commit (`COMPLETE` / `Submit-ReviewResult.ps1`) of code, config, tools, modules, structural assets or docs in a governed repo needs a prior validated review disposition (`completed` / `completed_with_edits`) from the BC5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`, FollowSymLinks); BUGs in DOIT halt before `completed`. AR is non-circumventable by default, also for BUGs in DOIT. Two exceptions: (1) the operator instruction `IMMEDIATELY` (`FORCE`, the `-Force` lifecycle switch and the Control Hub item action Force / Immediately are aliases): implicit acceptance, AR-BC may be skipped. It applies to the named `CRP` / `BUG` / `COH` only, ends when that target is `completed`, is not inherited by reopened, reinstated or new items and gives no relief at push. On a single cohort member it accepts that member only, which then needs no review; the cohort completes once the other members are reviewed (`IMMEDIATELY COH-<prime>` covers all); (2) critical flow-impeding BUG/loop, `-MinimalTests`, at most 2 attempts. Both MUST be logged in the bundle and CM ledger. An exception waives only visual inspection, never syntax, language rules, `Test-RepoReadiness.ps1`, the documentation updates (RULE-DOC-011) or correct administrative data (RULE-EFF-002). RULE-EFF-001 artifacts are exempt (peek advisory). BCompare decides materiality; left pane read-only baseline; live-pane edits = "accepted with changes"; raw-byte/Git/EOL/whitespace diffs never create review candidates. Headless fallback: unified console diff + `Walkthrough.md` evidence for terminal disposition. (7) A commit is a checkpoint of the disk state, not a review statement: checkpoint commits (`Invoke-LCM_GoodNight.ps1`, push bookkeeping, administrative data) need no disposition, change no lifecycle state or version, run neither review nor version gate (`LCM_COMMIT_KIND=checkpoint`, no `--no-verify`); unverified work stays unverified; quality gates bind state transitions, not checkpoints.
-- **RULE-REV-002** `Completed with Edits` MUST pass `Test-RepoReadiness.ps1`, introduce no violations, then counts as `completed`; under `-MinimalTests` recorded as `completed` with `test_scope: minimal`.
-- **RULE-REV-003** `rejected` / `held`: pipelines halt; review-acceptance commit/push only with explicit forced override; checkpoint commits stay allowed and leave the state unchanged.
-- **RULE-REV-004** RULE-REV-001..003 override any general "all commands permitted" or background execution policy, for review-acceptance commits (checkpoint commits are no review action).
-- **RULE-REV-005** Each disposition (`completed`, `completed_with_edits`, `rejected`, `held`) is recorded (timestamp, reviewer, HEAD SHA, notes) in `LCM_Inventory/logs/cm_activity.log`, `LCM_Inventory/data/reviews/REVIEW-<Repo>-<Timestamp>.json`, the CR record (`LCM_Inventory/data/change_requests.json`) and, for structural changes, against the Gate 0 exit criteria.
-- **RULE-REV-006** On reaching AR-BC: launch `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` and immediately end the turn with no further tool calls. `Proceed` at AR = one step `in_review` -> `completed` + local commit with SemVer per REV-007. `PUSH` is the only remote push; `completed` cohort with `LCM_Inventory`; resets LCM/Testing Mode to ON.
-- **RULE-REV-007** The LCM method version is `M.m` (authority `LCM_AI/.agents/version.json`, now `10.8`); every versioned component of `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools` (tools included) declares `M.m.p`, `p` per component. Patch `+0.0.1` on the review-acceptance commit only for physically changed components (never on checkpoint commits), never a change of `M.m`; release `+0.1.0` moves every component to `M.m+1.0` (patch reset); major `+1.0.0` to `M+1.0.0` (RULE-DOC-005). Exempt: scratch, administrative data, temporary tests and prototypes, proposal bundles, templates, top-level format versions; non-core repositories per RULE-DOC-013; enforced by `Assert-LcmPackageVersion`. Update DOX headers, tripartite specs, README/manifests, `inventory.json`; record the version in commit message and receipt. Routine `LCM_Inventory` data/log/dashboard/review accounting (incl. `proposals.db`) does not bump `LCM_Inventory`. (4) Version alignment corrections (declared versions brought to the CM-mandated version) MUST NOT be registered as CRP or BUG; they ride with the change set that requires them.
-- **RULE-REV-008** BC5 sessions use `<FollowSymLinks Value="True"/>`; single window, no dual sessions; baseline hierarchy: primary = BCR, live `D:\Git_Repositories` vs mounted Macrium image `<MountedDrive>:\Git_Repositories` with the `_LCM` profile (RULE-REV-014); fallback only where Macrium is unavailable (headless, REV-001.6) = left pane exported from the explicit local `BaseCommit` (no remote substitution); link paths replaced by a committed rules snapshot chosen in the stated order and recorded (source repo, path, SHA, selection source); live-only files appear as additions; cache identity and pane title show target SHA and rules SHA; filters MUST NOT exclude `.agents\rules\`; (7) every workspace link (child `.agents` `.githooks` `.vscode`, root `.agents` `.claude` `.copilot` `.githooks` `.vscode` `docs` `.github\agents`, `LCM_AI\.copilot\Rules`) is a directory symlink with a target relative to its folder, never a junction or absolute target, so a mounted image resolves it inside the image; a mounted baseline with junctions gets the same symlinks (junctions cannot be created there); link-creating tools create relative symlinks, checks accept both kinds and resolve relative targets; ignore entries for links carry no trailing slash.
-- **RULE-REV-009** If a finding changes the durable review contract: tell the operator before claiming completion (separate code change from pending governance change); update this policy in the same change set; sync `AGENTS.md` and the cross-reference (RULE-AUTH-002).
-- **RULE-REV-010** No AR review or commit gating without prior mechanical parsing (per INVARIANT-RULES syntax gate, incl. Go) and unit tests recorded in `Walkthrough.md`.
-- **RULE-REV-011** Rule changes require `ADMINMODE = true` (member of SID `S-1-5-32-544`, independent of elevation); hidden state; `Make-Admin -Mode On|Off` for eligible users only; non-admin attempts audited; review submission enforces ADMINMODE for staged rule paths and logs user, SID, CRP, paths.
-- **RULE-REV-012** Review launchers MUST NOT kill or force-single operator BC windows or poll titles intrusively; MUST NOT silently use an older image: without a pin the newest completed `.mrimgx` (from disk), with a notice when it is not from today (date/file/drive); an operator pin (`bcr -Drive <X:>` / `-Image <file|date>`) holds the baseline identity across BCR, GoodMorning and mount steps until `bcr -UseDrive <X:>`, which clears the pin and reviews the newest backup file on that drive, unmounting an older baseline there first (RULE-REV-013); a pinned baseline no longer mounted is remounted when its image is known, else the pin is cleared with a notice; several baselines side by side on F: .. I:, tools never dismount or remount except for `-UseDrive` (else only the operator, RULE-REV-013), a new image goes to a free drive, none free = stop with the list; a baseline's date is only the backup file's time; a mounted image is recognised by the last `cm_activity.log` entry inside it (a key, never shown as a date), read from the drive (mounts outside LCM recognised), known facts in `LCM_Inventory/bcr_baselines.json` (current situation only), only drive check = volume label of D:; never relaunch while the recorded review window (process, start time, handle, drive) is open: refresh its `_LCM` tab (Full Refresh) instead; tag only the own window; same review = same compare roots, focused folder irrelevant.
-- **RULE-REV-013** Before dismounting a baseline drive (F:..I:) check mounted repos for modifications/markers; if found, interactive `[Y]/[N]` choice, non-interactive fail closed unless `-Force`/`-DiscardChanges`.
-- **RULE-REV-014** Ad-hoc `BCompare.exe`, custom diff scripts, Git-based or single-repo comparisons are PROHIBITED; the only valid comparison is `BCR` (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1` / `Invoke-MacriumDailyBcrBaseline.ps1`) at workspace root with the `_LCM` profile; if today's backup is not mounted, run BCR to mount or halt.
-- **RULE-REV-015** The physical storage on disk is the only source of truth; Git is advisory, a record of the disk state, never the reverse: no Git state (index, staged manifests, branch position, ahead/behind, Git alarms of hooks) is a gate or a precondition of correctness, and tools never make correctness depend on it. Hooks always run in full (never `--no-verify`) and report every finding; the quality checks they run (syntax, preflight, readiness) are findings to fix, not Git state (operator 2026-12-09, 2026-12-24).
+- **RULE-REV-001** [enforced: commit hook and completion] Every review-acceptance commit (`COMPLETE` / `Submit-ReviewResult.ps1`) of code, config, tools, modules, structural assets or docs in a governed repo needs a prior validated review disposition (`completed` / `completed_with_edits`) from the BC5 visual review gate (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`, FollowSymLinks); BUGs in DOIT halt before `completed`. AR is non-circumventable by default, also for BUGs in DOIT. Two exceptions: (1) the operator instruction `IMMEDIATELY` (`FORCE`, the `-Force` lifecycle switch and the Control Hub item action Force / Immediately are aliases): implicit acceptance, AR-BC may be skipped. It applies to the named `CRP` / `BUG` / `COH` only, ends when that target is `completed`, is not inherited by reopened, reinstated or new items and gives no relief at push. On a single cohort member it accepts that member only, which then needs no review; the cohort completes once the other members are reviewed (`IMMEDIATELY COH-<prime>` covers all); (2) critical flow-impeding BUG/loop, `-MinimalTests`, at most 2 attempts. Both MUST be logged in the bundle and CM ledger. An exception waives only visual inspection, never syntax, language rules, `Test-RepoReadiness.ps1`, the documentation updates (RULE-DOC-011) or correct administrative data (RULE-EFF-002). RULE-EFF-001 artifacts are exempt (peek advisory). BCompare decides materiality; left pane read-only baseline; live-pane edits = "accepted with changes"; raw-byte/Git/EOL/whitespace diffs never create review candidates. Headless fallback: unified console diff + `Walkthrough.md` evidence for terminal disposition. (7) A commit is a checkpoint of the disk state, not a review statement: checkpoint commits (`Invoke-LCM_GoodNight.ps1`, push bookkeeping, administrative data) need no disposition, change no lifecycle state or version, run neither review nor version gate (`LCM_COMMIT_KIND=checkpoint`, no `--no-verify`); unverified work stays unverified; quality gates bind state transitions, not checkpoints.
+- **RULE-REV-002** [judgement] `Completed with Edits` MUST pass `Test-RepoReadiness.ps1`, introduce no violations, then counts as `completed`; under `-MinimalTests` recorded as `completed` with `test_scope: minimal`.
+- **RULE-REV-003** [judgement] `rejected` / `held`: pipelines halt; review-acceptance commit/push only with explicit forced override; checkpoint commits stay allowed and leave the state unchanged.
+- **RULE-REV-004** [judgement] RULE-REV-001..003 override any general "all commands permitted" or background execution policy, for review-acceptance commits (checkpoint commits are no review action).
+- **RULE-REV-005** [check: review-receipts] Each disposition (`completed`, `completed_with_edits`, `rejected`, `held`) is recorded (timestamp, reviewer, HEAD SHA, notes) in `LCM_Inventory/logs/cm_activity.log`, `LCM_Inventory/data/reviews/REVIEW-<Repo>-<Timestamp>.json`, the CR record (`LCM_Inventory/data/change_requests.json`) and, for structural changes, against the Gate 0 exit criteria.
+- **RULE-REV-006** [judgement] On reaching AR-BC: launch `BCR.cmd` / `Invoke-MacriumBcrReview.ps1` and immediately end the turn with no further tool calls. `Proceed` at AR = one step `in_review` -> `completed` + local commit with SemVer per REV-007. `PUSH` is the only remote push; `completed` cohort with `LCM_Inventory`; resets LCM/Testing Mode to ON.
+- **RULE-REV-007** [enforced: version gate at commit] The LCM method version is `M.m` (authority `LCM_AI/.agents/version.json`, now `10.8`); every versioned component of `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `General_Tools` (tools included) declares `M.m.p`, `p` per component. Patch `+0.0.1` on the review-acceptance commit only for physically changed components (never on checkpoint commits), never a change of `M.m`; release `+0.1.0` moves every component to `M.m+1.0` (patch reset); major `+1.0.0` to `M+1.0.0` (RULE-DOC-005). Exempt: scratch, administrative data, temporary tests and prototypes, proposal bundles, templates, top-level format versions; non-core repositories per RULE-DOC-013; enforced by `Assert-LcmPackageVersion`. Update DOX headers, tripartite specs, README/manifests, `inventory.json`; record the version in commit message and receipt. Routine `LCM_Inventory` data/log/dashboard/review accounting (incl. `proposals.db`) does not bump `LCM_Inventory`. (4) Version alignment corrections (declared versions brought to the CM-mandated version) MUST NOT be registered as CRP or BUG; they ride with the change set that requires them.
+- **RULE-REV-008** [check: dot-folder-links] BC5 sessions use `<FollowSymLinks Value="True"/>`; single window, no dual sessions; baseline hierarchy: primary = BCR, live `D:\Git_Repositories` vs mounted Macrium image `<MountedDrive>:\Git_Repositories` with the `_LCM` profile (RULE-REV-014); fallback only where Macrium is unavailable (headless, REV-001.6) = left pane exported from the explicit local `BaseCommit` (no remote substitution); link paths replaced by a committed rules snapshot chosen in the stated order and recorded (source repo, path, SHA, selection source); live-only files appear as additions; cache identity and pane title show target SHA and rules SHA; filters MUST NOT exclude `.agents\rules\`; (7) every workspace link (child `.agents` `.githooks` `.vscode`, root `.agents` `.claude` `.copilot` `.githooks` `.vscode` `docs` `.github\agents`, `LCM_AI\.copilot\Rules`) is a directory symlink with a target relative to its folder, never a junction or absolute target, so a mounted image resolves it inside the image; a mounted baseline with junctions gets the same symlinks (junctions cannot be created there); link-creating tools create relative symlinks, checks accept both kinds and resolve relative targets; ignore entries for links carry no trailing slash.
+- **RULE-REV-009** [judgement] If a finding changes the durable review contract: tell the operator before claiming completion (separate code change from pending governance change); update this policy in the same change set; sync `AGENTS.md` and the cross-reference (RULE-AUTH-002).
+- **RULE-REV-010** [judgement] No AR review or commit gating without prior mechanical parsing (per INVARIANT-RULES syntax gate, incl. Go) and unit tests recorded in `Walkthrough.md`.
+- **RULE-REV-011** [enforced: ADMINMODE at commit] Rule changes require `ADMINMODE = true` (member of SID `S-1-5-32-544`, independent of elevation); hidden state; `Make-Admin -Mode On|Off` for eligible users only; non-admin attempts audited; review submission enforces ADMINMODE for staged rule paths and logs user, SID, CRP, paths.
+- **RULE-REV-012** [enforced: BCR tools] Review launchers MUST NOT kill or force-single operator BC windows or poll titles intrusively; MUST NOT silently use an older image: without a pin the newest completed `.mrimgx` (from disk), with a notice when it is not from today (date/file/drive); an operator pin (`bcr -Drive <X:>` / `-Image <file|date>`) holds the baseline identity across BCR, GoodMorning and mount steps until `bcr -UseDrive <X:>`, which clears the pin and reviews the newest backup file on that drive, unmounting an older baseline there first (RULE-REV-013); a pinned baseline no longer mounted is remounted when its image is known, else the pin is cleared with a notice; several baselines side by side on F: .. I:, tools never dismount or remount except for `-UseDrive` (else only the operator, RULE-REV-013), a new image goes to a free drive, none free = stop with the list; a baseline's date is only the backup file's time; a mounted image is recognised by the last `cm_activity.log` entry inside it (a key, never shown as a date), read from the drive (mounts outside LCM recognised), known facts in `LCM_Inventory/bcr_baselines.json` (current situation only), only drive check = volume label of D:; never relaunch while the recorded review window (process, start time, handle, drive) is open: refresh its `_LCM` tab (Full Refresh) instead; tag only the own window; same review = same compare roots, focused folder irrelevant.
+- **RULE-REV-013** [enforced: BCR/dismount tools] Before dismounting a baseline drive (F:..I:) check mounted repos for modifications/markers; if found, interactive `[Y]/[N]` choice, non-interactive fail closed unless `-Force`/`-DiscardChanges`.
+- **RULE-REV-014** [judgement] Ad-hoc `BCompare.exe`, custom diff scripts, Git-based or single-repo comparisons are PROHIBITED; the only valid comparison is `BCR` (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1` / `Invoke-MacriumDailyBcrBaseline.ps1`) at workspace root with the `_LCM` profile; if today's backup is not mounted, run BCR to mount or halt.
+- **RULE-REV-015** [judgement] The physical storage on disk is the only source of truth; Git is advisory, a record of the disk state, never the reverse: no Git state (index, staged manifests, branch position, ahead/behind, Git alarms of hooks) is a gate or a precondition of correctness, and tools never make correctness depend on it. Hooks always run in full (never `--no-verify`) and report every finding; the quality checks they run (syntax, preflight, readiness) are findings to fix, not Git state (operator 2026-12-09, 2026-12-24).
 
 ---
 
@@ -326,23 +324,23 @@ Module: MethodEfficiencyPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.8  
-Content-Since: 10.8.8  
+Version: 10.8.10  
+Content-Since: 10.8.10  
 Status: Authoritative  
-Date: 2026-12-26 14:44:54
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-EFF-001** Auto-accepted mechanical artifacts (no review gate): `**/data/artifacts/**`, `**/scratch/**`, `LCM_Inventory/data/inventory.json`, `LCM_Inventory/docs/INVENTORY_DASHBOARD.md`, `LCM_Inventory/data/baselines/*.json`, `LCM_Inventory/logs/*.log`, `*_Inventory/data/subsystem_inventory.json`, `*_Inventory/docs/SUBSYSTEM_DASHBOARD.md`, `*_Inventory/logs/*.log`, `*_Inventory/data/proposals/*.json`, `**/out/test_results.json`, routine test output, `.copilot/Logs/*.log`, `.agents/logs/*.log`.
-- **RULE-EFF-002** Changes to those artifacts never trigger tests or validation cycles. Bookkeeping (these artifacts incl. SQL ledger projections `*_Inventory/data/**/*.sql`, and ledger consistency checks such as bundle presence) never aborts a commit, push or lifecycle step: warn and correct mechanically. Administrative data (these artifacts, SQL projections, proposal blobs) MUST be committed with every commit of its repository; no gate or hook may block it.
-- **RULE-EFF-003** Never hand-edit `inventory.json`, `INVENTORY_DASHBOARD.md` or baseline snapshots; only CM tools (`Invoke-LCM_Audit.ps1`, `Create-LCM_Baseline.ps1`).
-- **RULE-EFF-004** In DOIT mode execute tool operations and edits directly, without chat planning pauses or per-tool confirmations, up to AR-BC (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`, RULE-REV-001/014; never past it); normal cycle via `Proceed` keeps interactive checkpoints; direct execution needs a Gate 0 Contract.
-- **RULE-EFF-005** Gates run tiers in order (Structure -> Formatting -> GovernanceLinks -> ElevationConsistency -> DocumentationFabric -> PesterSuite) and abort on the first structural failure; never dispatch tests whose prerequisites (elevation, modules, workspace links) are known to be missing.
-- **RULE-EFF-006** Reserved.
-- **RULE-EFF-007** File-name search MUST use `es.exe` (preferably `LCM_Inventory/tools/Search-Everything.ps1`); direct `es.exe` allowed in interactive desktop sessions, not in Session 0 / scheduled tasks; wrapper fallback order `es.exe` -> Everything HTTP (8080) -> scoped `Get-ChildItem`; content search `es.exe content:` when the index is healthy, else `rg.exe`.
-- **RULE-EFF-008** Tool discovery queries the authoritative catalog `LCM_Inventory/data/tools/tools.db` first (via `Show-ToolIntents.ps1`; `config/tool_catalog.json` transition fallback); no broad unindexed grep across `.ps1/.psm1/.cmd` for signatures. The enforcement section states the same.
-- **RULE-EFF-009** Have an atomic goal before each tool call; resolve commands via `config/tool_intents.json`, the catalog or the database; never read tool source to discover how to run a tool; logs record name, arguments, outcome only.
-- **RULE-ENV-003** No speculative `..` paths; anchor to `$PSScriptRoot`, `LCM_Inventory/DoT/` trampolines, or an explicit `Resolve-Path`/`Test-Path` preflight. References inside the git root never contain its absolute path: code derives the root from its own location (`$PSScriptRoot` / `__file__`) or, for payloads running outside the tree, from the machine variable `Git_Root`; DO commands are root-relative; docs root-relative, links relative to the document (between real locations); paths outside the root stay absolute; exceptions only as documented in `Test-LcmGitRootPaths.py` (readiness gate 3 fails otherwise); `data/`, `logs/`, `scratch/`, `out/`, bundles, `.copilot/History/` excluded.
-- **RULE-EFF-010** On execution, daemon or UI-to-daemon failures run the 5-stage triage (context whodunit -> dispatch/transport on port 9876 -> handler execution -> procedural/lifecycle correctness -> architectural escalation: stop and report); no speculative loops, stop after attempt 2.
+- **RULE-EFF-001** [judgement] Auto-accepted mechanical artifacts (no review gate): `**/data/artifacts/**`, `**/scratch/**`, `LCM_Inventory/data/inventory.json`, `LCM_Inventory/docs/INVENTORY_DASHBOARD.md`, `LCM_Inventory/data/baselines/*.json`, `LCM_Inventory/logs/*.log`, `*_Inventory/data/subsystem_inventory.json`, `*_Inventory/docs/SUBSYSTEM_DASHBOARD.md`, `*_Inventory/logs/*.log`, `*_Inventory/data/proposals/*.json`, `**/out/test_results.json`, routine test output, `.copilot/Logs/*.log`, `.agents/logs/*.log`.
+- **RULE-EFF-002** [judgement] Changes to those artifacts never trigger tests or validation cycles. Bookkeeping (these artifacts incl. SQL ledger projections `*_Inventory/data/**/*.sql`, and ledger consistency checks such as bundle presence) never aborts a commit, push or lifecycle step: warn and correct mechanically. Administrative data (these artifacts, SQL projections, proposal blobs) MUST be committed with every commit of its repository; no gate or hook may block it.
+- **RULE-EFF-003** [judgement] Never hand-edit `inventory.json`, `INVENTORY_DASHBOARD.md` or baseline snapshots; only CM tools (`Invoke-LCM_Audit.ps1`, `Create-LCM_Baseline.ps1`).
+- **RULE-EFF-004** [judgement] In DOIT mode execute tool operations and edits directly, without chat planning pauses or per-tool confirmations, up to AR-BC (`BCR.cmd` / `Invoke-MacriumBcrReview.ps1`, RULE-REV-001/014; never past it); normal cycle via `Proceed` keeps interactive checkpoints; direct execution needs a Gate 0 Contract.
+- **RULE-EFF-005** [judgement] Gates run tiers in order (Structure -> Formatting -> GovernanceLinks -> ElevationConsistency -> DocumentationFabric -> PesterSuite) and abort on the first structural failure; never dispatch tests whose prerequisites (elevation, modules, workspace links) are known to be missing.
+- **RULE-EFF-006** [unchecked: reserved] Reserved.
+- **RULE-EFF-007** [judgement] File-name search MUST use `es.exe` (preferably `LCM_Inventory/tools/Search-Everything.ps1`); direct `es.exe` allowed in interactive desktop sessions, not in Session 0 / scheduled tasks; wrapper fallback order `es.exe` -> Everything HTTP (8080) -> scoped `Get-ChildItem`; content search `es.exe content:` when the index is healthy, else `rg.exe`.
+- **RULE-EFF-008** [judgement] Tool discovery queries the authoritative catalog `LCM_Inventory/data/tools/tools.db` first (via `Show-ToolIntents.ps1`; `config/tool_catalog.json` transition fallback); no broad unindexed grep across `.ps1/.psm1/.cmd` for signatures. The enforcement section states the same.
+- **RULE-EFF-009** [judgement] Have an atomic goal before each tool call; resolve commands via `config/tool_intents.json`, the catalog or the database; never read tool source to discover how to run a tool; logs record name, arguments, outcome only.
+- **RULE-ENV-003** [enforced: Test-RepoReadiness gate 3] No speculative `..` paths; anchor to `$PSScriptRoot`, `LCM_Inventory/DoT/` trampolines, or an explicit `Resolve-Path`/`Test-Path` preflight. References inside the git root never contain its absolute path: code derives the root from its own location (`$PSScriptRoot` / `__file__`) or, for payloads running outside the tree, from the machine variable `Git_Root`; DO commands are root-relative; docs root-relative, links relative to the document (between real locations); paths outside the root stay absolute; exceptions only as documented in `Test-LcmGitRootPaths.py` (readiness gate 3 fails otherwise); `data/`, `logs/`, `scratch/`, `out/`, bundles, `.copilot/History/` excluded.
+- **RULE-EFF-010** [judgement] On execution, daemon or UI-to-daemon failures run the 5-stage triage (context whodunit -> dispatch/transport on port 9876 -> handler execution -> procedural/lifecycle correctness -> architectural escalation: stop and report); no speculative loops, stop after attempt 2.
 - Enforcement section: readiness runners treat logs/`out/` as non-invalidating; audit syncs may commit as `chore(audit)`/`chore(telemetry)`; direct execution mode applies under `DOIT` only - outside `DOIT`, CDR pauses (RULE-LCM-014) and Gate 0 pauses (RULE-GOAL-002) stay binding.
 
 ---
@@ -357,22 +355,22 @@ Module: AnalysisGovernancePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/AnalysisGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
-Content-Since: 10.8.5  
+Version: 10.8.7  
+Content-Since: 10.8.7  
 Status: Authoritative  
-Date: 2026-12-26 14:00:15
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-ANA-000** Step 0 before any analysis level: compare the active rule source with `LCM_AI/.agents/rules/`; every host reads it through relative symlinks (RULE-REV-008 (7), RULE-AUTH-001): verify link resolution and content integrity. Record exactly `Check 0: OK` / `not found` / `mismatch`; not OK halts downstream comparisons; artifacts record paths, linkage, counts, marker.
-- **RULE-ANA-001** `ANALYZE` locks `READ_ONLY_ANALYSIS`: no file modification tools, destructive shell or Git mutation; model first (entities, state, actions/transitions, constraints); no code diffs or commit proposals. Expected in `suggested` and at CDR / AR pauses.
-- **RULE-ANA-002** Analysis output contract: (1) structured model; (2) evidence with tags `[VERIFIED: <file#line>]`, `[INFERRED]`, `[GAP: <missing>]`; (3) settled facts / retired hypotheses; (4) end with 2-3 options (A/B/C) and pause.
-- **RULE-ANA-003** Search depth <= 2 levels from the target component root; at most 3 primary matches per query; never traverse unrelated sibling repos.
-- **RULE-ANA-004** Only `IMPLEMENT` (or `do <ID>`) moves to `GOVERNED_IMPLEMENTATION`, bound to the settled path and an accepted Gate 0 Contract; no implementation CRPs during analysis.
-- **RULE-ANA-005** Circuit breaker: missing API/symbol, inaccessible path/dependency, or need to invalidate a verified consensus -> HALT, drop to analysis, emit the `### [ANALYSIS RESUMED] - Implementation Block Encountered` block (Encountered Block, Impact, Options A/B/C); record the failed assumption as a discrepancy; no reactive patch.
-- **RULE-ANA-006** Registers in `LCM_Inventory/data/session_state/active_session.json` (mirrored in `.agents/ACTIVE_SESSION.md`) / Control Hub: `LCM_OperatingMode`, `LCM_ActiveGate`, `LCM_SearchRadius` (<= 2), `LCM_SettledFacts`, `LCM_OpenHypotheses`, `LCM_CircuitBreaker`.
-- **RULE-ANA-007** Analysis artifacts needed later are retained in the session workspace `files/` (not temp), kept until disposal is requested or follow-ups finish; regenerated artifacts state timestamp, scope, method; provide a compact visualization preserving source locations.
-- **RULE-ANA-008** Definitions (`CON-nnn-Lnn`, steps `-Smmm`) are operator-editable; runs (`-Rnnn`) immutable; public parameter gates traceable; purpose comments are semantic evidence; internal control flow is navigational; parse limitations recorded, syntax failures halt; `if`/`elseif`/`else` branch records with kind, index, extent; presence-only checks are safety nets; `try`/`trap`/`switch` deferred.
-- **RULE-ANA-009** Runs in `LCM_Inventory/data/analysis/history/`, definitions in `.../definitions/`; full provenance minimum; never overwrite (next `Rnnn`); presentation artifacts regenerable; major release M cleans unreferenced evidence older than M-2.
+- **RULE-ANA-000** [judgement] Step 0 before any analysis level: compare the active rule source with `LCM_AI/.agents/rules/`; every host reads it through relative symlinks (RULE-REV-008 (7), RULE-AUTH-001): verify link resolution and content integrity. Record exactly `Check 0: OK` / `not found` / `mismatch`; not OK halts downstream comparisons; artifacts record paths, linkage, counts, marker.
+- **RULE-ANA-001** [judgement] `ANALYZE` locks `READ_ONLY_ANALYSIS`: no file modification tools, destructive shell or Git mutation; model first (entities, state, actions/transitions, constraints); no code diffs or commit proposals. Expected in `suggested` and at CDR / AR pauses.
+- **RULE-ANA-002** [judgement] Analysis output contract: (1) structured model; (2) evidence with tags `[VERIFIED: <file#line>]`, `[INFERRED]`, `[GAP: <missing>]`; (3) settled facts / retired hypotheses; (4) end with 2-3 options (A/B/C) and pause.
+- **RULE-ANA-003** [judgement] Search depth <= 2 levels from the target component root; at most 3 primary matches per query; never traverse unrelated sibling repos.
+- **RULE-ANA-004** [judgement] Only `IMPLEMENT` (or `do <ID>`) moves to `GOVERNED_IMPLEMENTATION`, bound to the settled path and an accepted Gate 0 Contract; no implementation CRPs during analysis.
+- **RULE-ANA-005** [judgement] Circuit breaker: missing API/symbol, inaccessible path/dependency, or need to invalidate a verified consensus -> HALT, drop to analysis, emit the `### [ANALYSIS RESUMED] - Implementation Block Encountered` block (Encountered Block, Impact, Options A/B/C); record the failed assumption as a discrepancy; no reactive patch.
+- **RULE-ANA-006** [judgement] Registers in `LCM_Inventory/data/session_state/active_session.json` (mirrored in `.agents/ACTIVE_SESSION.md`) / Control Hub: `LCM_OperatingMode`, `LCM_ActiveGate`, `LCM_SearchRadius` (<= 2), `LCM_SettledFacts`, `LCM_OpenHypotheses`, `LCM_CircuitBreaker`.
+- **RULE-ANA-007** [judgement] Analysis artifacts needed later are retained in the session workspace `files/` (not temp), kept until disposal is requested or follow-ups finish; regenerated artifacts state timestamp, scope, method; provide a compact visualization preserving source locations.
+- **RULE-ANA-008** [judgement] Definitions (`CON-nnn-Lnn`, steps `-Smmm`) are operator-editable; runs (`-Rnnn`) immutable; public parameter gates traceable; purpose comments are semantic evidence; internal control flow is navigational; parse limitations recorded, syntax failures halt; `if`/`elseif`/`else` branch records with kind, index, extent; presence-only checks are safety nets; `try`/`trap`/`switch` deferred.
+- **RULE-ANA-009** [check: analysis-runs] Runs in `LCM_Inventory/data/analysis/history/`, definitions in `.../definitions/`; full provenance minimum; never overwrite (next `Rnnn`); presentation artifacts regenerable; major release M cleans unreferenced evidence older than M-2.
 
 ---
 
@@ -386,17 +384,17 @@ Module: DecisionCascadeGovernancePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/DecisionCascadeGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
-Content-Since: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.8.6  
 Status: Authoritative  
-Date: 2026-12-26 14:44:54
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-DEC-001** Automated evaluation runs through `Invoke-LcmDecisionGate.ps1`: Stage 0 deterministic pre-gate (YAML, scope, rule link integrity, elevation; hard violations exit 1), Stage 1 System-1 client `/v1/systemone` (<= 1500 ms, else Stage 2), Stage 2 deterministic gates (`Test-RepoReadiness.ps1` / `Test-GeneralReadiness.ps1`).
-- **RULE-DEC-002** Confidence < 0.85: never discard; show banner (ID, repo, LEV recommendation, confidence, `noul` reasoning); interactive choices [1] accept LEV, [2] operator override, [3] fall back to System-2.
-- **RULE-DEC-003** AR-A before AR-BC (BC5): tripartite proposal docs exist and match; `Walkthrough.md` has real test output; caveats/rationale (RULE-DOC-011); header timestamps current (RULE-DOC-010); rough edges -> semantic-delta restart (RULE-LCM-025).
-- **RULE-DEC-004** AR-A auto-bypass for low-significance mechanical changes (`[AR-A: BYPASSED] ...`) and minimal-testing cycles (`-MinimalTests` active, or `state: completed` with `test_scope: minimal`; `[AR-A: DEFERRED] ...`).
-- **RULE-DEC-005** At PUSH AR-A has zero bypass. With relief mode or minimal-test debt (`test_scope: minimal`, `quality_checks_deferred: true`), `Invoke-LCM_Push.ps1` offers [1] Force Requalification (visible numbered DAG with injected remediation steps), [2] Circumvent with audit receipt, [3] Continue, [4] Cancel. A successful push resets `review_granularity` -> `tight`, `flow_mode` -> `standard`, `always_proceed` -> false, `testing_mode` -> active, `minimal_tests` -> false.
+- **RULE-DEC-001** [judgement] Automated evaluation runs through `Invoke-LcmDecisionGate.ps1`: Stage 0 deterministic pre-gate (YAML, scope, rule link integrity, elevation; hard violations exit 1), Stage 1 System-1 client `/v1/systemone` (<= 1500 ms, else Stage 2), Stage 2 deterministic gates (`Test-RepoReadiness.ps1` / `Test-GeneralReadiness.ps1`).
+- **RULE-DEC-002** [judgement] Confidence < 0.85: never discard; show banner (ID, repo, LEV recommendation, confidence, `noul` reasoning); interactive choices [1] accept LEV, [2] operator override, [3] fall back to System-2.
+- **RULE-DEC-003** [judgement] AR-A before AR-BC (BC5): tripartite proposal docs exist and match; `Walkthrough.md` has real test output; caveats/rationale (RULE-DOC-011); header timestamps current (RULE-DOC-010); rough edges -> semantic-delta restart (RULE-LCM-025).
+- **RULE-DEC-004** [judgement] AR-A auto-bypass for low-significance mechanical changes (`[AR-A: BYPASSED] ...`) and minimal-testing cycles (`-MinimalTests` active, or `state: completed` with `test_scope: minimal`; `[AR-A: DEFERRED] ...`).
+- **RULE-DEC-005** [enforced: push] At PUSH AR-A has zero bypass. With relief mode or minimal-test debt (`test_scope: minimal`, `quality_checks_deferred: true`), `Invoke-LCM_Push.ps1` offers [1] Force Requalification (visible numbered DAG with injected remediation steps), [2] Circumvent with audit receipt, [3] Continue, [4] Cancel. A successful push resets `review_granularity` -> `tight`, `flow_mode` -> `standard`, `always_proceed` -> false, `testing_mode` -> active, `minimal_tests` -> false.
 
 ---
 
@@ -410,37 +408,37 @@ Module: PowerShellStandardsPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/PowerShellStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
-Content-Since: 10.8.5  
+Version: 10.8.6  
+Content-Since: 10.8.6  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-PS-001** Wrap anything that may be `$null`/scalar/array in `@(...)` before `.Count`, indexing or iteration (StrictMode).
-- **RULE-PS-002** Exported functions use approved verbs (`Get-Verb`); legacy names only as `Set-Alias` + `Export-ModuleMember -Alias`.
-- **RULE-PS-003** A variable followed by `:` in a double-quoted string or inline command uses `${var}:`, `$($var):`, concatenation or `-f`; linter pattern `\$[a-zA-Z0-9_]+:(?!\/\/|[a-zA-Z])`.
-- **RULE-PS-004** Pester v5 hyphenated assertions only (`Should -Be`).
-- **RULE-PS-005** Production scripts/modules start with `Set-StrictMode -Version Latest` and `$ErrorActionPreference = 'Stop'`.
-- **RULE-PS-006** Assign `$_` to a named variable in complex pipelines; library functions suppress unneeded output (`$null =`, `[void]`, `| Out-Null`); CLI/user scripts exempt for intended output; ASCII identifiers.
-- **RULE-PS-007** Admin-asserting tests check elevation in `BeforeAll`, skip or restrict to AST/schema checks when unprivileged (live runs via `Invoke-ElevatedTest.ps1`); `BeforeAll`/`AfterAll` only inside `Describe`/`Context`.
-- **RULE-PS-008** Header fields Module, Purpose, Path, Authors, Version, Date in the canonical comment-based help block (`.SYNOPSIS`, `.DESCRIPTION` with `Implementation Choices (<CRP-ID>)`, `.NOTES` Caveats); update Date on every modification; one version increment per review-acceptance commit (never on checkpoint commits, RULE-REV-001 (7)).
-- **RULE-PS-009** Mutating/diagnostic tools log to `<ToolName>-yyyyMMdd_HHmmss.log` in repo `logs/` or `LCM_Inventory/data/logs/lcm/` (fallback `$env:TEMP/lcm/logs/`), second precision, levels `[INFO] [WARN] [ERROR] [DEBUG] [ACTION] [SUMMARY]`, `[SUMMARY]` footer (tool, version, status, log path, timestamp), support `-ShowAll`/`-Detailed`.
-- **RULE-PS-010** Standalone scripts declare `[Alias('h','?')][switch]$Help`, print full help and exit without mutation; declare admin dependencies (RULE-ELEV-007).
-- **RULE-PS-011** GUI/browser/editor/explorer/console launches route through the DO gateway (`LCM_Inventory\DoT\do.exe "<command>"`, `-elevated` for admin) to the Session 1 daemon on port 9876, else `Start-Process`; never in-process `Start-Process -Verb RunAs`.
-- **RULE-PS-012** No bare `(if ...)` in arguments: pre-assign, `$(if ...)`, or ternary.
-- **RULE-PS-013** `Import-Module -Name <path>`, never `-LiteralPath`.
-- **RULE-PS-014** NTFS permissions via inheritance on parent nodes; targeted `icacls`/`takeown` only where inheritance is broken, DENY exists, or `/L` is needed (directory links: junctions, symlinks); no whole-volume recursion.
-- **RULE-PS-015** Never `"$var:"`; brace-delimit, use `-f`, and use `$($obj.Prop)` for property access.
-- **RULE-PS-016** Inline/intermediate `pwsh -Command` multi-line or path-bearing code in single-quoted here-strings `@' ... '@`.
-- **RULE-PS-017** Read shared/synced files with `FileShare.ReadWrite`; write via `.tmp` + atomic move with >= 3 backoff retries.
-- **RULE-PS-018** Delete links/links only after reparse check via `.Delete()`, LSE or `cmd /c rmdir`; never naive `Remove-Item -Recurse -Force`.
-- **RULE-PS-019** PS-001..018 apply equally to inline code; `pwsh` 7 only, never `powershell.exe`; PS7 operators preferred.
-- **RULE-PS-020** Dot-source class definition files before AST validation of scripts using custom types.
-- **RULE-PS-021** Every created/modified `*.ps1`/`*.psm1`/`*.psd1`/test file passes `[System.Management.Automation.Language.Parser]::ParseInput()` with zero errors before handoff; no readiness claim without tests or parse.
-- **RULE-PS-022** Never POSIX backslash escapes (`\$`, `\"`, `\n`); use single quotes, here-strings, `-f` or concatenation; `\$[a-zA-Z0-9_]`, `\$PSItem`, `\$_` fail gates.
-- **RULE-PS-023** `$null` always on the left of `-eq`/`-ne`.
-- **RULE-PS-024** Bare `[CmdletBinding()]`; no `SupportsShouldProcess`/`ConfirmImpact`; explicit logged in-code confirmation; remove lingering declarations when editing.
-- **RULE-PS-025** Model-Atom-Controller: Models (`*State.psm1`, `*Data.psm1`) persistence only; Atoms (`*Atoms.psm1`, `LCM_Shared/`) pure/idempotent, unit-testable; Controllers (`Invoke-*.ps1`, `Show-*.ps1`) orchestrate only; files over 500 lines externalize blocks into atoms; every new/refactored atom module gets `tests/*Atoms.Tests.ps1` (Pester v5).
+- **RULE-PS-001** [judgement] Wrap anything that may be `$null`/scalar/array in `@(...)` before `.Count`, indexing or iteration (StrictMode).
+- **RULE-PS-002** [check: approved-verbs] Exported functions use approved verbs (`Get-Verb`); legacy names only as `Set-Alias` + `Export-ModuleMember -Alias`.
+- **RULE-PS-003** [check: colon-interpolation] A variable followed by `:` in a double-quoted string or inline command uses `${var}:`, `$($var):`, concatenation or `-f`; linter pattern `\$[a-zA-Z0-9_]+:(?!\/\/|[a-zA-Z])`.
+- **RULE-PS-004** [check: pester-assertions] Pester v5 hyphenated assertions only (`Should -Be`).
+- **RULE-PS-005** [check: strict-mode] Production scripts/modules start with `Set-StrictMode -Version Latest` and `$ErrorActionPreference = 'Stop'`.
+- **RULE-PS-006** [judgement] Assign `$_` to a named variable in complex pipelines; library functions suppress unneeded output (`$null =`, `[void]`, `| Out-Null`); CLI/user scripts exempt for intended output; ASCII identifiers.
+- **RULE-PS-007** [unchecked: runtime state] Admin-asserting tests check elevation in `BeforeAll`, skip or restrict to AST/schema checks when unprivileged (live runs via `Invoke-ElevatedTest.ps1`); `BeforeAll`/`AfterAll` only inside `Describe`/`Context`.
+- **RULE-PS-008** [check: script-header] Header fields Module, Purpose, Path, Authors, Version, Date in the canonical comment-based help block (`.SYNOPSIS`, `.DESCRIPTION` with `Implementation Choices (<CRP-ID>)`, `.NOTES` Caveats); update Date on every modification; one version increment per review-acceptance commit (never on checkpoint commits, RULE-REV-001 (7)).
+- **RULE-PS-009** [unchecked: runtime state] Mutating/diagnostic tools log to `<ToolName>-yyyyMMdd_HHmmss.log` in repo `logs/` or `LCM_Inventory/data/logs/lcm/` (fallback `$env:TEMP/lcm/logs/`), second precision, levels `[INFO] [WARN] [ERROR] [DEBUG] [ACTION] [SUMMARY]`, `[SUMMARY]` footer (tool, version, status, log path, timestamp), support `-ShowAll`/`-Detailed`.
+- **RULE-PS-010** [check: help-switch] Standalone scripts declare `[Alias('h','?')][switch]$Help`, print full help and exit without mutation; declare admin dependencies (RULE-ELEV-007).
+- **RULE-PS-011** [judgement] GUI/browser/editor/explorer/console launches route through the DO gateway (`LCM_Inventory\DoT\do.exe "<command>"`, `-elevated` for admin) to the Session 1 daemon on port 9876, else `Start-Process`; never in-process `Start-Process -Verb RunAs`.
+- **RULE-PS-012** [check: bare-if-argument] No bare `(if ...)` in arguments: pre-assign, `$(if ...)`, or ternary.
+- **RULE-PS-013** [check: import-literalpath] `Import-Module -Name <path>`, never `-LiteralPath`.
+- **RULE-PS-014** [judgement] NTFS permissions via inheritance on parent nodes; targeted `icacls`/`takeown` only where inheritance is broken, DENY exists, or `/L` is needed (directory links: junctions, symlinks); no whole-volume recursion.
+- **RULE-PS-015** [check: colon-interpolation] Never `"$var:"`; brace-delimit, use `-f`, and use `$($obj.Prop)` for property access.
+- **RULE-PS-016** [judgement] Inline/intermediate `pwsh -Command` multi-line or path-bearing code in single-quoted here-strings `@' ... '@`.
+- **RULE-PS-017** [judgement] Read shared/synced files with `FileShare.ReadWrite`; write via `.tmp` + atomic move with >= 3 backoff retries.
+- **RULE-PS-018** [judgement] Delete links/links only after reparse check via `.Delete()`, LSE or `cmd /c rmdir`; never naive `Remove-Item -Recurse -Force`.
+- **RULE-PS-019** [check: no-windows-powershell] PS-001..018 apply equally to inline code; `pwsh` 7 only, never `powershell.exe`; PS7 operators preferred.
+- **RULE-PS-020** [unchecked: runtime state] Dot-source class definition files before AST validation of scripts using custom types.
+- **RULE-PS-021** [enforced: publish gate 3] Every created/modified `*.ps1`/`*.psm1`/`*.psd1`/test file passes `[System.Management.Automation.Language.Parser]::ParseInput()` with zero errors before handoff; no readiness claim without tests or parse.
+- **RULE-PS-022** [check: backslash-escape] Never POSIX backslash escapes (`\$`, `\"`, `\n`); use single quotes, here-strings, `-f` or concatenation; `\$[a-zA-Z0-9_]`, `\$PSItem`, `\$_` fail gates.
+- **RULE-PS-023** [check: null-on-left] `$null` always on the left of `-eq`/`-ne`.
+- **RULE-PS-024** [check: no-should-process] Bare `[CmdletBinding()]`; no `SupportsShouldProcess`/`ConfirmImpact`; explicit logged in-code confirmation; remove lingering declarations when editing.
+- **RULE-PS-025** [check: module-size] Model-Atom-Controller: Models (`*State.psm1`, `*Data.psm1`) persistence only; Atoms (`*Atoms.psm1`, `LCM_Shared/`) pure/idempotent, unit-testable; Controllers (`Invoke-*.ps1`, `Show-*.ps1`) orchestrate only; files over 500 lines externalize blocks into atoms; every new/refactored atom module gets `tests/*Atoms.Tests.ps1` (Pester v5).
 
 ---
 
@@ -454,20 +452,14 @@ Module: PowerShellRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/PowerShellRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
-Content-Since: 10.8.4  
+Version: 10.8.6  
+Content-Since: 10.8.6  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
-- **ps7-exclusive**, **intermediate-parity** (= RULE-PS-019).
-- **inline-single-quotes** (= RULE-PS-016), **colon-safe-interpolation** (= RULE-PS-003/015).
-- **mandatory-ast-syntax-gate**, **zero-assumption-testing** (= RULE-PS-021).
-- **ascii-default**, **utf8-without-bom**, **newline-lf**, **no-non-ascii-identifiers** (= INVARIANT-RULES).
-- **no-backticks** Backticks forbidden.
-- **no-posix-backslash-escapes** (= RULE-PS-022), **null-on-left-in-comparisons** (= RULE-PS-023), **no-implicit-confirmation** (= RULE-PS-024).
-- **no-interpolated-calls** No method calls inside interpolated strings.
-- **assign-$_-first** (= RULE-PS-006), **no-hidden-state** No hidden pipeline or implicit variable use, **deterministic-output**.
+- **RULE-PSL-001** (no-interpolated-calls) [check: interpolated-call] No method calls inside interpolated strings.
+- **RULE-PSL-002** (no-hidden-state) [judgement] No hidden pipeline or implicit variable use.
 
 ---
 
@@ -481,21 +473,21 @@ Module: PythonRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/PythonRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.3  
-Content-Since: 10.8.3  
+Version: 10.8.4  
+Content-Since: 10.8.4  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-PY-001** No `f`-prefix on strings without placeholders (F541).
-- **RULE-PY-002** Imports before any use of the imported module.
-- **RULE-PY-003** No unused imports (F401). **RULE-PY-004** No unused local variables (F841).
-- **RULE-PY-005** Windows CLI scripts call `sys.stdout.reconfigure(encoding='utf-8')` right after `import sys`.
-- **RULE-PY-006** No unused exception variable names.
-- **RULE-PY-007** Cross-repo paths resolved deterministically relative to `__file__`.
-- **RULE-PY-009** 4 spaces per indentation level (PEP 8); takes precedence over the 2-space default (language deference).
-- **RULE-PY-008** Generating HTML/JS/CSS/JSON/SQL/shell: double-brace escaping in f-strings, inject data via `json.dumps()`, string concatenation instead of JS template literals, validate emitted output before writing.
-- **RULE-PY-010** Interpreter only from tools.db table `runtimes` (`Get-LcmRuntime.py`; PowerShell `Get-LcmRuntimePath`; trampolines carry the absolute path); never bare `python`/`py`/`python3`/`pyw`; `python-venv` only when its packages are needed.
+- **RULE-PY-001** [check: python-flake8] No `f`-prefix on strings without placeholders (F541).
+- **RULE-PY-002** [check: python-flake8] Imports before any use of the imported module.
+- **RULE-PY-003** [check: python-flake8] No unused imports (F401). **RULE-PY-004** No unused local variables (F841).
+- **RULE-PY-005** [check: python-utf8-stdout] Windows CLI scripts call `sys.stdout.reconfigure(encoding='utf-8')` right after `import sys`.
+- **RULE-PY-006** [check: python-flake8] No unused exception variable names.
+- **RULE-PY-007** [judgement] Cross-repo paths resolved deterministically relative to `__file__`.
+- **RULE-PY-009** [check: python-flake8] 4 spaces per indentation level (PEP 8); takes precedence over the 2-space default (language deference).
+- **RULE-PY-008** [judgement] Generating HTML/JS/CSS/JSON/SQL/shell: double-brace escaping in f-strings, inject data via `json.dumps()`, string concatenation instead of JS template literals, validate emitted output before writing.
+- **RULE-PY-010** [enforced: registered interpreter] Interpreter only from tools.db table `runtimes` (`Get-LcmRuntime.py`; PowerShell `Get-LcmRuntimePath`; trampolines carry the absolute path); never bare `python`/`py`/`python3`/`pyw`; `python-venv` only when its packages are needed.
 - Gates: `flake8` zero `E9,F63,F7,F82,F401,F541,F841`; `py_compile` clean in `Test-RepoReadiness.ps1`.
 
 ---
@@ -510,16 +502,15 @@ Module: CMDRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/CMDRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.2  
-Content-Since: 10.8.2  
+Version: 10.8.4  
+Content-Since: 10.8.4  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
-- **echo-control** Start with `@echo off`.
-- **errorlevel-handling** Check outcomes with `if errorlevel 1` or `%ERRORLEVEL%`.
-- **ascii-default** ASCII only. **newline-crlf** CRLF line endings. **indent-2** 2-space indentation for blocks.
-- **deterministic-output** Identical input -> identical output.
+- **RULE-CMD-001** (echo-control) [check: cmd-echo-off] Start with `@echo off`.
+- **RULE-CMD-002** (errorlevel-handling) [judgement] Check outcomes with `if errorlevel 1` or `%ERRORLEVEL%`.
+- **RULE-CMD-003** (cmd-encoding-layout) [check: cmd-ascii] ASCII only; CRLF line endings (newline-crlf); 2-space indentation for blocks.
 
 ---
 
@@ -533,17 +524,17 @@ Module: JsonRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/JsonRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.3  
-Content-Since: 10.8.3  
+Version: 10.8.4  
+Content-Since: 10.8.4  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
-- **utf8-without-bom**, **newline-lf**, **indent-2** (2-space, e.g. `ConvertTo-Json -Depth 5`).
-- **schema-declaration** Data files should declare `$schema` when applicable.
-- **ascii-default** ASCII keys/identifiers; UTF-8 string values allowed.
-- **deterministic-output** Key-ordered serialization (`[ordered]@{}`).
-- **comment-preservation** `_comment`, `//`, `description`, `notes` survive every parse/serialize.
+- **RULE-JSON-001** (json-layout) [enforced: publish gate 7] 2-space indentation (e.g. `ConvertTo-Json -Depth 5`); encoding and line endings per RULE-INV-016 and RULE-INV-015.
+- **RULE-JSON-002** (schema-declaration) [unchecked: optional] Data files should declare `$schema` when applicable.
+- **RULE-JSON-003** (json-ascii-keys) [check: json-ascii-keys] ASCII keys/identifiers; UTF-8 string values allowed.
+- **RULE-JSON-004** (ordered-serialization) [judgement] Key-ordered serialization (`[ordered]@{}`), RULE-INV-003.
+- **RULE-JSON-005** (json-comment-keys) [judgement] `_comment`, `//`, `description`, `notes` survive every parse/serialize (RULE-INV-017).
 - Syntax gate: `ConvertFrom-Json`.
 
 ---
@@ -558,18 +549,18 @@ Module: GoRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/GoRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.2  
-Content-Since: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.8.3  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
-- **GO-1 Header** Every `.go` file starts, before `package`, with the `/* === ... === */` block: FILE NAME, PACKAGE, DESCRIPTION, AUTHOR (`<author name>`), DATE CREATED, LAST MODIFIED, VERSION (`<MAJOR.MINOR.PATCH>`), GO VERSION (1.22+), ENCODING (UTF-8, no BOM), CHANGE LOG (`<YYYY-MM-DD> - <VERSION>: ...`).
-- **GO-2.1 Errors** Never discard errors from I/O, OS, process or network calls; wrap with `fmt.Errorf("<context>: %w", err)`; never use results or defer cleanup before `err == nil`; no `panic()` outside package init.
-- **GO-2.2 Resources** No `defer` inside loops; exit-time arguments in `defer func() { ... }()`.
-- **GO-2.3 Memory/Types** Never `&item` of a range variable (use `&items[i]`); JSON arrays from `make([]T, 0)`; types with `sync.Mutex`/`RWMutex` use pointer receivers.
-- **GO-2.4 Windows** Paths via `filepath.Join`; commands via `exec.CommandContext(ctx, name, args...)`; UTF-8 without BOM.
-- **GO-2.5 Indentation** Hard tabs as enforced by `gofmt`; takes precedence over the 2-space default (language deference).
+- **RULE-GO-001** (GO-1 Header) [judgement] Every `.go` file starts, before `package`, with the `/* === ... === */` block: FILE NAME, PACKAGE, DESCRIPTION, AUTHOR (`<author name>`), DATE CREATED, LAST MODIFIED, VERSION (`<MAJOR.MINOR.PATCH>`), GO VERSION (1.22+), ENCODING (UTF-8, no BOM), CHANGE LOG (`<YYYY-MM-DD> - <VERSION>: ...`).
+- **RULE-GO-002** (GO-2.1 Errors) [judgement] Never discard errors from I/O, OS, process or network calls; wrap with `fmt.Errorf("<context>: %w", err)`; never use results or defer cleanup before `err == nil`; no `panic()` outside package init.
+- **RULE-GO-003** (GO-2.2 Resources) [judgement] No `defer` inside loops; exit-time arguments in `defer func() { ... }()`.
+- **RULE-GO-004** (GO-2.3 Memory/Types) [judgement] Never `&item` of a range variable (use `&items[i]`); JSON arrays from `make([]T, 0)`; types with `sync.Mutex`/`RWMutex` use pointer receivers.
+- **RULE-GO-005** (GO-2.4 Windows) [judgement] Paths via `filepath.Join`; commands via `exec.CommandContext(ctx, name, args...)`; UTF-8 without BOM.
+- **RULE-GO-006** (GO-2.5 Indentation) [enforced: gofmt] Hard tabs as enforced by `gofmt`; takes precedence over the 2-space default (language deference).
 - Syntax gate (INVARIANT-RULES): `go vet` / `go build`.
 
 ---
@@ -584,30 +575,30 @@ Module: DisplayStandardsPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/DisplayStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.3  
-Content-Since: 10.8.3  
+Version: 10.8.4  
+Content-Since: 10.8.4  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
 - Reference standard: `LCM_Inventory/assets/CM_CONTROL_HUB_IMPLEMENTATION_0.html`.
-- **RULE-DSP-001** Fonts: IBM Plex Mono (technical), IBM Plex Sans (UI). Canonical light tokens: `--canvas #edf1ef`, `--surface #ffffff`, `--surface-soft #f6f8f7`, topbar `#132b33`, gold `#d8a840`, `--ink #172127`, `--muted #5d6b72`, `--line #ccd5d1`, `--line-strong #aab8b2`, blue/green/amber/red/violet with soft variants; no hardcoded colors.
-- **RULE-DSP-002** Light mode default (canonical LCM light palette, RULE-DSP-001); Light/Dark switch persisted in `localStorage('lcm_theme')`, instant toggle in the topbar.
-- **RULE-DSP-003** Topbar (slate, gold border, app switcher, live version pill, centered search, sync dot, theme/refresh/help/back); single control row; status rail `suggested -> in_progress -> verified -> in_review -> completed -> pushed` plus filter toggles for `held`, `withdrawn`, `rejected`, `superseded`.
-- **RULE-DSP-004** Sticky headers; selected rows soft fill + 3px left indicator; optional two-row header (titles+sort / filters).
-- **RULE-DSP-005** Lucide SVG icons with local bundle/fallback; 32px targets.
-- **RULE-DSP-006** Tokenized search with `Column:value`, `Column:!value`, `!term` (`LcmTableEngine`); live match counter.
-- **RULE-DSP-007** Print: `@page` margins, repeating `thead`, `break-inside: avoid`; headless Edge `--print-to-pdf`.
-- **RULE-DSP-008** GUI dispatch to Session 1 via the DO gateway (`do.exe` / `do.cmd`, RULE-PS-011, RULE-ELEV-006); `Invoke-InteractiveDesktop.ps1` retired; no direct background `Start-Process`; artifacts container-agnostic (browser or IDE canvas); clean up own stale test windows, but never operator-owned Beyond Compare windows (`_LCM` profile, BCR sessions; RULE-REV-012).
-- **RULE-DSP-009** WPF/WinForms dialogs mirror tokens; secret fields with show/hide; Escape closes; center on active monitor.
-- **RULE-DSP-010** Tray apps: single-instance mutex, `Dispose()` on exit, STA thread.
-- **RULE-DSP-011** Execution ledger timeline `suggested -> in_progress -> verified -> in_review -> completed -> pushed`; bulk cohort panel validates the whole selection.
-- **RULE-DSP-012** Console tags `[INFO] [WARN] [ERROR] [ACTION] [SUMMARY]`; progress via `LCM_Shared/LcmProgressAtom.psm1`.
-- **RULE-DSP-013** Keys: F5 refresh, Escape close, `/` or Ctrl+F focus search.
-- **RULE-DSP-014** Per-Monitor DPI V2 for native GUIs; web min-width 1440px.
-- **RULE-DSP-015** Static templates separate from JSON data; no large embedded blobs.
-- **RULE-DSP-016** Show dual provenance `(LCM-Show: vX.Y.Z Template: vA.B.C)`; `v<M>.<m>.<p>` without `vv`; no static versions in templates; optional tool/SHA/mode context.
-- **RULE-DSP-017** Display state invariant: no lifecycle state that differs from the ledger (`proposals.db` is the authority); every standard display shows time and source of its data (retained evidence: creation time); after a writing action reload data only after the write completed, else mark it stale; database data read live through the DO daemon (`/displays/data/<id>`, `/data/<view>`, data service), no render on a data change, only on a format change; file data keeps a renderer until it moves into a database.
+- **RULE-DSP-001** [unchecked: display] Fonts: IBM Plex Mono (technical), IBM Plex Sans (UI). Canonical light tokens: `--canvas #edf1ef`, `--surface #ffffff`, `--surface-soft #f6f8f7`, topbar `#132b33`, gold `#d8a840`, `--ink #172127`, `--muted #5d6b72`, `--line #ccd5d1`, `--line-strong #aab8b2`, blue/green/amber/red/violet with soft variants; no hardcoded colors.
+- **RULE-DSP-002** [unchecked: display] Light mode default (canonical LCM light palette, RULE-DSP-001); Light/Dark switch persisted in `localStorage('lcm_theme')`, instant toggle in the topbar.
+- **RULE-DSP-003** [unchecked: display] Topbar (slate, gold border, app switcher, live version pill, centered search, sync dot, theme/refresh/help/back); single control row; status rail `suggested -> in_progress -> verified -> in_review -> completed -> pushed` plus filter toggles for `held`, `withdrawn`, `rejected`, `superseded`.
+- **RULE-DSP-004** [unchecked: display] Sticky headers; selected rows soft fill + 3px left indicator; optional two-row header (titles+sort / filters).
+- **RULE-DSP-005** [unchecked: display] Lucide SVG icons with local bundle/fallback; 32px targets.
+- **RULE-DSP-006** [unchecked: display] Tokenized search with `Column:value`, `Column:!value`, `!term` (`LcmTableEngine`); live match counter.
+- **RULE-DSP-007** [unchecked: display] Print: `@page` margins, repeating `thead`, `break-inside: avoid`; headless Edge `--print-to-pdf`.
+- **RULE-DSP-008** [unchecked: display] GUI dispatch to Session 1 via the DO gateway (`do.exe` / `do.cmd`, RULE-PS-011, RULE-ELEV-006); `Invoke-InteractiveDesktop.ps1` retired; no direct background `Start-Process`; artifacts container-agnostic (browser or IDE canvas); clean up own stale test windows, but never operator-owned Beyond Compare windows (`_LCM` profile, BCR sessions; RULE-REV-012).
+- **RULE-DSP-009** [unchecked: display] WPF/WinForms dialogs mirror tokens; secret fields with show/hide; Escape closes; center on active monitor.
+- **RULE-DSP-010** [unchecked: display] Tray apps: single-instance mutex, `Dispose()` on exit, STA thread.
+- **RULE-DSP-011** [unchecked: display] Execution ledger timeline `suggested -> in_progress -> verified -> in_review -> completed -> pushed`; bulk cohort panel validates the whole selection.
+- **RULE-DSP-012** [unchecked: display] Console tags `[INFO] [WARN] [ERROR] [ACTION] [SUMMARY]`; progress via `LCM_Shared/LcmProgressAtom.psm1`.
+- **RULE-DSP-013** [unchecked: display] Keys: F5 refresh, Escape close, `/` or Ctrl+F focus search.
+- **RULE-DSP-014** [unchecked: display] Per-Monitor DPI V2 for native GUIs; web min-width 1440px.
+- **RULE-DSP-015** [unchecked: display] Static templates separate from JSON data; no large embedded blobs.
+- **RULE-DSP-016** [unchecked: display] Show dual provenance `(LCM-Show: vX.Y.Z Template: vA.B.C)`; `v<M>.<m>.<p>` without `vv`; no static versions in templates; optional tool/SHA/mode context.
+- **RULE-DSP-017** [unchecked: display] Display state invariant: no lifecycle state that differs from the ledger (`proposals.db` is the authority); every standard display shows time and source of its data (retained evidence: creation time); after a writing action reload data only after the write completed, else mark it stale; database data read live through the DO daemon (`/displays/data/<id>`, `/data/<view>`, data service), no render on a data change, only on a format change; file data keeps a renderer until it moves into a database.
 
 ---
 
@@ -621,26 +612,26 @@ Module: DocumentationStandardsPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.10  
-Content-Since: 10.8.10  
+Version: 10.8.11  
+Content-Since: 10.8.11  
 Status: Authoritative  
-Date: 2026-12-26 16:01:11
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-DOC-001** Every governed repo has `docs/Architecture.md` (end-user view, topology, Mermaid, entrypoints), `docs/Requirements.md` (normative constraints, prerequisites, MUST/MUST NOT), `docs/Implementation.md` (modules, cmdlets, signatures, schemas, test traceability).
-- **RULE-DOC-002** No conceptual bleed: code paths and signatures only in Implementation; Requirements = what, Implementation = how; top-level `README.md` is the executive summary and index.
-- **RULE-DOC-003** General docs begin with the DOX header (`# Title`, Module, Purpose, Path, Authors, Version `M.Y.Z`, Status, Date). Rule files: YAML frontmatter (`name`, `description`, `globs`; path-scoped files also `paths:` with the same patterns, RULE-AUTH-004), then the DOX header. Rule files carry `Content-Since: <M.m.p>` after `Version:` (version since which the rule text is unchanged; set by `lcm_rule_drift.py`: text change -> Version, header-only change -> kept; untraced history `<= <version> (history before the move not traced)`).
-- **RULE-DOC-003.1** Proposal/specification contracts follow GoalFirstDesignPolicy; docs keep traceability to the accepted Gate 0 target; the binding core invariant "Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity" applies.
-- **RULE-DOC-004** Repos that deploy payloads keep `install/Installation.md` (7 phases: prerequisites, layout, preflight, deployment, verification, servicing, rollback/uninstall); complex installs may use numbered sub-documents; no `README.md` in `install/`; foreign repos only as prerequisite assertions.
-- **RULE-DOC-005** A new major version (`+1.0.0`) resets minor and patch to 0 for all modules, specs, scripts and manifests (`NewVersion = M.0.0`, e.g. 10.2.5 -> 11.0.0; per RULE-REV-007); release `+0.1.0` moves every LCM core component to `M.m+1.0` (patch reset); review-acceptance commit `+0.0.1` only for changed components (never checkpoint commits), never a change of the method version `M.m` (CRP-405, RULE-REV-007). Global baseline references (`.vscode/settings.json`, `.github/agents/Config.json`, agent profiles, DOX headers) point to the active baseline (outside the LCM core in the form of RULE-DOC-013); common governance lives in `.agents/rules/`, subsystem specifics in repository `docs/`.
-- **RULE-DOC-006** At major release M flush transient logs, scratch and `Deletions/` older than M-2; never prune permanent evolution history (`{nn}_{Era}-Evolution/`, `{nn}_{Subject}_{MilestoneType}.md`, `Classification: permanent-evolution-history`).
-- **RULE-DOC-007** Optional `App: #` slicing with consistent sections across all three docs; split layout `docs/App#<N>-<Slug>/` directly under `docs/`; index table in root Architecture; Constituent Manifest Table per App; `App:` header annotation; App catalog = tables `apps` / `app_constituents` of LCM_Inventory `proposals.db`; cross-App only via registered contracts (table `app_contracts`); submodules are an App form; consolidation only by operator decision.
-- **RULE-DOC-008** No spec/architecture document may be replaced, condensed or lose sections without operator approval; outdated content is updated in place with a status line; removals of more than a few lines are proposed first and named in the commit message; superseded content stays reachable.
-- **RULE-DOC-009** Zero comment destruction across all file types incl. `*.go`; in-place correction allowed; JSON comment keys preserved; gates (`Test-LCMIncrementalGovernance.ps1`, `LCM_QualityGates.psm1`, `Test-ReviewCommitGate.ps1`) fail on deleted comment lines.
-- **RULE-DOC-010** Any create/modify of a governed doc (`*.md`, `*.json`) updates its header `Date:` to the exact current `YYYY-MM-DD HH:mm:ss`; one version increment per commit cycle.
-- **RULE-DOC-011** Components changed under a CRP/BUG/FIX record `Implementation Choices (<CRP-ID>):` or `Rationale:` in the header; system/elevation/IPC code documents caveats in `.NOTES`/`Caveats:`; comment-based help stays in sync with signatures; spec decisions are absorbed into the tripartite docs before `COMPLETE`; (5) every review-acceptance commit (`COMPLETE`; not checkpoint commits, RULE-REV-001 (7)) that changes functional code carries the matching main-documentation change (Architecture, Requirements, Implementation, README, Installation, DataDesign; bundle = history; runtime such as `DoT/` and administration data are no documentation subjects; section-level detail); `COMPLETE` refuses otherwise unless a bundle states `Documentation impact: none (<reason>)` (`lcm_doc_check.py gate`); it also refuses while an Implementation Plan or Walkthrough of an item is still the scaffold placeholder, with or without `IMMEDIATELY`; `lcm_doc_check.py audit` locates every documentation-code discrepancy.
-- **RULE-DOC-012** Repos with structured persistent databases keep `docs/DataDesign-<Domain>.md` (or `DataDesign.md`): full DDL, types, keys, CHECK/unique/referential constraints, dual-state projection (`*.db` git-ignored, `*.sql` committed), indexes, views, tooling inventory.
-- **RULE-DOC-013** Governed repositories outside the LCM core carry their own version for all components (a new repo `1.0.0`; never the LCM version); only the main docs (README, Architecture, Requirements, Implementation) reference the baseline: `Version: 1.0.0 (LCM Baseline: 10.8.4)`; a new LCM baseline changes only that reference; RULE-DOC-005 arithmetic applies to the LCM core.
+- **RULE-DOC-001** [enforced: Test-RepoReadiness gate 2] Every governed repo has `docs/Architecture.md` (end-user view, topology, Mermaid, entrypoints), `docs/Requirements.md` (normative constraints, prerequisites, MUST/MUST NOT), `docs/Implementation.md` (modules, cmdlets, signatures, schemas, test traceability).
+- **RULE-DOC-002** [judgement] No conceptual bleed: code paths and signatures only in Implementation; Requirements = what, Implementation = how; top-level `README.md` is the executive summary and index.
+- **RULE-DOC-003** [check: doc-header] General docs begin with the DOX header (`# Title`, Module, Purpose, Path, Authors, Version `M.Y.Z`, Status, Date). Rule files: YAML frontmatter (`name`, `description`, `globs`; path-scoped files also `paths:` with the same patterns, RULE-AUTH-004), then the DOX header. Rule files carry `Content-Since: <M.m.p>` after `Version:` (version since which the rule text is unchanged; set by `lcm_rule_drift.py`: text change -> Version, header-only change -> kept; untraced history `<= <version> (history before the move not traced)`).
+- **RULE-DOC-003.1** [judgement] Proposal/specification contracts follow GoalFirstDesignPolicy; docs keep traceability to the accepted Gate 0 target; the binding core invariant "Cause no havoc: ask rather than invent or infer, and avoid unnecessary complexity" applies.
+- **RULE-DOC-004** [check: install-readme] Repos that deploy payloads keep `install/Installation.md` (7 phases: prerequisites, layout, preflight, deployment, verification, servicing, rollback/uninstall); complex installs may use numbered sub-documents; no `README.md` in `install/`; foreign repos only as prerequisite assertions.
+- **RULE-DOC-005** [enforced: version gate at commit] A new major version (`+1.0.0`) resets minor and patch to 0 for all modules, specs, scripts and manifests (`NewVersion = M.0.0`, e.g. 10.2.5 -> 11.0.0; per RULE-REV-007); release `+0.1.0` moves every LCM core component to `M.m+1.0` (patch reset); review-acceptance commit `+0.0.1` only for changed components (never checkpoint commits), never a change of the method version `M.m` (CRP-405, RULE-REV-007). Global baseline references (`.vscode/settings.json`, `.github/agents/Config.json`, agent profiles, DOX headers) point to the active baseline (outside the LCM core in the form of RULE-DOC-013); common governance lives in `.agents/rules/`, subsystem specifics in repository `docs/`.
+- **RULE-DOC-006** [unchecked: history] At major release M flush transient logs, scratch and `Deletions/` older than M-2; never prune permanent evolution history (`{nn}_{Era}-Evolution/`, `{nn}_{Subject}_{MilestoneType}.md`, `Classification: permanent-evolution-history`).
+- **RULE-DOC-007** [judgement] Optional `App: #` slicing with consistent sections across all three docs; split layout `docs/App#<N>-<Slug>/` directly under `docs/`; index table in root Architecture; Constituent Manifest Table per App; `App:` header annotation; App catalog = tables `apps` / `app_constituents` of LCM_Inventory `proposals.db`; cross-App only via registered contracts (table `app_contracts`); submodules are an App form; consolidation only by operator decision.
+- **RULE-DOC-008** [judgement] No spec/architecture document may be replaced, condensed or lose sections without operator approval; outdated content is updated in place with a status line; removals of more than a few lines are proposed first and named in the commit message; superseded content stays reachable.
+- **RULE-DOC-009** [judgement] Zero comment destruction across all file types incl. `*.go`; in-place correction allowed; JSON comment keys preserved; gates (`Test-LCMIncrementalGovernance.ps1`, `LCM_QualityGates.psm1`, `Test-ReviewCommitGate.ps1`) fail on deleted comment lines.
+- **RULE-DOC-010** [check: doc-header] Any create/modify of a governed doc (`*.md`, `*.json`) updates its header `Date:` to the exact current `YYYY-MM-DD HH:mm:ss`; one version increment per commit cycle.
+- **RULE-DOC-011** [enforced: completion documentation gate] Components changed under a CRP/BUG/FIX record `Implementation Choices (<CRP-ID>):` or `Rationale:` in the header; system/elevation/IPC code documents caveats in `.NOTES`/`Caveats:`; comment-based help stays in sync with signatures; spec decisions are absorbed into the tripartite docs before `COMPLETE`; (5) every review-acceptance commit (`COMPLETE`; not checkpoint commits, RULE-REV-001 (7)) that changes functional code carries the matching main-documentation change (Architecture, Requirements, Implementation, README, Installation, DataDesign; bundle = history; runtime such as `DoT/` and administration data are no documentation subjects; section-level detail); `COMPLETE` refuses otherwise unless a bundle states `Documentation impact: none (<reason>)` (`lcm_doc_check.py gate`); it also refuses while an Implementation Plan or Walkthrough of an item is still the scaffold placeholder, with or without `IMMEDIATELY`; `lcm_doc_check.py audit` locates every documentation-code discrepancy.
+- **RULE-DOC-012** [unchecked: runtime state] Repos with structured persistent databases keep `docs/DataDesign-<Domain>.md` (or `DataDesign.md`): full DDL, types, keys, CHECK/unique/referential constraints, dual-state projection (`*.db` git-ignored, `*.sql` committed), indexes, views, tooling inventory.
+- **RULE-DOC-013** [unchecked: runtime state] Governed repositories outside the LCM core carry their own version for all components (a new repo `1.0.0`; never the LCM version); only the main docs (README, Architecture, Requirements, Implementation) reference the baseline: `Version: 1.0.0 (LCM Baseline: 10.8.4)`; a new LCM baseline changes only that reference; RULE-DOC-005 arithmetic applies to the LCM core.
 
 ---
 
@@ -654,20 +645,20 @@ Module: SubsystemGovernancePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/SubsystemGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.3  
-Content-Since: 10.8.3  
+Version: 10.8.6  
+Content-Since: 10.8.6  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-SUB-001** A `subsystem` (classified in `data/inventory.json`) implements tripartite docs and `install/Installation.md`; root inventory tracks it at Git level only.
-- **RULE-SUB-002** Subsystems keep `data/subsystem_inventory.json` and `docs/SUBSYSTEM_DASHBOARD.md`, reconciled by `tools/Update-<Subsystem>Inventory.ps1`; telemetry runs are auto-accepted (RULE-EFF-001).
-- **RULE-SUB-003** Physical disk operations target only disks validated by serial and model declared in the subsystem's `docs/Requirements.md`, run `Assert-DiskTargetSafety` (never Boot/System/PageFile), and need elevation plus explicit operator confirmation.
-- **RULE-SUB-004** Read-only auditor credentials in git-ignored `LCM_Inventory/secrets.json`; write access only via JIT ephemeral sessions held in RAM, never on disk or in logs; mutations via the 5-stage pipeline (snapshot -> BC visual payload gate -> atomic API dispatch -> tiered health polling -> rollback on failure).
-- **RULE-SUB-005** `cm_activity.log` gets macro milestones only; granular events in `<Subsystem>/logs/subsystem_activity.log` and `api_traffic.log`; regex-redact auth headers, tokens, passwords.
-- **RULE-SUB-006** Update engine extracts breaking changes and creates risk-ordered CRPs in `data/proposals/`; accepted CRPs form `data/bundles/BUNDLE-YYYYMMDD.json`; mandatory pre-update backup (abort on failure); execute under JIT auth with tiered polling and rollback.
-- **RULE-SUB-007** Subsystem internal registries (e.g. HA `.storage/`) are never mutated from outside; CM tools are read-only observers; corrections only by the operator in the subsystem UI.
-- **RULE-SUB-008** Proposals about governed `LCM_*` repos live only in `LCM_Inventory`; no `Proposals/`, `DoT/`, `scratch/` in other `LCM_*` repos; governed list `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`, `LCM_Tools`; disjunct subsystems (e.g. `HaSSD06` with `HaSSD06_Inventory`, `SystemConfiguration`) may keep their own stores.
+- **RULE-SUB-001** [unchecked: runtime state] A `subsystem` (classified in `data/inventory.json`) implements tripartite docs and `install/Installation.md` (not required where it shares an inventory per RULE-SUB-002 and is never installed as a bundle); root inventory tracks it at Git level only.
+- **RULE-SUB-002** [unchecked: runtime state] Subsystems keep `data/subsystem_inventory.json` and `docs/SUBSYSTEM_DASHBOARD.md`, reconciled by `tools/Update-<Subsystem>Inventory.ps1`; telemetry runs are auto-accepted (RULE-EFF-001). Exception: a subsystem MAY share the inventory of `LCM_Inventory`, and of no other repository; it then keeps no own inventory, dashboard or update tool, and nothing of the shared inventory is copied or moved into it. Sharing: `General_Tools`.
+- **RULE-SUB-003** [judgement] Physical disk operations target only disks validated by serial and model declared in the subsystem's `docs/Requirements.md`, run `Assert-DiskTargetSafety` (never Boot/System/PageFile), and need elevation plus explicit operator confirmation.
+- **RULE-SUB-004** [judgement] Read-only auditor credentials in git-ignored `LCM_Inventory/secrets.json`; write access only via JIT ephemeral sessions held in RAM, never on disk or in logs; mutations via the 5-stage pipeline (snapshot -> BC visual payload gate -> atomic API dispatch -> tiered health polling -> rollback on failure).
+- **RULE-SUB-005** [judgement] `cm_activity.log` gets macro milestones only; granular events in `<Subsystem>/logs/subsystem_activity.log` and `api_traffic.log`; regex-redact auth headers, tokens, passwords.
+- **RULE-SUB-006** [judgement] Update engine extracts breaking changes and creates risk-ordered CRPs in `data/proposals/`; accepted CRPs form `data/bundles/BUNDLE-YYYYMMDD.json`; mandatory pre-update backup (abort on failure); execute under JIT auth with tiered polling and rollback.
+- **RULE-SUB-007** [judgement] Subsystem internal registries (e.g. HA `.storage/`) are never mutated from outside; CM tools are read-only observers; corrections only by the operator in the subsystem UI.
+- **RULE-SUB-008** [enforced: publish gate 7] Proposals about governed `LCM_*` repos live only in `LCM_Inventory`; no `Proposals/`, `DoT/`, `scratch/` in other `LCM_*` repos; governed list `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`; the subsystem `General_Tools` (formerly `LCM_Tools`, not part of LCM) is governed by these rules and keeps its proposals in the same ledger, with no `Proposals/`, `DoT/`, `scratch/` of its own; disjunct subsystems (e.g. `HaSSD06` with `HaSSD06_Inventory`, `SystemConfiguration`) may keep their own stores.
 
 ---
 
@@ -681,10 +672,10 @@ Module: macro-definitions
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/macro-definitions.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.10  
+Version: 10.8.11  
 Content-Since: 10.8.10  
 Status: Authoritative  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-27 14:00:00
 
 ---
 ## Convention
@@ -750,7 +741,7 @@ All 21 canonical governance policies are organized into three functional tiers u
 | **[DecisionCascadeGovernancePolicy.md](file:///.agents/rules/DecisionCascadeGovernancePolicy.md)** | `RULE-DEC-001` - `005` | **Decision Cascade & Docs** | Workspace-wide & Child Repos | System-1/System-2 Decision Cascade architecture, Sub-85% Low-Confidence Operator Triage Invariant (`RULE-DEC-002`), Standalone AR-A Documentation Checkpoint (`RULE-DEC-003`), automated AR-A bypass conditions for low-significance changes and minimal-tests cycles (`RULE-DEC-004`), and Pre-Push Clean State & Relief Switch Reset Invariant (`RULE-DEC-005`). |
 | **[RepositoryContextPolicy.md](file:///.agents/rules/RepositoryContextPolicy.md)** | `RULE-CTX-001` - `006` | **Context Scoping** | Child Repositories | Strict repository boundary separation, deterministic relative path resolution, global configuration reading (`LCM_Inventory/config.json`), and the GoodMorning session start, run by the operator or on operator instruction by an AI host (`RULE-CTX-006`, CRP-350). |
 | **[ElevationPolicy.md](file:///.agents/rules/ElevationPolicy.md)** | `RULE-ELEV-001` - `007` | **Security & Privileges** | Workspace-wide | Least-privilege execution default, elevated script runner delegation, auto-detection of privileged commands, tool elevation permission (yes/no plus permitted elevated actions, admin user), elevated console non-auto-close invariant, automated privilege-aware execution/elevation interception, and caller admin dependency disclosure & anti-staleness invariant. |
-| **[SubsystemGovernancePolicy.md](file:///.agents/rules/SubsystemGovernancePolicy.md)** | `RULE-SUB-001` - `008` | **Subsystem Architecture** | Subsystem Repositories | Disjunct domains, dedicated subsystem inventories, JIT ephemeral tokens, host safety hardware interlocks, log segregation, Update-Gate & CRP bundling, central registry non-mutation invariant, and LCM Inventory Exclusivity & Proposal Directory Invariant (`RULE-SUB-008`). |
+| **[SubsystemGovernancePolicy.md](file:///.agents/rules/SubsystemGovernancePolicy.md)** | `RULE-SUB-001` - `008` | **Subsystem Architecture** | Subsystem Repositories | Disjunct domains, own subsystem inventories or the shared `LCM_Inventory` one, JIT ephemeral tokens, host safety hardware interlocks, log segregation, Update-Gate & CRP bundling, central registry non-mutation invariant, and LCM Inventory Exclusivity & Proposal Directory Invariant (`RULE-SUB-008`). |
 | **[macro-definitions.md](file:///.agents/rules/macro-definitions.md)** | `MACRO-DEFS` | **Operator Macros** | Interactive Shell | Antigravity IDE bare-word standard (`ToolExplorer`, `ShowTools`, `tools`, `ar`, `bcr`, `COMPLETE`, `PUSH`), persistent `TimestampHeaderRule` (legacy `@tsr` retired), `@RULEAUTH`, `@ml`. |
 
 ### 1.2 Solution Quality & Documentation Invariants (`quality/` — Universal Invariants)

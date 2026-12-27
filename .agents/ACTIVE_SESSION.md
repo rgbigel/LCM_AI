@@ -13,10 +13,10 @@ Date: 2026-12-26 14:00:15
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-26 21:19:22
-- **Status**: Quiescent (GoodNight completed at 2026-12-26 21:19:22)
+- **Status**: Active (resumed at 2026-12-27 10:02:16; last GoodNight 2026-12-26 21:19:22)
 - **GoodNight Timestamp**: 2026-12-26 21:19:22
 - **Resume Host**: Claude Code
-- **Resumption Timestamp**: 2026-12-26 13:10:22
+- **Resumption Timestamp**: 2026-12-27 10:02:16
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -52,9 +52,9 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-26 21:18:02)
-- **Session ID**: chat of 2026-12-26 (GoodMorning 2026-12-26 13:10:22)
-- **Last Activity**: 2026-12-26 21:18:02
+- **Status**: Active
+- **Session ID**: chat of 2026-12-27 (GoodMorning 2026-12-27 10:02:16)
+- **Last Activity**: 2026-12-27 10:02:16
 - **Current Task**: Completed: CRP-453 / 454 (IMMEDIATELY), CRP-411 (data design drill-down, home numbers <group>-<position>), CRP-442 (CapsOff.ahk catalogued), BUG-455 (completion with only excluded changes). Publish ordered.
 - **Next Step**: CRP-423 (documentation, part 2) in a fresh session, then the rest of "all open above #400" in number order: 424..426, 428, 431, 444; 435 (no specification), 449 (needs disposition list), 452 (needs design), BUG-413 (held).
 - **Open Operator Decisions**: BCR baseline selection (parked: A pin a drive / B no automatic mount / C accept drive S:); ProposalManager.psm1 split into CRP-387 after CRP-423 (parked).

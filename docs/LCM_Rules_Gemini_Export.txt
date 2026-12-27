@@ -1,6 +1,6 @@
 ﻿# Lifecycle Model (LCM) Authoritative Governance Framework
 > **Consolidated Master Specification for Gemini AI, Google Drive & Subagents**
-> *Exported on: 2026-12-27 10:11:31 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
+> *Exported on: 2026-12-27 11:28:57 | Host: D5P0-SSD980-Z | LCM Baseline: 10.8 | Exporter: 10.2.2*
 
 ---
 
@@ -145,13 +145,13 @@ Module: ElevationPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/ElevationPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.2  
-Content-Since: 10.8.2  
+Version: 10.8.3  
+Content-Since: 10.8.3  
 Status: Authoritative  
-Date: 2026-12-25 17:05:00
+Date: 2026-12-27 11:00:00
 
 ---
-- **RULE-ELEV-001** Repository elevation is declared by an `Elevation: Administrator` or `Elevation: User` line in the repository's root `AGENTS.md` (or top-level manifest; absent = `User`); `Invoke-LCM_Audit.ps1` / `Create-LCM_Baseline.ps1` aggregate it into `LCM_Inventory/data/inventory.json` (`ElevationRequired`, `MinimumPrivilege`, `ElevationReason`). Tool-level elevation: `tools.admin` in `data/tools/tools.db` is yes (1) or no (0); yes = the tool is eligible for elevation and never elevates by itself, elevation happens only when the user is an administrator. Every eligible tool has a list of the elevated actions it may call (table `tool_atom_permissions`); an elevated call is granted only when the tool is yes, the action is in its list and the user is an administrator. The tool is the catalogued caller on the process chain, else the action itself. New tools start as no. Non-elevated: `false`, `"User"`, `"Standard user execution"`.
+- **RULE-ELEV-001** Repository elevation is declared by an `Elevation: Administrator` or `Elevation: User` line in the repository's root `AGENTS.md` (or top-level manifest; absent = `User`); `Invoke-LCM_Audit.ps1` / `Create-LCM_Baseline.ps1` aggregate it into `LCM_Inventory/data/inventory.json` (`ElevationRequired`, `MinimumPrivilege`, `ElevationReason`). Tool-level elevation: `tools.admin` in `data/tools/tools.db` is yes (1) or no (0); yes = the tool is eligible for elevation and never elevates by itself, elevation happens only when the user is an administrator. Every eligible tool has a list of the elevated actions it may call (table `tool_atom_permissions`); an elevated call is granted only when the tool is yes, the action is in its list and the user is an administrator. The tool is the catalogued caller on the process chain, else the action itself. New tools start as no. `CheckElevation` (`Test-LcmElevationConsistency.py`) checks the sources against these lists on operator request or after a change of the elevation rules, never as part of a runtime procedure. Non-elevated: `false`, `"User"`, `"Standard user execution"`.
 - **RULE-ELEV-002** Self-elevation in `src/`/`Source/` MUST detect non-interactive environments, offer `-NoElevation`/`-ForceInProcess`, and never block CI/IDE/background runners on UAC.
 - **RULE-ELEV-003** Privileged commands (`bcdedit`, `fltmc`, `fsutil`, `Get-Partition`, `DiskPart`, `Add-BitLockerKeyProtector`, `Verb RunAs`) require `Elevation: Administrator` in the repository's `AGENTS.md` (reflected as `ElevationRequired: true` in `inventory.json`, `tools.admin: 1` and the permitted actions per tool); `Assert-RepoElevationConsistency` validates code against `AGENTS.md` and fails on undeclared privileged code.
 - **RULE-ELEV-004** Repos with `ElevationRequired: true` in `inventory.json` provide `tools/Invoke-ElevatedTest.ps1` (in-process when elevated, else elevated worker writing `out/test_results.json`); gates certify from that evidence.

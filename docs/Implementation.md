@@ -357,3 +357,7 @@ the virtual environment `.venv/`, not part of the product (list: LCM_Inventory `
 | ⚠ `.vscode/Invoke-LcmTask.ps1` | Runs an LCM tool for a VS Code task; the one place where .vscode tasks resolve the git root and LCM_Inventory. | no code caller found |
 
 Template folders: `templates`.
+
+## Workspace switch tool (CRP-253)
+
+`tools/lcm_workspace_switch.py [--dry-run] [-h]`: VS Code keys chat history and window state by the workspace file location. The tool carries that storage from `<drive>:/VSCode-Workspaces/<name>.code-workspace` to the copy in the `Git_Repositories` root. It refuses a VS Code terminal, waits until VS Code is closed, keeps the originals unchanged and does not repeat a switch already done (marker file in the storage folder, or the log of an earlier run). Log: `LCM_Inventory/data/logs/lcm/lcm_workspace_switch-<time>.log`.

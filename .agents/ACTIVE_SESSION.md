@@ -13,10 +13,10 @@ Date: 2026-12-26 14:00:15
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-27 18:53:48
-- **Status**: Quiescent (GoodNight completed at 2026-12-27 18:53:48)
+- **Status**: Active (resumed at 2026-12-28 14:20:49; last GoodNight 2026-12-27 18:53:48)
 - **GoodNight Timestamp**: 2026-12-27 18:53:48
 - **Resume Host**: Claude Code
-- **Resumption Timestamp**: 2026-12-27 10:02:16
+- **Resumption Timestamp**: 2026-12-28 14:20:49
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -52,11 +52,11 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-27 18:52:24)
-- **Session ID**: chat of 2026-12-27 (GoodMorning 2026-12-27 10:02:16)
-- **Last Activity**: 2026-12-27 18:52:24
-- **Current Task**: Accepted 2026-12-27: CRP-266 (Status Control, Control Hub typed requests), CRP-423..426 (documentation parts 2-5, doubtful entries marked with a warning sign), CRP-431, 449 (LCM_Tools renamed General_Tools, also on GitHub), 458, 465, 468, 476 (a subsystem may share the LCM_Inventory inventory), BUG-460, 466, 467, 469..472. Withdrawn: CRP-372, 475, BUG-413.
-- **Next Step**: Sandbox (CRP-253, out of hold): the operator wants a mounted Macrium backup as the sandbox, not an F: prototype copy. In reach; first points: Git_Root variable wins over a tool's own location (LCM_Context reads only the registry), shared ports 9876/9877, DO key and logon task. Pause and tell the operator before building. Also open: CRP-474 (compare documentation with behaviour), CRP-473, BUG-391, CRP-385.
+- **Status**: Active
+- **Session ID**: chat of 2026-12-28 (GoodMorning 2026-12-28 14:20:49)
+- **Last Activity**: 2026-12-28 15:43:37
+- **Current Task**: CRP-253 (sandbox on a mounted Macrium image): Specification rewritten and accepted by the operator 2026-12-28, later decisions added to it; Implementation Plan written; no code of the sandbox itself yet. Workspace files copied into the Git_Repositories root; the real run of LCM_AI/tools/lcm_workspace_switch.py was started from Windows Terminal (VS Code closes during it).
+- **Next Step**: Workspace switch done 2026-12-28 15:46 (originals in D:\VSCode-Workspaces unchanged). Next: `do 253`, Phase 0 trials on a mounted image.
 - **Open Operator Decisions**: CRP-253: design for the Macrium-backup sandbox; LCM_AI/.venv delete or keep (operator discusses with Gemini, list in data/analysis/CRP-425); CRP-428 audience design; BCR baseline selection (parked); ProposalManager.psm1 split (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:

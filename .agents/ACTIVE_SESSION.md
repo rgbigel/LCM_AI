@@ -54,9 +54,9 @@ Date: 2026-12-26 14:00:15
 ### Host: Claude Code
 - **Status**: Active
 - **Session ID**: chat of 2026-12-28 (GoodMorning 2026-12-28 14:20:49)
-- **Last Activity**: 2026-12-28 15:43:37
-- **Current Task**: CRP-253 (sandbox on a mounted Macrium image): Specification rewritten and accepted by the operator 2026-12-28, later decisions added to it; Implementation Plan written; no code of the sandbox itself yet. Workspace files copied into the Git_Repositories root; the real run of LCM_AI/tools/lcm_workspace_switch.py was started from Windows Terminal (VS Code closes during it).
-- **Next Step**: Workspace switch done 2026-12-28 15:46 (originals in D:\VSCode-Workspaces unchanged). Next: `do 253`, Phase 0 trials on a mounted image.
+- **Last Activity**: 2026-12-28 18:02:09
+- **Current Task**: CRP-253 (sandbox tool lcm_sandbox.py) accepted and completed 2026-12-28; not published. Open items carried by CRP-477. No command has run on a real sandbox drive.
+- **Next Step**: Create a new baseline increment that contains CRP-253, then the live trials of CRP-477; publish when the operator says so. The pinned baseline F: is the 09:41 image without CRP-253.
 - **Open Operator Decisions**: CRP-253: design for the Macrium-backup sandbox; LCM_AI/.venv delete or keep (operator discusses with Gemini, list in data/analysis/CRP-425); CRP-428 audience design; BCR baseline selection (parked); ProposalManager.psm1 split (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:

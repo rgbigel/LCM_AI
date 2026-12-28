@@ -12,9 +12,9 @@ Date: 2026-12-26 14:00:15
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-27 18:53:48
-- **Status**: Active (resumed at 2026-12-28 14:20:49; last GoodNight 2026-12-27 18:53:48)
-- **GoodNight Timestamp**: 2026-12-27 18:53:48
+- **Last Updated**: 2026-12-28 20:44:10
+- **Status**: Quiescent (GoodNight completed at 2026-12-28 20:44:10)
+- **GoodNight Timestamp**: 2026-12-28 20:44:10
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2026-12-28 14:20:49
 - **LCM Version**: 10.8 (`.agents/version.json`)
@@ -52,11 +52,11 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
+- **Status**: Closed (2026-12-28 20:44:01)
 - **Session ID**: chat of 2026-12-28 (GoodMorning 2026-12-28 14:20:49)
-- **Last Activity**: 2026-12-28 18:02:09
-- **Current Task**: CRP-253 (sandbox tool lcm_sandbox.py) accepted and completed 2026-12-28; not published. Open items carried by CRP-477. No command has run on a real sandbox drive.
-- **Next Step**: Create a new baseline increment that contains CRP-253, then the live trials of CRP-477; publish when the operator says so. The pinned baseline F: is the 09:41 image without CRP-253.
+- **Last Activity**: 2026-12-28 20:44:01
+- **Current Task**: CRP-253 accepted and published. Live test on G: (increment 23-23): init finished by hand, sandbox VS Code runs, D: guard and environment confirmed. CRP-477 (in_progress): pre-baseline fixes in live, unit tests 20/20, not reviewed, not pushed.
+- **Next Step**: Review CRP-477 (bcr 477), then a new baseline increment, a new sandbox with the fixed script, then the transfer test (list J:\Git_Repositories contents to the operator first). The G: sandbox stays mounted (operator hibernates).
 - **Open Operator Decisions**: CRP-253: design for the Macrium-backup sandbox; LCM_AI/.venv delete or keep (operator discusses with Gemini, list in data/analysis/CRP-425); CRP-428 audience design; BCR baseline selection (parked); ProposalManager.psm1 split (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:

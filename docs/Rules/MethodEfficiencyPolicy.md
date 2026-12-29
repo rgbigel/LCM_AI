@@ -4,9 +4,9 @@ Module: docs/Rules/MethodEfficiencyPolicy.md
 Purpose: Rationale, history and examples of MethodEfficiencyPolicy (non-normative; the normative text is `.agents/rules/MethodEfficiencyPolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.1  
+Version: 11.0.0  
 Status: Reference  
-Date: 2026-12-26 14:00:15
+Date: 2026-12-29 18:45:17
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/MethodEfficiencyPolicy.md`, the rule file decides.
 
@@ -23,10 +23,10 @@ Module: MethodEfficiencyPolicy
 Purpose: Defines auto-acceptance, zero-test-trigger invariants, and method efficiency rules for generated inventory telemetry, logs, DOIT mode execution velocity, and tool discovery.  
 Path: .agents/rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.6  
+Version: 11.0.0  
 Content-Since: 10.8.5  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-29 18:45:17
 
 ---
 

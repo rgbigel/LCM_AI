@@ -4,9 +4,9 @@ Module: .agents/hosts/Claude.md
 Purpose: Host mechanics of Claude Code for the canonical rules in `.agents/rules`, keyed by rule ID (CRP-339 target 4). Loaded by Claude Code through `CLAUDE.md` only; never a rule file for another host.  
 Path: LCM_AI/.agents/hosts/Claude.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.3  
+Version: 11.0.0  
 Status: Authoritative  
-Date: 2026-12-26 14:00:15
+Date: 2026-12-29 18:45:17
 
 ---
 

@@ -4,9 +4,9 @@ Module: docs/Rules/ReviewCommitGovernancePolicy.md
 Purpose: Rationale, history and examples of ReviewCommitGovernancePolicy (non-normative; the normative text is `.agents/rules/ReviewCommitGovernancePolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.1  
+Version: 11.0.0  
 Status: Reference  
-Date: 2026-12-26 15:06:19
+Date: 2026-12-29 18:45:17
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/ReviewCommitGovernancePolicy.md`, the rule file decides.
 
@@ -23,10 +23,10 @@ Module: ReviewCommitGovernancePolicy
 Purpose: Defines mandatory review-gated commit rules, review disposition handling, authorized bypass exceptions, audit logging, and single-session link reviews with relative workspace links.  
 Path: .agents/rules/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance, Claude  
-Version: 10.8.9  
+Version: 11.0.0  
 Content-Since: 10.8.9  
 Status: Authoritative Policy  
-Date: 2026-12-20 15:23:34
+Date: 2026-12-29 18:45:17
 
 ---
 

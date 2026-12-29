@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/MethodEfficiencyPolicy.md
 Purpose: Readable explanation of MethodEfficiencyPolicy.  
 Path: LCM_AI/docs/Rule-Implementation/MethodEfficiencyPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.1  
+Version: 11.0.0  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-26 14:44:54
+Date: 2026-12-29 18:45:17
 
 Mechanical work never blocks, and effort is not wasted.
 

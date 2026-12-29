@@ -6,8 +6,8 @@
   Purpose: Called by the shared pre-push hook (lcm-hook-lib.sh, lcm_preflight) in every repository.
   Path: LCM_AI/.githooks/lcm-preflight.ps1
   Authors: Rolf, Claude
-  Version: 10.8.4
-  Date: 2026-12-09 00:00:00
+  Version: 11.0.0
+  Date: 2026-12-29 18:45:17
   Implementation Choices (BUG-395): replaces the inline preflight of BootEntryManager, LCM_Shared and VolumeInventory
            and runs in all repositories (operator Q2 B). Differences: only tracked files (git ls-files), so the root
            repository checks its own files and not the 500+ files of its nested child repositories; TypeNotFound is

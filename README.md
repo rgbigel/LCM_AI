@@ -6,9 +6,9 @@ Module: README.md
 Purpose: Executive summary and index of LCM_AI, the authoritative LCM governance baseline.  
 Path: LCM_AI/README.md  
 Authors: Rolf, LCM_AI Engine, Claude  
-Version: 10.8.9  
+Version: 11.0.0  
 Status: Authoritative Reference Baseline  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-29 18:45:17
 
 - **LCM Governance Baseline**: `10.8` (LCM method version, CRP-405)
 

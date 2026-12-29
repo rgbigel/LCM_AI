@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/GoalFirstDesignPolicy.md
 Purpose: Readable explanation of GoalFirstDesignPolicy.  
 Path: LCM_AI/docs/Rule-Implementation/GoalFirstDesignPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.1  
+Version: 11.0.0  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-26 14:00:15
+Date: 2026-12-29 18:45:17
 
 Work starts from the intended result, not from a symptom or an assumed patch.
 

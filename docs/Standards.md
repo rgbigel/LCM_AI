@@ -1,11 +1,11 @@
-# version: 10.8.1
+# version: 11.0.0
 
 Module: LCM_AI/Standards
 Purpose: Authoritative specification of repository structure, file roles, and standard practices.
 Path: docs/Standards.md
 Authors: Rolf, LCM_AI Engine
-Version: 10.8.0
-Date: 2026-12-14 00:00:00
+Version: 11.0.0
+Date: 2026-12-29 18:45:17
 Changelog:
 - 2026-10-13: Bumped to LCM Version 10.0.0 (Minor version release: Subsystem Governance & Acceptance).
 - 2026-10-13: Bumped to LCM Version 10.0.0 (+10.0.0 patch release).

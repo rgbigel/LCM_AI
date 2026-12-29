@@ -10,10 +10,10 @@ Module: CMDRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/CMDRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
+Version: 11.0.0  
 Content-Since: 10.8.4  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-CMD-001** (echo-control) [check: cmd-echo-off] Start with `@echo off`.

@@ -9,10 +9,10 @@ Module: AnalysisGovernancePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/AnalysisGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.7  
+Version: 11.0.0  
 Content-Since: 10.8.7  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-ANA-000** [judgement] Step 0 before any analysis level: compare the active rule source with `LCM_AI/.agents/rules/`; every host reads it through relative symlinks (RULE-REV-008 (7), RULE-AUTH-001): verify link resolution and content integrity. Record exactly `Check 0: OK` / `not found` / `mismatch`; not OK halts downstream comparisons; artifacts record paths, linkage, counts, marker.

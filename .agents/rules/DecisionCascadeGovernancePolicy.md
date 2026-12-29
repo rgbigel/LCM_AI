@@ -9,10 +9,10 @@ Module: DecisionCascadeGovernancePolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/DecisionCascadeGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.6  
+Version: 11.0.0  
 Content-Since: 10.8.6  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-DEC-001** [judgement] Automated evaluation runs through `Invoke-LcmDecisionGate.ps1`: Stage 0 deterministic pre-gate (YAML, scope, rule link integrity, elevation; hard violations exit 1), Stage 1 System-1 client `/v1/systemone` (<= 1500 ms, else Stage 2), Stage 2 deterministic gates (`Test-RepoReadiness.ps1` / `Test-GeneralReadiness.ps1`).

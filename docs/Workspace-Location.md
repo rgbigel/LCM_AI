@@ -4,7 +4,7 @@ Module: Workspace-Location.md
 Purpose: Defines workspace documentation and operational rules for Workspace-Location.
 Path: LCM_AI/docs/Workspace-Location.md
 Authors: Rolf
-Version: 10.8.1
+Version: 11.0.0
 Changelog:
 - 2026-10-13: Bumped to LCM pre-release Version 4.1.0.
 - 2026-10-13: Normalized Markdown metadata header.

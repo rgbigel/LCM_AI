@@ -8,9 +8,9 @@ Module: .claude/skills/sessionlog/SKILL.md
 Purpose: Claude host session analysis: convert the Claude transcript to normalized events and run the shared LCM session failure analysis and viewer, symmetric to Antigravity.  
 Path: LCM_AI/.claude/skills/sessionlog/SKILL.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 11.0.0  
 Status: Draft  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-29 18:45:17
 
 ---
 

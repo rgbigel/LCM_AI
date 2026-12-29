@@ -4,9 +4,9 @@ Module: .agents/hosts/Antigravity.md
 Purpose: Host mechanics of Antigravity (Gemini) for the canonical rules in `.agents/rules`, keyed by rule ID (CRP-339 target 4); referenced from `AGENTS.md`, never a rule file for another host.  
 Path: LCM_AI/.agents/hosts/Antigravity.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.2  
+Version: 11.0.0  
 Status: Authoritative  
-Date: 2026-12-26 14:00:15
+Date: 2026-12-29 18:45:17
 
 ---
 

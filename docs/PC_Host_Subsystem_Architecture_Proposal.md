@@ -1,19 +1,21 @@
 # Architectural Proposal: PC Host Subsystem Repository (`HostSystem_PC`)
 
+Status note (2026-12-29 18:34:36, CRP-392): SystemConfiguration/Source is now SystemConfiguration/tools.
+
 Module: PC_Host_Subsystem_Architecture_Proposal.md  
 Purpose: Authoritative architectural proposal and specification for modeling the physical Host PC as a dedicated Lifecycle Model (LCM) Subsystem.  
 Path: LCM_AI/docs/PC_Host_Subsystem_Architecture_Proposal.md  
 Authors: Rolf, LCM_AI Architecture Engine  
-Version: 10.8.1
+Version: 11.0.0
 Status: Architectural Proposal  
-Date: 2026-12-14 00:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 
 ## 1. Executive Summary & Problem Statement
 
 Currently, configuration management across the developer PC is distributed among several specialized tools and scripts:
-* **Customization scripts** (`@00` through `@22`) in `SystemConfiguration/Source`.
+* **Customization scripts** (`@00` through `@22`) in `SystemConfiguration/tools`.
 * **Hardware stability & anti-flicker policies** in `Restore-SystemSettings.ps1` and `Set-MouseFlickerInvariants.ps1`.
 * **Disk, partition, and boot manager data** in `DiskAssignmentStatus`, `VolumeInventory`, and `BootEntryManager`.
 * **Tool registry & runtime daemons** in `tools/`.

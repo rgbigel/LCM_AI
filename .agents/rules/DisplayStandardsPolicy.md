@@ -10,10 +10,10 @@ Module: DisplayStandardsPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/DisplayStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
+Version: 11.0.0  
 Content-Since: 10.8.4  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - Reference standard: `LCM_Inventory/assets/CM_CONTROL_HUB_IMPLEMENTATION_0.html`.

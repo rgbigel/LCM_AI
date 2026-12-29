@@ -4,10 +4,10 @@ Module: LCM-Repository-Inventory.md
 Purpose: Preserves a pre-migration repository inventory snapshot for historical reference; it is not a statement of the current physical LCM-root topology.
 Path: docs/LCM-Repository-Inventory.md
 Authors: Rolf, LCM_AI Engine
-Version: 10.8.1
+Version: 11.0.0
 Status: Historical Archive - Not Current Topology
 Classification: historical-archive
-Date: 2026-12-14 00:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 

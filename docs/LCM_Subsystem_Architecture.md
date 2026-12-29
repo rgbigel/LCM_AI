@@ -4,9 +4,9 @@ Module: LCM_AI/docs/LCM_Subsystem_Architecture.md
 Purpose: Subsystem taxonomy, ownership boundaries, log routing and repository tracking for the current LCM workspace.
 Path: LCM_AI/docs/LCM_Subsystem_Architecture.md
 Authors: Rolf, LCM_AI Engine
-Version: 10.8.3
+Version: 11.0.0
 Status: Draft (planned architecture, not yet accepted; contradictions with the implementation removed 2026-12-15 00:00:00)
-Date: 2026-12-20 15:23:34
+Date: 2026-12-29 18:45:17
 Supersedes: LCM_LCD_Subsystem_Architecture.md (retired two-folder design with `.lcm` / `.lcd`)
 
 ---

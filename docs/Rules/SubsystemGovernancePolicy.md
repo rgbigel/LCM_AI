@@ -4,9 +4,9 @@ Module: docs/Rules/SubsystemGovernancePolicy.md
 Purpose: Rationale, history and examples of SubsystemGovernancePolicy (non-normative; the normative text is `.agents/rules/SubsystemGovernancePolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/SubsystemGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-29 18:45:17
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/SubsystemGovernancePolicy.md`, the rule file decides.
 
@@ -23,10 +23,10 @@ Module: SubsystemGovernancePolicy
 Purpose: Governs disjunct Subsystem repositories (e.g. Home Assistant OS), dedicated subsystem inventories, JIT ephemeral write authentication, host hardware interlocks, and log segregation.  
 Path: .agents/rules/SubsystemGovernancePolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.2  
+Version: 11.0.0  
 Content-Since: 10.8.2  
 Status: Authoritative Policy  
-Date: 2026-12-20 15:23:34
+Date: 2026-12-29 18:45:17
 
 ---
 

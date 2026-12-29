@@ -10,10 +10,10 @@ Module: PowerShellStandardsPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/PowerShellStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.6  
+Version: 11.0.0  
 Content-Since: 10.8.6  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-PS-001** [judgement] Wrap anything that may be `$null`/scalar/array in `@(...)` before `.Count`, indexing or iteration (StrictMode).

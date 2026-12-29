@@ -10,10 +10,10 @@ Module: JsonRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/JsonRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.4  
+Version: 11.0.0  
 Content-Since: 10.8.4  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-JSON-001** (json-layout) [enforced: publish gate 7] 2-space indentation (e.g. `ConvertTo-Json -Depth 5`); encoding and line endings per RULE-INV-016 and RULE-INV-015.

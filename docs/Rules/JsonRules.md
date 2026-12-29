@@ -4,9 +4,9 @@ Module: docs/Rules/JsonRules.md
 Purpose: Rationale, history and examples of JsonRules (non-normative; the normative text is `.agents/rules/JsonRules.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/JsonRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-29 18:45:17
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/JsonRules.md`, the rule file decides.
 
@@ -23,10 +23,10 @@ Module: JsonRules
 Purpose: Authoritative rules for JSON normalization, schema referencing, encoding, and indentation.  
 Path: .agents/rules/JsonRules.md  
 Authors: Rolf  
-Version: 10.8.2  
+Version: 11.0.0  
 Content-Since: 10.2.1  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-29 18:45:17
 
 ---
 

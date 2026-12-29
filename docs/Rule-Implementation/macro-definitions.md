@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/macro-definitions.md
 Purpose: Readable explanation of macro-definitions.  
 Path: LCM_AI/docs/Rule-Implementation/macro-definitions.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-29 18:45:17
 
 Short operator words that each mean one exact action.
 

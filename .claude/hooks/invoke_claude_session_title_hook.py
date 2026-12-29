@@ -5,9 +5,9 @@ Module: .claude/hooks/invoke_claude_session_title_hook.py
 Purpose: SessionStart hook; names a newly started Claude Code session after its start timestamp.
 Path: LCM_AI/.claude/hooks/invoke_claude_session_title_hook.py
 Authors: Rolf, Claude (Anthropic)
-Version: 10.8.4
+Version: 11.0.0
 Status: Draft
-Date: 2026-11-20 00:00:00
+Date: 2026-12-29 18:45:17
 
 Rationale: Claude Code accepts hookSpecificOutput.sessionTitle from a SessionStart
 hook. Only source 'startup' is titled; resumed, cleared or compacted sessions

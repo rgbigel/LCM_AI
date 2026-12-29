@@ -10,10 +10,10 @@ Module: GoRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/GoRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.3  
-Content-Since: 10.8.3  
+Version: 11.0.0  
+Content-Since: 11.0.0  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-GO-001** (GO-1 Header) [judgement] Every `.go` file starts, before `package`, with the `/* === ... === */` block: FILE NAME, PACKAGE, DESCRIPTION, AUTHOR (`<author name>`), DATE CREATED, LAST MODIFIED, VERSION (`<MAJOR.MINOR.PATCH>`), GO VERSION (1.22+), ENCODING (UTF-8, no BOM), CHANGE LOG (`<YYYY-MM-DD HH:mm:ss> - <VERSION>: ...`).

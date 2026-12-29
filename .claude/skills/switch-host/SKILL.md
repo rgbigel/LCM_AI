@@ -8,9 +8,9 @@ Module: .claude/skills/switch-host/SKILL.md
 Purpose: Explicit host switch per RULE-LCM-030 (7) (CRP-451).  
 Path: LCM_AI/.claude/skills/switch-host/SKILL.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Draft  
-Date: 2026-12-26 12:22:00
+Date: 2026-12-29 18:45:17
 
 ---
 

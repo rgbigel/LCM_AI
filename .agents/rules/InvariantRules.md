@@ -9,10 +9,10 @@ Module: InvariantRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/InvariantRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.7  
-Content-Since: 10.8.7  
+Version: 11.0.0  
+Content-Since: 11.0.0  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 ## Interaction and Verification

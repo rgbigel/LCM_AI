@@ -4,9 +4,9 @@ Module: docs/Rules/GoalFirstDesignPolicy.md
 Purpose: Rationale, history and examples of GoalFirstDesignPolicy (non-normative; the normative text is `.agents/rules/GoalFirstDesignPolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/GoalFirstDesignPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.1  
+Version: 11.0.0  
 Status: Reference  
-Date: 2026-12-26 14:44:54
+Date: 2026-12-29 18:45:17
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/GoalFirstDesignPolicy.md`, the rule file decides.
 
@@ -23,10 +23,10 @@ Module: GoalFirstDesignPolicy
 Purpose: Defines Goal-First execution, Gate 0 target-state contracts, discrepancy-led design refinement, and traceability from implementation work to an accepted target state.  
 Path: .agents/rules/GoalFirstDesignPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.2  
+Version: 11.0.0  
 Content-Since: 10.2.1  
 Status: Authoritative Policy  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-29 18:45:17
 
 ---
 

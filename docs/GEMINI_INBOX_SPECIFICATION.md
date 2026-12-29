@@ -2,8 +2,8 @@
 # Purpose: Authoritative specification for Google Gemini Cloud & Gem inbox message formatting and intake security.
 # Path: LCM_AI/docs/GEMINI_INBOX_SPECIFICATION.md
 # Authors: Rolf, LCM_AI Engine
-Version: 10.8.1
-# Date: 2026-10-13 00:00:00
+Version: 11.0.0
+# Date: 2026-12-29 18:45:17
 
 # Gemini Cloud to LCM Inbox Specification
 

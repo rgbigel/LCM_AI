@@ -9,10 +9,10 @@ Module: GoalFirstDesignPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/GoalFirstDesignPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 11.0.0  
 Content-Since: 10.8.5  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-GOAL-001** [judgement] Before structural change, architecture or implementation, the target state MUST be defined; a symptom MUST be traced to it before a correction is chosen.

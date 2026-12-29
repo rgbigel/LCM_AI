@@ -9,10 +9,10 @@ Module: DocumentationStandardsPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/DocumentationStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.11  
+Version: 11.0.0  
 Content-Since: 10.8.11  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-DOC-001** [enforced: Test-RepoReadiness gate 2] Every governed repo has `docs/Architecture.md` (end-user view, topology, Mermaid, entrypoints), `docs/Requirements.md` (normative constraints, prerequisites, MUST/MUST NOT), `docs/Implementation.md` (modules, cmdlets, signatures, schemas, test traceability).

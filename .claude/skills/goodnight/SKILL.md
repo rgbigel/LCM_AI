@@ -8,9 +8,9 @@ Module: .claude/skills/goodnight/SKILL.md
 Purpose: Claude host close and workspace GoodNight per RULE-LCM-030 (1), (5), (6).  
 Path: LCM_AI/.claude/skills/goodnight/SKILL.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.8  
+Version: 11.0.0  
 Status: Draft  
-Date: 2026-12-26 13:43:09
+Date: 2026-12-29 18:45:17
 
 ---
 

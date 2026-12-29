@@ -8,8 +8,8 @@
            end-to-end delegation per CRP-252 invariants.
   Path: LCM_AI/tests/Test-LcmDecisionCascade.Tests.ps1
   Authors: rgbig, LCM_AI Engine
-  Version: 10.8.2
-  Date: 2026-12-14 18:17:27
+  Version: 11.0.0
+  Date: 2026-12-29 18:45:17
 #>
 
 [CmdletBinding()]

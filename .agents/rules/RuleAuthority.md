@@ -9,10 +9,10 @@ Module: RuleAuthority
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/RuleAuthority.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.6  
+Version: 11.0.0  
 Content-Since: 10.8.6  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-AUTH-001** [judgement] `LCM_AI\.agents\rules\` is the single rule text for every AI host; no fork, copy or projection without an approved CR. Hosts read it directly (Claude Code via the relative symlink `.claude/rules`, the others via `.agents`); host mechanics live only in one binding file per host, `LCM_AI/.agents/hosts/<Host>.md` (keyed by rule ID, never loaded as rules by another host); rationale is non-normative in `LCM_AI/docs/Rules/`. Every host follows the session continuity of RULE-LCM-030; host memory holds pointers only. Every dot-folder of `LCM_AI` that appears in another repository or at the workspace root is a link to it (RULE-REV-008 (7)), never a copy; `.git` and `.github` belong to their own repository and are exempt.

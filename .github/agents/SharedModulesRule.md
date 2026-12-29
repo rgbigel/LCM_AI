@@ -4,7 +4,7 @@ Module: LCM_SharedRule.md
 Purpose: Defines workspace documentation and operational rules for LCM_SharedRule.
 Path: LCM_AI/.github/agents/LCM_SharedRule.md
 Authors: Rolf
-Version: 10.8.1
+Version: 11.0.0
 Changelog:
 - 2026-10-13: Normalized Markdown metadata header.
 

@@ -4,9 +4,9 @@ Module: docs/Rules/GoRules.md
 Purpose: Rationale, history and examples of GoRules (non-normative; the normative text is `.agents/rules/GoRules.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/GoRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-29 18:45:17
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/GoRules.md`, the rule file decides.
 
@@ -23,10 +23,10 @@ Module: GoRules
 Purpose: Automated AI agent governance directive and strict coding constraints for Go source code generation and refactoring.  
 Path: .agents/rules/GoRules.md  
 Authors: Rolf, LCM_AI  
-Version: 10.8.1  
+Version: 11.0.0  
 Content-Since: 10.3.0  
 Status: Authoritative Invariant Rule  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-29 18:45:17
 
 ---
 

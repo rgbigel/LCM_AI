@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/ProposalReviewFlowPolicy.md
 Purpose: Readable explanation of ProposalReviewFlowPolicy.  
 Path: LCM_AI/docs/Rule-Implementation/ProposalReviewFlowPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.1  
+Version: 11.0.0  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-26 14:44:54
+Date: 2026-12-29 18:45:17
 
 Nothing changes without a registered proposal, a plan stop and a visual review; the operator stays in control.
 

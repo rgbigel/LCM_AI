@@ -2,9 +2,9 @@
 
 ModulePath: docs/Requirements.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.10
+Version: 11.0.0
 Status: Authoritative Requirements  
-Date: 2026-12-29 14:28:22
+Date: 2026-12-29 18:45:17
 
 ---
 

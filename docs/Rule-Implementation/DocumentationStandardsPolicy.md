@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/DocumentationStandardsPolicy.md
 Purpose: Readable explanation of DocumentationStandardsPolicy.  
 Path: LCM_AI/docs/Rule-Implementation/DocumentationStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.1  
+Version: 11.0.0  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-26 14:00:15
+Date: 2026-12-29 18:45:17
 
 Every repository explains itself to the right reader, and the explanation keeps up with the code.
 

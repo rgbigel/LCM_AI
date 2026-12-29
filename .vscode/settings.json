@@ -2,7 +2,7 @@
   "meta": {
     "module": "settings.json",
     "path": "LCM_AI/.vscode/settings.json (served at the workspace root through the link .vscode, BUG-404)",
-    "version": "10.8.6",
+    "version": "11.0.0",
     "config_type": "vscode-workspace-settings",
     "description": "Root workspace settings for the git root (Git_Repositories) with Python venv and LCM governance; in-root paths are relative to the workspace folder (CRP-371, CRP-406).",
     "authors": [

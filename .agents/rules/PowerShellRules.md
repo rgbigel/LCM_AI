@@ -10,10 +10,10 @@ Module: PowerShellRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/PowerShellRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.6  
+Version: 11.0.0  
 Content-Since: 10.8.6  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-PSL-001** (no-interpolated-calls) [check: interpolated-call] No method calls inside interpolated strings.

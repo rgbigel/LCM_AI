@@ -4,7 +4,7 @@ Module: RepoAgentIndex_Template.md
 Purpose: Defines workspace documentation and operational rules for RepoAgentIndex_Template.
 Path: LCM_AI/.github/agents/RepoAgentIndex_Template.md
 Authors: Rolf
-Version: 10.8.1
+Version: 11.0.0
 Changelog:
 - 2026-10-13: Normalized Markdown metadata header.
 

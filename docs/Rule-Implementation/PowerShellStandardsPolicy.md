@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/PowerShellStandardsPolicy.md
 Purpose: Readable explanation of PowerShellStandardsPolicy.  
 Path: LCM_AI/docs/Rule-Implementation/PowerShellStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-29 18:45:17
 
 PowerShell code that survives StrictMode, background sessions and unattended runs.
 

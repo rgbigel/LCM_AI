@@ -4,8 +4,8 @@
 #          its .githooks junction (core.hooksPath=.githooks); repository-specific parts run only where their
 #          precondition exists (presence gates), all other repositories skip them.
 # Authors: Rolf, Claude
-# Version: 10.8.5
-# Date: 2026-12-09
+# Version: 11.0.0
+# Date: 2026-12-29 18:45:17
 # Implementation Choices (BUG-395): one physical copy replaces 69 per-repository hook files; the former
 #          LCM_Inventory hooks (ledger hydration, SQL dump, Guardrail, review gate), the root review gate and the
 #          preflight of BootEntryManager / LCM_Shared / VolumeInventory are presence-gated functions here.

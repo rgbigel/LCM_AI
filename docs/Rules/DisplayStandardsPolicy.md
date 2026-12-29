@@ -4,9 +4,9 @@ Module: docs/Rules/DisplayStandardsPolicy.md
 Purpose: Rationale, history and examples of DisplayStandardsPolicy (non-normative; the normative text is `.agents/rules/DisplayStandardsPolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/DisplayStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Reference  
-Date: 2026-12-20 15:45:06
+Date: 2026-12-29 18:45:17
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/DisplayStandardsPolicy.md`, the rule file decides.
 
@@ -23,10 +23,10 @@ Module: DisplayStandardsPolicy
 Purpose: Governs presentation standards, CSS design system tokens, application topbars, control toolbars, status rails, Lucide iconography, WPF/WinForms desktop GUIs, print-to-PDF paged media, theme persistence, and interactive desktop dispatching across all LCM-generated UI presentations and dashboards.  
 Path: .agents/rules/DisplayStandardsPolicy.md  
 Authors: Rolf, LCM_AI Governance  
-Version: 10.8.2  
+Version: 11.0.0  
 Content-Since: 10.8.1  
 Status: Authoritative Policy  
-Date: 2026-12-19 20:30:54
+Date: 2026-12-29 18:45:17
 
 ---
 

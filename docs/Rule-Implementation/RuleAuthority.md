@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/RuleAuthority.md
 Purpose: Readable explanation of RuleAuthority.  
 Path: LCM_AI/docs/Rule-Implementation/RuleAuthority.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-29 18:45:17
 
 Keeps one rule text for every AI host and says what must move together when it changes.
 

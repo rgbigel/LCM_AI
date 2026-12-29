@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/ReviewCommitGovernancePolicy.md
 Purpose: Readable explanation of ReviewCommitGovernancePolicy.  
 Path: LCM_AI/docs/Rule-Implementation/ReviewCommitGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-29 18:45:17
 
 A person has seen every accepted change; versions and review evidence follow from that.
 

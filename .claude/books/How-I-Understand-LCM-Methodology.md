@@ -4,9 +4,9 @@ Module: .claude/books/How-I-Understand-LCM-Methodology.md
 Purpose: Book 1 - Claude's reading of the LCM_AI documentation (README -> Architecture -> Requirements -> Implementation -> implementation-level siblings), told as a story, with the consistency, completeness and quality findings written as "the plot of the crime".  
 Path: LCM_AI/.claude/books/How-I-Understand-LCM-Methodology.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 11.0.0  
 Status: Draft (Book 1 complete; operator review recorded in Appendices B and C)  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-29 18:45:17
 
 ---
 

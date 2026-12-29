@@ -9,10 +9,10 @@ Module: RepositoryContextPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/RepositoryContextPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.7  
+Version: 11.0.0  
 Content-Since: 10.8.7  
 Status: Authoritative  
-Date: 2026-12-27 14:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 - **RULE-CTX-001** [judgement] At interaction start or focus switch, identify the target repository from (1) the active IDE document, (2) repository paths in the request, (3) headless/no-IDE fallback: active proposal context (`docs/Proposals/`) or workspace root guided by `.agents/ACTIVE_CONTEXT.md`.

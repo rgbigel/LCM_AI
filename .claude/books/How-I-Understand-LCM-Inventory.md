@@ -4,9 +4,9 @@ Module: .claude/books/How-I-Understand-LCM-Inventory.md
 Purpose: Book 2 - Claude's reading of the LCM_Inventory documentation (the machine room of LCM), in the same order and with the same yardstick as Book 1; findings written as the plot.  
 Path: LCM_AI/.claude/books/How-I-Understand-LCM-Inventory.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.5  
+Version: 11.0.0  
 Status: Draft (Book 2 complete, documentation only)  
-Date: 2026-12-14 18:17:27
+Date: 2026-12-29 18:45:17
 
 ---
 

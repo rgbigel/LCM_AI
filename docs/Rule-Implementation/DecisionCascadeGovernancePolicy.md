@@ -4,9 +4,9 @@ Module: docs/Rule-Implementation/DecisionCascadeGovernancePolicy.md
 Purpose: Readable explanation of DecisionCascadeGovernancePolicy.  
 Path: LCM_AI/docs/Rule-Implementation/DecisionCascadeGovernancePolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 10.8.0  
+Version: 11.0.0  
 Status: Interim (explanatory, not normative)  
-Date: 2026-12-24 14:22:59
+Date: 2026-12-29 18:45:17
 
 Automated pre-evaluation and the documentation checkpoint before review and push.
 

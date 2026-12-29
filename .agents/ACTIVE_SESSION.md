@@ -13,10 +13,10 @@ Date: 2026-12-26 14:00:15
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-28 20:45:10
-- **Status**: Quiescent (GoodNight completed at 2026-12-28 20:45:10)
+- **Status**: Active (resumed at 2026-12-29 12:22:19; last GoodNight 2026-12-28 20:45:10)
 - **GoodNight Timestamp**: 2026-12-28 20:45:10
 - **Resume Host**: Claude Code
-- **Resumption Timestamp**: 2026-12-28 14:20:49
+- **Resumption Timestamp**: 2026-12-29 12:22:19
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -52,12 +52,12 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-28 20:44:01)
-- **Session ID**: chat of 2026-12-28 (GoodMorning 2026-12-28 14:20:49)
-- **Last Activity**: 2026-12-28 20:44:01
+- **Status**: Active
+- **Session ID**: chat of 2026-12-29 (GoodMorning 2026-12-29 12:22:19)
+- **Last Activity**: 2026-12-29 12:38:04
 - **Current Task**: CRP-253 accepted and published. Live test on G: (increment 23-23): init finished by hand, sandbox VS Code runs, D: guard and environment confirmed. CRP-477 (in_progress): pre-baseline fixes in live, unit tests 20/20, not reviewed, not pushed.
-- **Next Step**: Review CRP-477 (bcr 477), then a new baseline increment, a new sandbox with the fixed script, then the transfer test (list J:\Git_Repositories contents to the operator first). The G: sandbox stays mounted (operator hibernates).
-- **Open Operator Decisions**: CRP-253: design for the Macrium-backup sandbox; LCM_AI/.venv delete or keep (operator discusses with Gemini, list in data/analysis/CRP-425); CRP-428 audience design; BCR baseline selection (parked); ProposalManager.psm1 split (parked).
+- **Next Step**: Operator review of BUG-478 and CRP-477 (bcr), then new baseline, new sandbox, transfer test. .venv stays (operator 2026-12-29), updated to the D:\Tools\Python314 versions except tenacity.
+- **Open Operator Decisions**: CRP-253: design for the Macrium-backup sandbox; CRP-428 audience design; BCR baseline selection (parked); ProposalManager.psm1 split (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
   - (2026-12-27) Operator: staging and the git index are no input; the disk decides.

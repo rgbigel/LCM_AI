@@ -16,7 +16,7 @@ Status: Authoritative
 Date: 2026-12-27 14:00:00
 
 ---
-- **RULE-GO-001** (GO-1 Header) [judgement] Every `.go` file starts, before `package`, with the `/* === ... === */` block: FILE NAME, PACKAGE, DESCRIPTION, AUTHOR (`<author name>`), DATE CREATED, LAST MODIFIED, VERSION (`<MAJOR.MINOR.PATCH>`), GO VERSION (1.22+), ENCODING (UTF-8, no BOM), CHANGE LOG (`<YYYY-MM-DD> - <VERSION>: ...`).
+- **RULE-GO-001** (GO-1 Header) [judgement] Every `.go` file starts, before `package`, with the `/* === ... === */` block: FILE NAME, PACKAGE, DESCRIPTION, AUTHOR (`<author name>`), DATE CREATED, LAST MODIFIED, VERSION (`<MAJOR.MINOR.PATCH>`), GO VERSION (1.22+), ENCODING (UTF-8, no BOM), CHANGE LOG (`<YYYY-MM-DD HH:mm:ss> - <VERSION>: ...`).
 - **RULE-GO-002** (GO-2.1 Errors) [judgement] Never discard errors from I/O, OS, process or network calls; wrap with `fmt.Errorf("<context>: %w", err)`; never use results or defer cleanup before `err == nil`; no `panic()` outside package init.
 - **RULE-GO-003** (GO-2.2 Resources) [judgement] No `defer` inside loops; exit-time arguments in `defer func() { ... }()`.
 - **RULE-GO-004** (GO-2.3 Memory/Types) [judgement] Never `&item` of a range variable (use `&items[i]`); JSON arrays from `make([]T, 0)`; types with `sync.Mutex`/`RWMutex` use pointer receivers.

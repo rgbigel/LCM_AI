@@ -12,10 +12,10 @@ Date: 2026-12-14 18:17:27
 
 ## Reading Contract
 
-- Commissioned by the operator on 2026-11-15. Scope: the documentation of LCM_AI only; no code. Book 2 (LCM_Inventory) follows.
+- Commissioned by the operator on 2026-11-15 00:00:00. Scope: the documentation of LCM_AI only; no code. Book 2 (LCM_Inventory) follows.
 - Reading order as instructed: README.md (manager view) -> Architecture.md (the house) -> Requirements.md (job description + acceptance criteria) -> Implementation.md (the gory details) -> implementation-level siblings (e.g. `LCM_Deterministic_Hook_Engine_Architecture.md`).
 - Not read: `docs/LCM_Rules_Gemini_Export.md` (236 KB generated export of the rules), `docs/Logs/` (history). The canonical rules themselves (`.agents/rules/`) I know from the Claude adapter work; I use them as the yardstick.
-- Evidence style: each finding names the document and section. "Today" means facts I observed on 2026-11-15 while working (marked as such); everything else comes from the documents.
+- Evidence style: each finding names the document and section. "Today" means facts I observed on 2026-11-15 00:00:00 while working (marked as such); everything else comes from the documents.
 
 ---
 
@@ -89,7 +89,7 @@ Contradictions with the canonical rules (the yardstick):
 - **A-7 App layout contradicts itself and the rule (10.1).** Decision: "flat in-document section slices; folders reserved strictly for autonomous subsystems". RULE-DOC-007: split layout `docs/App#<N>-<Slug>/`. Today's test suite also exercises the split layout (`New-LcmApp -SplitDocs`).
 - **A-8 Active context location (10.2).** `Workon:` is said to write `.agents/ACTIVE_SESSION.md`. Today `.agents/ACTIVE_SESSION.md` is the multi-host continuity file (RULE-LCM-030); the App context is stored in the proposal store and `LCM_Inventory/data/session_state/active_session.json` (observed today).
 
-Stale facts against today's system (observed 2026-11-15):
+Stale facts against today's system (observed 2026-11-15 00:00:00):
 
 - **A-9 Daemon described as PowerShell.** Section 7: `LcmDesktopDaemon.ps1` with `LcmDaemonCore.psm1` and a `[DaemonActionController]`. Today port 9876 is served by the Go program `LCM_Inventory/DoT/do.exe daemon` (scheduled task `LCM_DesktopDaemon_rgbig`, RunLevel Highest). The PowerShell display coordinator's rebuild logic was not carried over, which caused CRP-335.
 - **A-10 Elevation is invisible.** "Session 1 Elevation & Focus Invariant" mentions elevation only in the title. The fact that every DO command runs elevated (CRP-337) and that permits should depend on `tools.admin` and the Administrators group (operator model) is nowhere in the house plan.
@@ -259,7 +259,7 @@ Between LCM 10.0.0 (2026-08..10) and 10.6.4 (2026-11-14) the rules moved in gove
 3. **Four answers to "who is in charge".** RULE-AUTH-001: `.agents/rules` is the single authority. Requirements REQ-002: repository-local executable behavior ranks first. Cross-reference section 4: safety, then efficiency, then execution integrity, then synchronization. `Workspace-Location.md`: `.copilot/` is the authoritative control directory. Add `AGENTS.md`/`GEMINI.md` telling agents to proceed without approval pauses.
 4. **Three lifecycle vocabularies.** Ledger states (`suggested ... pushed`), the proposed Control Hub statuses (`Open / Active / Review / Complete / Published / Held / Cancelled`), and the legacy words (`processed`, `deferred`, `OPEN`, `blocked`, `implemented`, dispositions `Accepted/AcceptedWithEdits/Deferred`). RULE-LCM-007 allows one.
 5. **The review gate is described in its retired form.** Every LCM_AI description of the review is the pre-BCR one (A-1, Q-3, I-2, README R-4); RULE-REV-014 prohibits it. Defaults and exemptions are inverted (A-2, A-3).
-6. **Elevation: declared three ways, enforced nowhere.** `config.json execution_context` (Requirements), `Elevation:` line in `AGENTS.md` (rules; but onboarding hardlinks one shared `AGENTS.md` into every repo), `tools.admin` in `tools.db` (rules). At run time the DO daemon runs every command elevated (observed 2026-11-15, CRP-337). The house plan does not show the lock that matters most.
+6. **Elevation: declared three ways, enforced nowhere.** `config.json execution_context` (Requirements), `Elevation:` line in `AGENTS.md` (rules; but onboarding hardlinks one shared `AGENTS.md` into every repo), `tools.admin` in `tools.db` (rules). At run time the DO daemon runs every command elevated (observed 2026-11-15 00:00:00, CRP-337). The house plan does not show the lock that matters most.
 7. **Missing rooms.** LCM_Tools, LCM_Supervision's purpose, Macrium baselines, the continuity layer, the SQLite ledgers, the DO gateway, the AI host adapters, `Git_Root`, versioning/release as a process - all absent or scattered (A-14, Q-15, I-1, Requisites).
 8. **Proposed, decided, historical - all look alike.** "Proposed" sections and "Proposed" requirements with MUST sit in authoritative documents without decision records (A-4, A-17, Q-12, Hook Engine). Good counter-examples exist: `LCM_Subsystem_Architecture.md` (Status lines), `Implementation.md` section 2, `LCM-Repository-Inventory.md` (historical warning).
 9. **No acceptance criteria.** Requirements rarely say how fulfilment is decided (Q-16), and nothing traces requirements to use cases, rules or tests (Q-17, I-5).
@@ -294,9 +294,9 @@ LCM_Inventory is the machine room: proposals, ledgers, tools, Control Hub, DO ga
 
 ---
 
-## Appendix A - Host Side Folders (convergence check, 2026-11-16)
+## Appendix A - Host Side Folders (convergence check, 2026-11-16 00:00:00)
 
-Commissioned 2026-11-16 by the operator: check `.copilot`, then `.gemini`, and any host folder that comes up later, for convergence with the canonical rules. Read-only check; everything below observed on disk unless marked.
+Commissioned 2026-11-16 00:00:00 by the operator: check `.copilot`, then `.gemini`, and any host folder that comes up later, for convergence with the canonical rules. Read-only check; everything below observed on disk unless marked.
 
 **Test applied** (agreed in the "Projects" discussion): a host-side file is safe if it only points to the disk authority. It breaks convergence when it holds its own copy of rules or state. A copy is tolerable only if it is generated from disk, marked as derived and covered by a drift check.
 
@@ -305,19 +305,19 @@ Commissioned 2026-11-16 by the operator: check `.copilot`, then `.gemini`, and a
 Root `.copilot` is a link to `LCM_AI\.copilot`: 17 files plus `Rules/` and `Logs/`, tracked in LCM_AI, all at version 10.2.0, last changed 2026-11-10 or earlier.
 
 - **H-C1 Rules converged.** `Rules/` is a link to `LCM_AI\.agents\rules`; 21 of 21 files identical. FINDINGS F-32 (Check 0 hashing `.copilot/Rules/`) is moot: they match by construction.
-- **H-C2 Loading not wired [INFERRED].** Nothing in `.vscode/settings.json` points Copilot at `.copilot`, and there is no `.github/copilot-instructions.md`. Copilot's standard discovery does not read `.copilot/`, so the profile is most likely inert. The operator's open check of 2026-10-13 ("does Copilot really follow the `.agents` rules?", ACTIVE_CONTEXT) remains open.
+- **H-C2 Loading not wired [INFERRED].** Nothing in `.vscode/settings.json` points Copilot at `.copilot`, and there is no `.github/copilot-instructions.md`. Copilot's standard discovery does not read `.copilot/`, so the profile is most likely inert. The operator's open check of 2026-10-13 00:00:00 ("does Copilot really follow the `.agents` rules?", ACTIVE_CONTEXT) remains open.
 - **H-C3 A second authority set.** `instructions.md` (an `@`-command language with `@S`, `@IRA`, `ADM*` operators and the retired timestamp header), `CopilotRules.md` (CRLF - contradicts D-28 Option B), `Standards.md` / `version-bump-procedure.md` / `version-consistency-check.md` (own versioning: "MINOR+1, PATCH=0" contradicts RULE-REV-007 "release does not reset patch"). `Workspace-Location.md`, `Workspace Conventions.md` and `instructions.md` declare `.copilot` "authoritative" - contradicts RULE-AUTH-001.
 - **H-C4 Dangling references.** `Config.json`, `MEMORY.md` and `Workspace-Location.md` list `MyTools.md`, `tests/profile-tests.md`, and `macro-definitions.md` / `InvariantRules.md` at top level (they exist only under `Rules/`); `VSCode_Agent.md` needs `Fixes/` and `Atoms/` - all missing. The `APPLY <fix-module>` pipeline is dead.
 - **H-C5 Live references into `.copilot`.** ACTIVE_CONTEXT section 2 names `CopilotTools.md` as permanent memory anchor 2 (its content duplicates the tool paths already in ACTIVE_CONTEXT and `tools.db`); macros `S` and `profile status` refer to the "copilot profile"; RULE-EFF-001 lists `.copilot/Logs/*.log`.
 - **H-C6 Empty variable memory.** `projects.md`, `problems.md`, `servicing-notes.md` contain only "(empty)".
-- **H-C7 Next door in `.github/`.** `hooks/lcm-guardrails.json` is a Copilot `preToolUse` hook running `pwsh ... LCM_Inventory/tools/Test-Guardrail.ps1` - the only Copilot-side enforcement found (belongs in the Book 3 L2 inventory). `extensions/lcm-control-hub/` (2026-10-01) not checked.
+- **H-C7 Next door in `.github/`.** `hooks/lcm-guardrails.json` is a Copilot `preToolUse` hook running `pwsh ... LCM_Inventory/tools/Test-Guardrail.ps1` - the only Copilot-side enforcement found (belongs in the Book 3 L2 inventory). `extensions/lcm-control-hub/` (2026-10-01 00:00:00) not checked.
 
 **Verdict:** the rules part passes (link). The profile part fails the test: hand-written copies, not generated, not drift-checked, partly contradicting current rules, and probably not loaded at all.
 
 ### A.2 Gemini / Antigravity
 
 - **H-G1 Pointers pass.** Root `GEMINI.md` points to `.agents/rules/`, `AGENTS.md` and the cross-reference. Six child `GEMINI.md` files (71 bytes, identical) and `SystemConfiguration/GEMINI.md` are pointer-only.
-- **H-G2 `LCM_AI/GEMINI.md` fails.** Generated 2026-10-13 with an unresolved `$targetName`; lists 9 of 21 rules; restates invariants that have since moved (CRLF; "proceed ... without approval pauses", which outside DOIT conflicts with the Gate 1 halt RULE-LCM-014; `RR.ps1`; `Test-WorkspaceReadiness.ps1`). Already named in Chapter 8 item 8; unchanged since.
+- **H-G2 `LCM_AI/GEMINI.md` fails.** Generated 2026-10-13 00:00:00 with an unresolved `$targetName`; lists 9 of 21 rules; restates invariants that have since moved (CRLF; "proceed ... without approval pauses", which outside DOIT conflicts with the Gate 1 halt RULE-LCM-014; `RR.ps1`; `Test-WorkspaceReadiness.ps1`). Already named in Chapter 8 item 8; unchanged since.
 - **H-G3 No workspace `.gemini/` folder.** The user-level `~/.gemini` holds host state (plugins, sidecars, user settings, conversations). Antigravity "projects" (`~/.gemini/config/projects/*.json`, `projects.json` mapping `Git_Repositories`) hold only folder links, permission grants and review/auto-execution settings - no rules: pass. The knowledge store `~/.gemini/antigravity/knowledge` is empty (lock file only). Not inspected: `brain/`, conversations (host transcripts).
 - **H-G4 Permission policy lives outside LCM.** Two plugin projects and the Obsidian Vault project run with `artifactReviewMode: TURBO` (Obsidian also `autoExecutionPolicy: AUTO`); user settings carry global permission grants. Not a rule copy, but an enforcement setting no LCM tool sees (input for Book 3).
 
@@ -331,7 +331,7 @@ Every further host folder that comes up (`.github` agents/instructions, `.cursor
 2. **`LCM_AI/GEMINI.md`:** replace with a pointer like the root file (CRP-339).
 3. **ACTIVE_CONTEXT anchor 2:** point to `tools.db` instead of `CopilotTools.md`; drop the `copilot profile` wording from macros `S` / `profile status` when CRP-339 rewrites macro-definitions.
 
-## Appendix B - Operator Review, First Sequential Pass (2026-11-16)
+## Appendix B - Operator Review, First Sequential Pass (2026-11-16 00:00:00)
 
 Operator remarks on Book 1, recorded per plot point. They are binding for the documentation rework. "Bottom up" means: derive from code -> Implementation -> Requirements -> Architecture -> README.
 
@@ -389,7 +389,7 @@ Operator remarks on Book 1, recorded per plot point. They are binding for the do
 
 The operator's insight pass is complete. Further refinement needs the code analysis passes (Book 2).
 
-## Appendix C - Operator Review of Book 1, Chapter by Chapter (2026-11-16)
+## Appendix C - Operator Review of Book 1, Chapter by Chapter (2026-11-16 00:00:00)
 
 These remarks are binding for the documentation rework. Where this appendix and Appendix B differ, this appendix is more specific.
 

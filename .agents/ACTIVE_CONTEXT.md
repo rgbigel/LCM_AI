@@ -125,33 +125,33 @@ All rules in [.agents/rules/](rules) are authoritative:
 
 ## Operator Remarks (open, for the next session)
 
-Checked 2026-12-15 by Claude against code and data (operator: "check (not only assume) which October remarks are settled and close them"). The original wording of the closed remarks is in git history of this file (before 2026-12-15).
+Checked 2026-12-15 00:00:00 by Claude against code and data (operator: "check (not only assume) which October remarks are settled and close them"). The original wording of the closed remarks is in git history of this file (before 2026-12-15 00:00:00).
 
 ### Open
 
-1. **BCR for the root repository** (2026-10-20 item 3): still open. `Invoke-ProposalAction.ps1 bcr -ReviewObligationId` passes the obligation repository to `Invoke-MacriumBcrReview.ps1`, which joins it below the workspace root and throws for `Git_Repositories` (no `Git_Repositories\Git_Repositories\.git`); `proposals.db` holds 4 root obligations. Suggestion: treat the repository name `Git_Repositories` as the workspace root in that one join (BCR compares the whole workspace anyway; the name only selects the base commit). Ride with the next item that touches BCR.
-2. **Date-only doc headers** (2026-10-13): 31 governed `*.md` files in the five LCM repositories carry `Date: YYYY-MM-DD` without time (RULE-DOC-010 wants seconds), e.g. `LCM_AI/README.md`, `LCM_AI/docs/LCM_Subsystem_Architecture.md`. Suggestion: a one-time alignment that rides with the next documentation commit (version alignment class, no ticket, RULE-REV-007 (4)).
-3. **`LCM_AI/docs/LCM_Subsystem_Architecture.md`** (2026-10-13): operator 2026-12-15: still unfinished (planned architecture, `Status: Draft`), contradictions with the implementation removed (tool catalog, GoodNight checkpoint commits, whitelist closed as original design, section 7 = CRP-405 version model, proposals.db, section 9 obsolete plans). Open: the remaining planned parts until the operator accepts the document.
-4. **Operator checks** (2026-10-13), not decidable from disk: RULE-EFF-007 search dispatch review; does Copilot follow the `.agents` rules (root `AGENTS.md` exists, no `copilot-instructions.md`); ShowTools / ShowCM under Copilot and Antigravity (live test).
-5. **Pre-review goal check** (2026-10-13): covered by rule (Gate 0 exit criteria RULE-GOAL-002, AR-A RULE-DEC-003, live testability advice); no mechanical check of exit criteria before BCR exists. Open as an idea.
-6. **`LCM_Inventory/data` content** (2026-10-13): BCR filtering is settled (RULE-LCM-004: `data/` exempt, peek only). Sizes 2026-12-15: artifacts 36.1 MB (32 files, incl. `CM_CONTROL_HUB.html` 4.8 MB), archives 19.0 MB (161), proposals 4.6 MB, dependencies 4.5 MB, tools 2.9 MB, logs 1.4 MB (664), reviews 0.2 MB (316), tokens 128 files. Open: what in `archives/` and `artifacts/` can go.
-7. **Vocabulary "commit" versus "accept"** (2026-12-15): "commit" = only the Git action (checkpoint of the disk state, no acceptance implied); "accept" = the operator accepts the review, which fulfils the precondition for the review-acceptance commit (`COMPLETE`). "publish" = push, where the LCM rules are checked completely; those checks are not required for a commit (operator 2026-12-15). Accept also requires the rule checks and correct documentation; the documentation is updated before the review starts (BCR), since a review of incorrect documentation makes no sense; publish checks again in full. Applied by memory for now; rule wording later (RULE-REV-001, RULE-LCM-016, macro-definitions `COMPLETE` / `PUBLISH`, RULE-DEC-005).
+1. **BCR for the root repository** (2026-10-20 00:00:00 item 3): still open. `Invoke-ProposalAction.ps1 bcr -ReviewObligationId` passes the obligation repository to `Invoke-MacriumBcrReview.ps1`, which joins it below the workspace root and throws for `Git_Repositories` (no `Git_Repositories\Git_Repositories\.git`); `proposals.db` holds 4 root obligations. Suggestion: treat the repository name `Git_Repositories` as the workspace root in that one join (BCR compares the whole workspace anyway; the name only selects the base commit). Ride with the next item that touches BCR.
+2. **Date-only doc headers** (2026-10-13 00:00:00): 31 governed `*.md` files in the five LCM repositories carry `Date: YYYY-MM-DD` without time (RULE-DOC-010 wants seconds), e.g. `LCM_AI/README.md`, `LCM_AI/docs/LCM_Subsystem_Architecture.md`. Suggestion: a one-time alignment that rides with the next documentation commit (version alignment class, no ticket, RULE-REV-007 (4)).
+3. **`LCM_AI/docs/LCM_Subsystem_Architecture.md`** (2026-10-13 00:00:00): operator 2026-12-15: still unfinished (planned architecture, `Status: Draft`), contradictions with the implementation removed (tool catalog, GoodNight checkpoint commits, whitelist closed as original design, section 7 = CRP-405 version model, proposals.db, section 9 obsolete plans). Open: the remaining planned parts until the operator accepts the document.
+4. **Operator checks** (2026-10-13 00:00:00), not decidable from disk: RULE-EFF-007 search dispatch review; does Copilot follow the `.agents` rules (root `AGENTS.md` exists, no `copilot-instructions.md`); ShowTools / ShowCM under Copilot and Antigravity (live test).
+5. **Pre-review goal check** (2026-10-13 00:00:00): covered by rule (Gate 0 exit criteria RULE-GOAL-002, AR-A RULE-DEC-003, live testability advice); no mechanical check of exit criteria before BCR exists. Open as an idea.
+6. **`LCM_Inventory/data` content** (2026-10-13 00:00:00): BCR filtering is settled (RULE-LCM-004: `data/` exempt, peek only). Sizes 2026-12-15: artifacts 36.1 MB (32 files, incl. `CM_CONTROL_HUB.html` 4.8 MB), archives 19.0 MB (161), proposals 4.6 MB, dependencies 4.5 MB, tools 2.9 MB, logs 1.4 MB (664), reviews 0.2 MB (316), tokens 128 files. Open: what in `archives/` and `artifacts/` can go.
+7. **Vocabulary "commit" versus "accept"** (2026-12-15 00:00:00): "commit" = only the Git action (checkpoint of the disk state, no acceptance implied); "accept" = the operator accepts the review, which fulfils the precondition for the review-acceptance commit (`COMPLETE`). "publish" = push, where the LCM rules are checked completely; those checks are not required for a commit (operator 2026-12-15 00:00:00). Accept also requires the rule checks and correct documentation; the documentation is updated before the review starts (BCR), since a review of incorrect documentation makes no sense; publish checks again in full. Applied by memory for now; rule wording later (RULE-REV-001, RULE-LCM-016, macro-definitions `COMPLETE` / `PUBLISH`, RULE-DEC-005).
 
-### Closed 2026-12-15 (evidence)
+### Closed 2026-12-15 00:00:00 (evidence)
 
-- 2026-10-20 item 1 (data/ paths not committable through RR): `apps.json` retired (CRP-398) and its deletion committed (`LCM_Inventory` a162a1e); `adminmode.json` is git-ignored; administrative data rides with every commit (BUG-395); `-StagedOnly` retired (CRP-406). What remains (the hook still needs `--no-verify` for checkpoint commits) is CRP-406 revision 1.
-- 2026-10-20 item 2 (conflicting commit routes): operator 2026-12-15, a commit is a checkpoint, not a review statement; rule corrections in CRP-406 revision 1.
-- 2026-10-20 item 4 (obligation ledger shape): obligations are the `proposals.db` tables `review_obligations` / `review_obligation_reasons`.
-- 2026-10-20 item 5 (lifecycle versus commit): same principle as item 2; CRP-298 is pushed.
-- 2026-10-20 item 7 (GoodNight snapshot sync): `Update-Gemini.ps1` falls back to `LCM_Tools/tools/Sync-LCMResearchSnapshot.ps1`; the mirror `D:\GDrive\LCM` was written at the last GoodNight (2026-12-14 19:37). Suggestion: resolve the script through `tools.db` (catalog entry exists) instead of two hard-coded places, and delete the deprecated stub `LCM_Inventory/tools/Export-LcmKnowledgeBase.ps1`.
-- 2026-10-13 scratch staging side in BCR: replaced by the mounted Macrium image against the live tree (RULE-REV-008 / RULE-REV-014).
-- 2026-10-13 `.lcm_review.json` line breaks: generated files are multi-line.
-- 2026-10-13 `ACTIVE_CONTEXT.md` Last Updated with time: done.
-- 2026-10-13 `data/logs/lcm-internal` growth: holds 1 file.
-- 2026-10-13 one-day cycle for `reviews/*.json`: not needed, 316 files, 0.2 MB.
-- 2026-10-13 `CM_CONTROL_HUB.html` size / data into a DB: carried by CRP-382 (live data for standard displays from SQLite views, in_progress).
-- 2026-10-13 Silent-Audit-Diagnostics: no file, tool or content by that name exists in the workspace (search 2026-12-15).
-- 2026-10-13 HaSSD06 duplicate viewer: done (marked DONE then).
+- 2026-10-20 00:00:00 item 1 (data/ paths not committable through RR): `apps.json` retired (CRP-398) and its deletion committed (`LCM_Inventory` a162a1e); `adminmode.json` is git-ignored; administrative data rides with every commit (BUG-395); `-StagedOnly` retired (CRP-406). What remains (the hook still needs `--no-verify` for checkpoint commits) is CRP-406 revision 1.
+- 2026-10-20 00:00:00 item 2 (conflicting commit routes): operator 2026-12-15 00:00:00, a commit is a checkpoint, not a review statement; rule corrections in CRP-406 revision 1.
+- 2026-10-20 00:00:00 item 4 (obligation ledger shape): obligations are the `proposals.db` tables `review_obligations` / `review_obligation_reasons`.
+- 2026-10-20 00:00:00 item 5 (lifecycle versus commit): same principle as item 2; CRP-298 is pushed.
+- 2026-10-20 00:00:00 item 7 (GoodNight snapshot sync): `Update-Gemini.ps1` falls back to `LCM_Tools/tools/Sync-LCMResearchSnapshot.ps1`; the mirror `D:\GDrive\LCM` was written at the last GoodNight (2026-12-14 19:37:00). Suggestion: resolve the script through `tools.db` (catalog entry exists) instead of two hard-coded places, and delete the deprecated stub `LCM_Inventory/tools/Export-LcmKnowledgeBase.ps1`.
+- 2026-10-13 00:00:00 scratch staging side in BCR: replaced by the mounted Macrium image against the live tree (RULE-REV-008 / RULE-REV-014).
+- 2026-10-13 00:00:00 `.lcm_review.json` line breaks: generated files are multi-line.
+- 2026-10-13 00:00:00 `ACTIVE_CONTEXT.md` Last Updated with time: done.
+- 2026-10-13 00:00:00 `data/logs/lcm-internal` growth: holds 1 file.
+- 2026-10-13 00:00:00 one-day cycle for `reviews/*.json`: not needed, 316 files, 0.2 MB.
+- 2026-10-13 00:00:00 `CM_CONTROL_HUB.html` size / data into a DB: carried by CRP-382 (live data for standard displays from SQLite views, in_progress).
+- 2026-10-13 00:00:00 Silent-Audit-Diagnostics: no file, tool or content by that name exists in the workspace (search 2026-12-15 00:00:00).
+- 2026-10-13 00:00:00 HaSSD06 duplicate viewer: done (marked DONE then).
 
 ---
 <!-- SESSION_SNAPSHOT:BEGIN (generated by Save-AllSessionMemory.ps1; do not edit) -->

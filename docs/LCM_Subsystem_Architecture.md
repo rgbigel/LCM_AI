@@ -5,7 +5,7 @@ Purpose: Subsystem taxonomy, ownership boundaries, log routing and repository tr
 Path: LCM_AI/docs/LCM_Subsystem_Architecture.md
 Authors: Rolf, LCM_AI Engine
 Version: 10.8.3
-Status: Draft (planned architecture, not yet accepted; contradictions with the implementation removed 2026-12-15)
+Status: Draft (planned architecture, not yet accepted; contradictions with the implementation removed 2026-12-15 00:00:00)
 Date: 2026-12-20 15:23:34
 Supersedes: LCM_LCD_Subsystem_Architecture.md (retired two-folder design with `.lcm` / `.lcd`)
 
@@ -168,7 +168,7 @@ The `LCM_Inventory/` repository was designed to track a curated subset of its tr
 - **Essential governance artifacts** (config, documentation, module source) are always tracked.
 - **Transient runtime state** (logs, scratch files, archive snapshots) is never committed.
 
-Status: the live `.gitignore` is currently a blacklist of runtime state (`scratch/`, `archive/`, `data/logs/lcm/`, `data/artifacts/`, ...). Rules are tracked in `LCM_AI` only (`.agents/rules/` is ignored in `LCM_Inventory`). The blacklist is the current design; the whitelist below is kept as the original design only (operator 2026-12-15). The guardrail scan reports ignored files inside the blast radius (`tools`, `modules`, `config`, `.githooks`, `.github`) in either case.
+Status: the live `.gitignore` is currently a blacklist of runtime state (`scratch/`, `archive/`, `data/logs/lcm/`, `data/artifacts/`, ...). Rules are tracked in `LCM_AI` only (`.agents/rules/` is ignored in `LCM_Inventory`). The blacklist is the current design; the whitelist below is kept as the original design only (operator 2026-12-15 00:00:00). The guardrail scan reports ignored files inside the blast radius (`tools`, `modules`, `config`, `.githooks`, `.github`) in either case.
 
 ### 5.2 Canonical Whitelist Template (original design)
 

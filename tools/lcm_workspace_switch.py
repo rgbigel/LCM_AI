@@ -7,7 +7,7 @@ Purpose: VS Code keys chat history and window state by the workspace file locati
 Path: LCM_AI/tools/lcm_workspace_switch.py
 Authors: Rolf, Claude (Anthropic)
 Version: 10.8.0
-Date: 2026-12-28
+Date: 2026-12-28 00:00:00
 Implementation Choices (CRP-253):
     - The old workspace file and its storage are never changed; the new storage that VS Code created
       is kept aside as <name>.bak-<time> before the old one is copied over it.

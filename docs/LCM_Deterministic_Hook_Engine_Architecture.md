@@ -4,7 +4,7 @@
 - **Authors**: Rolf, LCM_AI Engine
 - **Version**: 10.0.0
 - **Status**: Proposed / Design Specification
-- **Date**: 2026-10-13
+- **Date**: 2026-10-13 00:00:00
 - **Domain**: Governance, Security, and Deterministic Enforcement
 
 ---

@@ -26,7 +26,7 @@ Date: 2026-12-27 14:00:00
 - **RULE-INV-007** (no-verbosity-and-zero-padding) [judgement] Minimal, direct, non-repetitive; no padding, greetings, pleasantries, preamble/postamble.
 - **RULE-INV-008** (explicit-reasoning) [judgement] Clear technical rationale for actions, architecture, diagnostics.
 - **RULE-INV-009** (structure) [judgement] Hierarchical sections, bullet lists, typed code blocks.
-- **RULE-INV-010** (timestamp-header-rule) [judgement] `YYYYMMDD_HHMM "<task>"` header on every response. Host exceptions: host bindings.
+- **RULE-INV-010** (timestamp-header-rule) [judgement] `YYYYMMDD_HHMMSS "<task>"` header on every response. Host exceptions: host bindings.
 
 ## Files
 
@@ -39,7 +39,7 @@ Date: 2026-12-27 14:00:00
 - **RULE-INV-017** (comment-preservation) [judgement] Comments and docs are first-class; never silently deleted by refactoring, formatting or repair; correcting is allowed; JSON comment properties survive serialization.
 - **RULE-INV-018** (no-backtick-line-continuations) [check: no-backtick-continuation] Use splatting, pipelines or parentheses.
 - **RULE-INV-019** (english-default-language) [judgement] English for code, comments, docs, commit messages; governed authoritatively by LanguagePolicy (`RULE-LANG-001..005`).
-- **RULE-INV-020** (tool-and-log-timestamp-precision) [unchecked: history] Tool and log timestamps at least to seconds; minute format only for the chat header.
-- **RULE-INV-021** (universal-header-modification-timestamp-invariant) [unchecked: history] Creating or modifying any governed file updates its header date field to the current timestamp: `YYYY-MM-DD HH:mm:ss` for specifications/policies, `YYYY-MM-DD` for code/script headers.
+- **RULE-INV-020** (tool-and-log-timestamp-precision) [unchecked: history] Every timestamp in documents, logs and messages carries the time to seconds (hh:mm:ss); an older entry without a time gets 00:00:00; logs of older releases stay unchanged.
+- **RULE-INV-021** (universal-header-modification-timestamp-invariant) [unchecked: history] Creating or modifying any governed file updates its header date field to the current timestamp: `YYYY-MM-DD HH:mm:ss` in every file, code and script headers included.
 - **RULE-INV-022** (single-commit-version-increment-invariant) [enforced: version gate at commit] One increment per component per commit cycle (bound to the review-acceptance commit `COMPLETE`, not to push and not to checkpoint commits, RULE-REV-001 (7)). Major `+1.0.0` resets minor and patch for all components (10.2.5 -> 11.0.0); release `+0.1.0` resets the patch digit (every LCM core component becomes `M.m+1.0`); patch `+0.0.1` on the review-acceptance commit only for changed components, never a change of the method version `M.m`; clean state required at release, not at GoodNight pushes.
 - Legacy macros `@THR`, `@TRH`, `@IRA` superseded; `@ml` shows ordered visible messages.

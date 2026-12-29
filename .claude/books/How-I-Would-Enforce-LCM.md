@@ -12,10 +12,10 @@ Date: 2026-11-16 17:57:18
 
 ## Reading Contract
 
-- Commissioned 2026-11-16 by the operator during the baseline review: "a document that describes a future huge CRP ... formulate a recommendation document (another book)".
-- Source: `D:\OneDrive\Documents\AI\Proposals for LCM Enforcements.pdf` (4 pages, printed 2026-11-15 12:58; a Gemini conversation with three operator prompts: terminology, better enforcement of DOX-based LCM with own tools, ACP/AHP).
+- Commissioned 2026-11-16 00:00:00 by the operator during the baseline review: "a document that describes a future huge CRP ... formulate a recommendation document (another book)".
+- Source: `D:\OneDrive\Documents\AI\Proposals for LCM Enforcements.pdf` (4 pages, printed 2026-11-15 12:58:00; a Gemini conversation with three operator prompts: terminology, better enforcement of DOX-based LCM with own tools, ACP/AHP).
 - Yardstick: the operator's stated goal in that conversation - "use my own logic via my own tools to save AI involvement where this is a choice" - plus the decisions already taken (CRP-332 option B, CRP-339 compact rule set, D-21 SQLite authority, D-31 deferred absorption).
-- Checked against the live setup (observed 2026-11-16 17:40): rule files, `.agents/` layout, `.claude/settings.json`, existence of the named gate tools, the Go source of `do.exe`. Claims I could not check are marked **unverified**.
+- Checked against the live setup (observed 2026-11-16 17:40:00): rule files, `.agents/` layout, `.claude/settings.json`, existence of the named gate tools, the Go source of `do.exe`. Claims I could not check are marked **unverified**.
 - No code read beyond existence checks; no tool run besides read-only listings.
 
 ---
@@ -100,7 +100,7 @@ Expected gains: the AI stops computing dates, versions and line endings (the lar
 ## Chapter 7 - Risks
 
 - **R-1 Commit-time mutation surprises the reviewer.** Stamping and normalizing after BCR changes bytes the operator did not see. Mitigation: mutate before the BCR snapshot (at handoff to Gate 2), or restrict post-review mutation to header `Date:`/`Version:` lines and record them in the receipt.
-- **R-2 Gate bypass by `--no-verify`.** Git hooks are skippable (GoodNight once used `--no-verify`, ACTIVE_CONTEXT 2026-10-20). Mitigation: the push gate re-checks what the commit gate should have done; a push of a commit without receipt is refused.
+- **R-2 Gate bypass by `--no-verify`.** Git hooks are skippable (GoodNight once used `--no-verify`, ACTIVE_CONTEXT 2026-10-20 00:00:00). Mitigation: the push gate re-checks what the commit gate should have done; a push of a commit without receipt is refused.
 - **R-3 Hook failure blocks work.** A broken L2 hook stops every tool call. Mitigation: fail open with a loud warning for L2 (it is feedback only); fail closed only at L0.
 - **R-4 Two sources for one check.** If a check lives in both L0 and L2, they drift. Mitigation: L2 calls the same Go function the gate uses, or only denies (never checks content).
 
@@ -108,6 +108,6 @@ Expected gains: the AI stops computing dates, versions and line endings (the lar
 
 ## Chapter 8 - Open Operator Decisions
 
-- **A - DECIDED 2026-11-16 (operator): at commit** for committed governed files (C-2). Note: RULE-DOC-010 wording "any create/modify updates Date:" must be aligned in E-2.
-- **B - DECIDED 2026-11-16 (operator): separate hook handler** (`lcm-hook.exe`), overriding C-5; it may still share Go packages with `do.exe`.
-- **C - DECIDED 2026-11-16 (operator): a cohort of CRPs** after CRP-339 (E-1 inside CRP-339); the last member completes only when all others are done.
+- **A - DECIDED 2026-11-16 00:00:00 (operator): at commit** for committed governed files (C-2). Note: RULE-DOC-010 wording "any create/modify updates Date:" must be aligned in E-2.
+- **B - DECIDED 2026-11-16 00:00:00 (operator): separate hook handler** (`lcm-hook.exe`), overriding C-5; it may still share Go packages with `do.exe`.
+- **C - DECIDED 2026-11-16 00:00:00 (operator): a cohort of CRPs** after CRP-339 (E-1 inside CRP-339); the last member completes only when all others are done.

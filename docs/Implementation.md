@@ -331,7 +331,7 @@ repository-scoped temporary log root, and dispatches BCompare per changed
 repository. `LCM_Inventory/Cmd/FixDocumentation.cmd` exposes the bare-word command.
 <!-- /FixDocumentation -->
 
-## Tools (BUG-403, 2026-12-12)
+## Tools (BUG-403, 2026-12-12 00:00:00)
 
 | Component | What it does |
 |:---|:---|

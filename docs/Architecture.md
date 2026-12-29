@@ -52,7 +52,7 @@ graph TB
 
 ## 2. Hub-and-Spoke Rule Discovery Architecture
 
-**One rule set for every AI host (CRP-339, 2026-12-20).** `.agents/rules/` holds the compact canonical rules (one
+**One rule set for every AI host (CRP-339, 2026-12-20 00:00:00).** `.agents/rules/` holds the compact canonical rules (one
 normative line per rule ID, 2-3 sentences for the few dense rules); every host reads them directly: Antigravity
 through `.agents`, Claude Code through the relative symlink `.claude/rules` -> `../.agents/rules`. Always-active
 files carry `globs: "*"` and no `paths:`; language files carry the same workspace-relative patterns in `globs:`

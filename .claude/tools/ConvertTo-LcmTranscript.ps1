@@ -9,7 +9,7 @@
   Authors: Rolf, Claude (Anthropic)
   Version: 10.8.4
   Status: Draft
-  Date: 2026-11-15
+  Date: 2026-11-15 00:00:00
 
   Reads a Claude Code session JSONL (one record per line) and emits one normalized event per content block:
     user/assistant text   -> user.message / assistant.message  (data.content)

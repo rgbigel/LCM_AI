@@ -12,7 +12,7 @@ Date: 2026-12-14 18:17:27
 
 ## Reading Contract
 
-- Commissioned 2026-11-15 together with Book 1 (`How-I-Understand-LCM-Methodology.md`). Documentation only; no code review yet (a few read-only checks of the running system are marked "observed").
+- Commissioned 2026-11-15 00:00:00 together with Book 1 (`How-I-Understand-LCM-Methodology.md`). Documentation only; no code review yet (a few read-only checks of the running system are marked "observed").
 - Scope: the LCM parts only. Not read: other subsystems (HaSSD06, SystemConfiguration), ordinary repositories, external tools, proposal bundles, generated dashboards (`INVENTORY_DASHBOARD.md`), historical reports (`AR_2026-10-14_*`, `LCM_BETA_10.0.0_*`, `ACTIVE_SESSION_CONTEXT.md`, `CHANGE_REQUEST_INDEX.md`).
 - **Scope correction (observed):** the operator expected the LCM tools to carry subsystem `LCM` in the tools table. In `tools.db` only 1 tool has subsystem `LCM`; the LCM tools are classified `LCM_Inventory` (136), `LCM_Tools` (78) and `LCM_Supervision` (3). I treat these three as LCM. Other subsystems: `SystemConfiguration` (72), `HaSSD06` (30).
 - Read: `README.md`, `docs/Architecture.md`, `docs/Requirements.md`, `docs/Implementation.md`, `docs/DataDesign-Proposals.md`, `docs/DataDesign-Tools.md`, `install/Installation.md`, `docs/Implementation of Security in LCM.md` (core sections), and the key sections of `CM_POLICIES.md`, `LCM_METHODOLOGY_AND_MEMORY_ANCHOR.md`; headings of `StandardDisplayFreshness.md`, `AnalysisOperations.md`, `FailureModeAnalysis.md`, `docs/README.md` (a 353-line tool index).
@@ -89,7 +89,7 @@ Plot points:
 
 ### DataDesign-Proposals.md and DataDesign-Tools.md (10.2.3, 2026-11-12)
 
-Exactly what RULE-DOC-012 asks for: DDL, constraints, indexes, views, tools. They are the right kind of document. But they do not describe the databases that exist (observed read-only 2026-11-15):
+Exactly what RULE-DOC-012 asks for: DDL, constraints, indexes, views, tools. They are the right kind of document. But they do not describe the databases that exist (observed read-only 2026-11-15 00:00:00):
 
 - **N-D1 `proposals.db`.** Documented: wide `proposals` table (timestamp, cr_id, app ids, docs_json, gate1 flags, dates_json, state_history_json, ...) plus `review_cohorts` and two views. Actual: a narrow `proposals` table with `raw_json`, `is_active`, `is_historical`, `pushed_at`; tables `strategies` and `strategy_crps` (undocumented); no `review_cohorts`; no views. Documented `priority DEFAULT 8`; the creating function uses 5.
 - **N-D2 `v_active_proposals`** (documented) filters `lcm_version LIKE '10.2.%'`; current proposals carry `10.6.4`.
@@ -141,7 +141,7 @@ The machine room's manual describes machines that were replaced: the rules' home
 
 1. **Where do the rules live?** Five LCM_Inventory documents (README, Architecture, Implementation, CM_POLICIES, Methodology Anchor) say `LCM_Inventory/.agents/` (17 rules), with the root link pointing there. LCM_AI's documents, the rules themselves, `Installation.md` and the disk say `LCM_AI/.agents/` (21 rules). Two repositories each claim, in "authoritative" documents, to be the physical owner.
 2. **The migration that forgot (PowerShell daemon -> Go `do` daemon).** Documented and implemented in the PowerShell daemon, absent in the Go daemon:
-   - (a) display refresh re-renders - restored by CRP-335 (2026-11-15);
+   - (a) display refresh re-renders - restored by CRP-335 (2026-11-15 00:00:00);
    - (b) `/hub-events` completion push to every open hub - still absent;
    - (c) the security gateway: elevate only catalog-admin tools, never elevate GUIs - still absent; every DO command runs elevated (CRP-337).
    No document records that the Go daemon replaced the PowerShell daemon, so nobody had a list of what had to be carried over.

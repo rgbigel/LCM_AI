@@ -14,7 +14,7 @@ Date: 2026-11-16 16:23:20
 
 The operator chose CRLF as the Windows convention (INVARIANT-RULES newline-crlf). Git, VS Code and the AI hosts (Antigravity, Claude's Write tool) produce LF natively, so LF files keep appearing and every host has to normalize. The question is whether LCM should switch to LF, and what that would affect.
 
-## 2. Facts (measured 2026-11-14)
+## 2. Facts (measured 2026-11-14 00:00:00)
 
 ### 2.1 Configuration
 
@@ -85,13 +85,13 @@ Option **B** (LF everywhere, CRLF only for `*.cmd` / `*.bat`): it matches what G
 2. If B: convert existing files in one commit now, or let files convert as they are touched (mixed period).
 3. Confirm the BCR `_LCM` profile ignores line-ending differences before any conversion.
 
-## 9. Decision (2026-11-15)
+## 9. Decision (2026-11-15 00:00:00)
 
 - Operator: **Option A** - CRLF everywhere, no mixed setup. Claude's recommendation B is rejected.
 - Cause of LF on disk clarified: not GitHub; Git converts only at commit and checkout; LF comes from whole-file writes of hosts/tools after checkout.
 - Enforcement: CRP-332 (`LCM_Inventory/docs/Proposals/332_CRP-Workspace-CRLF-Line-Ending-Enforcement/Specification.md`), for Antigravity.
 - LF found in third-party writes: Claude converts to CRLF without involving the operator.
 
-## 10. Decision Revised (2026-11-16)
+## 10. Decision Revised (2026-11-16 00:00:00)
 
 - Operator: **Option B** - LF for all text files, CRLF only for `*.cmd` / `*.bat`; no exception for `*.md`; existing files converted in both directions. Supersedes section 9. Contract: CRP-332 section 0a.

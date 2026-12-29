@@ -7,7 +7,7 @@ Path: LCM_AI/.claude/hooks/invoke_claude_session_title_hook.py
 Authors: Rolf, Claude (Anthropic)
 Version: 10.8.4
 Status: Draft
-Date: 2026-11-20
+Date: 2026-11-20 00:00:00
 
 Rationale: Claude Code accepts hookSpecificOutput.sessionTitle from a SessionStart
 hook. Only source 'startup' is titled; resumed, cleared or compacted sessions

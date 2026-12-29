@@ -31,27 +31,27 @@ Date: 2026-12-26 14:00:15
 - **RULE-LCM-014** CDR halt = remain in plan mode / end the turn.
 - **RULE-LCM-021** Macro words are typed as chat text: a macro is an operator instruction to run its primary target exactly as listed (through `LCM_Inventory\DoT\do.exe` when `Admin: true`), nothing else; GoodMorning / GoodNight only on explicit operator instruction (CRP-350). Macro `S`: Claude has no Copilot profile. `learn`: `-Author Claude`. `ar`: no transcript provider for Claude.
 - **RULE-LCM-022** One `Edit` / `Write` per file per turn where possible; Claude cannot see the editor's review state.
-- **RULE-LCM-022** (operator 2026-11-15) Claude changes existing files with scripted exact-match replacements, not with its Edit tool (whose inline diffs clutter the operator's chat).
-- **memory** Claude's memory holds pointers only (RULE-AUTH-001); its working agreements are Accepted entries of `.agents/LEARNED_ADVICE.md` (migrated 2026-12-20, CRP-339 target 6).
+- **RULE-LCM-022** (operator 2026-11-15 00:00:00) Claude changes existing files with scripted exact-match replacements, not with its Edit tool (whose inline diffs clutter the operator's chat).
+- **memory** Claude's memory holds pointers only (RULE-AUTH-001); its working agreements are Accepted entries of `.agents/LEARNED_ADVICE.md` (migrated 2026-12-20 00:00:00, CRP-339 target 6).
 - **RULE-LCM-030 (7)** Claude Code is detected (`CLAUDECODE`); switching hosts is the skill `switch-host`.
-- **RULE-LCM-030** `/goodmorning` runs `Invoke-LCM_GoodMorning.ps1 -Force -NoBaseline`; `/goodnight [-Push]` closes Claude's block and always runs `Invoke-LCM_GoodNight.ps1`, publishing only with `-Push` (operator 2026-12-26).
+- **RULE-LCM-030** `/goodmorning` runs `Invoke-LCM_GoodMorning.ps1 -Force -NoBaseline`; `/goodnight [-Push]` closes Claude's block and always runs `Invoke-LCM_GoodNight.ps1`, publishing only with `-Push` (operator 2026-12-26 00:00:00).
 - **RULE-CTX-001** Item (1) = `ide_opened_file` / `ide_selection` when attached.
 - **RULE-CTX-005** Learned advice: `-Author Claude`.
 - **RULE-CTX-006** At session start Claude also reads `LCM_AI/.claude/translation/WORKPLAN.md`.
 - **RULE-REV-004** Includes Claude permission allowlists.
 - **RULE-REV-014** Claude never composes a BCompare command line.
-- **RULE-AUTH-002** Claude does not edit `.agents/rules` on its own; when the operator sets a goal that includes a rule change (CRP / BUG), Claude edits the rules by instruction and updates the items of RULE-AUTH-002 in the same change set (operator 2026-12-09).
+- **RULE-AUTH-002** Claude does not edit `.agents/rules` on its own; when the operator sets a goal that includes a rule change (CRP / BUG), Claude edits the rules by instruction and updates the items of RULE-AUTH-002 in the same change set (operator 2026-12-09 00:00:00).
 - **RULE-SUB-004** Claude never reads or prints `secrets.json` contents.
 - **RULE-SUB-007** Home Assistant MCP access is read-only and stays so.
 
 ## Quality
 
-- **timestamp-header-rule** Claude Code is exempt from the response header by operator waiver (2026-11-13). Lettered options in chat, at most 1-3 per turn.
+- **timestamp-header-rule** Claude Code is exempt from the response header by operator waiver (2026-11-13 00:00:00). Lettered options in chat, at most 1-3 per turn.
 - **newline-lf** The PostToolUse hook `.claude/hooks/invoke_claude_eol_hook.py` applies it after every Write / Edit.
 - **universal-header-modification-timestamp-invariant** Claude gets the time from a tool call.
 - **RULE-DOC-003** Every file Claude produces carries a DOX header.
 - **RULE-EFF-004** Per-tool prompts are governed by Claude permission settings.
-- **RULE-EFF-007** Where Claude's built-in tools are not suited, run `es.exe` (and every other named external tool) through DO: `LCM_Inventory\DoT\do.exe "<command>" -sync`; built-in Glob / Grep only as escape hatch, with the reason stated (operator 2026-11-14).
+- **RULE-EFF-007** Where Claude's built-in tools are not suited, run `es.exe` (and every other named external tool) through DO: `LCM_Inventory\DoT\do.exe "<command>" -sync`; built-in Glob / Grep only as escape hatch, with the reason stated (operator 2026-11-14 00:00:00).
 - **RULE-EFF-009** Use the catalog and `-h`; reading source is allowed only when the source itself is the subject (BUG, analysis).
 - **RULE-LANG-001..005** Chat replies to the operator are not governed artifacts; the policy applies to everything Claude writes to disk.
 
@@ -59,6 +59,6 @@ Date: 2026-12-26 14:00:15
 
 - **RULE-PS-019** Applies to every command Claude sends through its PowerShell tool.
 - **RULE-PY-010** Ad hoc: `& 'D:\Tools\Python314\python.exe' -I <script.py> <args>` (the registered `python`), logic in `.py` files in the scratchpad, no inline `-c`; `-I` when reading untrusted data; the hook command in `.claude/settings.json` holds the literal path (bootstrap exception).
-- **JSON comment-preservation** Never hand-edit mechanical JSON artifacts (RULE-EFF-003); JSON data files replaced by SQLite tables are fallback only, never relied on (operator 2026-11-14).
+- **JSON comment-preservation** Never hand-edit mechanical JSON artifacts (RULE-EFF-003); JSON data files replaced by SQLite tables are fallback only, never relied on (operator 2026-11-14 00:00:00).
 - **CMD syntax gate** The INVARIANT-RULES syntax gate names `*.cmd`, but no parser exists; Claude checks structure (`@echo off`, ASCII, CRLF).
 - **RULE-DSP-017** Claude does not publish LCM displays as claude.ai artifacts; displays are served via `127.0.0.1:9876`.

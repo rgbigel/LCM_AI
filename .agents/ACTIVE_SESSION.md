@@ -60,6 +60,7 @@ Date: 2026-12-26 14:00:15
 - **Open Operator Decisions**: CRP-253: design for the Macrium-backup sandbox; CRP-428 audience design; BCR baseline selection (parked); ProposalManager.psm1 split (parked).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**:
+  - (2026-12-29) Finding, not yet in the ledger (awaits operator): LCM Display Tabs (CRP-414) installs in Zen but never polls the daemon; Firefox does not support a port in match patterns (MDN), used in extensions/lcm-display-tabs/manifest.json and TAB_PATTERNS in background.js. Likely cause, fix not tested.
   - (2026-12-27) Operator: staging and the git index are no input; the disk decides.
   - (2026-12-27) General_Tools: the LCM_Inventory inventory is shared; no duplication, no moves, never installed as a bundle.
   - (2026-12-27) General_Tools/tools/BootIdentity.ps1 fails at start (modules only in BackgroundModifier); BUG-413 is withdrawn.

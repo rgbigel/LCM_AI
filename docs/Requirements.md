@@ -2,9 +2,9 @@
 
 ModulePath: docs/Requirements.md  
 Authors: Rolf, LCM_AI Engine  
-Version: 10.8.9
+Version: 10.8.10
 Status: Authoritative Requirements  
-Date: 2026-12-26 14:00:15
+Date: 2026-12-29 14:28:22
 
 ---
 
@@ -44,7 +44,7 @@ The underlying host filesystem `MUST` be NTFS, supporting directory symbolic lin
 The workspace container `MUST` provide a configured Python virtual environment (`.venv` Python 3.10+) equipped with Google Antigravity SDK (`google-antigravity`), CLI tools (`agy`), and dependencies to enable AI agent leasing, orchestration, and skill discovery.
 
 ### LCM-REQ-SYS-005 - Visual Differential & Review Tooling
-The workstation `MUST` provide Beyond Compare 5 (`D:\Tools\Beyond Compare 5\BCompare.exe`) accessible via `Invoke-BeyondCompareReview.ps1` and `Submit-ReviewResult.ps1` (`RR.ps1`) to enable side-by-side historical diff reviews and formal acceptance recording without editor dependency. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
+The workstation `MUST` provide Beyond Compare 5 (`D:\Tools\Beyond Compare 5\BCompare.exe`) accessible via `Invoke-MacriumBcrReview.ps1` and `Submit-ReviewResult.ps1` to enable side-by-side historical diff reviews and formal acceptance recording without editor dependency.
 
 ---
 
@@ -88,7 +88,7 @@ Every directory under `Git_Repositories\` `MUST` be assigned an explicit classif
 - `parent-infra`: Solution root infrastructure folders (`.agents`, `.copilot`, `.github`, `.venv`, `.vscode`).
 
 ### LCM-REQ-011 - Guarded State Transitions & CR-First Policy
-Automated tools `MUST NOT` mutate repository files or force baseline updates without an explicit operator-approved Change Request. Calling update tools in default mode `MUST` create a Change Request proposal and execute a read-only dry-run simulation.
+Automated tools `MUST NOT` mutate repository files or force baseline updates without an explicit operator-approved Change Request. Status (CRP-473): the following sentence is dropped, no update tool was built. ~~Calling update tools in default mode `MUST` create a Change Request proposal and execute a read-only dry-run simulation.~~
 
 ### LCM-REQ-012 - Explicit Approval for Write Operations
 Applying an LCM upgrade or template refresh `MUST` require the explicit execution switch (`-Execute` / `-Force`), certifying operator review of the dry-run output.
@@ -114,7 +114,7 @@ Related Change Requests `MAY` be grouped into named test bundles under `LCM_Inve
 ## 6. Verification & Quality Gates
 
 ### LCM-REQ-030 - Quality Gate Self-Readiness
-Before releasing an LCM baseline or bumping versions, `LCM_AI` `MUST` pass [`Test-WorkspaceReadiness.ps1`](../../LCM_Inventory/tools/Test-WorkspaceReadiness.ps1) with a full `OK` status across all governance rules, dry-run profiles, and integrity checks. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
+Before releasing an LCM baseline or bumping versions, `LCM_AI` `MUST` pass [`Test-GeneralReadiness.ps1`](../../LCM_Inventory/tools/Test-GeneralReadiness.ps1) without findings.
 
 ### LCM-REQ-031 - Target Repository Readiness
 Every LCM-governed component repository `MUST` provide a local `tools/Test-RepoReadiness.ps1` script backed by `tools/QualityGates/RepoQualityGates.psm1` to verify local file integrity, JSON syntax, and rule link health.
@@ -138,8 +138,8 @@ The local readiness quality gate `MUST` execute `Assert-RepoDocumentationFabric`
 Mechanically generated audit records, inventory databases (`data/inventory.json`), CM dashboards (`INVENTORY_DASHBOARD.md`), baseline snapshots (`data/baselines/*.json`), test evidence (`out/test_results.json`), and governance logs `MUST` be automatically accepted without manual review gates and `MUST NEVER` trigger cascade testing or validation cycles (enforcing `RULE-EFF-001` through `RULE-EFF-003`).
 
 ### LCM-REQ-037 - Visual Comparison & Review Result (RR) Subsystem
-1. **Isolated Differential Environment**: The Configuration Management system `MUST` provide integrated visual differential tooling (`Invoke-BeyondCompareReview.ps1` / Beyond Compare 5) comparing read-only baseline snapshots in `%TEMP%\BC_Review\<RepoName>-<SHA>\` against the live repository. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
-2. **Review Result Recorder**: The system `MUST` provide a standardized Review Result recorder (`Submit-ReviewResult.ps1` / `RR.ps1`) supporting formal disposition recording (`Accepted`, `AcceptedWithEdits`, `Rejected`, `Deferred`) with automated quality gate execution and CM audit logging. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
+1. **Isolated Differential Environment**: The Configuration Management system `MUST` provide integrated visual differential tooling (`Invoke-MacriumBcrReview.ps1` / Beyond Compare 5) comparing a read-only baseline (mounted Macrium image; fallback per `RULE-REV-008`) against the live repository.
+2. **Review Result Recorder**: The system `MUST` provide a standardized Review Result recorder (`Submit-ReviewResult.ps1`) supporting formal disposition recording (`Accepted`, `AcceptedWithEdits`, `Rejected`, `Deferred`) with automated quality gate execution and CM audit logging.
 3. **Session Metadata Token**: Every review session `MUST` generate an immutable `.lcm_review.json` record containing `SessionStartedAt`, `BaseCommit`, `CommitDate`, and `RepositoryName`.
 4. **Session Folder Removal Consent**: Removal of a specific repository review session folder in `%TEMP%\BC_Review\` by the operator `MUST` be recognized as an explicit user consent and review completion signal.
 5. **Right-Side Modification Detection**: If the operator modifies and saves files directly on the Right-Hand Side (live repository) during a review session, the system `MUST` detect the difference, classify the disposition as `AcceptedWithEdits`, and automatically execute all local repository readiness quality gates (`Test-RepoReadiness.ps1`) prior to staging the commit.

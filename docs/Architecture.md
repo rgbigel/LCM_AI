@@ -4,9 +4,9 @@ Module: docs/Architecture.md
 Purpose: Authoritative architectural specification for the Lifecycle Model (LCM) multi-repository governance framework.  
 Path: LCM_AI/docs/Architecture.md  
 Authors: Rolf, LCM_AI Engine, Claude  
-Version: 10.8.10
+Version: 10.8.11
 Status: Authoritative Architecture  
-Date: 2026-12-26 14:00:31
+Date: 2026-12-29 14:28:22
 
 ---
 
@@ -346,17 +346,19 @@ Every governed repository conforms to the standard LCM directory layout:
 
 ---
 
-## 6. Governed Upgrade Workflow (`Invoke-LCMUpdate.ps1`) *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
+## 6. Governed Upgrade Workflow (`Invoke-LCMUpdate.ps1`) - dropped
+
+Status (CRP-473): dropped, `Invoke-LCMUpdate.ps1` was not built. The text below records the former concept and binds nothing.
 
 Automated upgrades enforce a **Proposal-First Permission Model**:
-1. **Default Mode (Proposal-Only)**: Calling `Invoke-LCMUpdate.ps1 -TargetRepository <Repo>` generates a proposal document in the target repo's `docs/Proposals/` and executes a read-only DryRun simulation. *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
+1. **Default Mode (Proposal-Only)**: Calling `Invoke-LCMUpdate.ps1 -TargetRepository <Repo>` generates a proposal document in the target repo's `docs/Proposals/` and executes a read-only DryRun simulation.
 2. **Execute Mode (`-Execute`)**: Requires explicit operator instruction (`do #n Proposals`) to deploy links (relative symlinks), instantiate templates, execute quality gates, and stage the baseline commit.
 
 ---
 
 ## 7. Desktop REST Bridge Daemon & Command Hub Architecture
 
-⚠ **REVIEW** Current behaviour, under review (CRP-473): the diagram and names of this section predate the DO daemon (`DoT/do.exe`, `LCM_Inventory/src/do`); `LcmDesktopDaemon.ps1`, `TablePrintAtom.js`, `StrictDOXHeaderParser.ps1` and `Test-WorkspaceReadiness.ps1` do not exist.
+The daemon is the DO daemon (`LCM_Inventory/DoT/do.exe`, source `LCM_Inventory/src/do`); the trampolines are in `LCM_Inventory/DoT/` (CRP-473).
 
 To bridge background agent workers, IDE processes, and interactive desktop GUI applications, the LCM container provides a dedicated **Desktop REST Bridge Daemon** and **Short-Name Command Hub**:
 
@@ -368,9 +370,7 @@ graph LR
     end
 
     subgraph DesktopDaemon["Interactive Desktop Bridge (Session<br/>1 : Port 9876)"]
-        Daemon["LcmDesktopDaemon.ps1<br/>(OOP Core: LcmDaemonCore.psm1)"]
-        Controller["[DaemonActionController]"]
-        Daemon --> Controller
+        Daemon["DO daemon<br/>(DoT/do.exe, src/do)"]
     end
 
     subgraph InteractiveDesktop["Interactive Windows Desktop<br/>(Session 1)"]
@@ -380,24 +380,24 @@ graph LR
         BC["Beyond Compare 5<br/>(3-Way Diff Review)"]
     end
 
-    subgraph CommandHub["Short-Name Command Hub (LCM_Inventory/Cmd/)"]
-        Cmds["LCM_Inventory/Cmd/*.cmd<br/>(140+ Short-Name Launchers)"]
+    subgraph CommandHub["Short-Name Command Hub (LCM_Inventory/DoT/)"]
+        Cmds["LCM_Inventory/DoT/*.cmd<br/>(140+ Short-Name Launchers)"]
     end
 
     Agent -->|"HTTP JSON-RPC (localhost:9876)"| Daemon
-    Controller -->|"ShellExecute / Process::Start"| Browser
-    Controller -->|"ShellExecute / Process::Start"| VSCode
-    Controller -->|"ShellExecute / Process::Start"| Console
-    Controller -->|"ShellExecute / Process::Start"| BC
-    Cmds -->|"Bypass Trampoline"| Controller
+    Daemon -->|"ShellExecute / Process::Start"| Browser
+    Daemon -->|"ShellExecute / Process::Start"| VSCode
+    Daemon -->|"ShellExecute / Process::Start"| Console
+    Daemon -->|"ShellExecute / Process::Start"| BC
+    Cmds -->|"Bypass Trampoline"| Daemon
 
 
 ```
 
 ### Invariants:
 1. **Session 1 Elevation & Focus Invariant**: UI tools launched from background agents execute via `http://127.0.0.1:9876` so they open with foreground focus in the operator's active Windows desktop session rather than hidden background workers.
-2. **Short-Name Command Trampoline**: All command scripts in `LCM_Inventory/Cmd/<ShortName>.cmd` use deterministic relative resolution (`%~dp0..\..\<Path>`) to ensure identical behavior in standalone shells and IDE terminals.
-3. **Creator Taxonomy Standard**: All tool creation utilities use the `Create-` verb (e.g. `Create-LcmTool.ps1` $\rightarrow$ `CreateTool`, `Create-WorkspaceBaseline.ps1` $\rightarrow$ `CreateWorkspaceBaseline`). *(⚠ **REVIEW** current behaviour, under review, CRP-473: not present)*
+2. **Short-Name Command Trampoline**: All command scripts in `LCM_Inventory/DoT/<ShortName>.cmd` use deterministic relative resolution (`%~dp0..\..\<Path>`) to ensure identical behavior in standalone shells and IDE terminals.
+3. **Creator Taxonomy Standard**: All tool creation utilities use the `Create-` verb (e.g. `Create-LcmTool.ps1` $\rightarrow$ `CreateTool`, `Create-LCM_Baseline.ps1`).
 4. **Authoritative Synchronization**: `tools/Update-ToolCatalog.ps1` acts as the single compiler reconciling script ASTs, short-name aliases, HTML dashboard indices, and `tools/tool_catalog.json`.
 
 ---
@@ -698,13 +698,13 @@ graph TB
 
     subgraph LEVEL1["Level 1: High-Level Assemblies (Functional Molecules)"]
         M1["ProposalStore State Machine"]
-        M2["DaemonActionController REST Engine"]
+        M2["DO Daemon REST Engine"]
         M3["DynamicTableEngine & Filter Atom"]
     end
 
     subgraph LEVEL0["Level 0: Elementary Atoms (Elementary Particles)"]
-        ATOM1["TablePrintAtom.js"]
-        ATOM2["StrictDOXHeaderParser.ps1"]
+        ATOM1["Table Print Atom"]
+        ATOM2["DOX Header Parser"]
         ATOM3["PNA-CORS Bridge Primitives"]
         ATOM4["AST CallGraph Scanner Atom"]
     end
@@ -719,7 +719,7 @@ graph TB
 
 #### The Composition Hierarchy:
 1. **Level 0: Elementary Atoms (Particles)**: Pure, single-purpose, side-effect-free primitives (e.g., table renderer atoms, header parsers, AST tokens, string normalizers, REST encoders).
-2. **Level 1: High-Level Assemblies (Molecules)**: Cohesive functional building blocks composed of atoms (e.g., `ProposalStore`, `DaemonActionController`, `RegressionDAGOrder`).
+2. **Level 1: High-Level Assemblies (Molecules)**: Cohesive functional building blocks composed of atoms (e.g., `ProposalStore`, `DO daemon`, `RegressionDAGOrder`).
 3. **Level 2: Apps (Organisms)**: Complete, marketable capability slices composed of assemblies and atoms (e.g., `App: 1 - CM Interactive Control Hub`, `App: 2 - Dual-State Proposal Governance`).
 4. **Level 3: Repository Ecosystem**: The coordinated constellation of Apps bound together by formal inter-App contracts.
 

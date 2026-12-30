@@ -12,11 +12,11 @@ Date: 2026-12-26 14:00:15
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-30 12:47:41
-- **Status**: Quiescent (GoodNight completed at 2026-12-30 12:47:41)
-- **GoodNight Timestamp**: 2026-12-30 12:47:41
+- **Last Updated**: 2026-12-30 14:20:16
+- **Status**: Quiescent (GoodNight completed at 2026-12-30 14:20:16)
+- **GoodNight Timestamp**: 2026-12-30 14:20:16
 - **Resume Host**: Claude Code
-- **Resumption Timestamp**: 2026-12-30 08:19:38
+- **Resumption Timestamp**: 2026-12-30 13:05:00
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -34,13 +34,13 @@ Date: 2026-12-26 14:00:15
 ## 2. Multi-Host Session Registry
 
 ### Host: Copilot (VS Code)
-- **Status**: Active
+- **Status**: Closed (2026-12-30 13:20:23)
 - **Session ID**: `12248c12-d81c-4f65-836d-2e5bda4671cb`
 - **Last Activity**: 2026-12-26 12:05:06
 - **Current Task**: Resumed workspace via `/goodmorning` (2026-12-26 12:02:47); awaiting operator direction.
 - **Next Step**: Operator live tests of CRP-427, parked decisions, or next item per operator direction.
 - **Open Operator Decisions**: None (parked workspace decisions tracked in Claude Code block).
-- **Attention Items**: None.
+- **Attention Items**: Stale Active status closed by Claude on operator instruction 2026-12-30 13:20:23.
 
 ### Host: Antigravity (Gemini)
 - **Status**: Closed (2026-11-14 22:37:21)
@@ -52,17 +52,18 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-30 12:46:38)
-- **Session ID**: 5827b884-af8e-4e79-b420-770e805c9a29
-- **Last Activity**: 2026-12-30 12:46:38
-- **Current Task**: Finished 2026-12-30: CRP-485, CRP-486, BUG-488, BUG-489, CRP-490, BUG-491, CRP-493, BUG-494, BUG-483, BUG-484 (shared logging and elevation, VolumeInventory incl. ext4 detection, BootIdentity, shared installer function). Registered: CRP-495 (suggested, priority 3).
-- **Next Step**: After the operator restart with SVM Mode on: run the volume label script (CRP-492: General_Tools/tools/Set-ExtVolumeLabel.ps1 -DiskNumber 2 -PartitionNumber 2, elevated; check the disk number first). Then CRP-394 (remaining repositories; other four installers to Install-LcmTool) and the problems outside LCM.
-- **Open Operator Decisions**: None pending for Claude. CRP-392 held; CRP-385 suggested.
+- **Status**: Closed (2026-12-30 14:20:08)
+- **Session ID**: e8f46b3d-dad8-4020-baf3-1e62b575df6e
+- **Last Activity**: 2026-12-30 14:20:08
+- **Current Task**: Finished 2026-12-30 (second session): BUG-496 (do.exe 11.0.1) and BUG-497 (rules) implemented, in review; CRP-493 sandbox test passed; BUG-499 registered (suggested). Not finished: CRP-492, disk 2 not repaired.
+- **Next Step**: Disk 2: operator chooses A (recommended) revive Ubuntu-22.04 without a Windows restart, then Set-ExtVolumeLabel.ps1 -DiskNumber 2 -PartitionNumber 2 -Repair (elevated, -timeout 1800, check the disk number first), or B restore with Macrium from B:\Backups\D0P0-OCZ (image of 2026-06-16). Then review disposition of BUG-496 and BUG-497.
+- **Open Operator Decisions**: Disk 2 repair: A or B above. Acceptance of BUG-496 and BUG-497. CRP-392 stays in review (operator: leave it open).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
-- **Attention Items**: (2026-12-30) Operator: no daily backup yet today, do not mount any new baseline; the mounted G: baseline stays the BCR reference. Release 11.0.0 was committed as a checkpoint and published on operator instruction without a BC review. CRP-392 changes are on disk and in the history although the item is held. BCR pin still names the G: baseline (23-23); the newest image 25-25 is not mounted. A Beyond Compare window titled STALE and a Confirm dialog are still open.
+- **Attention Items**: (2026-12-30 14:20:08) Disk 2 (OCZ-VERTEX4) partition 2, Ubuntu 26.04: ext4 orphan file has a bad checksum after the label run of 13:17; do not run the label tool without -Repair before it is repaired (CRP-492 Walkthrough).
+  - (2026-12-30 14:20:08) WSL: the platform works (system distribution answers), Ubuntu-22.04 does not start; cause not established.
+  - (2026-12-30 14:20:08) The sandbox is mounted on F:; the BCR pin is the 09:23 image of 2026-12-30 (26-26), the review window compares against G:.
+  - (2026-12-30 14:20:08) Not tested: UAC start of the standalone launcher (CRP-493). Operator 2026-12-30: does not like restarts.
   - (2026-12-30) Operator: do not fix new problems outside LCM before the restart; no plan to change or test the OneDrive repair script (it works). Antigravity: the advisor question returns when the operator tries LCM there.
-  - (2026-12-30) Not tested: CRP-493 in a real sandbox (needs a new image), the standalone launcher UAC start; package for tests in J:\Archiv-CMD\DoT.
-  - (2026-12-29) Finding, not yet in the ledger (awaits operator): LCM Display Tabs (CRP-414) installs in Zen but never polls the daemon; Firefox does not support a port in match patterns (MDN), used in extensions/lcm-display-tabs/manifest.json and TAB_PATTERNS in background.js. Likely cause, fix not tested.
   - (2026-12-27) Operator: staging and the git index are no input; the disk decides.
   - (2026-12-27) General_Tools: the LCM_Inventory inventory is shared; no duplication, no moves, never installed as a bundle.
   - (2026-12-27) Non-governed repositories stay non-governed; on an explicit "push all" they are pushed without any check.
@@ -117,7 +118,6 @@ Date: 2026-12-26 14:00:15
   - Root commit d49cb27 carries the CRP-355 rollup under the CRP-346 message; BUG-360 visual review pending.
   - Fix-Documentation.ps1 -h fails on its mandatory -CrpScope (help unusable), found 2026-12-01.
 ---
-
 ## 3. Active Proposal & Cohort Status
 
 - **Ledger states** (`proposals.db`, read 2026-11-17 15:29 via `Get-LCM_Proposals`; not live):

@@ -54,10 +54,10 @@ Date: 2026-12-26 14:00:15
 ### Host: Claude Code
 - **Status**: Active
 - **Session ID**: 68a1fbca-c91c-4ae6-972b-22fa1e813235
-- **Last Activity**: 2026-12-30 19:59:58
+- **Last Activity**: 2026-12-30 20:12:14
 - **Current Task**: Finished 2026-12-30 (second session): BUG-496 (do.exe 11.0.1) completed, BUG-497 (rules) completed 2026-12-30; CRP-493 sandbox test passed; BUG-499 registered (suggested). Not finished: CRP-492, disk 2 not repaired.
-- **Next Step**: Review of CRP-487; then CRP-435 (preview as full tab, operator 2026-12-30; open: no IDE running). Nine completed items not pushed.
-- **Open Operator Decisions**: Acceptance of CRP-487; CRP-435 no-IDE behaviour; Export-AntigravityExtractor.py. CRP-392 stays in review (operator: leave it open).
+- **Next Step**: Review of CRP-506 (DO contract, App 2). CRP-507 registered (displays App 1). Then CRP-435 (full tab; open: no IDE running). Ten completed items not pushed.
+- **Open Operator Decisions**: Acceptance of CRP-506; CRP-435 no-IDE behaviour; Export-AntigravityExtractor.py. CRP-392 stays in review (operator: leave it open).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**: (2026-12-30 18:10:48) Disk 2 partition 2 (Ubuntu 26.04): operator reports the volume repaired and launched successfully; VolumeInventory lists it as ext4 (CRP-492).
   - (2026-12-30 14:36:23) Merged from the first session (5827b884): CRP-498 (Claude advisor, sonnet with opus advisor) works in an isolated test from C:\Temp\advisor-test; strands-decider 2B installed there (venv, model in hf; operator: keep it), 1.7 s per answer on the CPU, not running after a reboot; BUG-500 (suggested): the System-1 client does not speak its format. Open idea: a local decider as second opinion beside the advisor; graphics card: used RTX 3090 (needs about 850 W, 600 W installed) or RTX 5060 Ti 16 GB.

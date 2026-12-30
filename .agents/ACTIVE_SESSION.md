@@ -54,10 +54,10 @@ Date: 2026-12-26 14:00:15
 ### Host: Claude Code
 - **Status**: Active
 - **Session ID**: 68a1fbca-c91c-4ae6-972b-22fa1e813235
-- **Last Activity**: 2026-12-30 18:54:51
+- **Last Activity**: 2026-12-30 19:04:36
 - **Current Task**: Finished 2026-12-30 (second session): BUG-496 (do.exe 11.0.1) completed, BUG-497 (rules) completed 2026-12-30; CRP-493 sandbox test passed; BUG-499 registered (suggested). Not finished: CRP-492, disk 2 not repaired.
-- **Next Step**: CRP-492 relabel test (operator accepted the risk): after the OCZ backup of 2026-12-30 18:43 succeeds, Set-ExtVolumeLabel.ps1 -DiskNumber 2 -PartitionNumber 2 -Label Ubuntu_26.04.1_X -Relabel, then back to Ubuntu_26.04.1_L; record in the Walkthrough. -Relabel added, not yet run; its code and doc line were committed with the BUG-502 completion (General_Tools 0717e2c), review of it belongs to CRP-492.
-- **Open Operator Decisions**: CRP-392 stays in review (operator: leave it open).
+- **Next Step**: Review of CRP-492 (relabel test passed 2026-12-30). CRP-428: Gate 0 proposed in chat (A audience only, recommended; B with the other Tool Explorer items). BUG-496, 497, 499, 502, 503 completed, not pushed.
+- **Open Operator Decisions**: Acceptance of CRP-492; CRP-428 contract A or B. CRP-392 stays in review (operator: leave it open).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**: (2026-12-30 18:10:48) Disk 2 partition 2 (Ubuntu 26.04): operator reports the volume repaired and launched successfully; VolumeInventory lists it as ext4 (CRP-492).
   - (2026-12-30 14:36:23) Merged from the first session (5827b884): CRP-498 (Claude advisor, sonnet with opus advisor) works in an isolated test from C:\Temp\advisor-test; strands-decider 2B installed there (venv, model in hf; operator: keep it), 1.7 s per answer on the CPU, not running after a reboot; BUG-500 (suggested): the System-1 client does not speak its format. Open idea: a local decider as second opinion beside the advisor; graphics card: used RTX 3090 (needs about 850 W, 600 W installed) or RTX 5060 Ti 16 GB.

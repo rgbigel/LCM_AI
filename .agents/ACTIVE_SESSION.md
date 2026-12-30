@@ -12,11 +12,11 @@ Date: 2026-12-26 14:00:15
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-30 14:37:19
-- **Status**: Quiescent (GoodNight completed at 2026-12-30 14:37:19)
+- **Last Updated**: 2026-12-30 15:40:32
+- **Status**: Active (resumed at 2026-12-30 18:07:03; last GoodNight 2026-12-30 14:37:19)
 - **GoodNight Timestamp**: 2026-12-30 14:37:19
 - **Resume Host**: Claude Code
-- **Resumption Timestamp**: 2026-12-30 13:05:00
+- **Resumption Timestamp**: 2026-12-30 18:07:03
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -52,16 +52,15 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-30 14:20:08)
-- **Session ID**: e8f46b3d-dad8-4020-baf3-1e62b575df6e
-- **Last Activity**: 2026-12-30 14:20:08
-- **Current Task**: Finished 2026-12-30 (second session): BUG-496 (do.exe 11.0.1) and BUG-497 (rules) implemented, in review; CRP-493 sandbox test passed; BUG-499 registered (suggested). Not finished: CRP-492, disk 2 not repaired.
-- **Next Step**: Disk 2: operator chooses A (recommended) revive Ubuntu-22.04 without a Windows restart, then Set-ExtVolumeLabel.ps1 -DiskNumber 2 -PartitionNumber 2 -Repair (elevated, -timeout 1800, check the disk number first), or B restore with Macrium from B:\Backups\D0P0-OCZ (image of 2026-06-16). Then review disposition of BUG-496 and BUG-497.
-- **Open Operator Decisions**: Disk 2 repair: A or B above. Acceptance of BUG-496 and BUG-497. CRP-392 stays in review (operator: leave it open).
+- **Status**: Active
+- **Session ID**: 68a1fbca-c91c-4ae6-972b-22fa1e813235
+- **Last Activity**: 2026-12-30 18:13:57
+- **Current Task**: Finished 2026-12-30 (second session): BUG-496 (do.exe 11.0.1) completed, BUG-497 (rules) implemented, in review; CRP-493 sandbox test passed; BUG-499 registered (suggested). Not finished: CRP-492, disk 2 not repaired.
+- **Next Step**: Review disposition of BUG-497 (BUG-496 completed 2026-12-30 15:40:16).
+- **Open Operator Decisions**: Acceptance of BUG-497. CRP-392 stays in review (operator: leave it open).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
-- **Attention Items**: (2026-12-30 14:20:08) Disk 2 (OCZ-VERTEX4) partition 2, Ubuntu 26.04: ext4 orphan file has a bad checksum after the label run of 13:17; do not run the label tool without -Repair before it is repaired (CRP-492 Walkthrough).
+- **Attention Items**: (2026-12-30 18:10:48) Disk 2 partition 2 (Ubuntu 26.04): operator reports the volume repaired and launched successfully; VolumeInventory lists it as ext4 (CRP-492).
   - (2026-12-30 14:36:23) Merged from the first session (5827b884): CRP-498 (Claude advisor, sonnet with opus advisor) works in an isolated test from C:\Temp\advisor-test; strands-decider 2B installed there (venv, model in hf; operator: keep it), 1.7 s per answer on the CPU, not running after a reboot; BUG-500 (suggested): the System-1 client does not speak its format. Open idea: a local decider as second opinion beside the advisor; graphics card: used RTX 3090 (needs about 850 W, 600 W installed) or RTX 5060 Ti 16 GB.
-  - (2026-12-30 14:20:08) WSL: the platform works (system distribution answers), Ubuntu-22.04 does not start; cause not established.
   - (2026-12-30 14:20:08) The sandbox is mounted on F:; the BCR pin is the 09:23 image of 2026-12-30 (26-26), the review window compares against G:.
   - (2026-12-30 14:20:08) Not tested: UAC start of the standalone launcher (CRP-493). Operator 2026-12-30: does not like restarts.
   - (2026-12-30) Operator: do not fix new problems outside LCM before the restart; no plan to change or test the OneDrive repair script (it works). Antigravity: the advisor question returns when the operator tries LCM there.

@@ -12,9 +12,9 @@ Date: 2026-12-26 14:00:15
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-30 15:40:32
-- **Status**: Active (resumed at 2026-12-30 18:07:03; last GoodNight 2026-12-30 14:37:19)
-- **GoodNight Timestamp**: 2026-12-30 14:37:19
+- **Last Updated**: 2026-12-30 20:31:43
+- **Status**: Quiescent (GoodNight completed at 2026-12-30 20:31:43)
+- **GoodNight Timestamp**: 2026-12-30 20:31:43
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2026-12-30 18:07:03
 - **LCM Version**: 10.8 (`.agents/version.json`)
@@ -52,14 +52,15 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
+- **Status**: Closed (2026-12-30 20:31:36)
 - **Session ID**: 68a1fbca-c91c-4ae6-972b-22fa1e813235
-- **Last Activity**: 2026-12-30 20:22:51
-- **Current Task**: Finished 2026-12-30 (second session): BUG-496 (do.exe 11.0.1) completed, BUG-497 (rules) completed 2026-12-30; CRP-493 sandbox test passed; BUG-499 registered (suggested). Not finished: CRP-492, disk 2 not repaired.
-- **Next Step**: Review of CRP-435; after Beyond Compare is closed, register its Open With entry (tools/Open-InIdePreview.ps1 -Register). Completed items not pushed.
-- **Open Operator Decisions**: Acceptance of CRP-435; Export-AntigravityExtractor.py. CRP-392 stays in review (operator: leave it open).
+- **Last Activity**: 2026-12-30 20:31:36
+- **Current Task**: Finished 2026-12-30 (third session): BUG-496, 497, 499, 502, 503 and CRP-428, 435, 487, 492, 501, 505, 506 completed; GoodNight with push.
+- **Next Step**: Operator direction. Candidates: CRP-507 (standard displays App and contract), register the Beyond Compare "IDE preview" entry after Beyond Compare is closed (SystemConfiguration/tools/Open-InIdePreview.ps1 -Register).
+- **Open Operator Decisions**: Removal of D:\OneDrive\cmd\Export-AntigravityExtractor.py. CRP-392 stays in review (operator: leave it open).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
-- **Attention Items**: (2026-12-30 18:10:48) Disk 2 partition 2 (Ubuntu 26.04): operator reports the volume repaired and launched successfully; VolumeInventory lists it as ext4 (CRP-492).
+- **Attention Items**: (2026-12-30 20:31:36) Scheduled tasks DesktopBGInfo_AutoGenerate and NextBootTray-LogonElevated point to scripts in D:\OneDrive\cmd that do not exist (not changed). Each ext-label run paused about 3 minutes after attaching disk 2; e2fsck not run after the relabel test; -Repair never run. CRP-394 in progress. CRP-504, 495, 387, 379, 374 held.
+  - (2026-12-30 18:10:48) Disk 2 partition 2 (Ubuntu 26.04): operator reports the volume repaired and launched successfully; VolumeInventory lists it as ext4 (CRP-492).
   - (2026-12-30 14:36:23) Merged from the first session (5827b884): CRP-498 (Claude advisor, sonnet with opus advisor) works in an isolated test from C:\Temp\advisor-test; strands-decider 2B installed there (venv, model in hf; operator: keep it), 1.7 s per answer on the CPU, not running after a reboot; BUG-500 (suggested): the System-1 client does not speak its format. Open idea: a local decider as second opinion beside the advisor; graphics card: used RTX 3090 (needs about 850 W, 600 W installed) or RTX 5060 Ti 16 GB.
   - (2026-12-30 14:20:08) The sandbox is mounted on F:; the BCR pin is the 09:23 image of 2026-12-30 (26-26), the review window compares against G:.
   - (2026-12-30 14:20:08) Not tested: UAC start of the standalone launcher (CRP-493). Operator 2026-12-30: does not like restarts.

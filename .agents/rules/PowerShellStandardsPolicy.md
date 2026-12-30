@@ -11,7 +11,7 @@ Purpose: Compact canonical rules; rationale in docs/Rules/.
 Path: LCM_AI/.agents/rules/PowerShellStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
 Version: 11.0.0  
-Content-Since: 10.8.6  
+Content-Since: 11.0.0  
 Status: Authoritative  
 Date: 2026-12-29 18:45:17
 
@@ -26,7 +26,7 @@ Date: 2026-12-29 18:45:17
 - **RULE-PS-008** [check: script-header] Header fields Module, Purpose, Path, Authors, Version, Date in the canonical comment-based help block (`.SYNOPSIS`, `.DESCRIPTION` with `Implementation Choices (<CRP-ID>)`, `.NOTES` Caveats); update Date on every modification; one version increment per review-acceptance commit (never on checkpoint commits, RULE-REV-001 (7)).
 - **RULE-PS-009** [unchecked: runtime state] Mutating/diagnostic tools log to `<ToolName>-yyyyMMdd_HHmmss.log` in repo `logs/` or `LCM_Inventory/data/logs/lcm/` (fallback `$env:TEMP/lcm/logs/`), second precision, levels `[INFO] [WARN] [ERROR] [DEBUG] [ACTION] [SUMMARY]`, `[SUMMARY]` footer (tool, version, status, log path, timestamp), support `-ShowAll`/`-Detailed`.
 - **RULE-PS-010** [check: help-switch] Standalone scripts declare `[Alias('h','?')][switch]$Help`, print full help and exit without mutation; declare admin dependencies (RULE-ELEV-007).
-- **RULE-PS-011** [judgement] GUI/browser/editor/explorer/console launches route through the DO gateway (`LCM_Inventory\DoT\do.exe "<command>"`, `-elevated` for admin) to the Session 1 daemon on port 9876, else `Start-Process`; never in-process `Start-Process -Verb RunAs`.
+- **RULE-PS-011** [judgement] GUI/browser/editor/explorer/console launches route through the DO gateway (`LCM_Inventory\DoT\do.exe "<command>"`, `-elevated` for admin) to the Session 1 daemon on port 9876, else `Start-Process`; never in-process `Start-Process -Verb RunAs`. Installer exception (CRP-486): an installer elevates through `Invoke-LcmElevatedInstaller` (`LCM_Shared/Modules/Elevation.psm1`), which uses the daemon and raises a UAC prompt only when the daemon is absent or does not list the script, and only with an operator at the screen.
 - **RULE-PS-012** [check: bare-if-argument] No bare `(if ...)` in arguments: pre-assign, `$(if ...)`, or ternary.
 - **RULE-PS-013** [check: import-literalpath] `Import-Module -Name <path>`, never `-LiteralPath`.
 - **RULE-PS-014** [judgement] NTFS permissions via inheritance on parent nodes; targeted `icacls`/`takeown` only where inheritance is broken, DENY exists, or `/L` is needed (directory links: junctions, symlinks); no whole-volume recursion.

@@ -13,10 +13,10 @@ Date: 2026-12-26 14:00:15
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-29 19:01:08
-- **Status**: Quiescent (GoodNight completed at 2026-12-29 19:01:08)
+- **Status**: Active (resumed at 2026-12-30 08:19:38; last GoodNight 2026-12-29 19:01:08)
 - **GoodNight Timestamp**: 2026-12-29 19:01:08
 - **Resume Host**: Claude Code
-- **Resumption Timestamp**: 2026-12-29 12:22:19
+- **Resumption Timestamp**: 2026-12-30 08:19:38
 - **LCM Version**: 10.8 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
@@ -52,14 +52,14 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-29 18:54:47)
-- **Session ID**: chat of 2026-12-29 (GoodMorning 2026-12-29 12:22:19)
-- **Last Activity**: 2026-12-29 18:54:47
+- **Status**: Active
+- **Session ID**: 5827b884-af8e-4e79-b420-770e805c9a29
+- **Last Activity**: 2026-12-30 08:20:23
 - **Current Task**: LCM method version 11.0 prepared and published (all six LCM repositories 11.0.0, daemon 11.0.0). Completed 2026-12-29: CRP-452, CRP-473, CRP-477, CRP-481, BUG-480, BUG-482, BUG-391.
 - **Next Step**: TOP PRIORITY: CRP-394, onboard all repositories outside the governed set to 11.0 (survey and carried items in its Specification; BackgroundModifier review items 1 and 2 are done there).
 - **Open Operator Decisions**: CRP-392 held until the next major version is there (it now is; SystemConfiguration is not published: two rule-check findings). BUG-483 review. CRP-394: assets/LogonBase.jpg kept (installed by Setup.ps1); DiskAssignmentStatus exists twice. CRP-385 still suggested.
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
-- **Attention Items**: Release 11.0.0 was committed as a checkpoint and published on operator instruction without a BC review. CRP-392 changes are on disk and in the history although the item is held. BCR pin still names the G: baseline (23-23); the newest image 25-25 is not mounted. A Beyond Compare window titled STALE and a Confirm dialog are still open.
+- **Attention Items**: (2026-12-30) Operator: no daily backup yet today, do not mount any new baseline; the mounted G: baseline stays the BCR reference. Release 11.0.0 was committed as a checkpoint and published on operator instruction without a BC review. CRP-392 changes are on disk and in the history although the item is held. BCR pin still names the G: baseline (23-23); the newest image 25-25 is not mounted. A Beyond Compare window titled STALE and a Confirm dialog are still open.
   - (2026-12-29) Finding, not yet in the ledger (awaits operator): LCM Display Tabs (CRP-414) installs in Zen but never polls the daemon; Firefox does not support a port in match patterns (MDN), used in extensions/lcm-display-tabs/manifest.json and TAB_PATTERNS in background.js. Likely cause, fix not tested.
   - (2026-12-27) Operator: staging and the git index are no input; the disk decides.
   - (2026-12-27) General_Tools: the LCM_Inventory inventory is shared; no duplication, no moves, never installed as a bundle.

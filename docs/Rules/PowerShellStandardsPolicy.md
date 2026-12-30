@@ -187,6 +187,8 @@ All PowerShell scripts, automation tools, and diagnostic reporters that launch i
 
 ---
 
+Installer exception (CRP-486, operator 2026-12-30 09:02:01): installers need elevation also on a machine where the daemon is not yet installed, the future LCM installer among them. They use the one shared function, which keeps the daemon first and prompts only as described in the rule.
+
 ### RULE-PS-012: Prohibition of Bare Inline `(if ...)` in Command Invocations
 PowerShell parses parentheses `(...)` as an expression group. In PowerShell syntax, `if`, `switch`, and `foreach` are **language statements**, not expressions.
 - **The Failure**: Placing a bare `(if (...) { ... } else { ... })` inside a command argument causes the parser to treat `if` as a cmdlet/function name, throwing:

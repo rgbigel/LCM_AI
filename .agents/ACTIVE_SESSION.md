@@ -12,9 +12,9 @@ Date: 2026-12-26 14:00:15
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-30 14:21:28
-- **Status**: Quiescent (GoodNight completed at 2026-12-30 14:21:28)
-- **GoodNight Timestamp**: 2026-12-30 14:21:28
+- **Last Updated**: 2026-12-30 14:36:26
+- **Status**: Quiescent (GoodNight completed at 2026-12-30 14:36:26)
+- **GoodNight Timestamp**: 2026-12-30 14:36:26
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2026-12-30 13:05:00
 - **LCM Version**: 10.8 (`.agents/version.json`)
@@ -60,6 +60,7 @@ Date: 2026-12-26 14:00:15
 - **Open Operator Decisions**: Disk 2 repair: A or B above. Acceptance of BUG-496 and BUG-497. CRP-392 stays in review (operator: leave it open).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**: (2026-12-30 14:20:08) Disk 2 (OCZ-VERTEX4) partition 2, Ubuntu 26.04: ext4 orphan file has a bad checksum after the label run of 13:17; do not run the label tool without -Repair before it is repaired (CRP-492 Walkthrough).
+  - (2026-12-30 14:36:23) Merged from the first session (5827b884): CRP-498 (Claude advisor, sonnet with opus advisor) works in an isolated test from C:\Temp\advisor-test; strands-decider 2B installed there (venv, model in hf; operator: keep it), 1.7 s per answer on the CPU, not running after a reboot; BUG-500 (suggested): the System-1 client does not speak its format. Open idea: a local decider as second opinion beside the advisor; graphics card: used RTX 3090 (needs about 850 W, 600 W installed) or RTX 5060 Ti 16 GB.
   - (2026-12-30 14:20:08) WSL: the platform works (system distribution answers), Ubuntu-22.04 does not start; cause not established.
   - (2026-12-30 14:20:08) The sandbox is mounted on F:; the BCR pin is the 09:23 image of 2026-12-30 (26-26), the review window compares against G:.
   - (2026-12-30 14:20:08) Not tested: UAC start of the standalone launcher (CRP-493). Operator 2026-12-30: does not like restarts.

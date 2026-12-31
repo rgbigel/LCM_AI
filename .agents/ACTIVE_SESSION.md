@@ -12,9 +12,9 @@ Date: 2026-12-26 14:00:15
 
 ## 1. Workspace State
 
-- **Last Updated**: 2026-12-30 20:32:48
-- **Status**: Quiescent (GoodNight completed at 2026-12-30 20:32:48)
-- **GoodNight Timestamp**: 2026-12-30 20:32:48
+- **Last Updated**: 2026-12-31 22:16:28
+- **Status**: Quiescent (GoodNight completed at 2026-12-31 22:16:28)
+- **GoodNight Timestamp**: 2026-12-31 22:16:28
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2026-12-30 18:07:03
 - **LCM Version**: 10.8 (`.agents/version.json`)
@@ -52,14 +52,15 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
+- **Status**: Closed (2026-12-31 22:16:24)
 - **Session ID**: 68a1fbca-c91c-4ae6-972b-22fa1e813235
-- **Last Activity**: 2026-12-31 14:25:16
-- **Current Task**: Finished 2026-12-30 (third session): BUG-496, 497, 499, 502, 503 and CRP-428, 435, 487, 492, 501, 505, 506 completed; GoodNight with push.
-- **Next Step**: Review of CRP-394 (nine repositories onboarded; OutlookVBAConversion fails readiness: converted scripts do not parse). CRP-508 held. Beyond Compare entry "Elsewhere" still to change.
-- **Open Operator Decisions**: the Beyond Compare entry. CRP-392 stays in review (operator: leave it open).
+- **Last Activity**: 2026-12-31 22:16:24
+- **Current Task**: Finished 2026-12-31 (no GoodMorning, resumed after hibernation): CRP-394, 498, 510, 511, 514, 515, 517, 518, 522, 525 and BUG-513, 519, 520 completed; DO 11.1.3 deployed (elevation on request, only the script being run is elevated, agent activation; Claude Code activated); old cmd deployments removed.
+- **Next Step**: Normal start with /goodmorning in a new session. Item table of CRP-518 is open for stepping (step CRP-518): rows 1 K, 2 D (CRP-444, not started: do 444). CRP-524 (held) carries the open points of the CRP-517 table.
+- **Open Operator Decisions**: None waiting.
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
-- **Attention Items**: (2026-12-30 20:31:36) Scheduled tasks DesktopBGInfo_AutoGenerate and NextBootTray-LogonElevated point to scripts in D:\OneDrive\cmd that do not exist (not changed). Each ext-label run paused about 3 minutes after attaching disk 2; e2fsck not run after the relabel test; -Repair never run. CRP-394 in progress. CRP-504, 495, 387, 379, 374 held.
+- **Attention Items**: (2026-12-31 22:16:24) Not tried live: stepping with 'do <item>'; deactivating an agent; Copilot and Antigravity refusal. URL handlers bootnow / setdefault and two FileMenu SaveClipboard entries point to missing scripts; -h of Invoke-LcmProtocol and Remove-LcmShortName fails (CRP-524).
+  - (2026-12-30 20:31:36) Scheduled task DesktopBGInfo_AutoGenerate points to a missing script in D:\OneDrive\cmd (CRP-524). Each ext-label run paused about 3 minutes after attaching disk 2; e2fsck not run after the relabel test; -Repair never run. CRP-504, 495, 392, 387, 379, 374, 508, 524 and BUG-500 held.
   - (2026-12-30 18:10:48) Disk 2 partition 2 (Ubuntu 26.04): operator reports the volume repaired and launched successfully; VolumeInventory lists it as ext4 (CRP-492).
   - (2026-12-30 14:36:23) Merged from the first session (5827b884): CRP-498 (Claude advisor, sonnet with opus advisor) works in an isolated test from C:\Temp\advisor-test; strands-decider 2B installed there (venv, model in hf; operator: keep it), 1.7 s per answer on the CPU, not running after a reboot; BUG-500 (suggested): the System-1 client does not speak its format. Open idea: a local decider as second opinion beside the advisor; graphics card: used RTX 3090 (needs about 850 W, 600 W installed) or RTX 5060 Ti 16 GB.
   - (2026-12-30 14:20:08) The sandbox is mounted on F:; the BCR pin is the 09:23 image of 2026-12-30 (26-26), the review window compares against G:.

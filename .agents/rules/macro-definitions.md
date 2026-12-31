@@ -10,9 +10,9 @@ Purpose: Compact canonical rules; rationale in docs/Rules/.
 Path: LCM_AI/.agents/rules/macro-definitions.md  
 Authors: Rolf, Claude (Anthropic)  
 Version: 11.0.0  
-Content-Since: 10.8.10  
+Content-Since: 11.0.0  
 Status: Authoritative  
-Date: 2026-12-29 18:45:17
+Date: 2026-12-31 21:52:25
 
 ---
 ## Convention
@@ -44,5 +44,6 @@ Date: 2026-12-29 18:45:17
 | `FixDocumentation` | `LCM_Inventory/tools/Fix-Documentation.ps1 <scope> [-Apply]` | dry run default; explicit payloads only; BCompare review before commit |
 | `PUBLISH` (`publish`, `push`, `PUSH`) | `LCM_Inventory/tools/Invoke-LCM_Push.ps1 [-Repositories <repo>] [-OverwriteRemote]` | every repository ahead (held ones stay local); item pushed only when all its repositories are on the remote, narrower list widens; missing remote created private; `-OverwriteRemote` only for named repositories outside the LCM core |
 | Managed `Show*` macros (CRP-280, synced from `config/tool_catalog.json`) | e.g. `ShowCM` -> `Show-LcmControl.ps1`, `ShowDaemon`, `ShowLastLog`, `ShowActions`, `ShowRules`, `ShowRepos`, `ShowToolIntents`, `ShowAtoms`, `ShowHome` (home page of all standard displays, CRP-410), `ShowLiveReview` (guided live review page, CRP-419), `ShowStrategies`, `ShowSupervision`, `ShowPathPS`, ... | IDE-hosted display when supported; external browser only on explicit operator action |
+| `step <ID>` | chat stepper of an item's review table: `LCM_Inventory/tools/lcm_review_table.py next` / `answer` (App 3) | the AI shows one row and records the operator's answer |
 | `ar` (`AR`, `AnalyzeReasoning`) | reasoning/trace analysis | needs a host transcript provider |
 | `tsr` | permanently retired workspace-wide | superseded by INV timestamp rules and RULE-DOC-010 |

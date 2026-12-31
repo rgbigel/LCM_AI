@@ -52,12 +52,12 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-30 20:31:36)
+- **Status**: Active
 - **Session ID**: 68a1fbca-c91c-4ae6-972b-22fa1e813235
-- **Last Activity**: 2026-12-30 20:31:36
+- **Last Activity**: 2026-12-31 14:25:16
 - **Current Task**: Finished 2026-12-30 (third session): BUG-496, 497, 499, 502, 503 and CRP-428, 435, 487, 492, 501, 505, 506 completed; GoodNight with push.
-- **Next Step**: Operator direction. Candidates: CRP-507 (standard displays App and contract), register the Beyond Compare "IDE preview" entry after Beyond Compare is closed (SystemConfiguration/tools/Open-InIdePreview.ps1 -Register).
-- **Open Operator Decisions**: Removal of D:\OneDrive\cmd\Export-AntigravityExtractor.py. CRP-392 stays in review (operator: leave it open).
+- **Next Step**: Review of CRP-394 (nine repositories onboarded; OutlookVBAConversion fails readiness: converted scripts do not parse). CRP-508 held. Beyond Compare entry "Elsewhere" still to change.
+- **Open Operator Decisions**: the Beyond Compare entry. CRP-392 stays in review (operator: leave it open).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**: (2026-12-30 20:31:36) Scheduled tasks DesktopBGInfo_AutoGenerate and NextBootTray-LogonElevated point to scripts in D:\OneDrive\cmd that do not exist (not changed). Each ext-label run paused about 3 minutes after attaching disk 2; e2fsck not run after the relabel test; -Repair never run. CRP-394 in progress. CRP-504, 495, 387, 379, 374 held.
   - (2026-12-30 18:10:48) Disk 2 partition 2 (Ubuntu 26.04): operator reports the volume repaired and launched successfully; VolumeInventory lists it as ext4 (CRP-492).

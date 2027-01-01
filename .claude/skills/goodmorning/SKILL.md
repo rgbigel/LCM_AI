@@ -36,4 +36,6 @@ Steps:
    of D rows; `look`: examine the named tool or item read-only and say in a few sentences what it is, who uses it and
    what you would decide; never accept, publish or delete), write the answer to `data/review_requests/<id>.result`, and start
    the command again.
-7. Start no other work; end with `Next step: ...` and wait for the operator's direction.
+7. When the operator types `ticket`, run `Import-Module -Name .\LCM_Inventory\modules\LcmOperatorConfirm.psm1;
+   Request-LcmTicket` (`-Action end` to end it); never on your own (CRP-540, RULE-REV-016).
+8. Start no other work; end with `Next step: ...` and wait for the operator's direction.

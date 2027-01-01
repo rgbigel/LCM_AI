@@ -9,10 +9,10 @@ Module: ProposalReviewFlowPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/ProposalReviewFlowPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 11.0.1  
-Content-Since: 11.0.1  
+Version: 11.0.2  
+Content-Since: 11.0.2  
 Status: Authoritative  
-Date: 2026-12-31 20:55:33
+Date: 2027-01-01 08:42:31
 
 ---
 ## Lifecycle (authoritative flat state table, CRP-261)
@@ -66,4 +66,5 @@ Date: 2026-12-31 20:55:33
 - **RULE-LCM-032** [judgement] Never report FIXED without (a) code parsed/compiled, (b) tests 100 %, (c) rules/index/matrix synced, (d) UI/CLI/macro parity; repair the governing policy in the same change set; disclose every incomplete dimension.
 - **RULE-LCM-033** [judgement] UI-to-daemon/transport/lifecycle errors: follow the 5-stage triage of RULE-EFF-010; stop after attempt 2 with telemetry.
 - **RULE-LCM-035** [judgement] Ledger and table data: columns are never removed from rows (archive by marking the full row); a table restructure is preceded by a `.sql` dump as backup, deleted only after the completion checks.
+- **RULE-LCM-036** [judgement] Operator live tests are offered and guided in the chat as a tickable list, each choice naming action and expected result, with catalog trampoline names, never script paths; results go into the Walkthrough; mechanical tests are the AI's.
 - **RULE-LCM-034** [enforced: publish gate 7] All proposals about governed `LCM_*` repos live only in `LCM_Inventory` (`docs/Proposals/`, `data/proposals/`); child `LCM_*` repos have no `Proposals/`, `DoT/` or `scratch/`; normal docs stay in the child repo. Governed list: `LCM_AI`, `LCM_Inventory`, `LCM_Shared`, `LCM_Supervision`, `LCM_Supervision_Inventory`; per RULE-SUB-008. Proposals of the subsystem `General_Tools` live in the same ledger.

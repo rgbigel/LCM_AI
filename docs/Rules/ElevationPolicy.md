@@ -4,9 +4,9 @@ Module: docs/Rules/ElevationPolicy.md
 Purpose: Rationale, history and examples of ElevationPolicy (non-normative; the normative text is `.agents/rules/ElevationPolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/ElevationPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 11.0.0  
+Version: 11.0.1  
 Status: Reference  
-Date: 2026-12-29 18:45:17
+Date: 2027-01-01 08:47:01
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/ElevationPolicy.md`, the rule file decides.
 
@@ -41,7 +41,7 @@ To maintain predictability, prevent hanging automated runners, and enforce docum
 ## 2. Normative Elevation Rules
 
 ### `RULE-ELEV-001` (Mandatory Elevation Metadata)
-Repository-level elevation requirements are declared authoritatively via an `Elevation: Administrator` or `Elevation: User` line in the target repository's root `AGENTS.md` (or top-level manifest; absent defaults to `User`). The automated audit pipeline (`Invoke-LCM_Audit.ps1` / `Create-LCM_Baseline.ps1`) aggregates these declarations into `LCM_Inventory/data/inventory.json` (`ElevationRequired: true|false`). Tool-level elevation requirements are tracked authoritatively in the `tools.admin` column of `data/tools/tools.db` (`config/tool_catalog.json` serves strictly as a transitional fallback):
+Repository-level elevation requirements are declared authoritatively via an `Elevation: Administrator` or `Elevation: User` line in the target repository's root `AGENTS.md` (or top-level manifest; absent defaults to `User`). The automated audit pipeline (`Invoke-LCM_Audit.ps1` / `Create-LCM_Baseline.ps1`) aggregates these declarations into `LCM_Inventory/data/inventory.json` (`ElevationRequired: true|false`). Tool-level elevation requirements are tracked authoritatively in the `tools.admin` column of `data/tools/tools.db`:
 ```json
 {
   "ElevationRequired": true,
@@ -85,7 +85,7 @@ Ensure that any tool, script, or shorthand command requiring administrative priv
 
 Before executing any tool, script, or shorthand command, the AI agent or CLI launcher `MUST` perform the following validation sequence:
 1. **Catalog & Schema Lookup**:
-   - Query the authoritative tool catalog (`LCM_Inventory/data/tools/tools.db`, via discovery tools such as `Show-ToolIntents.ps1`; `config/tool_catalog.json` serves strictly as a transitional fallback) to resolve the target tool's metadata record.
+   - Query the authoritative tool catalog (`LCM_Inventory/data/tools/tools.db`, via discovery tools such as `Show-ToolIntents.ps1`) to resolve the target tool's metadata record.
    - Inspect whether the execution profile defines `"tools.admin": 1` (or `"Admin": true`).
 2. **Context & Privilege Verification**:
    - Check whether the current runtime shell session holds elevated administrative rights (e.g. `([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)`).

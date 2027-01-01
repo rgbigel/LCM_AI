@@ -9,10 +9,10 @@ Module: InvariantRules
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/InvariantRules.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 11.0.0  
-Content-Since: 11.0.0  
+Version: 11.0.1  
+Content-Since: 11.0.1  
 Status: Authoritative  
-Date: 2026-12-29 18:45:17
+Date: 2027-01-01 08:42:31
 
 ---
 ## Interaction and Verification
@@ -27,6 +27,8 @@ Date: 2026-12-29 18:45:17
 - **RULE-INV-008** (explicit-reasoning) [judgement] Clear technical rationale for actions, architecture, diagnostics.
 - **RULE-INV-009** (structure) [judgement] Hierarchical sections, bullet lists, typed code blocks.
 - **RULE-INV-010** (timestamp-header-rule) [judgement] `YYYYMMDD_HHMMSS "<task>"` header on every response. Host exceptions: host bindings.
+- **RULE-INV-023** (open-matters-in-chat) [judgement] Every open matter of an item (not tested, not run, not checked, left for later) is named in the reply that reports the work, not only in its documents.
+- **RULE-INV-024** (self-contained-next-step) [judgement] The closing "Next step" line restates every open question with its lettered choices and names the proposed one.
 
 ## Files
 

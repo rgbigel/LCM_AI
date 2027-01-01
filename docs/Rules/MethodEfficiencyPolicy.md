@@ -4,9 +4,9 @@ Module: docs/Rules/MethodEfficiencyPolicy.md
 Purpose: Rationale, history and examples of MethodEfficiencyPolicy (non-normative; the normative text is `.agents/rules/MethodEfficiencyPolicy.md`, CRP-339).  
 Path: LCM_AI/docs/Rules/MethodEfficiencyPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 11.0.0  
+Version: 11.0.1  
 Status: Reference  
-Date: 2026-12-29 18:45:17
+Date: 2027-01-01 08:47:01
 
 > The text below is the canonical rule file as it stood before the compact rule set (CRP-339), kept unchanged: its rationale, history and examples stay reachable here (RULE-DOC-008 / RULE-DOC-009). Where it differs from `.agents/rules/MethodEfficiencyPolicy.md`, the rule file decides.
 
@@ -84,7 +84,7 @@ Reserved for future use. See RULE-EFF-004 for current agent execution policy.
 
 ---
 ### RULE-EFF-008: Canonical Tool Discovery Standard
-- Agents inspecting, modifying, or querying workspace tools or platform commands **must** query the authoritative tool catalog (`LCM_Inventory/data/tools/tools.db`, via discovery tools such as `Show-ToolIntents.ps1`; `config/tool_catalog.json` serves strictly as a transitional fallback) as the **authoritative single source of truth** before any filesystem traversal.
+- Agents inspecting, modifying, or querying workspace tools or platform commands **must** query the authoritative tool catalog (`LCM_Inventory/data/tools/tools.db`, via discovery tools such as `Show-ToolIntents.ps1`) as the **authoritative single source of truth** before any filesystem traversal.
 - Agents are **strictly prohibited** from executing broad, unindexed grep searches across `.psm1`, `.ps1`, or `.cmd` files to locate tool signatures or parameters when the tool catalog can satisfy the query.
 
 ---
@@ -127,7 +127,7 @@ Reserved for future use. See RULE-EFF-004 for current agent execution policy.
   mandatory review candidate.
 - **Agent Execution Policy**: Under `DOIT` mode, agents must operate in direct execution mode; outside `DOIT`, CDR planning pauses (`RULE-LCM-014`) and Gate 0 target-state pauses (`RULE-GOAL-002`) remain binding until operator direction is received.
 - **Search Enforcement (RULE-EFF-007)**: All agents and tooling must use `es.exe` (directly or through `Search-Everything.ps1`) for file-system searches; `rg.exe` is the fallback content-search tool when the Everything content index is unavailable.
-- **Tool Discovery Enforcement (RULE-EFF-008)**: The authoritative SQLite tool catalog (`data/tools/tools.db`, via discovery tools such as `Show-ToolIntents.ps1`; `config/tool_catalog.json` serves strictly as transitional fallback) is the first-query target for all tool and command discovery; broad unindexed filesystem scans are prohibited.
+- **Tool Discovery Enforcement (RULE-EFF-008)**: The authoritative SQLite tool catalog (`data/tools/tools.db`, via discovery tools such as `Show-ToolIntents.ps1`) is the first-query target for all tool and command discovery; broad unindexed filesystem scans are prohibited.
 - **Path Safety Enforcement (RULE-ENV-003)**: All path constructions must be grounded via `$PSScriptRoot`, registered trampolines, or explicit pre-flight resolution; speculative traversal is prohibited.
 - **Diagnostic Triage Enforcement (RULE-EFF-010)**: AI assistants must execute 5-stage triage on daemon or execution failures and halt immediately at Stage 5 upon detecting architectural or state mismatches.
 

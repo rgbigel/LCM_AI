@@ -10,16 +10,16 @@ Module: DisplayStandardsPolicy
 Purpose: Compact canonical rules; rationale in docs/Rules/.  
 Path: LCM_AI/.agents/rules/DisplayStandardsPolicy.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 11.0.0  
-Content-Since: 10.8.4  
+Version: 11.0.1  
+Content-Since: 11.0.1  
 Status: Authoritative  
-Date: 2026-12-29 18:45:17
+Date: 2027-01-01 13:46:20
 
 ---
 - Reference standard: `LCM_Inventory/assets/CM_CONTROL_HUB_IMPLEMENTATION_0.html`.
-- **RULE-DSP-001** [unchecked: display] Fonts: IBM Plex Mono (technical), IBM Plex Sans (UI). Canonical light tokens: `--canvas #edf1ef`, `--surface #ffffff`, `--surface-soft #f6f8f7`, topbar `#132b33`, gold `#d8a840`, `--ink #172127`, `--muted #5d6b72`, `--line #ccd5d1`, `--line-strong #aab8b2`, blue/green/amber/red/violet with soft variants; no hardcoded colors.
+- **RULE-DSP-001** [unchecked: display] Fonts: IBM Plex Mono (technical), IBM Plex Sans (UI). Canonical light tokens: `--canvas #edf1ef`, `--surface #ffffff`, `--surface-soft #f6f8f7`, topbar in the theme's surface colors, gold `#d8a840`, `--ink #172127`, `--muted #5d6b72`, `--line #ccd5d1`, `--line-strong #aab8b2`, blue/green/amber/red/violet with soft variants; no hardcoded colors.
 - **RULE-DSP-002** [unchecked: display] Light mode default (canonical LCM light palette, RULE-DSP-001); Light/Dark switch persisted in `localStorage('lcm_theme')`, instant toggle in the topbar.
-- **RULE-DSP-003** [unchecked: display] Topbar (slate, gold border, app switcher, live version pill, centered search, sync dot, theme/refresh/help/back); single control row; status rail `suggested -> in_progress -> verified -> in_review -> completed -> pushed` plus filter toggles for `held`, `withdrawn`, `rejected`, `superseded`.
+- **RULE-DSP-003** [unchecked: display] Topbar (theme of the whole tab, gold border, app switcher, live version pill, centered search, sync dot, theme/refresh/help/back); single control row; status rail `suggested -> in_progress -> verified -> in_review -> completed -> pushed` plus filter toggles for `held`, `withdrawn`, `rejected`, `superseded`.
 - **RULE-DSP-004** [unchecked: display] Sticky headers; selected rows soft fill + 3px left indicator; optional two-row header (titles+sort / filters).
 - **RULE-DSP-005** [unchecked: display] Lucide SVG icons with local bundle/fallback; 32px targets.
 - **RULE-DSP-006** [unchecked: display] Tokenized search with `Column:value`, `Column:!value`, `!term` (`LcmTableEngine`); live match counter.

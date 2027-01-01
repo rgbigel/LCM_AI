@@ -30,4 +30,9 @@ Steps:
    - DO front-end state, Check 0 result.
    - Open operator decisions and stale or contradictory context entries; any LEARNED_ADVICE entry Claude cannot follow, with the reason.
 5. Update ONLY the `### Host: Claude Code` block: `Status: Active`, `Session ID`, `Last Activity: <timestamp>`, `Current Task` (the ticket of the Next Step) (UTF-8 without BOM, keep line endings).
-6. Start no other work; end with `Next step: ...` and wait for the operator's direction.
+6. Listen for the review table page (CRP-537, operator 2027-01-01): run
+   `& 'D:\Tools\Python314\python.exe' -I LCM_Inventory/tools/lcm_review_wait.py` as a background command; do the same
+   when the operator types `listen`. When it ends with a request, carry out only what it names (`do` or `implement`
+   of D rows; never accept, publish or delete), write the answer to `data/review_requests/<id>.result`, and start
+   the command again.
+7. Start no other work; end with `Next step: ...` and wait for the operator's direction.

@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-12-31 22:17:36
 **Workspace Root:** `Git_Repositories`  
-**Governance Framework:** Lifecycle Model (LCM V10.8, `.agents/version.json`)  
+**Governance Framework:** Lifecycle Model (LCM V11.0, `.agents/version.json`)  
 **Parent Workspace:** `D:\VSCode-Workspaces\Solution.code-workspace`
 
 ---
@@ -20,7 +20,7 @@ graph TB
         REPOS["Candidate & Governed Repositories<br/>(VolumeInventory, BootEntryManager, etc.)"]
     end
 
-    WAI -->|"LCM Release Baseline (V10.8)"| WI
+    WAI -->|"LCM Release Baseline (V11.0)"| WI
     WAI -->|"Links & Scaffolds"| REPOS
     SM -->|"Exported Atoms (Logging, VolumeAtoms, BcdAtoms)"| REPOS
     WI -->|"Audits, CM Ledgers & CR Indexing"| REPOS & WAI & SM
@@ -28,7 +28,7 @@ graph TB
 ```
 
 1. **[LCM_AI](../README.md) (Governance & Methodology Baseline Authority):**
-   * Releases and maintains the authoritative LCM standard (currently `V10.8`, `.agents/version.json`).
+   * Releases and maintains the authoritative LCM standard (currently `V11.0`, `.agents/version.json`).
    * Owns repository templates (`templates/repo-scaffold/`), onboarding engines (`Invoke-LCMOnboardRepo.ps1`), and quality gates (`WorkspaceQualityGates.psm1`, `Test-WorkspaceReadiness.ps1`).
    * Projects governance via directory links into onboarded repositories.
 

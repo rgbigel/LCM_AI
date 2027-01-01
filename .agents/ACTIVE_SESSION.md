@@ -13,11 +13,11 @@ Date: 2026-12-26 14:00:15
 ## 1. Workspace State
 
 - **Last Updated**: 2026-12-31 22:17:36
-- **Status**: Quiescent (GoodNight completed at 2026-12-31 22:17:36)
+- **Status**: Active (resumed at 2027-01-01 08:24:55; last GoodNight 2026-12-31 22:17:36)
 - **GoodNight Timestamp**: 2026-12-31 22:17:36
 - **Resume Host**: Claude Code
-- **Resumption Timestamp**: 2026-12-30 18:07:03
-- **LCM Version**: 10.8 (`.agents/version.json`)
+- **Resumption Timestamp**: 2027-01-01 08:24:55
+- **LCM Version**: 11.0 (`.agents/version.json`)
 - **Active Cohort**: none open (COH-331 pushed 2026-11-17)
 - **Commits** (historical, read 2026-11-17 15:29; current per-repository state: Session Snapshot at the end of `ACTIVE_CONTEXT.md`):
   - `LCM_AI`: `47a9613` (pushed)
@@ -52,9 +52,9 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Closed (2026-12-31 22:16:24)
-- **Session ID**: 68a1fbca-c91c-4ae6-972b-22fa1e813235
-- **Last Activity**: 2026-12-31 22:16:24
+- **Status**: Active
+- **Session ID**: 6254b446-7cf0-43c1-befa-fcd1e74b7941
+- **Last Activity**: 2027-01-01 08:25:50
 - **Current Task**: Finished 2026-12-31 (no GoodMorning, resumed after hibernation): CRP-394, 498, 510, 511, 514, 515, 517, 518, 522, 525 and BUG-513, 519, 520 completed; DO 11.1.3 deployed (elevation on request, only the script being run is elevated, agent activation; Claude Code activated); old cmd deployments removed.
 - **Next Step**: Normal start with /goodmorning in a new session. Item table of CRP-518 is open for stepping (step CRP-518): rows 1 K, 2 D (CRP-444, not started: do 444). CRP-524 (held) carries the open points of the CRP-517 table.
 - **Open Operator Decisions**: None waiting.

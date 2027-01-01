@@ -20,6 +20,7 @@ How it works:
 
 
 ### Working agreement
+- The operator is not content yet with the confirmation for the session ticket (CRP-540): it costs a Windows elevation prompt. The operator is still thinking about it; do not change it without a new instruction (operator 2027-01-01). (2027-01-01 17:03:26, Claude)
 - A list of open actions or items is always processed with the stepper (review table, step <ID>), not by hand in the chat (operator 2027-01-01). (2027-01-01 09:23:26, Claude)
 - General preference (operator 2026-12-30): on a timeout do not stop the wait at once; pause and keep waiting until the operator decides to wait no longer (BUG-502 for do.exe). (2026-12-30 15:40:32, Claude)
 - Every proposal is registered in the ledger at once, as suggested at least; there is never an unregistered proposal or a CRP draft outside its bundle (scratch copies and drafts included) (operator 2026-12-24 00:00:00). (2026-12-24 00:00:00, Claude)
@@ -104,6 +105,7 @@ How it works:
 - A reset to 10.0.0 is a major release and WILL set all constituent versions (every LCM component) to 10.0.0 at once. During a major release run the normal versioning rules (parity, version lead by LCM_AI, no hand edits) stay in place; they are not suspended by the reset. (2026-10-13, operator)
 
 ## Candidates (pending review)
+
 
 
 

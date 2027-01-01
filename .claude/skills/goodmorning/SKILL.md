@@ -33,6 +33,7 @@ Steps:
 6. Listen for the review table page (CRP-537, operator 2027-01-01): run
    `& 'D:\Tools\Python314\python.exe' -I LCM_Inventory/tools/lcm_review_wait.py` as a background command; do the same
    when the operator types `listen`. When it ends with a request, carry out only what it names (`do` or `implement`
-   of D rows; never accept, publish or delete), write the answer to `data/review_requests/<id>.result`, and start
+   of D rows; `look`: examine the named tool or item read-only and say in a few sentences what it is, who uses it and
+   what you would decide; never accept, publish or delete), write the answer to `data/review_requests/<id>.result`, and start
    the command again.
 7. Start no other work; end with `Next step: ...` and wait for the operator's direction.

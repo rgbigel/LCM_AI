@@ -12,10 +12,10 @@ Date: 2026-12-26 14:00:15
 
 ## 1. Workspace State
 
-- **Last Updated**: 2027-01-01 17:03:26
-- **Status**: Quiescent (GoodNight completed at 2027-01-01 08:51:27)
-- **GoodNight Timestamp**: 2027-01-01 08:51:27
-- **Next Step**: none stated
+- **Last Updated**: 2027-01-01 22:10:09
+- **Status**: Quiescent (GoodNight completed at 2027-01-01 22:10:09)
+- **GoodNight Timestamp**: 2027-01-01 22:10:09
+- **Next Step**: CRP-546: Decide the M/S/C marks of the CRP-546 review table (PC facts), then plan the move to SystemConfiguration_Inventory.
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2027-01-01 08:24:55
 - **LCM Version**: 11.0 (`.agents/version.json`)
@@ -51,13 +51,13 @@ Date: 2026-12-26 14:00:15
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
 ### Host: Claude Code
-- **Status**: Active
+- **Status**: Closed (2027-01-01 22:10:06)
 - **Session ID**: 6254b446-7cf0-43c1-befa-fcd1e74b7941
-- **Last Activity**: 2027-01-01 08:25:50
-- **Current Task**: Finished 2026-12-31 (no GoodMorning, resumed after hibernation): CRP-394, 498, 510, 511, 514, 515, 517, 518, 522, 525 and BUG-513, 519, 520 completed; DO 11.1.3 deployed (elevation on request, only the script being run is elevated, agent activation; Claude Code activated); old cmd deployments removed.
-- **Open Operator Decisions**: None waiting.
+- **Last Activity**: 2027-01-01 22:10:06
+- **Current Task**: 2027-01-01: CRP-532, 544, 516, BUG-545 completed (with others earlier that day), not pushed. CRP-546 in progress: 13 PC facts in its review table wait for the operator; the rest is deferred.
+- **Open Operator Decisions**: Review table CRP-546 (M move, S stays, C look closer), incl. whether the new inventory names the Master installation; review table CRP-528 (open points).
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
-- **Attention Items**: Carried in CRP-524 (held), section "Carried From Continuity Files" (CRP-527).
+- **Attention Items**: BUG-542 (push requalification) and BUG-543 (major cleanup) recorded, not fixed; preview narrowing and Unarchive button not tried on the operator's own windows/page.
 ---
 ## 3. Active Proposal & Cohort Status
 

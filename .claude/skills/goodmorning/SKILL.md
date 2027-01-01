@@ -8,9 +8,9 @@ Module: .claude/skills/goodmorning/SKILL.md
 Purpose: Claude host good-morning (session resumption) per RULE-LCM-030 (4)-(6), RULE-CTX-006.  
 Path: LCM_AI/.claude/skills/goodmorning/SKILL.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 11.0.0  
+Version: 11.0.1  
 Status: Draft  
-Date: 2026-12-29 18:45:17
+Date: 2027-01-01 10:17:45
 
 ---
 
@@ -25,9 +25,9 @@ Steps:
    - `python -I LCM_Inventory/tools/lcm_rule_drift.py`: `.claude/rules` must be the link to `.agents/rules` and Content-Since consistent.
    - Result: `Check 0: OK`, `not found` (link missing) or `mismatch` (list the findings).
 4. First reply line, exactly: `Good Morning! Resuming from Good Night at <section 1 GoodNight Timestamp> (Gap: X.X h).` (in `technical` mode: `[GOODMORNING] ...`). Then, briefly:
-   - Claude's own last close (`Closed (<ts>)` in its block) and next step, reported separately from the workspace GoodNight.
+   - The workspace Next Step of section 1 with its ticket, then Claude's own last close (`Closed (<ts>)` in its block).
    - Other hosts' status, last activity, host gap and attention items; schema findings from the script.
    - DO front-end state, Check 0 result.
    - Open operator decisions and stale or contradictory context entries; any LEARNED_ADVICE entry Claude cannot follow, with the reason.
-5. Update ONLY the `### Host: Claude Code` block: `Status: Active`, `Session ID`, `Last Activity: <timestamp>` (UTF-8 without BOM, keep line endings).
+5. Update ONLY the `### Host: Claude Code` block: `Status: Active`, `Session ID`, `Last Activity: <timestamp>`, `Current Task` (the ticket of the Next Step) (UTF-8 without BOM, keep line endings).
 6. Start no other work; end with `Next step: ...` and wait for the operator's direction.

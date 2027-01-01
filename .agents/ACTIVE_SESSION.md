@@ -15,6 +15,7 @@ Date: 2026-12-26 14:00:15
 - **Last Updated**: 2027-01-01 09:23:26
 - **Status**: Quiescent (GoodNight completed at 2027-01-01 08:51:27)
 - **GoodNight Timestamp**: 2027-01-01 08:51:27
+- **Next Step**: none stated
 - **Resume Host**: Claude Code
 - **Resumption Timestamp**: 2027-01-01 08:24:55
 - **LCM Version**: 11.0 (`.agents/version.json`)
@@ -38,7 +39,6 @@ Date: 2026-12-26 14:00:15
 - **Session ID**: `12248c12-d81c-4f65-836d-2e5bda4671cb`
 - **Last Activity**: 2026-12-26 12:05:06
 - **Current Task**: Resumed workspace via `/goodmorning` (2026-12-26 12:02:47); awaiting operator direction.
-- **Next Step**: Operator live tests of CRP-427, parked decisions, or next item per operator direction.
 - **Open Operator Decisions**: None (parked workspace decisions tracked in Claude Code block).
 - **Attention Items**: Stale Active status closed by Claude on operator instruction 2026-12-30 13:20:23.
 
@@ -47,7 +47,6 @@ Date: 2026-12-26 14:00:15
 - **Conversation ID**: `777d3833-90fc-46ed-abe9-3ede0d9320a1`
 - **Last Activity**: 2026-11-20 22:51:21
 - **Current Task**: CRP-406 revisions 1-4 completed 2026-12-15 (checkpoint commits; publish marks items pushed only when all their repositories are on the remote; missing remotes created private; -OverwriteRemote; RULE-LCM-013 item 4 publish readiness check); CRP-408 pushed; vocabulary commit / accept / push / publish recorded (ACTIVE_CONTEXT open remark 7).
-- **Next Step**: PUBLISH CRP-406 (revision 4); then Q2 D-44 order (CRP-382, CRP-363, CRP-390 + CRP-381, rule set, CRP-372, CRP-373).
 - **Open Operator Decisions**: None.
 - **Attention Items**: Block refreshed by Claude on operator instruction 2026-11-17 15:29:34 (stale state removed; CRP-350 item 9).
 
@@ -56,7 +55,6 @@ Date: 2026-12-26 14:00:15
 - **Session ID**: 6254b446-7cf0-43c1-befa-fcd1e74b7941
 - **Last Activity**: 2027-01-01 08:25:50
 - **Current Task**: Finished 2026-12-31 (no GoodMorning, resumed after hibernation): CRP-394, 498, 510, 511, 514, 515, 517, 518, 522, 525 and BUG-513, 519, 520 completed; DO 11.1.3 deployed (elevation on request, only the script being run is elevated, agent activation; Claude Code activated); old cmd deployments removed.
-- **Next Step**: Normal start with /goodmorning in a new session. Item table of CRP-518 is open for stepping (step CRP-518): rows 1 K, 2 D (CRP-444, not started: do 444). CRP-524 (held) carries the open points of the CRP-517 table.
 - **Open Operator Decisions**: None waiting.
 - **Charter & Decisions**: `LCM_AI/.claude/translation/WORKPLAN.md` (Claude host workplan); commands `/goodmorning`, `/goodnight`, `/sessionlog`.
 - **Attention Items**: Carried in CRP-524 (held), section "Carried From Continuity Files" (CRP-527).

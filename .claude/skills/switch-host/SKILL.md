@@ -8,9 +8,9 @@ Module: .claude/skills/switch-host/SKILL.md
 Purpose: Explicit host switch per RULE-LCM-030 (7) (CRP-451).  
 Path: LCM_AI/.claude/skills/switch-host/SKILL.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 11.0.0  
+Version: 11.0.1  
 Status: Draft  
-Date: 2026-12-29 18:45:17
+Date: 2027-01-01 10:17:45
 
 ---
 
@@ -18,7 +18,7 @@ Trigger: the operator types `/switch-host <host>` or asks to continue in another
 
 **Leaving Claude Code** (target `copilot` or `antigravity`):
 
-1. Update ONLY the `### Host: Claude Code` block of `.agents\ACTIVE_SESSION.md` as in the `goodnight` skill, step 2 (`Closed (<ts>)`, current task, next step, attention items), so the target host can read the hand-over.
+1. Update ONLY the `### Host: Claude Code` block of `.agents\ACTIVE_SESSION.md` as in the `goodnight` skill, step 2 (`Closed (<ts>)`, current task, attention items), so the target host can read the hand-over.
 2. Run `python -I LCM_Inventory/tools/lcm_resume_host.py set <target>`.
 3. Reply: the recorded host, what to type there (GoodMorning), and end this session's work.
 

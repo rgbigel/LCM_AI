@@ -8,9 +8,9 @@ Module: .claude/skills/goodnight/SKILL.md
 Purpose: Claude host close and workspace GoodNight per RULE-LCM-030 (1), (5), (6).  
 Path: LCM_AI/.claude/skills/goodnight/SKILL.md  
 Authors: Rolf, Claude (Anthropic)  
-Version: 11.0.0  
+Version: 11.0.1  
 Status: Draft  
-Date: 2026-12-29 18:45:17
+Date: 2027-01-01 10:17:45
 
 ---
 
@@ -23,10 +23,10 @@ Steps (in this order):
    - `Status`: `Closed (<timestamp>)` (never `Quiescent` or `good-night`)
    - `Session ID`, `Last Activity`: the timestamp
    - `Current Task`: what was finished
-   - `Next Step`: what the next session starts with
    - `Open Operator Decisions`, `Attention Items`
    - Keep the file's line endings and UTF-8 without BOM; do not touch section 1 or another host's block.
    - Then run `python -I LCM_Inventory/tools/lcm_resume_host.py set claude` (RULE-LCM-030 (7): the next GoodMorning resumes in Claude Code). If the operator closes in order to continue in another host, set that host instead.
 3. Keep no decision log: a decision goes into a rule, the ledger / bundle or learned advice. `LCM_AI/.claude/translation/WORKPLAN.md` lists only items still pending; remove each one once it is placed.
-4. Always run `pwsh -NoProfile -File LCM_Inventory\tools\Invoke-LCM_GoodNight.ps1` (add `-Push` only if asked). It records the workspace GoodNight in section 1; its review, commit and push gates apply unchanged. Never raw `git commit` / `git push`.
+4. Ask the operator for the one next step of the workspace, proposing one with its open CRP / BUG (RULE-LCM-030 (8)); pass a stated or confirmed one as `-NextStep "<text>" -NextTicket <id>`, else pass neither.
+   Then always run `pwsh -NoProfile -File LCM_Inventory\tools\Invoke-LCM_GoodNight.ps1` (add `-Push` only if asked). It records the workspace GoodNight in section 1; its review, commit and push gates apply unchanged. Never raw `git commit` / `git push`.
 5. Reply with: the timestamp, the files written, the GoodNight result (its final line `Good Night completed at <ts>. Session is Quiescent.`), and a final line `Next step: ...`. Afterwards the workspace is Quiescent (RULE-LCM-030 (2)): no unprompted messages.
